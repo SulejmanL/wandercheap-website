@@ -5,6 +5,9 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://wandercheap.com",
   trailingSlash: "never",
+  build: {
+    inlineStylesheets: "always",
+  },
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

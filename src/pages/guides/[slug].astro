@@ -50,7 +50,27 @@ const articleSchema = {
   },
 };
 
-const schemas: Array<Record<string, unknown>> = [articleSchema];
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: cat.label,
+      item: `${SITE.url}/category/${data.category}`,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: data.title,
+      item: `${SITE.url}/guides/${guide.id}`,
+    },
+  ],
+};
+
+const schemas: Array<Record<string, unknown>> = [articleSchema, breadcrumbSchema];
 if (data.faq && data.faq.length > 0) {
   schemas.push({
     "@context": "https://schema.org",
@@ -77,6 +97,7 @@ const formattedDate = data.pubDate.toLocaleDateString("en-US", {
   title={`${data.title} | ${SITE.name}`}
   description={data.description}
   image={data.heroImage}
+  preloadImage={data.heroImage}
   type="article"
   jsonLd={schemas}
 >

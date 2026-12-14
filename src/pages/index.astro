@@ -13,7 +13,11 @@ const heroGuide = allGuides.find((g) => g.id === "balkans-on-38-a-day") ?? allGu
 const peekGuide = allGuides.find((g) => g.id === "shoulder-season-portugal") ?? allGuides[1];
 ---
 
-<BaseLayout title={`${SITE.name} — ${SITE.tagline}`} description={SITE.description}>
+<BaseLayout
+  title={`${SITE.name} — ${SITE.tagline}`}
+  description={SITE.description}
+  preloadImage={heroGuide?.data.heroImage}
+>
   <!-- Cozy Editorial Hero with Tilted Postcard Stack -->
   <section class="relative overflow-hidden pb-14 pt-10 sm:pb-20 sm:pt-16">
     <div class="mx-auto max-w-6xl px-5 sm:px-8">

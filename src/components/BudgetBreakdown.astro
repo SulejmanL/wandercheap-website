@@ -31,14 +31,14 @@ const { tiers, heading = "Real Daily Budget Breakdown" } = Astro.props;
         <h2 class="mt-1 font-serif text-2xl font-semibold text-ink">{heading}</h2>
       </div>
 
-      <div class="inline-flex flex-wrap gap-1.5 rounded-full border border-sand-200 bg-paper p-1" role="tablist">
+      <div class="inline-flex flex-wrap gap-1.5 rounded-2xl border border-sand-200 bg-paper p-1.5 sm:rounded-full sm:p-1" role="tablist">
         {tiers.map((tier, idx) => (
           <button
             type="button"
             role="tab"
             aria-selected={idx === 0 ? "true" : "false"}
             data-tier-btn={idx}
-            class={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+            class={`cursor-pointer rounded-full px-3.5 py-2.5 text-xs font-semibold transition sm:py-2 ${
               idx === 0
                 ? "bg-teal text-white shadow-sm"
                 : "text-muted hover:text-ink"
@@ -90,8 +90,8 @@ const { tiers, heading = "Real Daily Budget Breakdown" } = Astro.props;
           const active = b.getAttribute("data-tier-btn") === target;
           b.setAttribute("aria-selected", String(active));
           b.className = active
-            ? "cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition bg-teal text-white shadow-sm"
-            : "cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition text-muted hover:text-ink";
+            ? "cursor-pointer rounded-full px-3.5 py-2.5 text-xs font-semibold transition sm:py-2 bg-teal text-white shadow-sm"
+            : "cursor-pointer rounded-full px-3.5 py-2.5 text-xs font-semibold transition sm:py-2 text-muted hover:text-ink";
         });
         panels.forEach((p) => {
           p.classList.toggle("hidden", p.getAttribute("data-tier-panel") !== target);
