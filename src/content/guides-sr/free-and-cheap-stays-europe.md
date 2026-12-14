@@ -6,7 +6,7 @@ category: "budget-stays"
 region: "Evropa"
 budgetBadge: "0 DO 25 € NOĆ"
 dailyBudgetNum: 18
-readTime: "7 min čitanja"
+readTime: "4 min čitanja"
 pubDate: 2026-04-12
 heroImage: "/images/altstays.webp"
 heroAlt: "Mirno istorijsko evropsko kameno dvorište konaka u toplom prolećnom jutarnjem svetlu sa maslinama i kafom na drvenom stolu"
@@ -42,6 +42,8 @@ Proleće i rano leto su špic sezona kada vlasnici kuća širom Evrope putuju za
 
 Širom **Italije, Španije, Austrije i Poljske**, vekovima stari manastiri i samostani izdaju besprekorno čiste gostinjske sobe za održavanje zgrada. Tihi su, bezbedni, često skriveni iza mirnih dvorišta sa maslinama i nalaze se usred istorijskog jezgra gde obični hoteli koštaju 160 €+.
 
+> **Zanimljivost:** Tradicija ugošćavanja putnika u evropskim manastirima stara je više od **1.500 godina**, još od Pravila Svetog Benedikta (oko 516. godine), koje nalaže monasima da svakog gosta dočekaju sa najvećim poštovanjem. Danas desetine renesansnih samostana u Rimu, Firenci i Granadi i dalje čuvaju taj običaj uz besprekorno belu posteljinu, hodnike sa freskama i noćenje oko 30 €.
+
 | Država | Šta da pretražiš | Tipična privatna soba | Bonus |
 | :--- | :--- | :--- | :--- |
 | **Italija (Rim, Firenca, Venecija)** | *Ospitalità Religiosa / Monastery Stays* | 32 do 48 € (za dvoje = 16 do 24 €/os) | Unutrašnje dvorište i vrhunska lokacija |
@@ -52,7 +54,7 @@ Proleće i rano leto su špic sezona kada vlasnici kuća širom Evrope putuju za
 
 ## 3. Noćni vozovi sa ležajevima: prevoz i krevet u jednoj karti
 
-Povratak noćnih vozova u Evropi (ÖBB Nightjet, European Sleeper, RegioJet i italijanski Intercity Notte) jedan je od najpametnijih budžet trikova na kontinentu.
+Povratak noćnih vozova u Evropi (ÖBB Nightjet, European Sleeper, RegioJet i italijanski Intercity Notte) jedan je od najpametnijih budžet trikova na kontinentu. Posle decenija gašenja linija, evropski noćni vozovi danas doživljavaju najveći procvat još od 1970-ih, uključujući nove privatne mini kabine za spavanje na ÖBB Nightjet linijama.
 
 Ležaj u kušetu sa 4 ili 6 mesta kupljen 4 do 8 nedelja unapred redovno košta **39 do 69 €**. Ukrcaš se u centru grada u 21:30, budiš se u novoj zemlji u 7:30 i jednim potezom brišeš i cenu hotela i 25 € za aerodromski autobus.
 

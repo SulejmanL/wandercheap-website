@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Kavkaz · Evropa"
 budgetBadge: "32 € / DAN"
 dailyBudgetNum: 32
-readTime: "8 min čitanja"
+readTime: "4 min čitanja"
 pubDate: 2026-04-15
 heroImage: "/images/tbilisi.webp"
 heroAlt: "Pogled u zlatni sat na Stari Tbilisi u Gruziji sa krovovima od terakote, crkvama kraj reke, Mostom mira i brdima Kavkaza"
@@ -50,7 +50,9 @@ faq:
 
 Ako želiš putovanje koje deluje potpuno egzotično bez dvanaestočasovnog leta na drugi kontinent, stavi **Tbilisi** na vrh prolećne mape.
 
-Smešten u strmoj rečnoj dolini pod obroncima Kavkaza, glavni grad Gruzije spaja pastelne kupole termalnih kupatila, čipkaste drvene balkone, podzemne pekare i najstariju neprekinutu vinsku tradiciju na planeti. Najlepše od svega: budžet ovde traje neverovatno dugo sa oko **32 € dnevno**.
+Smešten u strmoj rečnoj dolini pod obroncima Kavkaza, glavni grad Gruzije spaja pastelne kupole termalnih kupatila, čipkaste drvene balkone, podzemne pekare i najstariju neprekinutu vinsku tradiciju na planeti. U jednoj desetominutnoj šetnji prođeš pored crkve iz šestog veka, futurističkog staklenog mosta i dvorišta u kom trojica deda žustro igraju tavlu. Najlepše od svega: budžet ovde traje neverovatno dugo sa oko **32 € dnevno**.
+
+> **Zanimljivost:** Arheolozi su odmah južno od Tbilisija pronašli glinene ćupove za vino (*qvevri*) stare čitavih **8.000 godina**, što Gruziju čini pravom kolevkom vina. Čak se i reč „vino“ u mnogim jezicima povezuje sa drevnom gruzijskom rečju *ghvino*. Lokalni vinari i danas fermentišu grožđe pod zemljom u ogromnim amforama obloženim pčelinjim voskom, a čaša košta svega 2,50 €.
 
 ## Zašto je proleće čarobno u Tbilisiju
 
@@ -83,4 +85,6 @@ Preskoči bezlične hotele na magistrali i rezerviši porodični pansion ili apa
 
 ## Ne propusti sumporna kupatila u Abanotubaniju
 
-Ime Tbilisi bukvalno znači „toplo mesto“ zbog prirodnih termalnih izvora ispod starog grada. Preskoči skupe luksuzne spa centre i rezerviši **privatnu prostoriju sa pločicama** u Kupatilu br. 5 ili Gulo's Thermal Spa za **14 do 22 € po satu** (što lako deliš na dvoje) i ponesi svoj peškir.
+Ime Tbilisi bukvalno znači „toplo mesto“ od stare gruzijske reči *tbili*. Lokalna legenda kaže da je kralj Vahtang Gorgasali u petom veku lovio u šumi kada mu je fazan (ili soko, zavisno od toga ko priča posle dve čaše vina) pao pravo u vreli sumporni izvor i izašao skuvan. Oduševljen besplatnom toplom vodom, odmah je premestio prestonicu ovde.
+
+Preskoči skupe luksuzne spa centre i rezerviši **privatnu prostoriju sa pločicama** u Kupatilu br. 5 ili Gulo's Thermal Spa za **14 do 22 € po satu** (što lako deliš na dvoje) i ponesi svoj peškir. Za dodatnih 8 € maser će te istrljati grubom rukavicom tako temeljno da ćeš imati osećaj da si skinuo tri godine kancelarijskog stresa.

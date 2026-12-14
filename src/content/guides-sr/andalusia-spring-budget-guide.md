@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Andaluzija · Španija"
 budgetBadge: "44 € / DAN"
 dailyBudgetNum: 44
-readTime: "7 min čitanja"
+readTime: "4 min čitanja"
 pubDate: 2026-04-14
 heroImage: "/images/andalusia.webp"
 heroAlt: "Pogled u zlatni sat na tvrđavu Alhambra u Granadi u toplim tonovima terakote ispod snežnih prolećnih vrhova Sijera Nevade"
@@ -56,6 +56,8 @@ A **april i maj** su ubedljivo najbolji meseci u godini za ovo putovanje. Letnja
 
 U većem delu Španije tapasi koštaju 4 do 7 € po tanjiru. **Granada odbija da prati to pravilo.** Uđi u živahan lokalni bar u četvrti **Realejo** ili oko **Calle Elvira**, naruči piće za **2,60 do 3,00 €**, i pun tanjirić besplatnog tapasa automatski stiže pored čaše.
 
+> **Zanimljivost:** Reč *tapa* na španskom bukvalno znači „poklopac“. Nekada davno andaluzijski krčmari su stavljali parče hleba ili pršute pravo preko čaše šerija da voćne mušice ne upadnu unutra. Granada je tu foru jednostavno podigla na viši nivo dok „poklopac“ nije postao ceo tanjir ćuftica, grilovanog mesa ili hrskavog patlidžana.
+
 Evo kako bez imalo muke izgleda ukusan dan hrane za 12 €:
 
 - **Jutro:** *Café con leche* i hrskav tost sa rendanim svežim paradajzom i maslinovim uljem (*tostada con tomate*) za **3,20 €**.
@@ -81,6 +83,8 @@ Preskoči rent-a-car. Vožnja kroz uske mavarske uličice je najbrži način da 
 
 ## Tri besplatna trenutka koja pamtiš duže od plaćenih tura
 
-1. **Zalazak sunca sa Mirador de San Nicolás** u Granadi (ili produži dva minuta uzbrdo do **Mirador de San Miguel Alto** za isti sjajni pogled na Alhambru uz deset puta manje ljudi).
+Pre nego što uopšte uđeš u neki muzej u Kordobi, zastani na tren i seti se da je u **10. veku** ovaj grad bio jedna od najvećih metropola na svetu, sa oko 400.000 stanovnika, javnim bibliotekama i popločanim ulicama sa uličnim svetiljkama dok je ostatak srednjovekovne Evrope još tapkao u mraku.
+
+1. **Zalazak sunca sa Mirador de San Nicolás** u Granadi (ili produži dva minuta uzbrdo do **Mirador de San Miguel Alto** za isti sjajni pogled na Alhambru uz deset puta manje ljudi i nula laktanja sa stativima).
 2. **Šetnja kroz Jevrejsku četvrt (*Judería*) i San Basilio u Kordobi** u 9:00 ujutru dok meštani zalivaju stotine plavih visećih saksija.
 3. **Večernja šetnja kraj reke niz Paseo de los Tristes** dok ulični gitaristi sviraju ispod osvetljenih zidina tvrđave.

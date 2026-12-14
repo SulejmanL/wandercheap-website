@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Caucasus · Europe"
 budgetBadge: "€32 / DAY"
 dailyBudgetNum: 32
-readTime: "8 min read"
+readTime: "4 min read"
 pubDate: 2026-04-15
 heroImage: "/images/tbilisi.webp"
 heroAlt: "Golden-hour panoramic view over Old Tbilisi, Georgia showing terracotta rooftops, riverfront churches, the Peace Bridge, and Caucasus hills"
@@ -50,7 +50,9 @@ faq:
 
 If you want a trip that feels genuinely exotic without flying twelve hours to another continent, put **Tbilisi** at the top of your spring map.
 
-Perched in a steep river valley at the edge of the Caucasus Mountains, Georgia's capital mixes pastel Persian-style bath domes, intricately carved wooden balconies, underground artisan bakeries, and the oldest continuous wine tradition on earth. Best of all, your money stretches effortlessly here at around **€32 a day**.
+Perched in a steep river valley at the edge of the Caucasus Mountains, Georgia's capital mixes pastel Persian-style bath domes, intricately carved wooden balconies, underground artisan bakeries, and the oldest continuous wine tradition on earth. In a single ten-minute stroll, you pass a sixth-century hillside church, a futuristic glass bridge, and a courtyard where three grandfathers are fiercely arguing over backgammon. Best of all, your money stretches effortlessly here at around **€32 a day**.
+
+> **Fun fact:** Archaeologists uncovered clay wine jars (*qvevri*) just south of Tbilisi dating back **8,000 years**, making Georgia the literal birthplace of wine. Even the English word "wine" is widely traced back to the ancient Georgian word *ghvino*. Local winemakers still ferment grapes underground in giant beeswax-lined clay vessels today, and a glass pours for €2.50.
 
 ## Why Spring Is Magic in Tbilisi
 
@@ -83,4 +85,6 @@ Clean private rooms in spring routinely run **€16 to €26 a night**, and many
 
 ## Don't Miss the Abanotubani Sulfur Baths
 
-Tbilisi literally translates to "warm place" because of the natural hot sulfur springs bubbling beneath the old town. Skip pricey luxury spas and book a **private tiled sulfur bath room** at Bathhouse No. 5 or Gulo's Thermal Spa for **€14 to €22 per hour** (easily split between two people) and bring your own towel to keep costs tiny.
+Tbilisi literally translates to "warm place" from the old Georgian word *tbili*. Local legend says King Vakhtang Gorgasali was hunting in the fifth century when his pheasant (or falcon, depending on who tells the story after two glasses of wine) fell straight into a steaming sulfur spring and came out boiled. Impressed by the free hot plumbing, he moved the capital right here.
+
+Skip pricey luxury spas and book a **private tiled sulfur bath room** at Bathhouse No. 5 or Gulo's Thermal Spa for **€14 to €22 per hour** (easily split between two people) and bring your own towel to keep costs tiny. For an extra €8, a bathhouse attendant will scrub you with a coarse mitt so thoroughly you will feel like you just shed three years of office stress.

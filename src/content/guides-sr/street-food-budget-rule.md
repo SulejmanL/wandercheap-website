@@ -6,7 +6,7 @@ category: "eat-like-a-local"
 region: "Ceo svet"
 budgetBadge: "10 € / DAN HRANA"
 dailyBudgetNum: 14
-readTime: "6 min čitanja"
+readTime: "3 min čitanja"
 pubDate: 2026-04-02
 heroImage: "/images/streetfood.webp"
 heroAlt: "Sunčani drveni sto lokalne radnje gledan odozgo sa činijama svežih nudli sa začinskim biljem, hrskavim hlebom i keramičkim šoljama kafe"
@@ -45,6 +45,8 @@ U Bangkoku, Sarajevu, Lisabonu, Meksiko Sitiju i Hanoju specijalisti uvek pobeđ
 
 Tezga koja pravi samo **jednu čorbu**, **dve vrste takosa** ili **tri pite iz rerne** nema stare sastojke koji mesecima čekaju u zamrzivaču. Sve ide sa pijace u lonac pa u tvoju činiju u roku od par sati. Zato je hrana i **ukusnija** i **daleko bezbednija** nego u polupraznom turističkom restoranu koji podgreva meni od 60 stavki.
 
+> **Zanimljivost:** Mišlenov vodič zvanično je dokazao da beli stolnjaci nemaju nikakve veze sa vrhunskom kuhinjom kada je dodelio Mišlenove zvezdice skromnim uličnim tezgama u Singapuru i Bangkoku, među kojima su **ulični vok baka Jay Fai** i **Hill Street Tai Hwa Pork Noodle**, gde nezaboravna činija i dalje košta manje od 6 €. Plastične stolice stvarno kriju kulinarske kraljeve.
+
 ## Vreme obroka je pola bezbednosti
 
 | Kada jedeš | Šta se dešava u kuhinji | Presuda |
@@ -57,4 +59,4 @@ Tezga koja pravi samo **jednu čorbu**, **dve vrste takosa** ili **tri pite iz r
 
 ## Nosi sitan keš i dobar apetit
 
-Najbolji obroci od 3 € na svetu retko primaju kartice. Drži sitne lokalne novčanice u posebnom džepu, nauči kako se na lokalnom jeziku kaže **„preukusno“** i slobodno pitaj domaćina u smeštaju: *„Gde ste vi juče ručali?“*, a nikako *„Gde jedu turisti?“*. Ta dva pitanja otvaraju dva potpuno različita grada.
+Najbolji obroci od 3 € na svetu retko primaju kartice. Drži sitne lokalne novčanice u posebnom džepu, nauči kako se na lokalnom jeziku kaže **„preukusno“** i slobodno pitaj domaćina u smeštaju: *„Gde ste vi juče ručali?“*, a nikako *„Gde jedu turisti?“*. Ta dva pitanja otvaraju dva potpuno različita grada (a povremeno ti donesu i poziv da probaš legendarnu domaću pitu nečije tetke).

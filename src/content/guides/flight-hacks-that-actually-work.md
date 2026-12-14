@@ -6,7 +6,7 @@ category: "flight-hacks"
 region: "Worldwide"
 budgetBadge: "FLIGHT HACKS"
 dailyBudgetNum: 23
-readTime: "6 min read"
+readTime: "4 min read"
 pubDate: 2026-04-06
 heroImage: "/images/flights.webp"
 heroAlt: "Warm sunset view from an airplane window above golden clouds and coastline with a travel notebook and coffee cup"
@@ -29,6 +29,8 @@ faq:
 Every few months, a viral post claims airlines secretly double your ticket price unless you clear your cookies, light a scented candle, and hit "Book" on a Tuesday at 3:00 AM.
 
 Save yourself the lost sleep. Airlines use automated fare-bucket inventory systems and they do not care about your Chrome history. What *actually* saves €180 to €450 per trip is much simpler, slightly nerdier, and completely repeatable.
+
+> **Fun fact:** Even inside the exact same economy cabin, an airline splits identical seats into **10 to 20 invisible "fare buckets"** labeled by letters like Q, K, L, and Y. That is why the person sitting in 14A can legally pay €190 while the person sharing their armrest in 14B paid €610 for the exact same knee bruise and tiny pretzel bag. Once the cheapest bucket sells out, the algorithm jumps straight to the next tier.
 
 ## 1. Search by Region First, Not by City
 
@@ -60,7 +62,7 @@ Select **Multi-city** instead: fly *into* **Milan** and *home from* **Naples** (
 
 Budget airlines don't make money on your €29 seat. They make money on the €65 gate fee when your overstuffed roller bag refuses to fit in the metal sizer.
 
-A **32L to 38L soft-sided backpack** squishes cleanly under the seat, keeps you out of baggage claim lines, and saves **€55 to €130 per round trip**. Pack for 5 days regardless of whether your trip is 5 days or 30 days. Laundromats exist in every country on earth, and doing laundry costs €3.
+A **32L to 38L soft-sided backpack** squishes cleanly under the seat, keeps you out of baggage claim lines, and saves **€55 to €130 per round trip**. Pack for 5 days regardless of whether your trip is 5 days or 30 days. Laundromats exist in every country on earth, doing laundry costs €3, and nobody in Lisbon remembers that you wore the same olive linen shirt twice.
 
 ## 5. Run the "Total Checkout Price" Sanity Check
 

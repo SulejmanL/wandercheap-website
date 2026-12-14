@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Balkan · Evropa"
 budgetBadge: "35 € / DAN"
 dailyBudgetNum: 35
-readTime: "8 min čitanja"
+readTime: "5 min čitanja"
 pubDate: 2026-04-12
 heroImage: "/images/balkans.webp"
 heroAlt: "Zlatni sat iznad Bokokotorskog zaliva sa mirne kamene terase kafića sa pogledom na krovove od terakote i tirkizno more"
@@ -70,13 +70,15 @@ Spavanje *unutar* kotorskih zidina u špicu sezone deluje romantično tačno do 
 
 Umesto toga, prošetaj 15 do 20 minuta ravnim šetalištem uz more ka **Dobroti**. Porodične kamene kuće tamo izdaju sunčane privatne sobe sa pogledom na zaliv za **22 do 32 € za noć** u predsezoni i postsezoni. Dobijaš mirna jutra, kamene stepenice za ulazak u more bukvalno preko puta ulice i laganu šetnju u Stari grad u sumrak kada turisti sa kruzera već otplove.
 
-> **Trik za Kotorsku tvrđavu:** Preskoči podnevnu vrućinu i kreni uzbrdo u 7:00 ujutru. Stazu ćeš deliti sa tri planinske mačke umesto sa 400 selfi štapova.
+> **Trik za Kotorsku tvrđavu (i jedna mačja zanimljivost):** Preskoči podnevnu vrućinu i kreni uzbrdo u 7:00 ujutru. Stazu ćeš deliti sa tri planinske mačke umesto sa 400 selfi štapova. Zanimljivost: Kotor je toliko zaljubljen u mačke da usred Starog grada ima zvanični **Muzej mačaka**. Pre više vekova mletački trgovački brodovi doveli su mačke u luku da čuvaju žito od miševa, i grad ih od tada tretira kao male čupave gazde.
 
 ## Stanica 2: Sarajevo i najdarežljiviji budžet za kafu u Evropi
 
 Uhvati jutarnji autobus na sever kroz planine (oko 6 do 7 sati vožnje, **20 do 24 €**; sedi na levu stranu pri izlasku iz Crne Gore zbog pogleda na zaliv).
 
-Sarajevo je jedna od retkih evropskih prestonica gde novac vredi mnogo, a da nikada ne osećaš da štediš:
+Sarajevo je jedna od retkih evropskih prestonica gde novac vredi mnogo, a da nikada ne osećaš da štediš. Uz to krije i detalj koji iznenadi većinu posetilaca: **Sarajevo je pokrenulo jednu od prvih električnih tramvajskih linija u Evropi još 1895. godine**, pre Beča i nekoliko velikih zapadnih prestonica (a prethodno je konjski tramvaj testiran baš ovde pre nego što je stigao u Beč).
+
+Evo kako izgleda tvoj realni dnevni račun:
 
 - **Doručak:** Svež *burek* (ili sirnica i zeljanica) uz jogurt iz lokalne pekare za **2,50 € ukupno**.
 - **Ručak:** Desetka *ćevapa* u toplom somunu sa lukom i kajmakom za **4,50 do 5,50 €**.
@@ -85,7 +87,7 @@ Sarajevo je jedna od retkih evropskih prestonica gde novac vredi mnogo, a da nik
 
 ## Stanica 3: Berat u Albaniji za hiljadu prozora i spore večere
 
-Iz Sarajeva kreni na jug preko Podgorice ili Skadra ka Albaniji i smesti se u **Berat** („grad hiljadu prozora“). Izaberi porodični pansion u četvrti **Mangalem** ili **Gorica**. Mnogi u cenu sobe od **18 do 25 €/noć** već uključuju domaći doručak sa toplim *byrekom*, domaćim medom, smokvama i jakom kafom.
+Iz Sarajeva kreni na jug preko Podgorice ili Skadra ka Albaniji i smesti se u **Berat** („grad hiljadu prozora“). Njegove bele kamene kuće na strmini zidane su tako pažljivo da svaka porodica dobije jutarnje sunce i pogled na dolinu a da ne zakloni komšiju iza sebe, zbog čega je ceo stari kraj pod UNESCO zaštitom. Izaberi porodični pansion u četvrti **Mangalem** ili **Gorica**. Mnogi u cenu sobe od **18 do 25 €/noć** već uključuju domaći doručak sa toplim *byrekom*, domaćim medom, smokvama i jakom kafom.
 
 Večera u porodičnom lokalu sa punjenim paprikama, svežom salatom, grilovanim sirom i domaćim vinom redovno izađe oko **9 do 12 € po osobi**.
 

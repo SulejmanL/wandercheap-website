@@ -6,7 +6,7 @@ category: "budget-stays"
 region: "Ceo svet"
 budgetBadge: "ISPOD 25 €/NOĆ"
 dailyBudgetNum: 20
-readTime: "6 min čitanja"
+readTime: "4 min čitanja"
 pubDate: 2026-04-04
 heroImage: "/images/stays.webp"
 heroAlt: "Sunčana ušuškana spavaća soba u pansionu sa belom lanenom posteljinom, pletenom lampom i otvorenim kapcima prema krovovima od terakote"
@@ -43,6 +43,8 @@ Otvori mapu i pomeri se **10 do 15 minuta dalje duž direktne metro, tramvajske 
 
 Cene odmah padaju za 30 do 50%, ulična buka nestaje, a pekara u prizemlju ima normalne lokalne cene.
 
+> **Zanimljivost:** Pomeranje samo 15 minuta dalje od čuvene katedrale ne obara samo cenu kreveta. Istraživanja cena u evropskim prestonicama pokazuju da kafa, pecivo i ručak unutar „zone razglednice“ nose **25 do 60% turističke marže** u poređenju sa mirnim stambenim ulicama dve stanice dalje. Jedan pametan izbor kvarta tiho snižava svaki račun celog dana.
+
 ## 2. Kako za 20 sekundi prepoznati miran butik hostel
 
 Moderni butik hosteli nemaju nikakve veze sa skučenim sobama iz 2008, pod uslovom da znaš kako da izbaciš glasne hostele za žurke. Pre rezervacije proveri ove četiri stvari:
@@ -66,4 +68,4 @@ Na platformama za apartmane i pansione mnogi domaćini automatski uključuju **n
 | **Pansion sa domaćim doručkom** | 24 € | Uključeno | **24 €** |
 | **Soba sa čistom zajedničkom kuhinjom** | 19 € | 2 € voće, jaja i kafa sa pijace | **21 €** |
 
-Pansion koji košta 4 € više po noći, ali uključuje domaći doručak u bašti ili urednu kuhinju, skoro uvek pobeđuje i po novčaniku *i* po jutarnjem raspoloženju.
+Pansion koji košta 4 € više po noći, ali uključuje domaći doručak u bašti ili urednu kuhinju, skoro uvek pobeđuje i po novčaniku *i* po jutarnjem raspoloženju. A i ništa ne započinje putno jutro bolje od kafe iz moka bokala za 0,40 € u papučama, pre nego što turistički autobusi uopšte upale motore.

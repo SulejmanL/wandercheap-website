@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Southeast Asia"
 budgetBadge: "€27 / DAY"
 dailyBudgetNum: 27
-readTime: "7 min read"
+readTime: "4 min read"
 pubDate: 2026-04-10
 heroImage: "/images/thailand.webp"
 heroAlt: "Warm lantern-lit night market street in Chiang Mai with rising wok steam and travelers strolling past local stalls"
@@ -50,6 +50,8 @@ faq:
 
 Northern Thailand is the place that turns skeptical first-time budget travelers into lifelong converts. Not because everything is stripped down. Quite the opposite. For **under €27 a day**, you can sleep in a sunlit private room with crisp white sheets, drink genuinely great locally roasted coffee, and eat dinner at a lantern-lit market for less than the price of a bus ticket back home.
 
+> **Fun fact:** Chiang Mai's Old City is still framed by a neat square moat and weathered red-brick walls first laid out in **1296** by King Mengrai, and the surrounding province holds more than **300 Buddhist temples**. Even better, the famous northern dish *khao soi* is a delicious piece of trade history, born when Yunnanese Muslim caravan traders blended their noodle traditions with northern Thai coconut curry spices.
+
 ## Take the Overnight Sleeper Train from Bangkok
 
 Sure, a budget flight from Bangkok to Chiang Mai takes an hour, *if* you don't count the two hours in airport traffic, the carry-on weigh-in interrogation, and the €7 bottle of lukewarm water.
@@ -75,7 +77,7 @@ Here is a completely normal, zero-sacrifice day of eating in Chiang Mai:
 | **Afternoon** | Fresh passionfruit smoothie from a corner cart | 40 THB (€1.05) |
 | **Dinner** | Chang Phueak Gate night market: braised pork leg + stir-fried morning glory | 110 THB (€2.90) |
 
-Total for four generous stops: **around €8.35**. And if you're still hungry, a freshly made banana roti sets you back another euro.
+Total for four generous stops: **around €8.35**. And if you're still hungry, a freshly made banana roti cooked on a sizzling iron griddle sets you back another euro, plus the quiet joy of watching the vendor fold dough thinner than paper in ten seconds flat.
 
 > **The Chiang Mai Golden Rule:** If a food stall only sells *one* dish and has a line of office workers in helmets waiting on plastic stools, stop thinking and join the line.
 

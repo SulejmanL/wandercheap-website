@@ -6,7 +6,7 @@ category: "flight-hacks"
 region: "Evropa"
 budgetBadge: "LETOVI OD 25 €"
 dailyBudgetNum: 22
-readTime: "7 min čitanja"
+readTime: "4 min čitanja"
 pubDate: 2026-04-13
 heroImage: "/images/euflights.webp"
 heroAlt: "Jutarnji polazak u Evropi sa kompaktnim maslinastim rancem, šoljom espresa i kožnom putnom sveskom kraj sunčanog prozora kafića"
@@ -30,6 +30,8 @@ Let preko Evrope za 29 € zvuči kao san tačno do trenutka kada naplata magič
 
 Evropske niskobudžetne kompanije (**Ryanair, Wizz Air, easyJet, Vueling**) sjajan su alat da vidiš Siciliju, Andaluziju ili Gruziju sa normalnom platom, *sve dok igraš tačno po njihovim pravilima*.
 
+> **Zanimljivost:** Jesi li se ikad pitao zašto Ryanairova sedišta nemaju džepove na naslonu niti dugme za obaranje? Nije u pitanju puka strogoća. Bez džepova posada čisti avion za samo **25 minuta između dva leta** (jer više ne vadi stare maramice i polu-pojedene perece iz 189 pregrada), a fiksna sedišta su lakša, troše manje goriva i skoro nikad se ne kvare. Svaka ta caka postoji da bi osnovna karta ostala blizu 25 €.
+
 ## 1. Savladaj besplatni ranac ispod sedišta
 
 Najbrži način da sačuvaš 50 do 90 € na svakom povratnom letu jeste da potpuno preskočiš plaćeni prtljag u kabini.
@@ -42,7 +44,7 @@ Najbrži način da sačuvaš 50 do 90 € na svakom povratnom letu jeste da potp
 
 ## 2. Proveri zamku „lažnog gradskog aerodroma“ pre kupovine
 
-Neki evropski low-cost aerodromi leže 60 do 100 kilometara od grada čije ime stoji na karti. Uvek dodaj **cenu i vreme prevoza do centra** pre nego što proslaviš kartu od 19 €:
+Neki evropski low-cost aerodromi leže 60 do 100 kilometara od grada čije ime stoji na karti. Uvek dodaj **cenu i vreme prevoza do centra** pre nego što proslaviš kartu od 19 €. Zabavan podatak: na nekoliko linija ka aerodromima Pariz Bove ili Frankfurt Han, vožnja autobusom do grada zaista traje duže nego međunarodni let sa kog si upravo sišao.
 
 | Aerodrom na karti | Udaljenost od centra | Povratni bus / voz | Iskrena presuda |
 | :--- | :--- | :--- | :--- |

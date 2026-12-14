@@ -6,7 +6,7 @@ category: "nomad-slow-travel"
 region: "Globalne nomad baze"
 budgetBadge: "1.050 € / MES"
 dailyBudgetNum: 35
-readTime: "8 min čitanja"
+readTime: "4 min čitanja"
 pubDate: 2026-04-01
 heroImage: "/images/nomad.webp"
 heroAlt: "Sunčana terasa evropskog kafića na ćošku sa otvorenim laptopom, ledenim espresom, kožnom sveskom i naočarima za sunce na okruglom stolu"
@@ -52,6 +52,8 @@ Postoji ogromna razlika između *odmora* na budžetu i *sporog života* na budž
 
 Kada u jednom prijatnom mestu ostaneš **4 do 8 nedelja**, tvom računu se dešava sjajna stvar: cene hotela po noći pretvaraju se u mesečnu kiriju, taksiji do aerodroma nestaju, a dnevni trošak tiho pada na **oko 35 €/dan (1.050 €/mesečno)**, dok ti kvalitet života zapravo raste.
 
+> **Zanimljivost:** Malo **Bansko** u Bugarskoj nekada je skoro potpuno utihnulo čim bi se sneg otopio u aprilu. Onda su ljudi koji rade na daljinu otkrili njegove sunčane planinske stanove za 350 € i munjevitu optiku. Danas ovaj gradić od 9.000 stanovnika svakog juna organizuje **Bansko Nomad Fest**, jedan od najvećih evropskih skupova za rad na daljinu, kao dokaz da brz internet i espreso od 1,50 € mogu da ožive celu dolinu.
+
 ## 4 prijatne mesečne baze gde 1.050 €/mes ide bez muke
 
 | Grad baza | Mesečna garsonjera | Tipična optika | Ukupno mesečno | Najbolja sezona |
@@ -75,4 +77,4 @@ Najbrži način da sagoriš radeći na daljinu u inostranstvu jeste da svakog ra
 2. **Koristi karticu bez provizije za inostrane valute:** Provizija od 3% i loš kurs na bankomatu tiho pojedu 35 do 55 € mesečno. Na bankomatu uvek biraj **„Decline conversion / Plati u lokalnoj valuti“**.
 3. **Ponesi sklopivo postolje za laptop i mali miš:** Košta 17 €, ne teži skoro ništa i štedi ti 80 € na hitne masaže vrata posle mesec dana pogrbljenog rada za niskim stolom.
 4. **Drži lokalnu 5G SIM karticu kao rezervni Wi-Fi:** Košta 8 do 14 € mesečno i svaki iznenadni prekid rutera pretvara u hotspot za 10 sekundi umesto propuštenog poziva sa klijentom.
-5. **Ne juri „nomad“ kafiće za svaki obrok:** Povremeni avokado tost od 9 € je lep, ali ga izbalansiraj lokalnom kuhinjom od 3 € iza ugla zbog koje grad stvarno počinje da deluje kao dom.
+5. **Ne juri „nomad“ kafiće za svaki obrok:** Povremeni avokado tost od 9 € je lep, ali ga izbalansiraj lokalnom kuhinjom od 3 € iza ugla zbog koje grad stvarno počinje da deluje kao dom (i gde ti niko ne nudi da čuje prezentaciju svog startapa uz doručak).

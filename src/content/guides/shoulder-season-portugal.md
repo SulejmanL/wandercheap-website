@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Western Europe"
 budgetBadge: "€48 / DAY"
 dailyBudgetNum: 48
-readTime: "7 min read"
+readTime: "4 min read"
 pubDate: 2026-04-08
 heroImage: "/images/portugal.webp"
 heroAlt: "Morning sunlit cobblestone street in Portugal lined with pastel tiled facades and a vintage yellow tram"
@@ -61,6 +61,8 @@ Skip the €16 hotel breakfast buffet forever. Walk into any corner *pastelaria*
 
 Drink it standing at the counter or at a tiny sidewalk table while the city wakes up. You just had a better breakfast than 90% of four-star hotels for under **€3.50**.
 
+> **Fun fact:** We owe the crispy custard magic of *pastel de nata* to laundry day. Back in the 18th century, monks at Lisbon's Jerónimos Monastery used massive quantities of egg whites to starch their habits and nuns' veils, which left mountains of leftover egg yolks every week. Rather than waste them, they invented the custard tart and started selling it to keep the monastery funded. Also, if you pass through Lisbon's Chiado neighborhood, pop into **Livraria Bertrand**, officially recognized by Guinness as the **oldest continuously operating bookstore in the world** (open since 1732).
+
 ## Eat Your Main Meal at Local *Tascas* (*Prato do Dia*)
 
 Between **12:00 and 14:30** on weekdays, neighborhood family eateries (*tascas*) put handwritten boards outside with the **Prato do Dia** (dish of the day). For **€8.50 to €11**, you typically get:
@@ -84,5 +86,5 @@ Eat big at lunch, then keep dinner light and cozy with market olives, crusty bre
 ## Free Things That Beat Paid Attractions
 
 - **Porto:** Sunset from **Jardim do Morro** across the Dom Luís I Bridge (bring a jacket, because Atlantic breezes mean business).
-- **Coimbra:** Wandering the steep medieval lanes around Europe's oldest university and the free botanical garden.
+- **Coimbra:** Wandering the steep medieval lanes around Europe's oldest continually active Portuguese university (founded in **1290**, where black student capes actually inspired J.K. Rowling's Hogwarts robes while she lived in Porto) and the free botanical garden.
 - **Lagos:** Walking the clifftop boardwalks from **Praia Dona Ana** to **Ponta da Piedade** in soft October morning sun.

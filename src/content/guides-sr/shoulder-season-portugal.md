@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Zapadna Evropa"
 budgetBadge: "48 € / DAN"
 dailyBudgetNum: 48
-readTime: "7 min čitanja"
+readTime: "4 min čitanja"
 pubDate: 2026-04-08
 heroImage: "/images/portugal.webp"
 heroAlt: "Jutarnja sunčana kaldrmisana ulica u Portugalu sa fasadama od pastelnih pločica i starim žutim tramvajem"
@@ -61,6 +61,8 @@ Zaboravi hotelski doručak na bazi švedskog stola od 16 €. Uđi u bilo koju l
 
 Popij kafu za šankom ili za malim stolom na trotoaru dok se ulica budi. Upravo si imao bolji doručak nego u 90% hotela sa četiri zvezdice za manje od **3,50 €**.
 
+> **Zanimljivost:** Hrskavu magiju kolača *pastel de nata* dugujemo pranju veša. U 18. veku monasi lisabonskog manastira Žeronimos trošili su ogromne količine belanaca za štirkanje svojih odora i velova, pa im je svake nedelje ostajalo brdo žumanaca. Umesto da ih bace, smislili su čuvenu krem-pitu i počeli da je prodaju. A ako svratiš u lisabonsku četvrt Chiado, zaviri u **Livraria Bertrand**, koju Ginis zvanično vodi kao **najstariju knjižaru na svetu koja neprekidno radi** (još od 1732. godine).
+
 ## Glavni obrok jedi u lokalnim *tascama* (*Prato do Dia*)
 
 Između **12:00 i 14:30** radnim danima, porodični lokali (*tascas*) iznose rukom ispisanu tablu sa jelom dana pod nazivom **Prato do Dia**. Za **8,50 do 11 €** obično dobijaš:
@@ -84,5 +86,5 @@ Jedi pošteno za ručak, a večeru ostavi laganom: masline sa pijace, hrskav hle
 ## Besplatne stvari bolje od plaćenih atrakcija
 
 - **Porto:** Zalazak sunca sa **Jardim do Morro** preko mosta Dom Luís I (ponesi jaknu, jer vetar sa Atlantika ume da iznenadi).
-- **Koimbra:** Šetnja strmim srednjovekovnim uličicama oko jednog od najstarijih univerziteta u Evropi i besplatna botanička bašta.
+- **Koimbra:** Šetnja strmim srednjovekovnim uličicama oko jednog od najstarijih univerziteta u Evropi (osnovanog **1290. godine**, čiji su crni studentski plaštevi inspirisali odore iz Hogvortsa dok je J.K. Rouling živela u Portu) i besplatna botanička bašta.
 - **Lagos:** Jutarnja šetnja drvenim stazama po liticama od **Praia Dona Ana** do **Ponta da Piedade** pod blagim oktobarskim suncem.

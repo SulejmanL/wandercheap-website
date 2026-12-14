@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Jugoistočna Azija"
 budgetBadge: "27 € / DAN"
 dailyBudgetNum: 27
-readTime: "7 min čitanja"
+readTime: "4 min čitanja"
 pubDate: 2026-04-10
 heroImage: "/images/thailand.webp"
 heroAlt: "Topla ulica noćnog marketa u Čijang Maju osvetljena fenjerima sa parom iz vokova i putnicima kraj lokalnih tezgi"
@@ -50,6 +50,8 @@ faq:
 
 Severni Tajland je mesto koje skeptične putnike pretvara u doživotne zaljubljenike u pametna putovanja. Ne zato što se nečega odričeš, naprotiv. Za **manje od 27 € dnevno** spavaš u sunčanoj privatnoj sobi sa čistom belom posteljinom, piješ sjajnu lokalno prženu kafu i večeraš pod fenjerima za manje novca nego što košta gradska autobuska karta na Zapadu.
 
+> **Zanimljivost:** Stari grad Čijang Maja i danas je uokviren pravilnim kvadratnim kanalom i zidovima od crvene cigle koje je davne **1296. godine** podigao kralj Mengrai, a cela provincija ima više od **300 budističkih hramova**. Čuveno severno jelo *khao soi* zapravo je ukusna lekcija iz istorije trgovine, nastala kad su muslimanski karavani iz kineske provincije Junan spojili svoje nudle sa lokalnim tajlandskim karijem od kokosa.
+
 ## Uzmi noćni voz sa ležajevima iz Bangkoka
 
 Naravno, jeftin let od Bangkoka do Čijang Maja traje sat vremena, *ako* ne računaš dva sata u aerodromskoj gužvi, merenje ručnog prtljaga na gejtu i mlaku vodu od 7 €.
@@ -75,7 +77,7 @@ Evo potpuno normalnog dana bez ikakve štednje na ukusu u Čijang Maju:
 | **Popodne** | Svež smuti od marakuje sa uličnih kolica | 40 THB (1,05 €) |
 | **Večera** | Noćni market Chang Phueak: dinstana svinjetina + povrće iz voka | 110 THB (2,90 €) |
 
-Ukupno za četiri sjajne stanice: **oko 8,35 €**. A ako ostane mesta za slatko, sveža palačinka sa bananom (roti) košta još jedan evro.
+Ukupno za četiri sjajne stanice: **oko 8,35 €**. A ako ostane mesta za slatko, sveža palačinka sa bananom (roti) sa vrelog gvozdenog tiganja košta još jedan evro, uz besplatnu predstavu kako prodavac za deset sekundi razvuče testo tanje od papira.
 
 > **Zlatno pravilo Čijang Maja:** Ako tezga pravi samo *jedno* jelo i ispred nje stoji red lokalnih radnika sa kacigama koji čekaju plastičnu stolicu, ne razmišljaj ni sekund, nego odmah stani u red.
 

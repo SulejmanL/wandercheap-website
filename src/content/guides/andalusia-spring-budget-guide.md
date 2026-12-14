@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Andalusia · Spain"
 budgetBadge: "€44 / DAY"
 dailyBudgetNum: 44
-readTime: "7 min read"
+readTime: "4 min read"
 pubDate: 2026-04-14
 heroImage: "/images/andalusia.webp"
 heroAlt: "Golden-hour view of the Alhambra fortress in Granada glowing warm terracotta beneath snow-capped spring Sierra Nevada peaks"
@@ -56,6 +56,8 @@ And **April and May** are hands down the best months of the year to go. Summer h
 
 In most of Spain, tapas cost €4 to €7 a plate. **Granada refuses to follow that rule.** Walk into a lively neighborhood bar in the **Realejo** or **Calle Elvira** area, order a drink for **€2.60 to €3.00**, and a generous free tapa lands automatically beside your glass.
 
+> **Fun fact:** The word *tapa* literally means "lid" in Spanish. Back in the day, Andalusian tavern keepers placed a slice of crusty bread or cured ham straight over the top of a sherry glass to keep fruit flies out. Granada simply kept escalating the "lid" until it became a full plate of meatballs, grilled pork, or fried eggplant.
+
 Here is how a cozy €12 food day plays out without trying hard:
 
 - **Morning:** *Café con leche* plus crispy toasted bread with crushed fresh tomato and olive oil (*tostada con tomate*) for **€3.20**.
@@ -81,6 +83,8 @@ Skip renting a car. Driving inside medieval Moorish quarters is a fast way to lo
 
 ## Three Free Moments You Will Remember Longer Than Paid Tours
 
-1. **Sunset from Mirador de San Nicolás** in Granada (or walk two minutes higher to **Mirador de San Miguel Alto** for the same glowing Alhambra silhouette with a tenth of the crowd).
+Before you even enter a museum, pause in Córdoba and remember that in the **10th century**, this city was one of the largest metropolises on earth, with roughly 400,000 residents, public libraries, and paved streets lit by oil lamps while most of medieval Europe was still stumbling around in the dark.
+
+1. **Sunset from Mirador de San Nicolás** in Granada (or walk two minutes higher to **Mirador de San Miguel Alto** for the same glowing Alhambra silhouette with a tenth of the crowd and zero tripod elbowing).
 2. **Strolling Córdoba's Jewish Quarter (*Judería*) and San Basilio patios** at 9:00 AM while residents water hundreds of blue hanging flowerpots.
 3. **Walking the shady riverside Paseo de los Tristes** at dusk as street guitarists play beneath the lit fortress walls.

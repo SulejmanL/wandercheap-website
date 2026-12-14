@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Sicilija · Italija"
 budgetBadge: "45 € / DAN"
 dailyBudgetNum: 45
-readTime: "8 min čitanja"
+readTime: "4 min čitanja"
 pubDate: 2026-04-16
 heroImage: "/images/palermo.webp"
 heroAlt: "Sunčana ulica u Palermu na Siciliji u zlatni sat sa crvenim arapsko-normanskim kupolama u daljini, gajbama crvenih narandži i kamenim balkonima"
@@ -50,7 +50,9 @@ faq:
 
 Ako su te prolećne cene hotela na italijanskom kopnu naterale da se zapitaš da li Rim sad naplaćuje kiriju na sat, pogledaj južnije prema **Palermu**.
 
-Prestonica Sicilije ne liči ni na jedan drugi grad u Evropi. Crvene arapske kupole stoje iznad normanskih mozaika, barokni balkoni preliveni su jasminom, a bučne pijace na otvorenom služe vrelu uličnu hranu za sitniš. Dođi u **aprilu, maju ili početkom juna** i dobijaš vreme za kupanje bez paklenih avgustovskih 40 °C.
+Prestonica Sicilije ne liči ni na jedan drugi grad u Evropi. Crvene arapske kupole stoje iznad normanskih mozaika, barokni balkoni preliveni su jasminom, a bučne pijace na otvorenom služe vrelu uličnu hranu za sitniš. Lako ti se desi da zaobilaziš čoveka koji prodaje sveže kaktusove smokve iz gepeka Fiata iz 1998. dok operska pevačica tri sprata iznad tebe vežba skale. Dođi u **aprilu, maju ili početkom juna** i dobijaš vreme za kupanje bez paklenih avgustovskih 40 °C.
+
+> **Zanimljivost:** Katedrala u Palermu imala je jednu od najluđih „promena karijere“ u arhitekturi. Tokom dve hiljade godina isto mesto bilo je rimski hram, vizantijska crkva, velika džamija pod Arapima i konačno normanska katedrala. Ako priđeš prvom stubu sa leve strane južnog ulaza, i danas možeš da vidiš stih iz Kurana uklesan direktno u kamen.
 
 ## Zašto je proleće idealan trenutak
 
@@ -65,7 +67,7 @@ U julu i avgustu grad se usija, a cene na obali skoče duplo preko noći. U prol
 
 ## Jedi kao car za 11 € dnevno na palermitanskim pijacama
 
-Palermo ima jednu od najboljih tradicija ulične hrane u Evropi. Preskoči restorane sa belim stolnjacima na glavnom trgu i ušetaj pravo na **Mercato di Ballarò** ili **Mercato del Capo**:
+Palermo ima jednu od najboljih tradicija ulične hrane u Evropi. Pijaca Ballarò viče, cenjka se i prži vruće zalogaje na ovoj istoj kaldrmi već više od **1.000 godina** još od arapskog perioda (čak joj i ime potiče od starog arapskog sela u blizini). Preskoči restorane sa belim stolnjacima na glavnom trgu i ušetaj pravo na **Mercato di Ballarò** ili **Mercato del Capo**:
 
 - **Jutarnji ritual:** Espreso za šankom u lokalnom baru plus topli *cornetto* sa pistaćima ili *brioche con granita* za **2,80 € ukupno**.
 - **Ručak na pijaci:** Hrskava zlatna *arancina* (punjena lopta od pirinča) i *pane e panelle* (sendvič sa hrskavim pločicama od leblebije i limunom) za **4,50 € ukupno**.
@@ -84,4 +86,4 @@ U aprilu i maju svetle privatne B&B sobe sa visokim kapcima i uključenim doruč
 
 1. **Uzmi aerodromski voz, a ne taksi.** Trinacria Express vozi direktno od aerodroma Palermo Punta Raisi do stanice Palermo Centrale za 50 minuta i košta **6,80 €**, umesto 45 €+ za taksi.
 2. **Idi u Monreale gradskim autobusom AMAT 389.** Agencije naplaćuju 35 € za potpuno istu vožnju uzbrdo od 30 minuta koja košta **1,60 €** uz kartu sa kioska (*tabaccheria*).
-3. **Nosi sitne evro kovanice za pijace.** Prodavci rade brzo i obožavaju tačan sitniš kad ti pruže vruć fišek prženih morskih plodova ili svežih jagoda.
+3. **Nosi sitne evro kovanice za pijace.** Prodavci rade brzo i obožavaju tačan sitniš kad ti pruže vruć fišek prženih morskih plodova ili svežih jagoda. I mali savet za mir u kući: ne pitaj lokalca da li se kaže *arancina* (ženski rod) ili *arancino* (muški rod) osim ako nisi spreman na dvadesetominutnu strastvenu debatu Palerma protiv Katanije. U Palermu samo reci *arancina* i nasmej se.

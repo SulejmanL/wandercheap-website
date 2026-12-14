@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Balkans · Europe"
 budgetBadge: "€35 / DAY"
 dailyBudgetNum: 35
-readTime: "8 min read"
+readTime: "6 min read"
 pubDate: 2026-04-12
 heroImage: "/images/balkans.webp"
 heroAlt: "Golden-hour view over Kotor Bay from a quiet stone café terrace overlooking terracotta rooftops and turquoise water"
@@ -70,13 +70,15 @@ Sleeping *inside* Kotor's medieval walls in peak season is fun right up until yo
 
 Instead, walk 15 to 20 minutes north along the flat waterfront promenade into **Dobrota**. Family-run stone guesthouses here rent sunny private rooms with bay views for **€22 to €32 a night** in shoulder season. You get quiet mornings, stone swimming ladders right across the lane, and an easy sunset walk back into the old town after the cruise-ship day-trippers have sailed away.
 
-> **The Kotor Fortress hack:** Skip the midday heat and hike up at 7:00 AM. You'll share the switchbacks with three mountain cats instead of 400 selfie sticks.
+> **The Kotor Fortress hack (plus a cat fact):** Skip the midday heat and hike up at 7:00 AM. You'll share the switchbacks with three mountain cats instead of 400 selfie sticks. Fun fact: Kotor is genuinely obsessed with cats and even has an official **Cats Museum** inside the old town. Centuries ago, Venetian trading ships brought cats into the port to guard grain stores from rats, and the city has treated them like tiny furry landlords ever since.
 
 ## Stop 2: Sarajevo and Europe's Most Generous Coffee Budget
 
 Catch the scenic morning bus north through the mountains (roughly 6 to 7 hours, **€20 to €24**; sit on the left side leaving Montenegro for bay views).
 
-Sarajevo is one of the rare European capitals where your money stretches without ever feeling cheap:
+Sarajevo is one of the rare European capitals where your money stretches without ever feeling cheap. It is also quietly historic in ways most visitors never guess: **Sarajevo launched one of Europe's very first electric tram lines in 1895**, beating Vienna and several major Western capitals by years (before that, it ran a horse-drawn tram tested here specifically to see if Vienna should build one too).
+
+Here is what your daily wallet actually sees:
 
 - **Breakfast:** Fresh *burek* (flaky meat, cheese, or spinach pie) plus a cup of drinkable yogurt from a neighborhood *pekara* for **€2.50 total**.
 - **Lunch:** A plate of ten *ćevapi* in warm *somun* bread with onions and *kajmak* for **€4.50 to €5.50**.
@@ -85,7 +87,7 @@ Sarajevo is one of the rare European capitals where your money stretches without
 
 ## Stop 3: Berat, Albania for Whitewashed Windows and Slow Dinners
 
-From Sarajevo, hop south via Podgorica or Shkodër into Albania and settle into **Berat** ("the city of a thousand windows"). Stay in a family guesthouse in the **Mangalem** or **Gorica** quarter. Many include a homemade breakfast of warm *byrek*, local honey, figs, and strong coffee right in the **€18 to €25/night** room price.
+From Sarajevo, hop south via Podgorica or Shkodër into Albania and settle into **Berat** ("the city of a thousand windows"). Its steep whitewashed Ottoman houses were carefully stacked up the hillside so every family got morning sunlight and valley views without blocking the neighbor behind them, which is why the whole quarter sits on the UNESCO World Heritage list. Stay in a family guesthouse in the **Mangalem** or **Gorica** quarter. Many include a homemade breakfast of warm *byrek*, local honey, figs, and strong coffee right in the **€18 to €25/night** room price.
 
 Dinner at a family-run *zgara* (grill) with stuffed peppers, fresh village salad, grilled local cheese, and house wine routinely lands around **€9 to €12 per person**.
 

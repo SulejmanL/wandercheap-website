@@ -6,7 +6,7 @@ category: "flight-hacks"
 region: "Ceo svet"
 budgetBadge: "JEFTINI LETOVI"
 dailyBudgetNum: 23
-readTime: "6 min čitanja"
+readTime: "4 min čitanja"
 pubDate: 2026-04-06
 heroImage: "/images/flights.webp"
 heroAlt: "Topli zalazak sunca kroz prozor aviona iznad zlatnih oblaka i obale uz putnu svesku i šolju kafe"
@@ -29,6 +29,8 @@ faq:
 Svakih nekoliko meseci pojavi se viralna objava koja tvrdi da avio kompanije tajno dupliraju cenu ako ne obrišeš kolačiće, zapališ mirišljavu sveću i klikneš „Kupi“ utorkom u 3 ujutru.
 
 Sačuvaj san. Avio kompanije koriste automatizovane sisteme tarifnih kvota i tvoja istorija u Chrome-u ih uopšte ne zanima. Ono što **zaista** štedi 180 do 450 € po putovanju mnogo je jednostavnije i radi svaki put.
+
+> **Zanimljivost:** Čak i unutar potpuno iste ekonomske kabine, avio kompanije dele identična sedišta u **10 do 20 nevidljivih „tarifnih kofa“** označenih slovima poput Q, K, L i Y. Zato osoba na sedištu 14A može potpuno legalno da plati 190 €, dok osoba pored nje na 14B plaća 610 € za isto mesto za kolena i istu kesicu kikirikija. Čim se najjeftinija kofa isprazni, algoritam automatski skače na sledeći nivo.
 
 ## 1. Pretražuj prvo po regionu, a ne po gradu
 
@@ -60,7 +62,7 @@ Izaberi opciju **Multi-city**: sleti u **Milano**, a vrati se kući iz **Napulja
 
 Niskobudžetne kompanije ne zarađuju na tvom sedištu od 29 €. Zarađuju na kazni od 65 € na gejtu kada tvoj prepuni kofer na točkiće odbije da stane u metalni kavez.
 
-**Meki ranac od 32 do 38 L** lako staje ispod sedišta, štedi čekanje na traci za prtljag i čuva **55 do 130 € po povratnom putovanju**. Pakuj se za 5 dana bez obzira da li ideš na 5 ili 30 dana. Perionice postoje u svakoj zemlji na svetu i pranje košta 3 €.
+**Meki ranac od 32 do 38 L** lako staje ispod sedišta, štedi čekanje na traci za prtljag i čuva **55 do 130 € po povratnom putovanju**. Pakuj se za 5 dana bez obzira da li ideš na 5 ili 30 dana. Perionice postoje u svakoj zemlji na svetu, pranje košta 3 €, a u Lisabonu niko ne vodi evidenciju da li si istu maslinastu lanenu košulju nosio dva puta.
 
 ## 5. Uradi proveru „ukupne cene do centra grada“
 
