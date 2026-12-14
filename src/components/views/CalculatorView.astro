@@ -53,6 +53,39 @@ const destinations = [
     ],
   },
   {
+    id: "palermo",
+    name: isSr ? "Palermo i Sicilija (Italija)" : "Palermo & Western Sicily (Italy)",
+    slug: "palermo-sicily-budget-guide",
+    flightDefault: 120,
+    tiers: [
+      { label: isSr ? "Skromno" : "Shoestring", stay: 19, food: 11, transport: 4, fun: 2 },
+      { label: isSr ? "Prijatan budžet" : "Cozy Budget", stay: 27, food: 14, transport: 4, fun: 3 },
+      { label: isSr ? "Lagani komfor" : "Slow Comfort", stay: 43, food: 20, transport: 5, fun: 4 },
+    ],
+  },
+  {
+    id: "tbilisi",
+    name: isSr ? "Tbilisi i Gruzija (Kavkaz)" : "Tbilisi & Georgia (Caucasus)",
+    slug: "tbilisi-georgia-budget-guide",
+    flightDefault: 110,
+    tiers: [
+      { label: isSr ? "Skromno" : "Shoestring", stay: 11, food: 9, transport: 2, fun: 4 },
+      { label: isSr ? "Prijatan budžet" : "Cozy Budget", stay: 17, food: 12, transport: 3, fun: 3 },
+      { label: isSr ? "Lagani komfor" : "Slow Comfort", stay: 29, food: 17, transport: 4, fun: 5 },
+    ],
+  },
+  {
+    id: "andalusia",
+    name: isSr ? "Granada i Kordoba (Andaluzija)" : "Granada & Córdoba (Andalusia)",
+    slug: "andalusia-spring-budget-guide",
+    flightDefault: 150,
+    tiers: [
+      { label: isSr ? "Skromno" : "Shoestring", stay: 19, food: 10, transport: 4, fun: 3 },
+      { label: isSr ? "Prijatan budžet" : "Cozy Budget", stay: 27, food: 13, transport: 4, fun: 3 },
+      { label: isSr ? "Lagani komfor" : "Slow Comfort", stay: 42, food: 19, transport: 5, fun: 4 },
+    ],
+  },
+  {
     id: "nomad",
     name: isSr ? "Nomad baze (Bansko, Da Nang, Čijang Maj)" : "Slow Nomad Bases (Bansko, Da Nang, Chiang Mai)",
     slug: "digital-nomad-monthly-budget",
