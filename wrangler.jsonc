@@ -4,5 +4,15 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "wandercheap.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.wandercheap.com",
+      "custom_domain": true
+    }
+  ]
 }
