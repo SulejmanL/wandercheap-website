@@ -23,7 +23,7 @@ const guidesHref = localizePath("/guides", lang);
 
 <BaseLayout
   lang={lang}
-  title={`${SITE.name} — ${t.siteTagline}`}
+  title={`${SITE.name} | ${t.siteTagline}`}
   description={t.siteDesc}
   preloadImage={heroSmall}
 >
@@ -62,14 +62,14 @@ const guidesHref = localizePath("/guides", lang);
               </button>
               <button
                 type="button"
-                data-filter="under-40"
+                data-filter="under-35"
                 class="wc-pill cursor-pointer rounded-full border border-sand-300 bg-paper px-4 py-2 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
               >
                 {t.filterUnder40}
               </button>
               <button
                 type="button"
-                data-filter="under-60"
+                data-filter="under-50"
                 class="wc-pill cursor-pointer rounded-full border border-sand-300 bg-paper px-4 py-2 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
               >
                 {t.filterUnder60}
@@ -92,13 +92,13 @@ const guidesHref = localizePath("/guides", lang);
         </div>
 
         <!-- Right: Cozy layered travel postcard showcase -->
-        <div class="relative mx-auto w-full max-w-lg lg:col-span-6 lg:max-w-none">
-          <!-- Peeking interactive Portugal postcard behind -->
+        <div class="relative mx-auto w-full max-w-lg sm:pt-8 sm:pr-4 lg:col-span-6 lg:max-w-none">
+          <!-- Peeking interactive Portugal postcard behind (smooth, calm slide-out glide) -->
           {peekGuide && (
             <a
               href={localizePath(`/guides/${peekGuide.id}`, lang)}
               aria-label={`${t.featuredDispatch}: ${peekGuide.data.title}`}
-              class="hidden sm:block absolute -right-2 -top-4 w-56 rotate-[5deg] rounded-3xl border border-sand-200 bg-white p-2.5 pb-4 shadow-lg transition duration-500 hover:rotate-[2deg] hover:z-20"
+              class="group/peek hidden sm:block absolute right-0 -top-2 w-56 rotate-[5.5deg] rounded-3xl border border-sand-200 bg-white p-2.5 pb-4 shadow-[0_14px_32px_-16px_rgba(31,42,40,0.22)] transition-[transform,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-4 hover:translate-x-2 hover:rotate-[8.5deg] hover:scale-[1.03] hover:shadow-[0_26px_48px_-16px_rgba(31,42,40,0.28)] will-change-transform"
             >
               <img
                 src={peekSmall}
@@ -107,10 +107,10 @@ const guidesHref = localizePath("/guides", lang);
                 height="240"
                 loading="lazy"
                 decoding="async"
-                class="aspect-[4/3] w-full rounded-2xl object-cover"
+                class="aspect-[4/3] w-full rounded-2xl object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/peek:scale-[1.03]"
               />
               <div class="mt-2.5 flex items-center justify-between px-1">
-                <span class="font-serif text-xs font-semibold text-ink">Portugal</span>
+                <span class="font-serif text-xs font-semibold text-ink group-hover/peek:text-teal transition-colors duration-300">Portugal</span>
                 <span class="font-mono text-[10px] font-bold text-terra">{peekGuide.data.budgetBadge}</span>
               </div>
             </a>
@@ -120,7 +120,7 @@ const guidesHref = localizePath("/guides", lang);
           {heroGuide && (
             <a
               href={localizePath(`/guides/${heroGuide.id}`, lang)}
-              class="group relative z-10 block -rotate-[1.2deg] rounded-[2rem] border border-sand-200 bg-white p-3 pb-5 shadow-[0_28px_60px_-28px_rgba(15,76,92,0.34)] transition duration-500 hover:rotate-0 sm:p-4 sm:pb-6"
+              class="group relative z-10 block sm:mr-8 -rotate-[1.2deg] rounded-[2rem] border border-sand-200 bg-white p-3 pb-5 shadow-[0_28px_60px_-28px_rgba(15,76,92,0.34)] transition-[transform,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rotate-0 hover:-translate-y-1 hover:shadow-[0_34px_66px_-26px_rgba(15,76,92,0.38)] will-change-transform sm:p-4 sm:pb-6"
             >
               <div class="relative overflow-hidden rounded-[1.4rem] bg-cream">
                 <img
@@ -312,8 +312,8 @@ const guidesHref = localizePath("/guides", lang);
             const budget = Number(card.getAttribute("data-budget") || "999");
             const cat = card.getAttribute("data-category") || "";
             let visible = true;
-            if (mode === "under-40") visible = budget <= 40;
-            else if (mode === "under-60") visible = budget <= 60;
+            if (mode === "under-35") visible = budget <= 35;
+            else if (mode === "under-50") visible = budget <= 50;
             else if (mode === "hacks")
               visible =
                 cat === "flight-hacks" ||

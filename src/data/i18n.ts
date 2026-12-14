@@ -70,15 +70,15 @@ export const UI = {
     heroLine1: "See the world.",
     heroLine2: "Keep your rent money.",
     heroSub:
-      "Cozy $30/day travel guides, plastic-stool dinners that beat $45 tourist traps, and flight tricks that actually work — written with real receipts and zero luxury-hotel guilt.",
+      "Cozy €30/day travel guides, plastic-stool dinners that beat €40 tourist traps, and flight tricks that actually work. Written with real receipts and zero luxury-hotel guilt.",
     vibePrompt: "What's your vibe today? Filter the field notes ↓",
     filterAll: "All Guides",
-    filterUnder40: "Under $40/day",
-    filterUnder60: "Under $60/day",
+    filterUnder40: "Under €35/day",
+    filterUnder60: "Under €50/day",
     filterHacks: "Flights, Stays & Food",
     trust1: "✓ Real daily spreadsheets",
     trust2: "✓ Quiet cozy neighborhoods",
-    trust3: "✓ Zero $9 airport water",
+    trust3: "✓ Zero €8 airport water",
     featuredDispatch: "Featured Dispatch",
     morningEspresso: "Morning espresso:",
     freshKicker: "Fresh From the Notebook",
@@ -91,7 +91,7 @@ export const UI = {
     manifestoKicker: "Our Little Manifesto",
     manifestoTitle: "“Budget travel” shouldn't mean sleeping next to a snoring trombone.",
     manifestoBody:
-      "Most budget blogs assume you either want a $600 resort or a 16-bed hostel above a techno club. WanderCheap lives in the cozy middle: slow mornings, neighborhood bakeries, clean private rooms or quiet boutique stays, and honest math.",
+      "Most budget blogs assume you either want a €550 resort or a 16-bed hostel above a techno club. WanderCheap lives in the cozy middle: slow mornings, neighborhood bakeries, clean private rooms or quiet boutique stays, and honest math.",
     p1Tag: "01 · SLOW DOWN",
     p1Title: "Stay 5 nights, spend half",
     p1Body:
@@ -103,7 +103,7 @@ export const UI = {
     p3Tag: "03 · REAL RECEIPTS",
     p3Title: "No mystery budgets",
     p3Body:
-      "Every guide breaks down what a bed, morning coffee, bus ticket, and good dinner actually cost — not 2016 blog prices.",
+      "Every guide breaks down what a bed, morning coffee, bus ticket, and good dinner actually cost today, not 2016 blog prices.",
     // Card
     coffeeLabel: "Coffee:",
     readGuide: "Read guide",
@@ -133,13 +133,13 @@ export const UI = {
     // Newsletter
     nlBadge: "Sunday Postcard · Free",
     nlTitle1: "One cozy travel dispatch a week.",
-    nlTitle2: "Zero $9 airport water.",
+    nlTitle2: "Zero €8 airport water.",
     nlBody:
-      "Real daily budgets, quiet neighborhoods tourists walk right past, and the occasional mistake fare — sent Sunday mornings so you can read it with coffee.",
+      "Real daily budgets, quiet neighborhoods tourists walk right past, and the occasional mistake fare, sent Sunday mornings so you can read it with coffee.",
     nlPlaceholder: "you@somewhere-sunny.com",
     nlBtn: "Send postcards",
     nlNote: "No spam, no 47-email funnels. Unsubscribe in one click.",
-    nlSuccess: "You're on the list — pack light, first postcard lands Sunday!",
+    nlSuccess: "You're on the list! Pack light, your first postcard lands Sunday.",
     // Library
     libKicker: "Field Guide Library",
     libTitle: "Every guide, receipt & trick in one place.",
@@ -154,7 +154,7 @@ export const UI = {
     rssKicker: "✦ RSS 2.0 Web Feed",
     rssTitle: "Follow WanderCheap without algorithms.",
     rssBody:
-      "Copy the feed URL below and paste it into Feedly, Inoreader, NetNewsWire, or any RSS reader. Every new budget guide shows up automatically — zero spam, zero tracking.",
+      "Copy the feed URL below and paste it into Feedly, Inoreader, NetNewsWire, or any RSS reader. Every new budget guide shows up automatically, with zero spam and zero tracking.",
     copyFeed: "Copy Feed URL",
     copied: "Copied!",
     rawXml: "Raw XML ↗",
@@ -185,15 +185,15 @@ export const UI = {
     heroLine1: "Obiđi svet.",
     heroLine2: "Sačuvaj kiriju.",
     heroSub:
-      "Topli vodiči za 30 $/dan, večere na plastičnim stolicama koje su bolje od turističkih zamki od 45 $ i trikovi za letove koji stvarno rade — sa pravim računima i bez griže savesti.",
+      "Topli vodiči za 30 €/dan, večere na plastičnim stolicama koje su bolje od turističkih zamki od 40 € i trikovi za letove koji stvarno rade. Pisano sa pravim računima i bez griže savesti.",
     vibePrompt: "Kakav ti je plan danas? Filtriraj vodiče ↓",
     filterAll: "Svi vodiči",
-    filterUnder40: "Ispod 40 $/dan",
-    filterUnder60: "Ispod 60 $/dan",
+    filterUnder40: "Ispod 35 €/dan",
+    filterUnder60: "Ispod 50 €/dan",
     filterHacks: "Letovi, smeštaj i hrana",
     trust1: "✓ Realne tabele troškova",
     trust2: "✓ Mirni lokalni kvartovi",
-    trust3: "✓ Nula aerodromske vode od 9 $",
+    trust3: "✓ Nula aerodromske vode od 8 €",
     featuredDispatch: "Izdvojena razglednica",
     morningEspresso: "Jutarnji espreso:",
     freshKicker: "Sveže iz sveske",
@@ -206,7 +206,7 @@ export const UI = {
     manifestoKicker: "Naš mali manifest",
     manifestoTitle: "„Putovanje na budžetu“ ne mora da znači spavanje pored hrkača iz 16-krevetne sobe.",
     manifestoBody:
-      "Većina blogova ide u dve krajnosti: ili resort od 600 $ za noć, ili žurka-hostel iznad tehno kluba. WanderCheap živi u onoj prijatnoj sredini: lagana jutra, lokalne pekare, čiste privatne sobe i poštena računica.",
+      "Većina blogova ide u dve krajnosti: ili resort od 550 € za noć, ili žurka hostel iznad tehno kluba. WanderCheap živi u onoj prijatnoj sredini: lagana jutra, lokalne pekare, čiste privatne sobe i poštena računica.",
     p1Tag: "01 · USPORI",
     p1Title: "Ostani 5 noći, potroši pola",
     p1Body:
@@ -218,7 +218,7 @@ export const UI = {
     p3Tag: "03 · REALNI RAČUNI",
     p3Title: "Bez magičnih budžeta",
     p3Body:
-      "Svaki vodič tačno pokazuje koliko danas koštaju krevet, jutarnja kafa, autobus i dobra večera — a ne cene iz 2016.",
+      "Svaki vodič tačno pokazuje koliko danas koštaju krevet, jutarnja kafa, autobus i dobra večera, a ne cene iz 2016.",
     // Card
     coffeeLabel: "Kafa:",
     readGuide: "Pročitaj vodič",
@@ -248,13 +248,13 @@ export const UI = {
     // Newsletter
     nlBadge: "Nedeljna razglednica · Besplatno",
     nlTitle1: "Jedna topla putna razglednica nedeljno.",
-    nlTitle2: "Bez aerodromske vode od 9 $.",
+    nlTitle2: "Bez aerodromske vode od 8 €.",
     nlBody:
-      "Realni dnevni troškovi, mirni kvartovi pored kojih turisti samo prođu i povremene greške u cenama letova — stiže nedeljom ujutru uz kafu.",
+      "Realni dnevni troškovi, mirni kvartovi pored kojih turisti samo prođu i povremene greške u cenama letova. Stiže nedeljom ujutru uz kafu.",
     nlPlaceholder: "ti@negde-suncano.com",
     nlBtn: "Pošalji razglednice",
     nlNote: "Bez spama i dosadnih kampanja. Odjava u jednom kliku.",
-    nlSuccess: "Upisan si na listu — spakuj ranac lagano, prva razglednica stiže u nedelju!",
+    nlSuccess: "Upisan si na listu! Spakuj ranac lagano, prva razglednica stiže u nedelju.",
     // Library
     libKicker: "Biblioteka vodiča",
     libTitle: "Svaki vodič, račun i trik na jednom mestu.",
@@ -269,7 +269,7 @@ export const UI = {
     rssKicker: "✦ RSS 2.0 Web Feed",
     rssTitle: "Prati WanderCheap bez algoritama.",
     rssBody:
-      "Kopiraj link ispod i nalepi ga u Feedly, Inoreader, NetNewsWire ili bilo koji RSS čitač. Svaki novi vodič stiže automatski — nula spama i praćenja.",
+      "Kopiraj link ispod i nalepi ga u Feedly, Inoreader, NetNewsWire ili bilo koji RSS čitač. Svaki novi vodič stiže automatski, bez spama i bez praćenja.",
     copyFeed: "Kopiraj RSS link",
     copied: "Kopirano!",
     rawXml: "Sirovi XML ↗",

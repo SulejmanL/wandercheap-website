@@ -9,7 +9,7 @@ export async function GET() {
   );
 
   return rss({
-    title: `${SITE.name} — ${UI.sr.siteTagline}`,
+    title: `${SITE.name} | ${UI.sr.siteTagline}`,
     description: UI.sr.siteDesc,
     site: SITE.url,
     items: guides.map((guide) => ({

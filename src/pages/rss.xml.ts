@@ -8,7 +8,7 @@ export async function GET() {
   );
 
   return rss({
-    title: `${SITE.name} — ${SITE.tagline}`,
+    title: `${SITE.name} | ${SITE.tagline}`,
     description: SITE.description,
     site: SITE.url,
     items: guides.map((guide) => ({

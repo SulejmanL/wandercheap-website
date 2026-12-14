@@ -49,7 +49,7 @@ const resolvedHeading = heading ?? t.budgetHeading;
                 : "text-muted hover:text-ink"
             }`}
           >
-            {tier.label} · ${tier.total}{t.daySuffix}
+            {tier.label} · {lang === "sr" ? `${tier.total} €${t.daySuffix}` : `€${tier.total}${t.daySuffix}`}
           </button>
         ))}
       </div>
