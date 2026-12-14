@@ -1,14 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="1024" height="1024" fill="none">
   <defs>
     <mask id="wc-fav-cut">
       <rect width="80" height="80" fill="#ffffff"/>
       <path d="M 10.5 42.5 C 3.5 49.5, 9.5 59, 25.5 53.5 C 39.5 48.6, 51.5 37.8, 61.5 26.2" stroke="#000000" stroke-width="8.2" stroke-linecap="round" fill="none"/>
     </mask>
   </defs>
-  <rect width="80" height="80" rx="18" fill="#FAF7F2"/>
-  <path d="M 11 27 H 20.2 L 26.8 50.5 L 33 30.5 H 39.2 L 45.4 50.5 L 52 27 H 61.2 L 50.4 62.5 H 41.4 L 36.1 45.2 L 30.8 62.5 H 21.8 L 11 27 Z" fill="#C4893B" mask="url(#wc-fav-cut)"/>
-  <path d="M 11.2 42.2 C 5.8 48, 8.8 55, 22.8 52 C 36.4 49.1, 49.4 38.8, 60.4 26.8 C 50.2 40.2, 37.4 52.4, 22.4 56.6 C 7.6 60.8, 0.8 52.3, 11.2 42.2 Z" fill="#2F5548"/>
-  <path d="M 52.5 21.8 L 78 12.2 L 64 25.8 Z" fill="#3E6B5C"/>
-  <path d="M 66.4 27.2 L 78 12.2 L 72.4 32.8 Z" fill="#2F5548"/>
-  <path d="M 64 25.8 L 68.4 28.6 L 65.8 31.6 Z" fill="#5B8475"/>
+  <rect x="1.5" y="1.5" width="77" height="77" rx="18" fill="#FAF7F2" stroke="#DFD4C2" stroke-width="2.5"/>
+  <g transform="translate(5.6, 5.8) scale(0.86)">
+    <path d="M 11 27 H 20.2 L 26.8 50.5 L 33 30.5 H 39.2 L 45.4 50.5 L 52 27 H 61.2 L 50.4 62.5 H 41.4 L 36.1 45.2 L 30.8 62.5 H 21.8 L 11 27 Z" fill="#C4893B" mask="url(#wc-fav-cut)"/>
+    <path d="M 11.2 42.2 C 5.8 48, 8.8 55, 22.8 52 C 36.4 49.1, 49.4 38.8, 60.4 26.8 C 50.2 40.2, 37.4 52.4, 22.4 56.6 C 7.6 60.8, 0.8 52.3, 11.2 42.2 Z" fill="#2F5548"/>
+    <path d="M 52.5 21.8 L 78 12.2 L 64 25.8 Z" fill="#3E6B5C"/>
+    <path d="M 66.4 27.2 L 78 12.2 L 72.4 32.8 Z" fill="#2F5548"/>
+    <path d="M 64 25.8 L 68.4 28.6 L 65.8 31.6 Z" fill="#5B8475"/>
+  </g>
 </svg>
