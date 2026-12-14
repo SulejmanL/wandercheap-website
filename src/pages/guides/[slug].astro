@@ -1,0 +1,274 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BudgetBreakdown from "../../components/BudgetBreakdown.astro";
+import GuideCard from "../../components/GuideCard.astro";
+import NewsletterBox from "../../components/NewsletterBox.astro";
+import { getCategory, SITE } from "../../data/site";
+
+export async function getStaticPaths() {
+  const guides = await getCollection("guides");
+  return guides.map((guide) => ({
+    params: { slug: guide.id },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const { Content, headings } = await render(guide);
+const { data } = guide;
+const cat = getCategory(data.category);
+const tocHeadings = headings.filter((h) => h.depth === 2);
+
+const allGuides = await getCollection("guides");
+const related = allGuides
+  .filter((g) => g.id !== guide.id)
+  .sort((a, b) => Number(b.data.category === data.category) - Number(a.data.category === data.category))
+  .slice(0, 3);
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: data.title,
+  description: data.description,
+  image: new URL(data.heroImage, SITE.url).toString(),
+  datePublished: data.pubDate.toISOString(),
+  author: {
+    "@type": "Person",
+    name: SITE.author,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: SITE.name,
+    url: SITE.url,
+  },
+};
+
+const schemas: Array<Record<string, unknown>> = [articleSchema];
+if (data.faq && data.faq.length > 0) {
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: data.faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  });
+}
+
+const formattedDate = data.pubDate.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+---
+
+<BaseLayout
+  title={`${data.title} | ${SITE.name}`}
+  description={data.description}
+  image={data.heroImage}
+  type="article"
+  jsonLd={schemas}
+>
+  <!-- Reading progress bar -->
+  <div class="fixed inset-x-0 top-[4.5rem] z-30 h-1 bg-transparent" aria-hidden="true">
+    <div id="wc-read-bar" class="h-full w-0 bg-terra transition-[width] duration-75"></div>
+  </div>
+
+  <article class="pb-10 pt-8 sm:pt-12">
+    <div class="mx-auto max-w-4xl px-5 sm:px-8">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
+        <a href="/" class="hover:text-teal">Home</a>
+        <span>/</span>
+        <a href={`/category/${data.category}`} class="hover:text-teal">{cat.label}</a>
+        <span>/</span>
+        <span class="text-ink">{data.region}</span>
+      </nav>
+
+      <!-- Header -->
+      <header class="mt-5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex rounded-full bg-terra px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
+            {data.budgetBadge}
+          </span>
+          <a
+            href={`/category/${data.category}`}
+            class={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${cat.badgeColor}`}
+          >
+            {cat.label}
+          </a>
+          <span class="font-mono text-xs text-muted">
+            {data.readTime} · Updated {formattedDate}
+          </span>
+        </div>
+
+        <h1 class="mt-4 font-serif text-3xl font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-5xl">
+          {data.title}
+        </h1>
+        <p class="mt-4 text-lg leading-relaxed text-muted sm:text-xl">
+          {data.subtitle}
+        </p>
+
+        <!-- Cozy humorous field-note strip -->
+        <div class="mt-6 flex items-start gap-3 rounded-2xl border border-sand-200 bg-cream/85 px-4 py-3.5 text-sm text-teal-deep">
+          <span class="mt-0.5 shrink-0 font-mono text-xs font-bold uppercase tracking-wider text-terra">
+            Note:
+          </span>
+          <p class="italic">{data.quickJoke}</p>
+        </div>
+      </header>
+
+      <!-- Hero Photo Postcard -->
+      <figure class="mt-8 rounded-[2rem] border border-sand-200 bg-white p-2.5 sm:p-3.5 shadow-[0_24px_56px_-30px_rgba(15,76,92,0.28)]">
+        <img
+          src={data.heroImage}
+          alt={data.heroAlt}
+          width="1024"
+          height="768"
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-[16/10] w-full rounded-[1.45rem] object-cover"
+        />
+        <figcaption class="px-2 pt-3 text-center font-mono text-[11px] text-muted">
+          {data.heroAlt}
+        </figcaption>
+      </figure>
+
+      <!-- Quick Facts Postcard -->
+      <section class="mt-8 grid gap-3 rounded-3xl border border-sand-200 bg-white p-5 sm:grid-cols-2 lg:grid-cols-4" aria-label="Quick facts">
+        <div class="rounded-2xl bg-paper p-3.5">
+          <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">Best Time</p>
+          <p class="mt-1 text-sm font-bold text-ink">{data.quickFacts.bestTime}</p>
+        </div>
+        <div class="rounded-2xl bg-paper p-3.5">
+          <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">Sweet Spot</p>
+          <p class="mt-1 text-sm font-bold text-teal">{data.quickFacts.sweetSpot}</p>
+        </div>
+        <div class="rounded-2xl bg-paper p-3.5">
+          <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">Currency</p>
+          <p class="mt-1 text-sm font-bold text-ink">{data.quickFacts.currency}</p>
+        </div>
+        <div class="rounded-2xl bg-paper p-3.5">
+          <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">Morning Coffee</p>
+          <p class="mt-1 text-sm font-bold text-terra">{data.quickFacts.coffeePrice}</p>
+        </div>
+      </section>
+
+      <!-- Interactive Daily Budget Switcher -->
+      {data.budgetTiers && data.budgetTiers.length > 0 && (
+        <BudgetBreakdown tiers={data.budgetTiers} />
+      )}
+    </div>
+
+    <!-- Main 2-column reading area with sticky TOC -->
+    <div class="mx-auto mt-10 max-w-6xl px-5 sm:px-8">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="min-w-0 lg:col-span-8 lg:col-start-2">
+          <div class="prose-wander">
+            <Content />
+          </div>
+
+          <!-- FAQ Section -->
+          {data.faq && data.faq.length > 0 && (
+            <section class="mt-14 rounded-3xl border border-sand-200 bg-cream/70 p-6 sm:p-8">
+              <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-terra">
+                Quick Answers
+              </p>
+              <h2 class="mt-1 font-serif text-2xl font-semibold text-ink">
+                Frequently Asked Questions
+              </h2>
+              <div class="mt-5 space-y-3">
+                {data.faq.map((item) => (
+                  <details class="group rounded-2xl border border-sand-200 bg-white px-5 py-4">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink">
+                      <span>{item.q}</span>
+                      <span class="font-mono text-lg text-terra transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm leading-relaxed text-muted">{item.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+
+        <!-- Sticky Table of Contents sidebar -->
+        {tocHeadings.length > 0 && (
+          <aside class="hidden lg:col-span-3 lg:block">
+            <div class="sticky top-28 rounded-3xl border border-sand-200 bg-white p-5">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-terra">
+                In This Guide
+              </p>
+              <ol class="mt-3 space-y-2 text-xs leading-snug">
+                {tocHeadings.map((h, i) => (
+                  <li>
+                    <a
+                      href={`#${h.slug}`}
+                      class="flex items-start gap-2 rounded-xl px-2 py-1.5 text-muted transition hover:bg-cream hover:text-teal"
+                    >
+                      <span class="font-mono text-[10px] text-terra/80">0{i + 1}</span>
+                      <span>{h.text}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <div class="mt-5 border-t border-sand-200 pt-4">
+                <a
+                  href="/guides"
+                  class="inline-flex items-center gap-1 text-xs font-bold text-teal hover:text-terra"
+                >
+                  ← Browse all field guides
+                </a>
+              </div>
+            </div>
+          </aside>
+        )}
+      </div>
+    </div>
+
+    <!-- Newsletter + Related Guides -->
+    <div class="mx-auto mt-16 max-w-6xl px-5 sm:px-8">
+      <NewsletterBox compact />
+
+      <section class="mt-16">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
+              Keep Wandering
+            </p>
+            <h2 class="mt-1 font-serif text-2xl font-semibold text-ink sm:text-3xl">
+              More cozy guides you&apos;ll like
+            </h2>
+          </div>
+          <a href="/guides" class="text-xs font-bold text-teal hover:text-terra">
+            All guides →
+          </a>
+        </div>
+        <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((g) => (
+            <GuideCard guide={g} />
+          ))}
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <script is:inline>
+    const bar = document.getElementById("wc-read-bar");
+    if (bar) {
+      const update = () => {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+        bar.style.width = `${pct}%`;
+      };
+      window.addEventListener("scroll", update, { passive: true });
+      update();
+    }
+  </script>
+</BaseLayout>

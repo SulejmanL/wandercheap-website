@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../data/site";
+---
+
+<BaseLayout
+  title={`Privacy Policy | ${SITE.name}`}
+  description="How WanderCheap handles visitor analytics, email signups, and privacy."
+>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-5 sm:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">Legal</p>
+      <h1 class="mt-2 font-serif text-4xl font-semibold text-ink">Privacy Policy</h1>
+      <p class="mt-2 font-mono text-xs text-muted">Last updated: December 2026</p>
+
+      <div class="prose-wander mt-8">
+        <p>
+          WanderCheap (<strong>wandercheap.com</strong>) respects your privacy. We collect as little
+          information as possible to keep this blog fast, useful, and free to read.
+        </p>
+        <h2>1. Information We Collect</h2>
+        <p>
+          If you voluntarily subscribe to our newsletter or send us an email, we only use your email
+          address to send the content you requested or reply to your message. We never sell, rent,
+          or trade reader email addresses.
+        </p>
+        <h2>2. Analytics &amp; Cookies</h2>
+        <p>
+          We may use privacy-conscious web analytics to understand which travel guides are most
+          helpful (such as page views, referring sites, and general country/device trends). You can
+          disable cookies in your browser settings at any time.
+        </p>
+        <h2>3. External Links</h2>
+        <p>
+          Our guides occasionally link to official transit sites, tourism boards, or travel tools.
+          Once you leave wandercheap.com, their privacy policies apply.
+        </p>
+        <h2>4. Contact</h2>
+        <p>
+          If you have any privacy questions or would like your email removed from any list, contact{" "}
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

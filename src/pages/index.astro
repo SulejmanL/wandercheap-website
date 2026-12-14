@@ -1,0 +1,326 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GuideCard from "../components/GuideCard.astro";
+import NewsletterBox from "../components/NewsletterBox.astro";
+import { CATEGORIES, SITE } from "../data/site";
+
+const allGuides = (await getCollection("guides")).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+
+const heroGuide = allGuides.find((g) => g.id === "balkans-on-38-a-day") ?? allGuides[0];
+const peekGuide = allGuides.find((g) => g.id === "shoulder-season-portugal") ?? allGuides[1];
+---
+
+<BaseLayout title={`${SITE.name} — ${SITE.tagline}`} description={SITE.description}>
+  <!-- Cozy Editorial Hero with Tilted Postcard Stack -->
+  <section class="relative overflow-hidden pb-14 pt-10 sm:pb-20 sm:pt-16">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <!-- Left: Warm editorial intro + interactive daily budget picker -->
+        <div class="lg:col-span-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-sand-300 bg-cream px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-deep">
+            <span class="text-terra" aria-hidden="true">✦</span>
+            Field notes for real budgets
+          </div>
+
+          <h1 class="mt-5 font-serif text-[2.75rem] font-semibold leading-[1.06] tracking-[-0.025em] text-ink sm:text-[3.7rem]">
+            See the world.<br />
+            <em class="font-normal text-teal">Keep your rent money.</em>
+          </h1>
+
+          <p class="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-[1.1rem]">
+            Cozy $30/day travel guides, plastic-stool dinners that beat $45 tourist traps, and
+            flight tricks that actually work — written with real receipts and zero luxury-hotel guilt.
+          </p>
+
+          <!-- Unique interactive daily budget mood picker -->
+          <div class="mt-7 rounded-3xl border border-sand-200 bg-white/85 p-4 shadow-[0_14px_34px_-24px_rgba(15,76,92,0.28)] sm:p-5">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-muted">
+              What&apos;s your vibe today? Filter the field notes ↓
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2" id="wc-home-filters" role="group" aria-label="Filter guides by budget or topic">
+              <button
+                type="button"
+                data-filter="all"
+                class="wc-pill cursor-pointer rounded-full bg-teal px-4 py-2 text-xs font-bold text-white transition"
+              >
+                All Guides ({allGuides.length})
+              </button>
+              <button
+                type="button"
+                data-filter="under-40"
+                class="wc-pill cursor-pointer rounded-full border border-sand-300 bg-paper px-4 py-2 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+              >
+                Under $40/day
+              </button>
+              <button
+                type="button"
+                data-filter="under-60"
+                class="wc-pill cursor-pointer rounded-full border border-sand-300 bg-paper px-4 py-2 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+              >
+                Under $60/day
+              </button>
+              <button
+                type="button"
+                data-filter="hacks"
+                class="wc-pill cursor-pointer rounded-full border border-sand-300 bg-paper px-4 py-2 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+              >
+                Flights, Stays &amp; Food
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-muted">
+            <span>✓ Real daily spreadsheets</span>
+            <span>✓ Quiet cozy neighborhoods</span>
+            <span>✓ Zero $9 airport water</span>
+          </div>
+        </div>
+
+        <!-- Right: Cozy layered travel postcard showcase -->
+        <div class="relative mx-auto w-full max-w-lg lg:col-span-6 lg:max-w-none">
+          <!-- Peeking second postcard behind -->
+          {peekGuide && (
+            <a
+              href={`/guides/${peekGuide.id}`}
+              aria-label={`Featured guide: ${peekGuide.data.title}`}
+              class="hidden sm:block absolute -right-2 -top-4 w-56 rotate-[5deg] rounded-3xl border border-sand-200 bg-white p-2.5 pb-4 shadow-lg transition duration-300 hover:rotate-[2deg] hover:z-20"
+            >
+              <img
+                src={peekGuide.data.heroImage}
+                alt={peekGuide.data.heroAlt}
+                width="400"
+                height="300"
+                loading="lazy"
+                class="aspect-[4/3] w-full rounded-2xl object-cover"
+              />
+              <div class="mt-2.5 flex items-center justify-between px-1">
+                <span class="font-serif text-xs font-semibold text-ink">Portugal</span>
+                <span class="font-mono text-[10px] font-bold text-terra">{peekGuide.data.budgetBadge}</span>
+              </div>
+            </a>
+          )}
+
+          <!-- Main sunlit postcard -->
+          {heroGuide && (
+            <a
+              href={`/guides/${heroGuide.id}`}
+              class="group relative z-10 block -rotate-[1.2deg] rounded-[2rem] border border-sand-200 bg-white p-3 pb-5 shadow-[0_28px_60px_-28px_rgba(15,76,92,0.34)] transition duration-500 hover:rotate-0 sm:p-4 sm:pb-6"
+            >
+              <div class="relative overflow-hidden rounded-[1.4rem] bg-cream">
+                <img
+                  src={heroGuide.data.heroImage}
+                  alt={heroGuide.data.heroAlt}
+                  width="960"
+                  height="720"
+                  loading="eager"
+                  fetchpriority="high"
+                  class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+                <!-- Passport stamp cost sticker -->
+                <div class="absolute left-3.5 top-3.5 rounded-2xl border border-white/60 bg-paper/92 px-3.5 py-2 backdrop-blur-md shadow-sm">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Featured Dispatch</p>
+                  <p class="font-mono text-sm font-bold text-teal-deep">
+                    {heroGuide.data.region} · <span class="text-terra">{heroGuide.data.budgetBadge}</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-4 flex flex-wrap items-end justify-between gap-3 px-2">
+                <div class="min-w-0 flex-1">
+                  <p class="font-serif text-xl font-semibold leading-snug text-ink group-hover:text-teal">
+                    {heroGuide.data.title}
+                  </p>
+                  <p class="mt-1 text-xs text-muted">
+                    Morning espresso: <strong class="text-ink">{heroGuide.data.quickFacts.coffeePrice}</strong> · {heroGuide.data.readTime}
+                  </p>
+                </div>
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream text-teal transition group-hover:bg-terra group-hover:text-white">
+                  →
+                </span>
+              </div>
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Airmail dashed divider -->
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="airmail-rule"></div>
+  </div>
+
+  <!-- Latest Field Guides (filtered live by Hero buttons) -->
+  <section id="field-guides" class="py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
+            Fresh From the Notebook
+          </p>
+          <h2 class="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Cozy Field Guides &amp; Playbooks
+          </h2>
+        </div>
+        <div class="flex items-center gap-4">
+          <span id="wc-filter-count" class="font-mono text-xs text-muted">
+            Showing {allGuides.length} guides
+          </span>
+          <a
+            href="/guides"
+            class="inline-flex items-center gap-1.5 rounded-full border border-sand-300 bg-white px-4 py-2 text-xs font-bold text-ink transition hover:border-teal hover:text-teal"
+          >
+            Search all guides →
+          </a>
+        </div>
+      </div>
+
+      <div id="wc-guides-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {allGuides.map((guide, i) => (
+          <GuideCard guide={guide} priority={i < 3} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cozy Browse by Pillar Strip -->
+  <section class="bg-cream/65 py-16 border-y border-sand-200">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="max-w-xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-teal">
+          5 Ways We Travel Smarter
+        </p>
+        <h2 class="mt-1.5 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+          Pick a corner of the map
+        </h2>
+      </div>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {CATEGORIES.map((cat, idx) => (
+          <a
+            href={`/category/${cat.slug}`}
+            class="group flex flex-col justify-between rounded-3xl border border-sand-200 bg-paper p-5 transition duration-300 hover:-translate-y-1 hover:border-teal/40 hover:bg-white hover:shadow-md"
+          >
+            <div>
+              <span class="font-mono text-[11px] font-semibold text-terra">0{idx + 1}</span>
+              <h3 class="mt-2 font-serif text-lg font-semibold text-ink group-hover:text-teal">
+                {cat.label}
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-muted">{cat.blurb}</p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-teal group-hover:text-terra">
+              Explore →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cozy Philosophy Section ("Cheap shouldn't feel miserable") -->
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="rounded-[2.25rem] border border-sand-200 bg-white p-7 sm:p-12 shadow-[0_24px_60px_-34px_rgba(15,76,92,0.22)]">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
+              Our Little Manifesto
+            </p>
+            <h2 class="mt-2 font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+              &ldquo;Budget travel&rdquo; shouldn&apos;t mean sleeping next to a snoring trombone.
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+              Most budget blogs assume you either want a $600 resort or a 16-bed hostel above a
+              techno club. WanderCheap lives in the cozy middle: slow mornings, neighborhood
+              bakeries, clean private rooms or quiet boutique stays, and honest math.
+            </p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-3 lg:col-span-7">
+            <div class="rounded-3xl bg-paper p-5 border border-sand-200/80">
+              <p class="font-mono text-xs font-bold text-teal">01 · SLOW DOWN</p>
+              <h3 class="mt-2 font-serif text-lg font-semibold text-ink">Stay 5 nights, spend half</h3>
+              <p class="mt-2 text-xs leading-relaxed text-muted">
+                Speed is the most expensive part of travel. Moving every 48 hours burns money on
+                transfers and impulse meals.
+              </p>
+            </div>
+            <div class="rounded-3xl bg-paper p-5 border border-sand-200/80">
+              <p class="font-mono text-xs font-bold text-terra">02 · PLASTIC STOOLS</p>
+              <h3 class="mt-2 font-serif text-lg font-semibold text-ink">Follow the tiny chairs</h3>
+              <p class="mt-2 text-xs leading-relaxed text-muted">
+                If a restaurant has laminated menus in 6 languages and a guy waving you inside,
+                keep walking two blocks left.
+              </p>
+            </div>
+            <div class="rounded-3xl bg-paper p-5 border border-sand-200/80">
+              <p class="font-mono text-xs font-bold text-teal">03 · REAL RECEIPTS</p>
+              <h3 class="mt-2 font-serif text-lg font-semibold text-ink">No mystery budgets</h3>
+              <p class="mt-2 text-xs leading-relaxed text-muted">
+                Every guide breaks down what a bed, morning coffee, bus ticket, and good dinner
+                actually cost — not 2016 blog prices.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sunday Postcard Newsletter -->
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <NewsletterBox />
+  </div>
+
+  <script is:inline>
+    const filterWrap = document.getElementById("wc-home-filters");
+    const grid = document.getElementById("wc-guides-grid");
+    const countEl = document.getElementById("wc-filter-count");
+
+    if (filterWrap && grid) {
+      const buttons = filterWrap.querySelectorAll("[data-filter]");
+      const cards = Array.from(grid.querySelectorAll("[data-guide-card]"));
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-filter");
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? "wc-pill cursor-pointer rounded-full bg-teal px-4 py-2 text-xs font-bold text-white transition"
+              : "wc-pill cursor-pointer rounded-full border border-sand-300 bg-paper px-4 py-2 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal";
+          });
+
+          let shown = 0;
+          cards.forEach((card) => {
+            const budget = Number(card.getAttribute("data-budget") || "999");
+            const cat = card.getAttribute("data-category") || "";
+            let visible = true;
+            if (mode === "under-40") visible = budget <= 40;
+            else if (mode === "under-60") visible = budget <= 60;
+            else if (mode === "hacks")
+              visible =
+                cat === "flight-hacks" ||
+                cat === "budget-stays" ||
+                cat === "eat-like-a-local";
+
+            card.classList.toggle("hidden", !visible);
+            if (visible) shown++;
+          });
+
+          if (countEl) {
+            countEl.textContent = `Showing ${shown} ${shown === 1 ? "guide" : "guides"}`;
+          }
+
+          // Smoothly bring guides into view if user clicks a specific filter on small screens
+          if (mode !== "all" && window.innerWidth < 1024) {
+            document.getElementById("field-guides")?.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+    }
+  </script>
+</BaseLayout>

@@ -1,0 +1,66 @@
+export const SITE = {
+  name: "WanderCheap",
+  url: "https://wandercheap.com",
+  email: "hello@wandercheap.com",
+  tagline: "See the world. Keep your rent money.",
+  description:
+    "Cozy, honest budget travel guides, flight hacks that actually work, local food maps, and realistic daily budgets for curious travelers.",
+  author: "Sulejman",
+};
+
+export type CategorySlug =
+  | "destination-guides"
+  | "flight-hacks"
+  | "budget-stays"
+  | "eat-like-a-local"
+  | "nomad-slow-travel";
+
+export interface CategoryInfo {
+  slug: CategorySlug;
+  label: string;
+  shortLabel: string;
+  blurb: string;
+  badgeColor: string;
+}
+
+export const CATEGORIES: CategoryInfo[] = [
+  {
+    slug: "destination-guides",
+    label: "Destination Guides",
+    shortLabel: "Destinations",
+    blurb: "Real daily budgets, slow itineraries, and neighborhood picks with zero tourist-trap fluff.",
+    badgeColor: "bg-teal-soft text-teal-deep border-teal/20",
+  },
+  {
+    slug: "flight-hacks",
+    label: "Flight Hacks",
+    shortLabel: "Flight Hacks",
+    blurb: "Positioning flights, carry-on Tetris, and pricing tricks that actually beat the algorithm.",
+    badgeColor: "bg-terra-soft text-terra-deep border-terra/20",
+  },
+  {
+    slug: "budget-stays",
+    label: "Budget Stays",
+    shortLabel: "Stays",
+    blurb: "Cozy guesthouses, quiet boutique hostels, and how to sleep like a human for under $25.",
+    badgeColor: "bg-amber-50 text-amber-900 border-amber-300/60",
+  },
+  {
+    slug: "eat-like-a-local",
+    label: "Eat Like a Local",
+    shortLabel: "Food",
+    blurb: "Plastic-stool street food, morning bakeries, and markets where $4 buys dinner and a story.",
+    badgeColor: "bg-emerald-50 text-emerald-900 border-emerald-300/50",
+  },
+  {
+    slug: "nomad-slow-travel",
+    label: "Nomad & Slow Travel",
+    shortLabel: "Nomad",
+    blurb: "Working remotely from sunny places with fast Wi-Fi, monthly rent math, and zero burnout.",
+    badgeColor: "bg-sky-50 text-sky-900 border-sky-300/50",
+  },
+];
+
+export function getCategory(slug: string): CategoryInfo {
+  return CATEGORIES.find((c) => c.slug === slug) ?? CATEGORIES[0];
+}

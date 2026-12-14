@@ -1,0 +1,16 @@
+{
+  "name": "WanderCheap",
+  "short_name": "WanderCheap",
+  "description": "Honest $30/day travel guides, flight hacks that actually work, and cozy slow-travel itineraries.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#3E6B5C",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

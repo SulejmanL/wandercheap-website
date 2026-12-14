@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import NewsletterBox from "../components/NewsletterBox.astro";
+import { SITE } from "../data/site";
+---
+
+<BaseLayout
+  title={`About | ${SITE.name}`}
+  description="Why WanderCheap exists: real daily budgets, cozy budget travel, and zero luxury-hotel gatekeeping."
+>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-4xl px-5 sm:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
+        About WanderCheap
+      </p>
+      <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl">
+        Travel more, spend smarter, still sleep like a human.
+      </h1>
+
+      <div class="prose-wander mt-8">
+        <p>
+          Most travel blogs live at two weird extremes. Half of them casually recommend a
+          &ldquo;hidden gem&rdquo; boutique hotel that costs $480 a night before breakfast. The other
+          half insist you can only see the world if you hitchhike across three borders and eat
+          cold instant noodles in a 20-bed dorm room.
+        </p>
+        <p>
+          <strong>WanderCheap lives in the cozy middle.</strong> This is a field notebook for people
+          who love waking up to a $1.80 espresso on a sunny terrace, taking slow local trains,
+          finding quiet guesthouses two streets away from the tourist strip, and tracking real
+          numbers so travel stays a habit — not a once-every-five-years financial crisis.
+        </p>
+
+        <h2>What makes these guides different</h2>
+        <ul>
+          <li>
+            <strong>Honest, current daily budgets:</strong> Every destination guide includes a
+            real breakdown across Shoestring, Cozy Budget, and Slow Comfort tiers — not 2017 prices
+            copy-pasted from an old forum.
+          </li>
+          <li>
+            <strong>No fake flight myths:</strong> We skip &ldquo;clear your cookies on a Tuesday
+            midnight&rdquo; folklore and focus on tactics that genuinely move prices: open-jaw
+            routing, positioning hubs, shoulder-season windows, and packing light.
+          </li>
+          <li>
+            <strong>Neighborhood-first advice:</strong> Half of traveling cheap without feeling
+            cheap is simply knowing which quiet neighborhood sits 12 minutes from the old town at
+            half the nightly rate.
+          </li>
+        </ul>
+
+        <blockquote>
+          <p>
+            You don&apos;t need a trust fund to see Kotor Bay at sunrise or eat $2.50 khao soi in
+            Chiang Mai — you just need a realistic map and a slightly smaller suitcase.
+          </p>
+        </blockquote>
+
+        <h2>Say hello</h2>
+        <p>
+          Got a favorite $4 neighborhood eatery, a budget destination you want us to break down
+          next, or a question about an itinerary? Drop a note anytime via the{" "}
+          <a href="/contact">contact page</a> or email{" "}
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+      </div>
+
+      <div class="mt-14">
+        <NewsletterBox compact />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

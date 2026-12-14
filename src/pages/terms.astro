@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../data/site";
+---
+
+<BaseLayout
+  title={`Terms of Use | ${SITE.name}`}
+  description="Terms of use and budget accuracy notes for WanderCheap travel guides."
+>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-5 sm:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">Legal</p>
+      <h1 class="mt-2 font-serif text-4xl font-semibold text-ink">Terms of Use</h1>
+      <p class="mt-2 font-mono text-xs text-muted">Last updated: December 2026</p>
+
+      <div class="prose-wander mt-8">
+        <p>
+          All travel guides, daily budgets, and recommendations published on{" "}
+          <strong>wandercheap.com</strong> are provided for informational and entertainment purposes
+          only.
+        </p>
+        <h2>1. Travel Prices &amp; Local Rules</h2>
+        <p>
+          Flight fares, accommodation rates, exchange rates, train schedules, and visa rules change
+          frequently. While we work hard to keep our numbers honest and current, always verify entry
+          requirements and live pricing directly with official sources before booking.
+        </p>
+        <h2>2. Content Ownership</h2>
+        <p>
+          Original articles, budget tables, and graphics on WanderCheap belong to WanderCheap and
+          may not be scraped or republished in full without permission. Short quotes with a link
+          back are always welcome.
+        </p>
+        <h2>3. Questions</h2>
+        <p>
+          Reach out anytime at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

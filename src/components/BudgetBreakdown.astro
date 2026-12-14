@@ -1,0 +1,102 @@
+---
+interface Tier {
+  label: string;
+  total: number;
+  stay: string;
+  food: string;
+  transport: string;
+  fun: string;
+  vibe: string;
+}
+
+interface Props {
+  tiers: Tier[];
+  heading?: string;
+}
+
+const { tiers, heading = "Real Daily Budget Breakdown" } = Astro.props;
+---
+
+{tiers.length > 0 && (
+  <section
+    class="my-10 rounded-3xl border border-sand-200 bg-cream/75 p-5 sm:p-7"
+    data-budget-widget
+    aria-label={heading}
+  >
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-terra">
+          Interactive Receipt
+        </p>
+        <h2 class="mt-1 font-serif text-2xl font-semibold text-ink">{heading}</h2>
+      </div>
+
+      <div class="inline-flex flex-wrap gap-1.5 rounded-full border border-sand-200 bg-paper p-1" role="tablist">
+        {tiers.map((tier, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? "true" : "false"}
+            data-tier-btn={idx}
+            class={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              idx === 0
+                ? "bg-teal text-white shadow-sm"
+                : "text-muted hover:text-ink"
+            }`}
+          >
+            {tier.label} · ${tier.total}/day
+          </button>
+        ))}
+      </div>
+    </div>
+
+    {tiers.map((tier, idx) => (
+      <div data-tier-panel={idx} class={idx === 0 ? "mt-5" : "mt-5 hidden"}>
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-sand-200 bg-white p-4">
+            <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">Sleep</p>
+            <p class="mt-1 text-base font-bold text-ink">{tier.stay}</p>
+          </div>
+          <div class="rounded-2xl border border-sand-200 bg-white p-4">
+            <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">Food &amp; Coffee</p>
+            <p class="mt-1 text-base font-bold text-ink">{tier.food}</p>
+          </div>
+          <div class="rounded-2xl border border-sand-200 bg-white p-4">
+            <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">Getting Around</p>
+            <p class="mt-1 text-base font-bold text-ink">{tier.transport}</p>
+          </div>
+          <div class="rounded-2xl border border-sand-200 bg-white p-4">
+            <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">Sights &amp; Extras</p>
+            <p class="mt-1 text-base font-bold text-ink">{tier.fun}</p>
+          </div>
+        </div>
+        <p class="mt-4 flex items-start gap-2 rounded-2xl bg-white/80 px-4 py-3 text-sm text-muted">
+          <span class="font-mono font-bold text-terra">Vibe:</span>
+          <span>{tier.vibe}</span>
+        </p>
+      </div>
+    ))}
+  </section>
+)}
+
+<script is:inline>
+  document.querySelectorAll("[data-budget-widget]").forEach((widget) => {
+    const btns = widget.querySelectorAll("[data-tier-btn]");
+    const panels = widget.querySelectorAll("[data-tier-panel]");
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tier-btn");
+        btns.forEach((b) => {
+          const active = b.getAttribute("data-tier-btn") === target;
+          b.setAttribute("aria-selected", String(active));
+          b.className = active
+            ? "cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition bg-teal text-white shadow-sm"
+            : "cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition text-muted hover:text-ink";
+        });
+        panels.forEach((p) => {
+          p.classList.toggle("hidden", p.getAttribute("data-tier-panel") !== target);
+        });
+      });
+    });
+  });
+</script>

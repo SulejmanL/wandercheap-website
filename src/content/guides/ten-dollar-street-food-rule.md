@@ -1,0 +1,60 @@
+---
+title: "The $10 Street Food Rule: Eat Better Than $45 Tourist Traps"
+subtitle: "How to spot unforgettable $3–$5 neighborhood kitchens, avoid stomach drama, and turn every meal into the best part of your trip."
+description: "A joyful, practical guide to eating amazing local food on $10–$12 a day anywhere in the world — spotting authentic spots and staying healthy."
+category: "eat-like-a-local"
+region: "Worldwide"
+budgetBadge: "$10 / DAY FOOD"
+dailyBudgetNum: 15
+readTime: "6 min read"
+pubDate: 2026-12-03
+heroImage: "/images/streetfood.jpg"
+heroAlt: "Overhead sunlit wooden street-eatery table with steaming bowls of fresh herb-topped noodles, crusty bread, and ceramic coffee cups"
+featured: false
+quickFacts:
+  bestTime: "Follow local rush hour"
+  sweetSpot: "$8–$14 / day"
+  currency: "Small cash notes"
+  coffeePrice: "$0.90–$2.00"
+quickJoke: "Rule #1 of travel gastronomy: the quality of a meal is inversely proportional to the comfort of the plastic chair you sit on."
+faq:
+  - q: "How do I eat street food safely without getting sick?"
+    a: "Look for high turnover (food cooked piping hot right in front of you and selling fast to locals), eat during peak local meal hours rather than 4 PM when trays have been sitting out, and wash or sanitize your hands before eating."
+  - q: "What if I don't speak the local language at small street stalls?"
+    a: "A warm smile, pointing politely at what looks delicious on the next table, and knowing 'hello', 'please', and 'thank you' gets you 95% of the way. Google Translate's camera mode handles handwritten boards effortlessly."
+  - q: "Should I skip restaurants completely to stay on budget?"
+    a: "No! Mix $2–$4 street breakfasts and lunches with one relaxed sit-down dinner at a neighborhood family spot. Even a great sit-down local dinner rarely breaks $8–$12 outside major tourist squares."
+---
+
+Some of the worst meals on earth cost €38 and come with a view of a famous fountain, a laminated menu in six languages, and a waiter holding an iPad aggressively near your elbow.
+
+Meanwhile, two blocks down a quiet side street, a tiny kitchen with four mismatched stools is ladling out a €4 bowl of soup or freshly grilled flatbread that you will still dream about three winters later.
+
+Here is the simple playbook for eating genuinely extraordinary food for **$10–$12 a day** almost anywhere on the planet.
+
+## The 5-Second Tourist Trap Detector
+
+Before you sit down anywhere, scan for these instant giveaways:
+
+- **Red flags (keep walking):** Photos of every dish taped to the window, a guy standing outside trying to usher you in, menus offering *both* authentic local stew *and* "English breakfast + sushi + pizza".
+- **Green flags (sit down immediately):** A short menu of 3–6 things the kitchen has perfected over 30 years, hand-written daily specials, and tables full of local workers, grandmothers, or taxi drivers.
+
+## Follow the "Tiny Menu" Principle
+
+In Bangkok, Sarajevo, Lisbon, Mexico City, and Hanoi alike, specialists beat generalists every single time.
+
+A stall that only makes **one soup**, **two kinds of tacos**, or **three baked pies** has zero leftover ingredients sitting in a freezer. Everything goes from market to pot to your bowl in hours — which means it is both **fresher** and **far safer** than a half-empty tourist restaurant reheating a 60-item menu.
+
+## Timing Is Half of Street-Food Safety
+
+| When You Eat | What's Happening in the Kitchen | Verdict |
+| :--- | :--- | :--- |
+| **12:00–13:30 (Local Lunch Rush)** | Woks blazing, fresh pots coming out every 10 minutes | **Best & safest** |
+| **15:30–17:00 (Dead Afternoon)** | Leftover lunch trays sitting lukewarm | Skip trays; order cooked-to-order |
+| **18:30–21:00 (Evening Market Peak)** | Fresh evening batch, sizzling grills, huge turnover | **Peak magic** |
+
+> **The Bakery & Market Breakfast Hack:** Instead of paying $14 for eggs at a café aimed at tourists, walk through the morning produce market. Grab a warm local pastry, a handful of ripe seasonal fruit, and a $1.50 corner espresso. You'll spend **$3.50** and start your morning feeling like you actually live there.
+
+## Carry Small Cash & Bring an Appetite
+
+The world's best $3 meals rarely take American Express. Keep small local bills tucked in a separate pocket, learn how to say **"delicious"** in the local language, and don't be shy about asking your guesthouse host: *"Where did you eat lunch yesterday?"* — not *"Where should tourists eat?"* Those two questions return completely different cities.

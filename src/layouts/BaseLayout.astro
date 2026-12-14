@@ -1,0 +1,250 @@
+---
+import "../styles/global.css";
+import Logo from "../components/Logo.astro";
+import { CATEGORIES, SITE } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article";
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title = `${SITE.name} — ${SITE.tagline}`,
+  description = SITE.description,
+  image = "/images/balkans.jpg",
+  type = "website",
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
+const ogImageUrl = image.startsWith("http") ? image : new URL(image, SITE.url).toString();
+const currentPath = Astro.url.pathname;
+
+const defaultSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  potentialAction: {
+    "@type": "SearchAction",
+    target: `${SITE.url}/guides?q={search_term_string}`,
+    "query-input": "required name=search_term_string",
+  },
+};
+
+const schemas = jsonLd
+  ? Array.isArray(jsonLd)
+    ? [defaultSchema, ...jsonLd]
+    : [defaultSchema, jsonLd]
+  : [defaultSchema];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#3E6B5C" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS Feed`} href="/rss.xml" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-paper text-ink antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-teal focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to content
+    </a>
+
+    <!-- Cozy sticky travel-journal header -->
+    <header class="sticky top-0 z-40 border-b border-sand-200/90 bg-paper/90 backdrop-blur-md">
+      <div class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+        <a href="/" class="group inline-flex items-center" aria-label="WanderCheap home">
+          <Logo />
+        </a>
+
+        <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          {CATEGORIES.map((cat) => {
+            const href = `/category/${cat.slug}`;
+            const active = currentPath === href;
+            return (
+              <a
+                href={href}
+                class={`rounded-full px-3.5 py-2 text-[0.92rem] font-medium transition-colors ${
+                  active
+                    ? "bg-teal-soft font-semibold text-teal-deep"
+                    : "text-ink/80 hover:bg-cream hover:text-teal"
+                }`}
+              >
+                {cat.shortLabel}
+              </a>
+            );
+          })}
+          <a
+            href="/about"
+            class={`rounded-full px-3.5 py-2 text-[0.92rem] font-medium transition-colors ${
+              currentPath === "/about"
+                ? "bg-teal-soft font-semibold text-teal-deep"
+                : "text-ink/80 hover:bg-cream hover:text-teal"
+            }`}
+          >
+            About
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <a
+            href="/guides"
+            aria-label="Browse and search all guides"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-sand-200 bg-white text-ink/75 transition hover:border-teal/40 hover:text-teal"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </a>
+          <a
+            href="/#newsletter"
+            class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-teal px-4 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_10px_24px_-10px_rgba(62,107,92,0.5)] transition hover:-translate-y-0.5 hover:bg-terra"
+          >
+            Weekly Postcards
+          </a>
+          <button
+            type="button"
+            id="wc-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-sand-200 bg-white text-ink lg:hidden"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu drawer -->
+      <div id="wc-mobile-nav" class="hidden border-t border-sand-200 bg-paper px-5 pb-6 pt-3 lg:hidden">
+        <div class="grid gap-1">
+          <a href="/guides" class="rounded-2xl px-3.5 py-2.5 text-base font-semibold text-teal hover:bg-cream">
+            All Field Guides &amp; Search
+          </a>
+          {CATEGORIES.map((cat) => (
+            <a
+              href={`/category/${cat.slug}`}
+              class="rounded-2xl px-3.5 py-2.5 text-base font-medium text-ink/90 hover:bg-cream hover:text-teal"
+            >
+              {cat.label}
+            </a>
+          ))}
+          <a href="/about" class="rounded-2xl px-3.5 py-2.5 text-base font-medium text-ink/90 hover:bg-cream">
+            About &amp; Contact
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Cozy warm-linen footer matching the sunlit journal aesthetic -->
+    <footer class="mt-20 border-t border-sand-300/80 bg-[#EFE8DC] text-ink journal-dots">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+        <div class="grid gap-10 md:grid-cols-12">
+          <div class="md:col-span-5">
+            <a href="/" class="group inline-flex items-center">
+              <Logo />
+            </a>
+            <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+              Honest budget travel notes, real daily receipts, and flight tricks for people who want
+              warm mornings in new cities without selling a kidney for airfare.
+            </p>
+            <p class="mt-5 font-mono text-xs uppercase tracking-[0.16em] text-teal">
+              Real numbers · Cozy stays · Zero tourist traps
+            </p>
+          </div>
+
+          <div class="md:col-span-4">
+            <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-terra-deep">
+              Explore Guides
+            </h2>
+            <ul class="mt-4 space-y-2.5 text-sm">
+              {CATEGORIES.map((cat) => (
+                <li>
+                  <a href={`/category/${cat.slug}`} class="text-ink/80 transition hover:text-teal hover:underline underline-offset-4">
+                    {cat.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="md:col-span-3">
+            <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-terra-deep">
+              WanderCheap
+            </h2>
+            <ul class="mt-4 space-y-2.5 text-sm">
+              <li><a href="/guides" class="text-ink/80 transition hover:text-teal">All Field Guides</a></li>
+              <li><a href="/about" class="text-ink/80 transition hover:text-teal">About Us</a></li>
+              <li><a href="/contact" class="text-ink/80 transition hover:text-teal">Contact</a></li>
+              <li><a href="/privacy" class="text-ink/80 transition hover:text-teal">Privacy Policy</a></li>
+              <li><a href="/terms" class="text-ink/80 transition hover:text-teal">Terms of Use</a></li>
+              <li><a href="/rss.xml" class="text-ink/80 transition hover:text-teal">RSS Feed</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-12 airmail-rule"></div>
+
+        <div class="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-muted sm:flex-row sm:items-center">
+          <p>&copy; {new Date().getFullYear()} WanderCheap. Made with warm coffee and cheap flights.</p>
+          <p class="font-mono text-teal/85">wandercheap.com</p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const btn = document.getElementById("wc-menu-btn");
+      const menu = document.getElementById("wc-mobile-nav");
+      if (btn && menu) {
+        btn.addEventListener("click", () => {
+          const open = menu.classList.toggle("hidden") === false;
+          btn.setAttribute("aria-expanded", String(open));
+        });
+      }
+    </script>
+  </body>
+</html>
