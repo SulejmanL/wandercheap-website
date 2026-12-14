@@ -1,0 +1,114 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCategory, SITE } from "../data/site";
+
+const guides = (await getCollection("guides")).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+const feedUrl = `${SITE.url}/rss.xml`;
+---
+
+<BaseLayout
+  title={`RSS Feed | ${SITE.name}`}
+  description="Subscribe to WanderCheap via RSS — copy our feed URL into Feedly, Inoreader, NetNewsWire, or any feed reader."
+>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-4xl px-5 sm:px-8">
+      <a href="/" class="font-mono text-xs font-semibold text-teal hover:text-terra">
+        ← Back to WanderCheap
+      </a>
+
+      <!-- Cozy RSS Subscribe Card -->
+      <div class="mt-5 rounded-[2rem] border border-sand-200 bg-cream journal-dots p-6 sm:p-9">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
+          ✦ RSS 2.0 Web Feed
+        </p>
+        <h1 class="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+          Follow WanderCheap without algorithms.
+        </h1>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Copy the feed URL below and paste it into Feedly, Inoreader, NetNewsWire, or any RSS
+          reader. Every new budget guide shows up automatically — zero spam, zero tracking.
+        </p>
+
+        <div class="mt-6 flex flex-col gap-2.5 rounded-2xl border border-sand-300/80 bg-white p-2.5 sm:flex-row sm:items-center sm:justify-between sm:pl-4">
+          <code class="font-mono text-xs text-teal-deep break-all sm:text-sm">{feedUrl}</code>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              id="wc-copy-rss"
+              data-url={feedUrl}
+              class="cursor-pointer rounded-full bg-teal px-4 py-2 text-xs font-bold text-white transition hover:bg-terra"
+            >
+              Copy Feed URL
+            </button>
+            <a
+              href="/rss.xml"
+              class="rounded-full border border-sand-300 bg-paper px-3.5 py-2 font-mono text-[11px] font-semibold text-muted transition hover:border-teal hover:text-teal"
+            >
+              Raw XML ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Latest Feed Entries -->
+      <div class="mt-12">
+        <h2 class="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+          Latest entries in this feed
+        </h2>
+        <div class="mt-5 space-y-3.5">
+          {guides.map((guide) => {
+            const cat = getCategory(guide.data.category);
+            const dateStr = guide.data.pubDate.toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+            });
+            return (
+              <a
+                href={`/guides/${guide.id}`}
+                class="postcard group block p-5 sm:p-6"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class={`inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${cat.badgeColor}`}>
+                    {cat.shortLabel}
+                  </span>
+                  <span class="font-mono text-xs text-muted">{dateStr} · {guide.data.budgetBadge}</span>
+                </div>
+                <h3 class="mt-2.5 font-serif text-xl font-semibold text-ink group-hover:text-teal">
+                  {guide.data.title}
+                </h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                  {guide.data.description}
+                </p>
+                <span class="mt-3 inline-flex items-center gap-1 font-mono text-xs font-semibold text-terra">
+                  Read guide →
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const copyBtn = document.getElementById("wc-copy-rss");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        const url = copyBtn.getAttribute("data-url") || "https://wandercheap.com/rss.xml";
+        try {
+          await navigator.clipboard.writeText(url);
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => {
+            copyBtn.textContent = "Copy Feed URL";
+          }, 2000);
+        } catch {
+          window.prompt("Copy RSS Feed URL:", url);
+        }
+      });
+    }
+  </script>
+</BaseLayout>
