@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import NewsletterBox from "../NewsletterBox.astro";
 import { SITE } from "../../data/site";
 import { localizePath, type Lang } from "../../data/i18n";
+import { getCalculatorDestinations, getCustomTemplates } from "../../data/calculatorDestinations";
 
 interface Props {
   lang?: Lang;
@@ -11,92 +12,16 @@ interface Props {
 const { lang = "en" } = Astro.props;
 const isSr = lang === "sr";
 
+const allDestinations = getCalculatorDestinations(lang);
+const featuredDestinations = allDestinations.filter((d) => d.featured);
+const customTemplates = getCustomTemplates(lang);
+
 const pageTitle = isSr
   ? `Interaktivni kalkulator putnog budžeta | ${SITE.name}`
   : `Interactive Trip Budget Calculator | ${SITE.name}`;
 const pageDesc = isSr
-  ? "Izračunaj realan trošak celog putovanja u evrima za Balkan, Tajland, Portugal ili svoju destinaciju. Smeštaj, hrana, prevoz i letovi na jednom mestu."
-  : "Calculate your realistic total trip cost in euros for the Balkans, Thailand, Portugal, or your own custom destination, including stays, food, transport, and flights.";
-
-const destinations = [
-  {
-    id: "balkans",
-    name: isSr ? "Balkan (Kotor, Sarajevo, Berat)" : "The Balkans (Kotor, Sarajevo, Berat)",
-    slug: "balkans-budget-guide",
-    flightDefault: 140,
-    tiers: [
-      { label: isSr ? "Skromno" : "Shoestring", stay: 13, food: 10, transport: 4, fun: 3 },
-      { label: isSr ? "Prijatan budžet" : "Cozy Budget", stay: 22, food: 14, transport: 3, fun: 3 },
-      { label: isSr ? "Lagani komfor" : "Slow Comfort", stay: 35, food: 18, transport: 5, fun: 4 },
-    ],
-  },
-  {
-    id: "thailand",
-    name: isSr ? "Severni Tajland (Čijang Maj i Pai)" : "Northern Thailand (Chiang Mai & Pai)",
-    slug: "northern-thailand-budget-guide",
-    flightDefault: 540,
-    tiers: [
-      { label: isSr ? "Skromno" : "Shoestring", stay: 8, food: 7, transport: 3, fun: 4 },
-      { label: isSr ? "Prijatan budžet" : "Cozy Budget", stay: 15, food: 10, transport: 3, fun: 3 },
-      { label: isSr ? "Lagani komfor" : "Slow Comfort", stay: 24, food: 15, transport: 4, fun: 5 },
-    ],
-  },
-  {
-    id: "portugal",
-    name: isSr ? "Portugal van sezone (Porto, Koimbra, Lagos)" : "Shoulder-Season Portugal (Porto & Lagos)",
-    slug: "shoulder-season-portugal",
-    flightDefault: 180,
-    tiers: [
-      { label: isSr ? "Skromno" : "Shoestring", stay: 20, food: 12, transport: 5, fun: 2 },
-      { label: isSr ? "Prijatan budžet" : "Cozy Budget", stay: 29, food: 15, transport: 5, fun: 3 },
-      { label: isSr ? "Lagani komfor" : "Slow Comfort", stay: 44, food: 22, transport: 5, fun: 4 },
-    ],
-  },
-  {
-    id: "palermo",
-    name: isSr ? "Palermo i Sicilija (Italija)" : "Palermo & Western Sicily (Italy)",
-    slug: "palermo-sicily-budget-guide",
-    flightDefault: 120,
-    tiers: [
-      { label: isSr ? "Skromno" : "Shoestring", stay: 19, food: 11, transport: 4, fun: 2 },
-      { label: isSr ? "Prijatan budžet" : "Cozy Budget", stay: 27, food: 14, transport: 4, fun: 3 },
-      { label: isSr ? "Lagani komfor" : "Slow Comfort", stay: 43, food: 20, transport: 5, fun: 4 },
-    ],
-  },
-  {
-    id: "tbilisi",
-    name: isSr ? "Tbilisi i Gruzija (Kavkaz)" : "Tbilisi & Georgia (Caucasus)",
-    slug: "tbilisi-georgia-budget-guide",
-    flightDefault: 110,
-    tiers: [
-      { label: isSr ? "Skromno" : "Shoestring", stay: 11, food: 9, transport: 2, fun: 4 },
-      { label: isSr ? "Prijatan budžet" : "Cozy Budget", stay: 17, food: 12, transport: 3, fun: 3 },
-      { label: isSr ? "Lagani komfor" : "Slow Comfort", stay: 29, food: 17, transport: 4, fun: 5 },
-    ],
-  },
-  {
-    id: "andalusia",
-    name: isSr ? "Granada i Kordoba (Andaluzija)" : "Granada & Córdoba (Andalusia)",
-    slug: "andalusia-spring-budget-guide",
-    flightDefault: 150,
-    tiers: [
-      { label: isSr ? "Skromno" : "Shoestring", stay: 19, food: 10, transport: 4, fun: 3 },
-      { label: isSr ? "Prijatan budžet" : "Cozy Budget", stay: 27, food: 13, transport: 4, fun: 3 },
-      { label: isSr ? "Lagani komfor" : "Slow Comfort", stay: 42, food: 19, transport: 5, fun: 4 },
-    ],
-  },
-  {
-    id: "nomad",
-    name: isSr ? "Nomad baze (Bansko, Da Nang, Čijang Maj)" : "Slow Nomad Bases (Bansko, Da Nang, Chiang Mai)",
-    slug: "digital-nomad-monthly-budget",
-    flightDefault: 220,
-    tiers: [
-      { label: isSr ? "Lagani nomad" : "Lean Nomad", stay: 12, food: 10, transport: 3, fun: 5 },
-      { label: isSr ? "Prijatan balans" : "Cozy Balanced", stay: 16, food: 13, transport: 3, fun: 6 },
-      { label: isSr ? "Komforni tempo" : "Cushy Slow", stay: 24, food: 18, transport: 5, fun: 7 },
-    ],
-  },
-];
+  ? "Izračunaj realan trošak celog putovanja u evrima za preko 50 evropskih i svetskih gradova ili bilo koju svoju destinaciju. Smeštaj, hrana, prevoz i letovi."
+  : "Calculate your realistic total trip cost in euros for 50+ European and global destinations or any custom city you type, including stays, food, transit, and flights.";
 
 const appSchema = {
   "@context": "https://schema.org",
@@ -114,6 +39,7 @@ const appSchema = {
 };
 
 const guidePrefix = localizePath("/guides/", lang);
+const allGuidesHref = localizePath("/guides", lang);
 ---
 
 <BaseLayout lang={lang} title={pageTitle} description={pageDesc} jsonLd={appSchema}>
@@ -128,8 +54,8 @@ const guidePrefix = localizePath("/guides/", lang);
         </h1>
         <p class="mt-3 text-base leading-relaxed text-muted sm:text-lg">
           {isSr
-            ? "Izaberi destinaciju, tempo putovanja, broj dana i broj osoba. Dobijaš iskrenu računicu u evrima sa realnim lokalnim cenama za smeštaj, hranu, prevoz i letove."
-            : "Pick a destination, travel pace, trip length, and travelers. Get an honest itemized receipt in euros based on current real prices for stays, food, local transit, and flights."}
+            ? "Izaberi neki od naših vodiča, pretraži preko 50 gradova ili upiši bilo koju destinaciju po želji. Svaku dnevnu cenu možeš ručno da prilagodiš."
+            : "Pick one of our field guides, search 50+ cities worldwide, or type any custom destination. Every daily price can be adjusted manually."}
         </p>
       </div>
 
@@ -137,22 +63,54 @@ const guidePrefix = localizePath("/guides/", lang);
         id="wc-trip-calc"
         data-lang={lang}
         data-guide-prefix={guidePrefix}
-        data-presets={JSON.stringify(destinations)}
+        data-all-guides-href={allGuidesHref}
+        data-guide-cta={isSr ? "Otvori kompletan vodič →" : "Read the full guide →"}
+        data-browse-cta={isSr ? "Prelistaj sve vodiče →" : "Browse all field guides →"}
+        data-custom-tag={isSr ? "Prilagođena destinacija" : "Custom destination"}
+        data-presets={JSON.stringify(allDestinations)}
+        data-templates={JSON.stringify(customTemplates)}
         class="mt-10 grid gap-8 lg:grid-cols-12"
       >
         <!-- Left Controls -->
-        <div class="space-y-6 rounded-[2rem] border border-sand-200 bg-white p-6 sm:p-8 shadow-[0_18px_46px_-30px_rgba(31,42,40,0.22)] lg:col-span-7">
+        <div class="space-y-6 rounded-[2rem] border border-sand-200 bg-white p-5 sm:p-8 shadow-[0_18px_46px_-30px_rgba(31,42,40,0.22)] lg:col-span-7">
           <!-- 1. Destination -->
           <div>
-            <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-              {isSr ? "01 · Izaberi destinaciju" : "01 · Choose Destination"}
-            </p>
-            <div class="mt-3 grid gap-2.5 sm:grid-cols-2" id="wc-calc-dests">
-              {destinations.map((d, i) => (
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                {isSr ? "01 · Izaberi destinaciju" : "01 · Choose Destination"}
+              </p>
+              <span class="font-mono text-[11px] text-muted">
+                {isSr ? `${allDestinations.length}+ gradova + unos po želji` : `${allDestinations.length}+ cities + custom`}
+              </span>
+            </div>
+
+            <!-- Active non-featured destination banner -->
+            <div
+              id="wc-active-extra"
+              class="mt-3 hidden items-center justify-between gap-3 rounded-2xl border border-teal bg-teal-soft px-4 py-3"
+            >
+              <div class="min-w-0">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-teal-deep">
+                  {isSr ? "✦ Aktivna destinacija" : "✦ Selected destination"}
+                </p>
+                <p id="wc-active-extra-name" class="truncate text-sm font-bold text-ink"></p>
+              </div>
+              <button
+                type="button"
+                id="wc-active-extra-change"
+                class="shrink-0 cursor-pointer rounded-full border border-teal/30 bg-white px-3 py-1 font-mono text-[11px] font-semibold text-teal-deep hover:border-teal transition"
+              >
+                {isSr ? "Promeni" : "Change"}
+              </button>
+            </div>
+
+            <!-- Quick-pick featured destinations -->
+            <div class="mt-3 grid gap-2 sm:grid-cols-2" id="wc-calc-dests">
+              {featuredDestinations.map((d, i) => (
                 <button
                   type="button"
                   data-dest={d.id}
-                  class={`cursor-pointer rounded-2xl border px-4 py-3 text-left text-sm font-semibold transition ${
+                  class={`cursor-pointer rounded-2xl border px-3.5 py-2.5 text-left text-sm font-semibold transition ${
                     i === 0
                       ? "border-teal bg-teal-soft text-teal-deep shadow-xs"
                       : "border-sand-200 bg-paper text-ink hover:border-teal/50"
@@ -162,13 +120,115 @@ const guidePrefix = localizePath("/guides/", lang);
                 </button>
               ))}
             </div>
+
+            <!-- Universal "Choose another destination" trigger -->
+            <button
+              type="button"
+              id="wc-toggle-picker"
+              aria-expanded="false"
+              class="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-sand-300 bg-cream/60 px-4 py-3 text-sm font-bold text-teal-deep transition hover:border-teal hover:bg-teal-soft/50"
+            >
+              <span id="wc-picker-icon" aria-hidden="true" class="text-base leading-none">+</span>
+              <span id="wc-picker-label">
+                {isSr
+                  ? "Izaberi drugu destinaciju (50+ gradova ili po želji)"
+                  : "Choose another destination (50+ cities or custom)"}
+              </span>
+            </button>
+
+            <!-- Expandable Universal Destination Picker Drawer -->
+            <div
+              id="wc-picker-drawer"
+              class="mt-3 hidden rounded-2xl border border-sand-200 bg-paper p-4 sm:p-5"
+            >
+              <div class="relative">
+                <label for="wc-dest-search" class="sr-only">
+                  {isSr ? "Pretraži grad, državu ili upiši svoju destinaciju" : "Search city, country, or type your own destination"}
+                </label>
+                <input
+                  id="wc-dest-search"
+                  type="search"
+                  autocomplete="off"
+                  placeholder={isSr
+                    ? "Upiši grad ili državu (npr. Rim, Bali, Pariz, Kefalonija...)"
+                    : "Type any city or country (e.g. Rome, Bali, Paris, Tokyo...)"}
+                  class="w-full rounded-xl border border-sand-300 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-teal focus:outline-none"
+                />
+              </div>
+
+              <!-- Scrollable matching cities list -->
+              <div
+                id="wc-dest-results"
+                class="mt-3 grid max-h-60 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2"
+              ></div>
+
+              <!-- Custom destination creator (always ready when typing or toggled) -->
+              <div
+                id="wc-custom-box"
+                class="mt-3 rounded-xl border border-sand-200 bg-white p-3.5"
+              >
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-terra">
+                  {isSr ? "Nema tvog mesta na listi? Dodaj bilo koje:" : "Destination not listed? Add any place:"}
+                </p>
+                <div class="mt-2 flex flex-col gap-2 sm:flex-row">
+                  <input
+                    id="wc-custom-name"
+                    type="text"
+                    maxlength="60"
+                    placeholder={isSr ? "Naziv mesta (npr. Kefalonija, Zanzibar...)" : "Place name (e.g. Kefalonia, Zanzibar...)"}
+                    class="flex-1 rounded-xl border border-sand-300 bg-paper px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-teal focus:outline-none"
+                  />
+                  <select
+                    id="wc-custom-level"
+                    aria-label={isSr ? "Cenovni rang" : "Price tier"}
+                    class="rounded-xl border border-sand-300 bg-paper px-3 py-2 text-xs font-semibold text-ink focus:border-teal focus:outline-none"
+                  >
+                    {customTemplates.map((tpl, idx) => (
+                      <option value={tpl.id} selected={idx === 1}>{tpl.label}</option>
+                    ))}
+                  </select>
+                </div>
+                <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <p class="text-[11px] text-muted">
+                    {isSr
+                      ? "Nakon potvrde možeš ručno doterati svaku dnevnu cenu."
+                      : "You can fine-tune every daily price right after applying."}
+                  </p>
+                  <button
+                    type="button"
+                    id="wc-custom-apply"
+                    class="cursor-pointer rounded-full bg-teal px-4 py-2 text-xs font-bold text-white transition hover:bg-terra"
+                  >
+                    {isSr ? "Primeni destinaciju →" : "Use this destination →"}
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- 2. Style Tier -->
+          <!-- 2. Style Tier + Optional Manual Price Override -->
           <div>
-            <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-              {isSr ? "02 · Tempo putovanja" : "02 · Travel Style"}
-            </p>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                {isSr ? "02 · Tempo putovanja" : "02 · Travel Style"}
+              </p>
+              <button
+                type="button"
+                id="wc-toggle-prices"
+                aria-expanded="false"
+                class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-sand-300 bg-paper px-3 py-1 font-mono text-[11px] font-semibold text-teal-deep transition hover:border-teal hover:bg-teal-soft/50"
+              >
+                <span aria-hidden="true">✎</span>
+                <span>{isSr ? "Podesi dnevne cene ručno" : "Customize daily prices"}</span>
+                <span
+                  id="wc-edited-badge"
+                  class="hidden rounded-full bg-terra px-1.5 py-0.5 text-[9px] font-bold uppercase text-white"
+                >
+                  {isSr ? "Izmenjeno" : "Edited"}
+                </span>
+              </button>
+            </div>
+
             <div class="mt-3 grid gap-2.5 sm:grid-cols-3" id="wc-calc-tiers">
               {[0, 1, 2].map((idx) => (
                 <button
@@ -180,10 +240,87 @@ const guidePrefix = localizePath("/guides/", lang);
                       : "border-sand-200 bg-paper text-ink hover:border-teal/50"
                   }`}
                 >
-                  <span data-tier-name>{destinations[0].tiers[idx].label}</span>
+                  <span data-tier-name>{featuredDestinations[0].tiers[idx].label}</span>
                   <span data-tier-price class="mt-0.5 block font-mono text-[11px] opacity-90"></span>
                 </button>
               ))}
+            </div>
+
+            <!-- Expandable Manual Daily Price Overrides -->
+            <div
+              id="wc-price-editor"
+              class="mt-3 hidden rounded-2xl border border-sand-200 bg-paper p-4"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+                  {isSr ? "Dnevne cene po osobi (EUR)" : "Daily prices per person (EUR)"}
+                </p>
+                <button
+                  type="button"
+                  id="wc-price-reset"
+                  class="cursor-pointer font-mono text-[11px] font-semibold text-terra underline underline-offset-2 hover:text-teal-deep"
+                >
+                  {isSr ? "Vrati podrazumevano" : "Reset defaults"}
+                </button>
+              </div>
+              <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <label class="block">
+                  <span class="block text-[11px] font-semibold text-muted">
+                    {isSr ? "Smeštaj (€)" : "Stay (€)"}
+                  </span>
+                  <input
+                    id="wc-edit-stay"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="2000"
+                    step="1"
+                    class="mt-1 w-full rounded-xl border border-sand-300 bg-white px-3 py-2 font-mono text-sm font-bold text-ink focus:border-teal focus:outline-none"
+                  />
+                </label>
+                <label class="block">
+                  <span class="block text-[11px] font-semibold text-muted">
+                    {isSr ? "Hrana (€)" : "Food (€)"}
+                  </span>
+                  <input
+                    id="wc-edit-food"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="1000"
+                    step="1"
+                    class="mt-1 w-full rounded-xl border border-sand-300 bg-white px-3 py-2 font-mono text-sm font-bold text-ink focus:border-teal focus:outline-none"
+                  />
+                </label>
+                <label class="block">
+                  <span class="block text-[11px] font-semibold text-muted">
+                    {isSr ? "Prevoz (€)" : "Transit (€)"}
+                  </span>
+                  <input
+                    id="wc-edit-transport"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="1000"
+                    step="1"
+                    class="mt-1 w-full rounded-xl border border-sand-300 bg-white px-3 py-2 font-mono text-sm font-bold text-ink focus:border-teal focus:outline-none"
+                  />
+                </label>
+                <label class="block">
+                  <span class="block text-[11px] font-semibold text-muted">
+                    {isSr ? "Obilasci (€)" : "Extras (€)"}
+                  </span>
+                  <input
+                    id="wc-edit-fun"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="1000"
+                    step="1"
+                    class="mt-1 w-full rounded-xl border border-sand-300 bg-white px-3 py-2 font-mono text-sm font-bold text-ink focus:border-teal focus:outline-none"
+                  />
+                </label>
+              </div>
             </div>
           </div>
 
@@ -259,7 +396,7 @@ const guidePrefix = localizePath("/guides/", lang);
               id="wc-calc-flight"
               type="range"
               min="0"
-              max="900"
+              max="1200"
               step="10"
               value="140"
               class="mt-3 h-2 w-full cursor-pointer accent-terra"
@@ -285,10 +422,11 @@ const guidePrefix = localizePath("/guides/", lang);
             </div>
 
             <h2 id="wc-rec-title" class="mt-3 font-serif text-2xl font-semibold text-ink">
-              {destinations[0].name}
+              {featuredDestinations[0].name}
             </h2>
+            <p id="wc-rec-subtitle" class="mt-0.5 font-mono text-[11px] text-muted"></p>
 
-            <div class="mt-5 rounded-2xl border border-sand-200 bg-white p-5">
+            <div class="mt-4 rounded-2xl border border-sand-200 bg-white p-5">
               <p class="font-mono text-[11px] uppercase tracking-wider text-muted">
                 {isSr ? "Procenjeni ukupni budžet" : "Estimated Grand Total"}
               </p>
@@ -331,7 +469,7 @@ const guidePrefix = localizePath("/guides/", lang);
             <div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
               <a
                 id="wc-rec-guide-link"
-                href={`${guidePrefix}${destinations[0].slug}`}
+                href={`${guidePrefix}${featuredDestinations[0].slug}`}
                 class="flex-1 inline-flex items-center justify-center rounded-full bg-teal px-5 py-3 text-xs font-bold text-white transition hover:bg-terra"
               >
                 {isSr ? "Otvori kompletan vodič →" : "Read the full guide →"}
@@ -361,17 +499,46 @@ const guidePrefix = localizePath("/guides/", lang);
     if (root) {
       const lang = root.getAttribute("data-lang") || "en";
       const guidePrefix = root.getAttribute("data-guide-prefix") || "/guides/";
-      const presets = JSON.parse(root.getAttribute("data-presets") || "[]");
+      const allGuidesHref = root.getAttribute("data-all-guides-href") || "/guides";
+      const guideCta = root.getAttribute("data-guide-cta") || "Read the full guide →";
+      const browseCta = root.getAttribute("data-browse-cta") || "Browse all field guides →";
+      const customTag = root.getAttribute("data-custom-tag") || "Custom destination";
 
-      let dest = presets[0];
+      const allDests = JSON.parse(root.getAttribute("data-presets") || "[]");
+      const customTemplates = JSON.parse(root.getAttribute("data-templates") || "[]");
+      const featuredIds = new Set(allDests.filter((d) => d.featured).map((d) => d.id));
+
+      let dest = allDests[0];
       let tierIdx = 1;
       let days = 7;
       let people = 2;
       let shareRoom = true;
       let flightPerPerson = dest.flightDefault;
+      let manualPrices = null; // { stay, food, transport, fun } when customized
 
       const destBtns = root.querySelectorAll("[data-dest]");
+      const activeExtra = document.getElementById("wc-active-extra");
+      const activeExtraName = document.getElementById("wc-active-extra-name");
+      const activeExtraChange = document.getElementById("wc-active-extra-change");
+      const togglePickerBtn = document.getElementById("wc-toggle-picker");
+      const pickerIcon = document.getElementById("wc-picker-icon");
+      const pickerDrawer = document.getElementById("wc-picker-drawer");
+      const searchInput = document.getElementById("wc-dest-search");
+      const resultsBox = document.getElementById("wc-dest-results");
+      const customNameInput = document.getElementById("wc-custom-name");
+      const customLevelSelect = document.getElementById("wc-custom-level");
+      const customApplyBtn = document.getElementById("wc-custom-apply");
+
       const tierBtns = root.querySelectorAll("[data-tier-idx]");
+      const togglePricesBtn = document.getElementById("wc-toggle-prices");
+      const editedBadge = document.getElementById("wc-edited-badge");
+      const priceEditor = document.getElementById("wc-price-editor");
+      const priceResetBtn = document.getElementById("wc-price-reset");
+      const editStay = document.getElementById("wc-edit-stay");
+      const editFood = document.getElementById("wc-edit-food");
+      const editTransport = document.getElementById("wc-edit-transport");
+      const editFun = document.getElementById("wc-edit-fun");
+
       const daysInput = document.getElementById("wc-calc-days");
       const daysVal = document.getElementById("wc-calc-days-val");
       const dayChips = root.querySelectorAll("[data-day-chip]");
@@ -382,6 +549,7 @@ const guidePrefix = localizePath("/guides/", lang);
 
       const recBadge = document.getElementById("wc-rec-badge");
       const recTitle = document.getElementById("wc-rec-title");
+      const recSubtitle = document.getElementById("wc-rec-subtitle");
       const recGrand = document.getElementById("wc-rec-grand");
       const recPerPerson = document.getElementById("wc-rec-per-person");
       const recDaily = document.getElementById("wc-rec-daily");
@@ -393,29 +561,146 @@ const guidePrefix = localizePath("/guides/", lang);
       const recGuideLink = document.getElementById("wc-rec-guide-link");
       const copyBtn = document.getElementById("wc-rec-copy");
 
+      const norm = (str) =>
+        (str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d");
+
       const fmt = (val) => {
         const rounded = Math.round(val).toLocaleString(lang === "sr" ? "de-DE" : "en-US");
         return lang === "sr" ? `${rounded} €` : `€${rounded}`;
       };
 
+      const setPickerOpen = (open) => {
+        if (!pickerDrawer || !togglePickerBtn) return;
+        pickerDrawer.classList.toggle("hidden", !open);
+        togglePickerBtn.setAttribute("aria-expanded", String(open));
+        if (pickerIcon) pickerIcon.textContent = open ? "×" : "+";
+        if (open && searchInput) {
+          renderSearchResults(searchInput.value);
+          searchInput.focus();
+        }
+      };
+
+      const setPriceEditorOpen = (open) => {
+        if (!priceEditor || !togglePricesBtn) return;
+        priceEditor.classList.toggle("hidden", !open);
+        togglePricesBtn.setAttribute("aria-expanded", String(open));
+      };
+
+      const getActivePrices = () => {
+        const base = dest.tiers[tierIdx];
+        if (!manualPrices) {
+          return { stay: base.stay, food: base.food, transport: base.transport, fun: base.fun };
+        }
+        return manualPrices;
+      };
+
+      const syncPriceInputs = () => {
+        const p = getActivePrices();
+        if (editStay) editStay.value = String(p.stay);
+        if (editFood) editFood.value = String(p.food);
+        if (editTransport) editTransport.value = String(p.transport);
+        if (editFun) editFun.value = String(p.fun);
+      };
+
+      const selectDestination = (nextDest, openEditor) => {
+        dest = nextDest;
+        manualPrices = null;
+        flightPerPerson = nextDest.flightDefault;
+        if (flightInput) flightInput.value = String(flightPerPerson);
+        setPickerOpen(false);
+        if (openEditor) setPriceEditorOpen(true);
+        syncPriceInputs();
+        render();
+      };
+
+      const renderSearchResults = (query) => {
+        if (!resultsBox) return;
+        const q = norm(query).trim();
+        const matches = q
+          ? allDests.filter((d) => norm(`${d.name} ${d.country} ${d.keywords}`).includes(q))
+          : allDests;
+
+        if (customNameInput && q.length >= 2 && document.activeElement === searchInput) {
+          customNameInput.value = query.trim();
+        }
+
+        if (matches.length === 0) {
+          resultsBox.innerHTML = `<p class="col-span-full rounded-xl bg-white px-3.5 py-3 text-xs text-muted">${
+            lang === "sr"
+              ? "Nema tačnog poklapanja na listi. Klikni dugme ispod da odmah dodaš svoju destinaciju!"
+              : "No exact match on the list. Use the box below to add your custom destination right away!"
+          }</p>`;
+          return;
+        }
+
+        resultsBox.innerHTML = matches
+          .map((d) => {
+            const cozy = d.tiers[1];
+            const cozyDaily = cozy.stay + cozy.food + cozy.transport + cozy.fun;
+            const isSelected = d.id === dest.id;
+            const dailyTxt = lang === "sr" ? `~${cozyDaily} €/dan` : `~€${cozyDaily}/d`;
+            return `<button type="button" data-pick-id="${d.id}" class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition ${
+              isSelected
+                ? "border-teal bg-teal-soft text-teal-deep"
+                : "border-sand-200 bg-white text-ink hover:border-teal/60"
+            }">
+              <span class="min-w-0">
+                <span class="block truncate text-xs font-bold">${d.name}</span>
+                <span class="block truncate text-[10px] text-muted">${d.country}${d.slug ? (lang === "sr" ? " · Vodič" : " · Guide") : ""}</span>
+              </span>
+              <span class="shrink-0 font-mono text-[11px] font-semibold text-terra">${dailyTxt}</span>
+            </button>`;
+          })
+          .join("");
+
+        resultsBox.querySelectorAll("[data-pick-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const found = allDests.find((item) => item.id === btn.getAttribute("data-pick-id"));
+            if (found) selectDestination(found, false);
+          });
+        });
+      };
+
       let lastSummary = "";
 
       const render = () => {
+        const prices = getActivePrices();
         const tier = dest.tiers[tierIdx];
         const stayMultiplier = people > 1 && shareRoom ? people * 0.75 : people;
-        const stayTotal = tier.stay * days * stayMultiplier;
-        const foodTotal = tier.food * days * people;
-        const transportTotal = tier.transport * days * people;
-        const funTotal = tier.fun * days * people;
+        const stayTotal = prices.stay * days * stayMultiplier;
+        const foodTotal = prices.food * days * people;
+        const transportTotal = prices.transport * days * people;
+        const funTotal = prices.fun * days * people;
         const flightsTotal = flightPerPerson * people;
         const groundTotal = stayTotal + foodTotal + transportTotal + funTotal;
         const grandTotal = groundTotal + flightsTotal;
         const perPerson = grandTotal / people;
         const dailyPerPerson = groundTotal / days / people;
 
+        // Show banner when active destination isn't one of the 8 quick-pick cards
+        const isExtra = !featuredIds.has(dest.id);
+        if (activeExtra) {
+          activeExtra.classList.toggle("hidden", !isExtra);
+          activeExtra.classList.toggle("flex", isExtra);
+        }
+        if (activeExtraName && isExtra) {
+          activeExtraName.textContent = `${dest.name} (${dest.country})`;
+        }
+
+        if (editedBadge) {
+          editedBadge.classList.toggle("hidden", !manualPrices);
+        }
+
         tierBtns.forEach((btn, idx) => {
           const tData = dest.tiers[idx];
-          const daily = tData.stay + tData.food + tData.transport + tData.fun;
+          const daily =
+            idx === tierIdx && manualPrices
+              ? manualPrices.stay + manualPrices.food + manualPrices.transport + manualPrices.fun
+              : tData.stay + tData.food + tData.transport + tData.fun;
           const nameEl = btn.querySelector("[data-tier-name]");
           const priceEl = btn.querySelector("[data-tier-price]");
           if (nameEl) nameEl.textContent = tData.label;
@@ -429,8 +714,8 @@ const guidePrefix = localizePath("/guides/", lang);
         destBtns.forEach((btn) => {
           const active = btn.getAttribute("data-dest") === dest.id;
           btn.className = active
-            ? "cursor-pointer rounded-2xl border border-teal bg-teal-soft px-4 py-3 text-left text-sm font-semibold text-teal-deep shadow-xs transition"
-            : "cursor-pointer rounded-2xl border border-sand-200 bg-paper px-4 py-3 text-left text-sm font-semibold text-ink hover:border-teal/50 transition";
+            ? "cursor-pointer rounded-2xl border border-teal bg-teal-soft px-3.5 py-2.5 text-left text-sm font-semibold text-teal-deep shadow-xs transition"
+            : "cursor-pointer rounded-2xl border border-sand-200 bg-paper px-3.5 py-2.5 text-left text-sm font-semibold text-ink hover:border-teal/50 transition";
         });
 
         peopleBtns.forEach((btn) => {
@@ -444,6 +729,14 @@ const guidePrefix = localizePath("/guides/", lang);
         if (flightVal) flightVal.textContent = fmt(flightPerPerson);
         if (recBadge) recBadge.textContent = `${days}d · ${people}×`;
         if (recTitle) recTitle.textContent = dest.name;
+        if (recSubtitle) {
+          const modeTxt = manualPrices
+            ? lang === "sr"
+              ? "Ručno podešene cene"
+              : "Custom daily prices"
+            : tier.label;
+          recSubtitle.textContent = `${dest.country} · ${modeTxt}`;
+        }
         if (recGrand) recGrand.textContent = fmt(grandTotal);
         if (recPerPerson) recPerPerson.textContent = fmt(perPerson);
         if (recDaily) recDaily.textContent = `${fmt(dailyPerPerson)}${lang === "sr" ? "/os" : "/pp"}`;
@@ -452,29 +745,99 @@ const guidePrefix = localizePath("/guides/", lang);
         if (recTransport) recTransport.textContent = fmt(transportTotal);
         if (recFun) recFun.textContent = fmt(funTotal);
         if (recFlights) recFlights.textContent = fmt(flightsTotal);
-        if (recGuideLink) recGuideLink.setAttribute("href", `${guidePrefix}${dest.slug}`);
+
+        if (recGuideLink) {
+          if (dest.slug) {
+            recGuideLink.setAttribute("href", `${guidePrefix}${dest.slug}`);
+            recGuideLink.textContent = guideCta;
+          } else {
+            recGuideLink.setAttribute("href", allGuidesHref);
+            recGuideLink.textContent = browseCta;
+          }
+        }
 
         lastSummary = `${dest.name} (${tier.label}, ${days}d, ${people}x): ${fmt(grandTotal)} (${fmt(perPerson)}/pp) via wandercheap.com`;
       };
 
       destBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const found = presets.find((p) => p.id === btn.getAttribute("data-dest"));
-          if (found) {
-            dest = found;
-            flightPerPerson = found.flightDefault;
-            if (flightInput) flightInput.value = String(flightPerPerson);
-            render();
-          }
+          const found = allDests.find((p) => p.id === btn.getAttribute("data-dest"));
+          if (found) selectDestination(found, false);
         });
       });
+
+      if (togglePickerBtn) {
+        togglePickerBtn.addEventListener("click", () => {
+          const isOpen = pickerDrawer && !pickerDrawer.classList.contains("hidden");
+          setPickerOpen(!isOpen);
+        });
+      }
+
+      if (activeExtraChange) {
+        activeExtraChange.addEventListener("click", () => setPickerOpen(true));
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", () => renderSearchResults(searchInput.value));
+      }
+
+      if (customApplyBtn) {
+        customApplyBtn.addEventListener("click", () => {
+          const rawName = (customNameInput?.value || searchInput?.value || "").trim();
+          const finalName = rawName || (lang === "sr" ? "Moja destinacija" : "My Custom Trip");
+          const tplId = customLevelSelect?.value || "mid";
+          const tpl = customTemplates.find((t) => t.id === tplId) || customTemplates[1];
+          const customDest = {
+            id: `custom-${Date.now()}`,
+            name: finalName,
+            country: customTag,
+            keywords: finalName,
+            flightDefault: tpl.flightDefault,
+            tiers: tpl.tiers,
+          };
+          selectDestination(customDest, true);
+        });
+      }
 
       tierBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           tierIdx = Number(btn.getAttribute("data-tier-idx") || "1");
+          manualPrices = null;
+          syncPriceInputs();
           render();
         });
       });
+
+      if (togglePricesBtn) {
+        togglePricesBtn.addEventListener("click", () => {
+          const isOpen = priceEditor && !priceEditor.classList.contains("hidden");
+          setPriceEditorOpen(!isOpen);
+          if (!isOpen) syncPriceInputs();
+        });
+      }
+
+      const handleManualEdit = () => {
+        const clamp = (el) => Math.max(0, Math.min(2000, Number(el?.value || "0") || 0));
+        manualPrices = {
+          stay: clamp(editStay),
+          food: clamp(editFood),
+          transport: clamp(editTransport),
+          fun: clamp(editFun),
+        };
+        render();
+      };
+
+      [editStay, editFood, editTransport, editFun].forEach((inputEl) => {
+        if (inputEl) inputEl.addEventListener("input", handleManualEdit);
+      });
+
+      if (priceResetBtn) {
+        priceResetBtn.addEventListener("click", () => {
+          manualPrices = null;
+          syncPriceInputs();
+          render();
+        });
+      }
 
       if (daysInput) {
         daysInput.addEventListener("input", () => {
@@ -528,6 +891,7 @@ const guidePrefix = localizePath("/guides/", lang);
         });
       }
 
+      syncPriceInputs();
       render();
     }
   </script>

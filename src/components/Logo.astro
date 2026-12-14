@@ -67,12 +67,12 @@ const planeAccent = inverted ? "#FAF7F2" : "#3E6B5C";
     </span>
     {lang === "sr" && (
       <span
-        class={`mt-[2px] font-mono text-[8px] sm:text-[9px] font-semibold uppercase tracking-[0.2em] ${
+        class={`mt-[2px] font-serif text-[10px] sm:text-[11.5px] leading-none tracking-[-0.01em] ${
           inHeader ? "wc-sr-sub-anim" : ""
         }`}
-        style={`color: ${primaryGreen}; opacity: 0.88;`}
       >
-        Lutaj lagano
+        <strong class="font-bold" style={`color: ${primaryGreen};`}>Lutaj</strong>{" "}
+        <span class="font-medium" style={`color: ${wordmarkCaramel};`}>lagano</span>
       </span>
     )}
   </span>
