@@ -25,6 +25,7 @@ const calcHref = localizePath("/calculator", lang);
       data-lang={lang}
       data-guide-prefix={guidePrefix}
       data-calc-href={calcHref}
+      data-quiz-url={isSr ? "/quiz-sr.json" : "/quiz-en.json"}
       data-curios={JSON.stringify(curios)}
       data-quiz={JSON.stringify(quiz)}
       data-compass={JSON.stringify(compassCities)}
@@ -320,7 +321,10 @@ const calcHref = localizePath("/calculator", lang);
                 id="wc-quiz-place"
                 class="rounded-full border border-terra/25 bg-paper px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-terra"
               ></span>
-              <span id="wc-quiz-progress" class="font-mono text-xs font-bold text-teal-deep"></span>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span id="wc-quiz-bank-meta" class="font-mono text-[11px] text-muted"></span>
+                <span id="wc-quiz-progress" class="font-mono text-xs font-bold text-teal-deep"></span>
+              </div>
             </div>
 
             <h3 id="wc-quiz-question" class="mt-4 max-w-2xl font-serif text-2xl font-semibold leading-snug text-ink sm:text-[1.7rem]"></h3>
@@ -404,8 +408,9 @@ const calcHref = localizePath("/calculator", lang);
     const isSr = lang === "sr";
     const guidePrefix = box.getAttribute("data-guide-prefix") || "/guides/";
     const calcHref = box.getAttribute("data-calc-href") || "/calculator";
+    const quizUrl = box.getAttribute("data-quiz-url") || "/quiz-en.json";
     const curios = JSON.parse(box.getAttribute("data-curios") || "[]");
-    const allQuiz = JSON.parse(box.getAttribute("data-quiz") || "[]");
+    let allQuiz = JSON.parse(box.getAttribute("data-quiz") || "[]");
     const compassData = JSON.parse(box.getAttribute("data-compass") || "[]");
 
     const fmtEur = (n) => (isSr ? `${Math.round(n)} €` : `€${Math.round(n)}`);
@@ -619,10 +624,11 @@ const calcHref = localizePath("/calculator", lang);
     compSpinBtn?.addEventListener("click", () => spinCompass(true));
     spinCompass(false);
 
-    // --- Mode 3: Guess the Price 5-Round Quiz ---
+    // --- Mode 3: Guess the Price (100-Question Non-Repeating Deck) ---
     const quizActive = document.getElementById("wc-quiz-active");
     const quizDone = document.getElementById("wc-quiz-done");
     const quizPlace = document.getElementById("wc-quiz-place");
+    const quizBankMeta = document.getElementById("wc-quiz-bank-meta");
     const quizProgress = document.getElementById("wc-quiz-progress");
     const quizQuestion = document.getElementById("wc-quiz-question");
     const quizOptions = document.getElementById("wc-quiz-options");
@@ -634,10 +640,27 @@ const calcHref = localizePath("/calculator", lang);
     const quizScoreLine = document.getElementById("wc-quiz-score-line");
     const quizCopyBtn = document.getElementById("wc-quiz-copy");
 
+    const ROUND_SIZE = 5;
+    const SEEN_KEY = `wc_quiz_seen_v2_${lang}`;
+    let fullBankLoaded = false;
+    let loadingBank = null;
+    let seenIds = new Set();
+    let lastRoundIds = [];
     let quizDeck = [];
     let qIdx = 0;
     let score = 0;
     let answered = false;
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(SEEN_KEY) || "[]");
+      if (Array.isArray(saved)) saved.forEach((id) => seenIds.add(String(id)));
+    } catch {}
+
+    const saveSeen = () => {
+      try {
+        localStorage.setItem(SEEN_KEY, JSON.stringify([...seenIds]));
+      } catch {}
+    };
 
     const shuffle = (arr) => {
       const copy = [...arr];
@@ -648,8 +671,41 @@ const calcHref = localizePath("/calculator", lang);
       return copy;
     };
 
-    const startQuiz = () => {
-      quizDeck = shuffle(allQuiz).slice(0, 5);
+    const ensureFullQuizBank = async () => {
+      if (fullBankLoaded) return;
+      if (!loadingBank) {
+        loadingBank = fetch(quizUrl)
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (Array.isArray(data) && data.length >= 20) {
+              allQuiz = data;
+              fullBankLoaded = true;
+            }
+          })
+          .catch(() => {});
+      }
+      await loadingBank;
+    };
+
+    const drawUniqueRound = () => {
+      let pool = allQuiz.filter((q) => !seenIds.has(q.id));
+      if (pool.length < ROUND_SIZE) {
+        // Full 100-question cycle finished: reset seen pool while still excluding the immediately previous round
+        const prevSet = new Set(lastRoundIds);
+        seenIds = new Set();
+        pool = allQuiz.filter((q) => !prevSet.has(q.id));
+        if (pool.length < ROUND_SIZE) pool = [...allQuiz];
+      }
+      const picked = shuffle(pool).slice(0, ROUND_SIZE);
+      lastRoundIds = picked.map((q) => q.id);
+      picked.forEach((q) => seenIds.add(q.id));
+      saveSeen();
+      return picked;
+    };
+
+    const startQuiz = async () => {
+      await ensureFullQuizBank();
+      quizDeck = drawUniqueRound();
       qIdx = 0;
       score = 0;
       quizDone?.classList.add("hidden");
@@ -663,6 +719,13 @@ const calcHref = localizePath("/calculator", lang);
       answered = false;
       quizFeedback?.classList.add("hidden");
       if (quizPlace) quizPlace.textContent = q.place;
+      if (quizBankMeta) {
+        const totalBank = allQuiz.length;
+        const playedCount = Math.min(seenIds.size, totalBank);
+        quizBankMeta.textContent = isSr
+          ? `Baza: ${totalBank} pitanja (${playedCount}/${totalBank})`
+          : `${totalBank}-question bank (${playedCount}/${totalBank})`;
+      }
       if (quizProgress) {
         quizProgress.textContent = isSr
           ? `Pitanje ${qIdx + 1} / ${quizDeck.length} · Bodovi: ${score}`
@@ -680,8 +743,14 @@ const calcHref = localizePath("/calculator", lang);
               : "Next question →";
       }
 
+      // Shuffle answer option slots dynamically so correct position is always unpredictable
+      const optOrder = shuffle([0, 1, 2]);
+      const shuffledCorrectPos = optOrder.indexOf(q.correctIdx);
+      const correctText = q.options[q.correctIdx];
+
       quizOptions.innerHTML = "";
-      q.options.forEach((opt, i) => {
+      optOrder.forEach((origIdx, displayPos) => {
+        const opt = q.options[origIdx];
         const btn = document.createElement("button");
         btn.type = "button";
         btn.textContent = opt;
@@ -690,14 +759,14 @@ const calcHref = localizePath("/calculator", lang);
         btn.addEventListener("click", () => {
           if (answered) return;
           answered = true;
-          const isRight = i === q.correctIdx;
+          const isRight = displayPos === shuffledCorrectPos;
           if (isRight) score++;
 
           Array.from(quizOptions.children).forEach((child, ci) => {
-            if (ci === q.correctIdx) {
+            if (ci === shuffledCorrectPos) {
               child.className =
                 "rounded-2xl border-2 border-teal bg-teal-soft px-4 py-3.5 font-mono text-base font-bold text-teal-deep";
-            } else if (ci === i) {
+            } else if (ci === displayPos) {
               child.className =
                 "rounded-2xl border-2 border-terra bg-terra/10 px-4 py-3.5 font-mono text-base font-bold text-terra";
             } else {
@@ -712,8 +781,8 @@ const calcHref = localizePath("/calculator", lang);
                 ? "✓ Tačno!"
                 : "✓ Spot on!"
               : isSr
-                ? `✕ Blizu, tačan odgovor je ${q.options[q.correctIdx]}`
-                : `✕ Close, the real local price is ${q.options[q.correctIdx]}`;
+                ? `✕ Blizu, tačan odgovor je ${correctText}`
+                : `✕ Close, the real local price is ${correctText}`;
             quizVerdict.className = isRight
               ? "font-mono text-xs font-bold uppercase tracking-wider text-teal-deep"
               : "font-mono text-xs font-bold uppercase tracking-wider text-terra";
@@ -745,14 +814,17 @@ const calcHref = localizePath("/calculator", lang);
         quizDone?.classList.remove("hidden");
         if (quizRank) quizRank.textContent = getRank(score);
         if (quizScoreLine) {
+          const remaining = Math.max(0, allQuiz.length - seenIds.size);
           quizScoreLine.textContent = isSr
-            ? `Pogodio si ${score} od ${quizDeck.length} realnih lokalnih cena širom Evrope.`
-            : `You nailed ${score} out of ${quizDeck.length} real local prices across Europe.`;
+            ? `Pogodio si ${score} od ${quizDeck.length} realnih lokalnih cena. Ostalo je još ${remaining} novih pitanja bez ponavljanja.`
+            : `You nailed ${score} out of ${quizDeck.length} real local prices. ${remaining} fresh unseen questions remain in the bank.`;
         }
       }
     });
 
-    document.getElementById("wc-quiz-restart")?.addEventListener("click", startQuiz);
+    document.getElementById("wc-quiz-restart")?.addEventListener("click", () => {
+      startQuiz();
+    });
 
     quizCopyBtn?.addEventListener("click", async () => {
       const summary = isSr
@@ -770,6 +842,17 @@ const calcHref = localizePath("/calculator", lang);
       }
     });
 
-    startQuiz();
+    // Load full 100-question bank lazily when user opens the Quiz tab (zero impact on initial page load)
+    let quizInitialized = false;
+    tabs.forEach((tab) => {
+      if (tab.getAttribute("data-pb-tab") === "quiz") {
+        tab.addEventListener("click", () => {
+          if (!quizInitialized) {
+            quizInitialized = true;
+            startQuiz();
+          }
+        });
+      }
+    });
   }
 </script>

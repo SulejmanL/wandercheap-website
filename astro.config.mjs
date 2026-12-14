@@ -12,7 +12,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes("/md/"),
+      filter: (page) => !page.includes("/md/") && !page.includes("/quiz-"),
       lastmod: buildTimestamp,
     }),
   ],

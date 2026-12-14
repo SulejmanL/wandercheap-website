@@ -1,0 +1,811 @@
+import type { RawQuizEntry } from "./priceQuizBankA";
+
+export const QUIZ_BANK_B: RawQuizEntry[] = [
+  // 51-64: Central & Eastern Europe
+  {
+    id: "q-51-budapest-langos",
+    correctIdx: 1,
+    en: {
+      place: "Budapest · Hungary",
+      question: "How much does a crispy fried lángos topped with sour cream and cheese cost at local markets?",
+      options: ["€11.00", "€3.50", "€0.90"],
+      note: "About €3.00 to €4.50 at neighborhood stalls (skip the €9 tourist booths on Váci Street).",
+    },
+    sr: {
+      place: "Budimpešta · Mađarska",
+      question: "Koliko košta hrskavi langoš sa pavlakom i rendanim sirom na lokalnim pijacama u Budimpešti?",
+      options: ["11,00 €", "3,50 €", "0,90 €"],
+      note: "Oko 3,00 do 4,50 € na lokalnim tezgama (preskoči turističke kućice od 9 € u Vaci ulici).",
+    },
+  },
+  {
+    id: "q-52-budapest-tram2",
+    correctIdx: 0,
+    en: {
+      place: "Budapest · Hungary",
+      question: "What does a single ticket cost to ride Budapest's scenic Danube Tram 2 past Parliament?",
+      options: ["€1.20", "€7.50", "€14.00"],
+      note: "Around €1.20 (450 HUF) for one of the prettiest riverside rides in Europe.",
+    },
+    sr: {
+      place: "Budimpešta · Mađarska",
+      question: "Koliko košta pojedinačna karta za čuveni tramvaj broj 2 duž Dunava pored Parlamenta?",
+      options: ["1,20 €", "7,50 €", "14,00 €"],
+      note: "Oko 1,20 € (450 forinti) za jednu od najlepših vožnji kraj reke u celoj Evropi.",
+    },
+  },
+  {
+    id: "q-53-prague-pilsner",
+    correctIdx: 2,
+    en: {
+      place: "Prague · Czechia",
+      question: "How much is a cold 0.5L draft Czech pilsner at a traditional pub outside Old Town Square?",
+      options: ["€8.50", "€6.20", "€2.50"],
+      note: "Around €2.20 to €2.80 in Vinohrady or Žižkov, still cheaper than bottled water in many spots.",
+    },
+    sr: {
+      place: "Prag · Češka",
+      question: "Koliko košta veliko točeno češko pivo (0,5 l) u tradicionalnoj pivnici van Starogradskog trga?",
+      options: ["8,50 €", "6,20 €", "2,50 €"],
+      note: "Oko 2,20 do 2,80 € u kvartovima Vinohradi ili Žižkov, ponekad jeftinije od flaširane vode.",
+    },
+  },
+  {
+    id: "q-54-prague-transit",
+    correctIdx: 1,
+    en: {
+      place: "Prague · Czechia",
+      question: "What does a 24-hour unlimited metro, tram, and airport bus pass cost in Prague?",
+      options: ["€19.50", "€4.90", "€12.00"],
+      note: "Roughly €4.90 (120 CZK) for a full 24 hours across every metro, tram, and city bus.",
+    },
+    sr: {
+      place: "Prag · Češka",
+      question: "Koliko košta 24-časovna neograničena karta za metro, tramvaj i gradske buseve u Pragu?",
+      options: ["19,50 €", "4,90 €", "12,00 €"],
+      note: "Oko 4,90 € (120 kruna) za punih 24 sata kroz ceo javni prevoz u gradu.",
+    },
+  },
+  {
+    id: "q-55-vienna-opera",
+    correctIdx: 0,
+    en: {
+      place: "Vienna · Austria",
+      question: "How much can a same-day standing-room ticket at the world-famous Vienna State Opera cost?",
+      options: ["€13.00", "€65.00", "€120.00"],
+      note: "€13 to €18 for same-day standing tickets (released 80 minutes before curtain) for full opera grandeur!",
+    },
+    sr: {
+      place: "Beč · Austrija",
+      question: "Koliko košta karta za stajanje na sam dan predstave u čuvenoj Bečkoj državnoj operi?",
+      options: ["13,00 €", "65,00 €", "120,00 €"],
+      note: "13 do 18 € (puštaju se 80 minuta pred predstavu) za pun doživljaj čuvene bečke opere!",
+    },
+  },
+  {
+    id: "q-56-vienna-wurstel",
+    correctIdx: 2,
+    en: {
+      place: "Vienna · Austria",
+      question: "What does a sizzling Käsekrainer cheese sausage with bread and mustard cost at a Würstelstand?",
+      options: ["€14.00", "€10.50", "€5.80"],
+      note: "Roughly €5.50 to €6.50 at Vienna's UNESCO-recognized street sausage stands.",
+    },
+    sr: {
+      place: "Beč · Austrija",
+      question: "Koliko košta vruća Käsekrainer kobasica sa sirom, senfom i hlebom na čuvenom Würstelstand kiosku?",
+      options: ["14,00 €", "10,50 €", "5,80 €"],
+      note: "Oko 5,50 do 6,50 € na bečkim uličnim kioscima koji su čak deo kulturne baštine.",
+    },
+  },
+  {
+    id: "q-57-krakow-milkbar",
+    correctIdx: 1,
+    en: {
+      place: "Krakow · Poland",
+      question: "How much is a full homemade lunch (soup + plate of pierogi) at a Polish bar mleczny (milk bar)?",
+      options: ["€16.50", "€6.00", "€1.50"],
+      note: "Roughly €5 to €7 for fresh grandma-style Polish cooking subsidized for locals and travelers alike.",
+    },
+    sr: {
+      place: "Krakov · Poljska",
+      question: "Koliko košta kompletan domaći ručak (supa + porcija pieroga) u poljskom mlečnom baru (bar mleczny)?",
+      options: ["16,50 €", "6,00 €", "1,50 €"],
+      note: "Oko 5 do 7 € za pravu domaću poljsku kuhinju po cenama za lokalce.",
+    },
+  },
+  {
+    id: "q-58-krakow-obwarzanek",
+    correctIdx: 0,
+    en: {
+      place: "Krakow · Poland",
+      question: "What does a warm braided poppy-seed obwarzanek bagel cost from Krakow's blue street carts?",
+      options: ["€0.80", "€3.50", "€5.20"],
+      note: "Around €0.75 to €0.95 (3 to 4 PLN), a protected Krakow street snack baked since 1394.",
+    },
+    sr: {
+      place: "Krakov · Poljska",
+      question: "Koliko košta topli pleteni đevrek (obwarzanek) sa plavih uličnih kolica u Krakovu?",
+      options: ["0,80 €", "3,50 €", "5,20 €"],
+      note: "Oko 0,75 do 0,95 € (3 do 4 zlota), zaštićeno krakovsko pecivo koje se peče još od 1394.",
+    },
+  },
+  {
+    id: "q-59-warsaw-airport-train",
+    correctIdx: 2,
+    en: {
+      place: "Warsaw · Poland",
+      question: "How much is the 20-minute SKM city train from Warsaw Chopin Airport to Warsaw Central?",
+      options: ["€11.50", "€7.00", "€1.05"],
+      note: "Only about €1.05 (4.40 PLN) for a 75-minute Zone 1 ticket, skipping airport taxi queues.",
+    },
+    sr: {
+      place: "Varšava · Poljska",
+      question: "Koliko košta 20-minutni SKM gradski voz od aerodroma Šopen do centra Varšave?",
+      options: ["11,50 €", "7,00 €", "1,05 €"],
+      note: "Svega oko 1,05 € (4,40 zlota) sa običnom gradskom kartom od 75 minuta.",
+    },
+  },
+  {
+    id: "q-60-bucharest-brasov",
+    correctIdx: 1,
+    en: {
+      place: "Bucharest → Brașov · Romania",
+      question: "How much is a 2.5-hour Carpathian mountain train ticket from Bucharest to Brașov?",
+      options: ["€29.00", "€12.00", "€2.50"],
+      note: "Around €10 to €13 in 2nd class, winding straight into Transylvania's forested peaks.",
+    },
+    sr: {
+      place: "Bukurešt → Brašov · Rumunija",
+      question: "Koliko košta voz kroz Karpate (2,5 sata) od Bukurešta do Brašova u Transilvaniji?",
+      options: ["29,00 €", "12,00 €", "2,50 €"],
+      note: "Oko 10 do 13 € u drugoj klasi, sa sjajnim pogledom na šumovite planine.",
+    },
+  },
+  {
+    id: "q-61-bucharest-covrigi",
+    correctIdx: 0,
+    en: {
+      place: "Bucharest · Romania",
+      question: "What does a warm freshly baked sesame covrig pretzel cost at corner windows in Bucharest?",
+      options: ["€0.60", "€2.80", "€4.50"],
+      note: "Roughly €0.50 to €0.80 hot from the oven, Romania's favorite walking snack.",
+    },
+    sr: {
+      place: "Bukurešt · Rumunija",
+      question: "Koliko košta vruć sveže pečen đevrek sa susamom (covrig) na uličnom prozoru u Bukureštu?",
+      options: ["0,60 €", "2,80 €", "4,50 €"],
+      note: "Oko 0,50 do 0,80 € pravo iz peći, omiljena brza užina u Rumuniji.",
+    },
+  },
+  {
+    id: "q-62-bratislava-vienna",
+    correctIdx: 2,
+    en: {
+      place: "Vienna ↔ Bratislava",
+      question: "How much is the 1-hour Slovak Lines or FlixBus coach connecting Vienna and Bratislava?",
+      options: ["€24.00", "€17.50", "€7.00"],
+      note: "Usually €6 to €9 between the two closest capital cities in Europe (only 65 km apart).",
+    },
+    sr: {
+      place: "Beč ↔ Bratislava",
+      question: "Koliko košta jednočasovni autobus koji spaja Beč i Bratislavu?",
+      options: ["24,00 €", "17,50 €", "7,00 €"],
+      note: "Oko 6 do 9 € između dve najbliže prestonice u Evropi (udaljene svega 65 km).",
+    },
+  },
+  {
+    id: "q-63-tallinn-transit",
+    correctIdx: 1,
+    en: {
+      place: "Tallinn · Estonia",
+      question: "How much is a contactless 1-hour tram or bus ticket for visitors in Tallinn?",
+      options: ["€6.50", "€2.00", "€9.00"],
+      note: "€2.00 tapped right at the orange validator (and €0 if you are a registered Tallinn resident!).",
+    },
+    sr: {
+      place: "Talin · Estonija",
+      question: "Koliko košta beskontaktna karta od 1 sat za tramvaj ili autobus za posetioce u Talinu?",
+      options: ["6,50 €", "2,00 €", "9,00 €"],
+      note: "2,00 € na narandžastom čitaču kartica (dok je za prijavljene stanovnike Talina potpuno besplatan!).",
+    },
+  },
+  {
+    id: "q-64-riga-market",
+    correctIdx: 0,
+    en: {
+      place: "Riga · Latvia",
+      question: "How much does a hot bowl of local soup and rye bread cost inside Riga's Zeppelin-hangar Central Market?",
+      options: ["€4.50", "€13.00", "€19.00"],
+      note: "Roughly €4 to €5.50 inside Europe's coolest market, built out of five giant WWI airship hangars.",
+    },
+    sr: {
+      place: "Riga · Letonija",
+      question: "Koliko košta topla domaća čorba sa ražanim hlebom na Centralnoj pijaci u Rigi (u starim hangarima cepelina)?",
+      options: ["4,50 €", "13,00 €", "19,00 €"],
+      note: "Oko 4 do 5,50 € na jednoj od najneobičnijih pijaca Evrope smeštenoj u pet ogromnih hangara.",
+    },
+  },
+
+  // 65-74: Western & Northern Europe
+  {
+    id: "q-65-berlin-doner",
+    correctIdx: 1,
+    en: {
+      place: "Berlin · Germany",
+      question: "What does a giant fresh Berlin Döner Kebab stuffed with meat, salad, and sauces cost today?",
+      options: ["€14.50", "€7.50", "€2.50"],
+      note: "Around €7.00 to €8.50 (locals still nostalgically miss the old €3.50 days, yet it remains a full meal).",
+    },
+    sr: {
+      place: "Berlin · Nemačka",
+      question: "Koliko danas košta veliki svež berlinski Döner Kebab pun mesa, salate i soseva?",
+      options: ["14,50 €", "7,50 €", "2,50 €"],
+      note: "Oko 7,00 do 8,50 € (lokalci se sa nostalgijom sećaju starih 3,50 €, ali je i dalje ceo obrok).",
+    },
+  },
+  {
+    id: "q-66-paris-baguette",
+    correctIdx: 0,
+    en: {
+      place: "Paris · France",
+      question: "How much is a warm crusty 'baguette de tradition' at a neighborhood Parisian boulangerie?",
+      options: ["€1.30", "€4.50", "€6.00"],
+      note: "Around €1.20 to €1.40! Pair it with €3 supermarket brie for a €4.50 Seine picnic that beats tourist brasseries.",
+    },
+    sr: {
+      place: "Pariz · Francuska",
+      question: "Koliko košta vruć hrskavi tradicionalni baget u kvartovskoj pekari u Parizu?",
+      options: ["1,30 €", "4,50 €", "6,00 €"],
+      note: "Oko 1,20 do 1,40 €! Dodaj bri sir iz marketa za 3 € i imaš piknik kraj Sene za 4,50 €.",
+    },
+  },
+  {
+    id: "q-67-paris-metro",
+    correctIdx: 2,
+    en: {
+      place: "Paris · France",
+      question: "What is the unified flat price for a single Paris Metro or RER train ticket across Île-de-France?",
+      options: ["€6.50", "€0.90", "€2.50"],
+      note: "€2.50 flat across the whole metro/RER network (simplified in 2025, excluding airport rides).",
+    },
+    sr: {
+      place: "Pariz · Francuska",
+      question: "Koliko košta jedinstvena pojedinačna karta za pariski metro i RER vozove?",
+      options: ["6,50 €", "0,90 €", "2,50 €"],
+      note: "Fiksno 2,50 € za celu mrežu metroa i RER-a (osim posebnih aerodromskih linija).",
+    },
+  },
+  {
+    id: "q-68-amsterdam-ferry",
+    correctIdx: 0,
+    en: {
+      place: "Amsterdam · Netherlands",
+      question: "How much is the blue GVB ferry crossing behind Amsterdam Centraal Station over to Amsterdam Noord?",
+      options: ["€0.00", "€4.50", "€8.00"],
+      note: "100% free (€0) 24 hours a day for pedestrians and cyclists, with brilliant skyline views!",
+    },
+    sr: {
+      place: "Amsterdam · Holandija",
+      question: "Koliko košta plavi GVB trajekt iza glavne stanice u Amsterdamu preko reke do Amsterdam Noorda?",
+      options: ["0,00 €", "4,50 €", "8,00 €"],
+      note: "Potpuno besplatno (0 €) 24 sata dnevno za pešake i bicikliste, sa super pogledom na grad!",
+    },
+  },
+  {
+    id: "q-69-london-museums",
+    correctIdx: 2,
+    en: {
+      place: "London · UK",
+      question: "How much is general admission to the British Museum, National Gallery, and Tate Modern?",
+      options: ["€24.00", "€14.00", "€0.00"],
+      note: "£0 / €0 for permanent collections! London's national museums are among the world's greatest freebies.",
+    },
+    sr: {
+      place: "London · Velika Britanija",
+      question: "Koliko košta opšti ulaz u Britanski muzej, Nacionalnu galeriju i Tate Modern u Londonu?",
+      options: ["24,00 €", "14,00 €", "0,00 €"],
+      note: "0 € za stalne postavke! Nacionalni muzeji u Londonu su jedan od najboljih besplatnih doživljaja na svetu.",
+    },
+  },
+  {
+    id: "q-70-london-bus",
+    correctIdx: 1,
+    en: {
+      place: "London · UK",
+      question: "Roughly how much is a 1-hour Hopper red double-decker bus fare across London in euros?",
+      options: ["€6.50", "€2.10", "€9.20"],
+      note: "£1.75 (~€2.10) with unlimited bus transfers within 60 minutes, sit upstairs in front for free sightseeing.",
+    },
+    sr: {
+      place: "London · Velika Britanija",
+      question: "Koliko otprilike u evrima košta jednosatna karta za crveni dabl-deker autobus u Londonu?",
+      options: ["6,50 €", "2,10 €", "9,20 €"],
+      note: "1,75 funti (~2,10 €) uz neograničeno presedanje 60 minuta, a gornji prednji red je najbolje razgledanje.",
+    },
+  },
+  {
+    id: "q-71-edinburgh-tram",
+    correctIdx: 0,
+    en: {
+      place: "Edinburgh · Scotland",
+      question: "What does the scenic tram from Edinburgh Airport to Princes Street cost in euros?",
+      options: ["€9.00", "€26.00", "€2.00"],
+      note: "Around £7.50 (~€9) each way, or take the Lothian Airlink 100 bus for slightly less (£5.50 / ~€6.50).",
+    },
+    sr: {
+      place: "Edinburg · Škotska",
+      question: "Koliko u evrima košta tramvaj od aerodroma u Edinburgu do glavne ulice Princes Street?",
+      options: ["9,00 €", "26,00 €", "2,00 €"],
+      note: "Oko 7,50 funti (~9 €), dok je Airlink 100 autobus još povoljniji (~6,50 €).",
+    },
+  },
+  {
+    id: "q-72-zurich-water",
+    correctIdx: 2,
+    en: {
+      place: "Zurich · Switzerland",
+      question: "How much does drinking ice-cold Alpine spring water from Zurich's 1,200 public fountains cost?",
+      options: ["€3.50", "€1.50", "€0.00"],
+      note: "€0! Bring a reusable bottle in Switzerland and skip €5 bottled water everywhere you walk.",
+    },
+    sr: {
+      place: "Cirih · Švajcarska",
+      question: "Koliko košta hladna alpska izvorska voda sa preko 1.200 javnih česmi i fontana u Cirihu?",
+      options: ["3,50 €", "1,50 €", "0,00 €"],
+      note: "0 €! Ponesi svoju flašicu u Švajcarskoj i zauvek zaboravi flaširanu vodu od 5 €.",
+    },
+  },
+  {
+    id: "q-73-reykjavik-hotdog",
+    correctIdx: 1,
+    en: {
+      place: "Reykjavik · Iceland",
+      question: "How much is Iceland's iconic lamb hot dog (pylsa) at Bæjarins Beztu stand in Reykjavik?",
+      options: ["€14.50", "€5.20", "€1.20"],
+      note: "Roughly €5 to €5.50, famously one of the very few affordable hot snacks in pricey Iceland.",
+    },
+    sr: {
+      place: "Rejkjavik · Island",
+      question: "Koliko košta čuveni islandski jagnjeći hot-dog (pylsa) na kiosku Bæjarins Beztu u Rejkjaviku?",
+      options: ["14,50 €", "5,20 €", "1,20 €"],
+      note: "Oko 5 do 5,50 €, jedna od retkih zaista pristupačnih toplih užina na skupom Islandu.",
+    },
+  },
+  {
+    id: "q-74-brussels-waffle",
+    correctIdx: 0,
+    en: {
+      place: "Brussels · Belgium",
+      question: "What does a warm caramelized Liège sugar waffle (plain, no tourist toppings) cost in Brussels?",
+      options: ["€3.50", "€11.00", "€15.50"],
+      note: "About €3 to €4 plain! Locals skip the €9 mountains of whipped cream and eat it hot and plain.",
+    },
+    sr: {
+      place: "Brisel · Belgija",
+      question: "Koliko košta topao karamelizovani belgijski vafl iz Liježa (čist, bez turističkih preliva)?",
+      options: ["3,50 €", "11,00 €", "15,50 €"],
+      note: "Oko 3 do 4 € čist! Lokalci preskaču brda šlaga za 9 € i jedu ga vrućeg i hrskavog.",
+    },
+  },
+
+  // 75-86: Caucasus, Turkey & North Africa
+  {
+    id: "q-75-tbilisi-khinkali",
+    correctIdx: 2,
+    en: {
+      place: "Tbilisi · Georgia",
+      question: "What is the typical price of one freshly boiled Georgian khinkali soup dumpling?",
+      options: ["€2.40", "€1.70", "€0.55"],
+      note: "Roughly €0.50 to €0.65 per dumpling. Six khinkali make a hearty feast for under €4!",
+    },
+    sr: {
+      place: "Tbilisi · Gruzija",
+      question: "Koliko košta jedan sveže kuvani gruzijski kinkali (knedla sa supom i mesom)?",
+      options: ["2,40 €", "1,70 €", "0,55 €"],
+      note: "Oko 0,50 do 0,65 € po komadu. Šest komada čini pravu gozbu za manje od 4 €!",
+    },
+  },
+  {
+    id: "q-76-tbilisi-metro",
+    correctIdx: 0,
+    en: {
+      place: "Tbilisi · Georgia",
+      question: "How much is a single Tbilisi Metro or city bus ride covering 90 minutes of transfers?",
+      options: ["€0.35", "€2.50", "€4.20"],
+      note: "Just 1 GEL (~€0.35) for 90 minutes across metro and buses, tapping straight with a bank card.",
+    },
+    sr: {
+      place: "Tbilisi · Gruzija",
+      question: "Koliko košta 90-minutna karta za metro i gradske autobuse u Tbilisiju?",
+      options: ["0,35 €", "2,50 €", "4,20 €"],
+      note: "Samo 1 lari (~0,35 €) za 90 minuta sa presedanjem, plaća se direktno karticom.",
+    },
+  },
+  {
+    id: "q-77-tbilisi-kazbegi",
+    correctIdx: 1,
+    en: {
+      place: "Tbilisi → Kazbegi · Georgia",
+      question: "How much is the dramatic Caucasus Mountain marshrutka minibus from Didube Station to Kazbegi?",
+      options: ["€24.00", "€5.00", "€38.00"],
+      note: "Roughly 15 GEL (~€5) for the 3-hour ride up the Georgian Military Highway to 5,000m peaks.",
+    },
+    sr: {
+      place: "Tbilisi → Kazbegi · Gruzija",
+      question: "Koliko košta maršrutka minibus sa stanice Didube do planinskog Kazbegija na Kavkazu?",
+      options: ["24,00 €", "5,00 €", "38,00 €"],
+      note: "Oko 15 larija (~5 €) za 3 sata spektakularne vožnje ka vrhovima od 5.000 metara.",
+    },
+  },
+  {
+    id: "q-78-istanbul-ferry",
+    correctIdx: 0,
+    en: {
+      place: "Istanbul · Turkey",
+      question: "How much is the public Vapur ferry crossing from Europe (Karaköy) to Asia (Kadıköy)?",
+      options: ["€0.90", "€6.50", "€12.00"],
+      note: "Under €1 with an Istanbulkart for a 20-minute intercontinental voyage with seagulls and tea.",
+    },
+    sr: {
+      place: "Istanbul · Turska",
+      question: "Koliko košta gradski Vapur brod iz evropskog (Karakoj) na azijski deo Istanbula (Kadikoj)?",
+      options: ["0,90 €", "6,50 €", "12,00 €"],
+      note: "Manje od 1 € sa Istanbulkart karticom za 20 minuta plovidbe između dva kontinenta.",
+    },
+  },
+  {
+    id: "q-79-istanbul-simit",
+    correctIdx: 2,
+    en: {
+      place: "Istanbul · Turkey",
+      question: "What does a warm sesame-crusted simit bread ring cost from Istanbul's red street carts?",
+      options: ["€3.50", "€2.20", "€0.50"],
+      note: "About €0.45 to €0.60 fresh off the stack, Istanbul's ultimate morning staple.",
+    },
+    sr: {
+      place: "Istanbul · Turska",
+      question: "Koliko košta topao susam đevrek (simit) sa crvenih uličnih kolica u Istanbulu?",
+      options: ["3,50 €", "2,20 €", "0,50 €"],
+      note: "Oko 0,45 do 0,60 € svež i hrskav, nezamenljiv jutarnji klasik Istanbula.",
+    },
+  },
+  {
+    id: "q-80-istanbul-lokanta",
+    correctIdx: 1,
+    en: {
+      place: "Istanbul · Turkey",
+      question: "How much is a hearty lunch (lentil soup, stew, rice, bread) at a traditional neighborhood lokanta?",
+      options: ["€22.00", "€6.50", "€1.50"],
+      note: "Roughly €5.50 to €8.00 at everyday Turkish steam-table cafeterias packed with locals.",
+    },
+    sr: {
+      place: "Istanbul · Turska",
+      question: "Koliko košta kompletan kuvani ručak (čorba od sočiva, jelo, pirinač, hleb) u lokalnoj lokanti?",
+      options: ["22,00 €", "6,50 €", "1,50 €"],
+      note: "Oko 5,50 do 8,00 € u domaćim restoranima kuvanih jela gde jedu lokalci.",
+    },
+  },
+  {
+    id: "q-81-cappadocia-sunrise",
+    correctIdx: 0,
+    en: {
+      place: "Cappadocia · Turkey",
+      question: "How much does it cost to watch 100+ hot air balloons rise over Love Valley from the hiking ridges?",
+      options: ["€0.00", "€45.00", "€20.00"],
+      note: "€0! While flying inside a balloon runs €130 to €240, watching the sky fill from the ridges is free.",
+    },
+    sr: {
+      place: "Kapadokija · Turska",
+      question: "Koliko košta posmatranje izlaska sunca i preko 100 balona sa staza iznad doline u Kapadokiji?",
+      options: ["0,00 €", "45,00 €", "20,00 €"],
+      note: "0 €! Dok let balonom košta 130 do 240 €, prizor sa vidikovaca iznad doline je potpuno besplatan.",
+    },
+  },
+  {
+    id: "q-82-marrakech-juice",
+    correctIdx: 1,
+    en: {
+      place: "Marrakech · Morocco",
+      question: "What does a freshly squeezed glass of sweet Moroccan orange juice cost in Jemaa el-Fnaa?",
+      options: ["€4.50", "€1.00", "€6.00"],
+      note: "About 10 MAD (~€0.95 to €1.00) squeezed right in front of you from sunlit orange pyramids.",
+    },
+    sr: {
+      place: "Marakeš · Maroko",
+      question: "Koliko košta čaša sveže ceđene narandže na čuvenom trgu Džema el Fna u Marakešu?",
+      options: ["4,50 €", "1,00 €", "6,00 €"],
+      note: "Oko 10 dirhama (~0,95 do 1,00 €), ceđeno direktno pred tobom sa brda narandži.",
+    },
+  },
+  {
+    id: "q-83-marrakech-tagine",
+    correctIdx: 2,
+    en: {
+      place: "Marrakech · Morocco",
+      question: "How much is a slow-cooked clay-pot chicken or veggie tagine with bread in a local medina cafe?",
+      options: ["€18.00", "€13.50", "€5.00"],
+      note: "Roughly €4.50 to €6.00 (50 to 65 MAD) off the main square, fragrant with preserved lemon and olives.",
+    },
+    sr: {
+      place: "Marakeš · Maroko",
+      question: "Koliko košta lagano kuvani tažin sa piletinom ili povrćem i hlebom u sporednoj ulici medine?",
+      options: ["18,00 €", "13,50 €", "5,00 €"],
+      note: "Oko 4,50 do 6,00 € (50 do 65 dirhama) čim skreneš dve ulice od glavnog trga.",
+    },
+  },
+  {
+    id: "q-84-cairo-koshary",
+    correctIdx: 0,
+    en: {
+      place: "Cairo · Egypt",
+      question: "How much does a giant bowl of Egypt's national dish koshary (lentils, rice, pasta, crispy onions) cost?",
+      options: ["€1.20", "€6.50", "€11.00"],
+      note: "About €1.00 to €1.50 at famous Cairo koshary halls like Abou Tarek, vegan and wildly filling.",
+    },
+    sr: {
+      place: "Kairo · Egipat",
+      question: "Koliko košta velika činija egipatskog nacionalnog jela košari (sočivo, pirinač, pasta, hrskavi luk)?",
+      options: ["1,20 €", "6,50 €", "11,00 €"],
+      note: "Oko 1,00 do 1,50 € u čuvenim restoranima u Kairu, neverovatno zasitno i ukusno.",
+    },
+  },
+  {
+    id: "q-85-cairo-metro",
+    correctIdx: 1,
+    en: {
+      place: "Cairo · Egypt",
+      question: "What does a short ride on the Cairo Metro cost in euros?",
+      options: ["€2.50", "€0.20", "€4.00"],
+      note: "Around 8 to 15 EGP (~€0.15 to €0.30), skipping legendary Cairo gridlock completely.",
+    },
+    sr: {
+      place: "Kairo · Egipat",
+      question: "Koliko u evrima košta kraća vožnja metroom u Kairu?",
+      options: ["2,50 €", "0,20 €", "4,00 €"],
+      note: "Oko 0,15 do 0,30 €, najbrži način da preskočiš čuvene gužve na ulicama Kaira.",
+    },
+  },
+  {
+    id: "q-86-amman-falafel",
+    correctIdx: 2,
+    en: {
+      place: "Amman · Jordan",
+      question: "How much is a crispy fresh falafel sandwich at legendary downtown spots like Hashem in Amman?",
+      options: ["€6.00", "€4.20", "€1.10"],
+      note: "About 0.75 to 1 JOD (~€1.00 to €1.30), hot, herbaceous, and served around the clock.",
+    },
+    sr: {
+      place: "Aman · Jordan",
+      question: "Koliko košta svež hrskavi falafel sendvič u legendarnim lokalima u centru Amana?",
+      options: ["6,00 €", "4,20 €", "1,10 €"],
+      note: "Oko 1,00 do 1,30 €, vruć, mirisan i služi se praktično non-stop.",
+    },
+  },
+
+  // 87-100: Asia & Americas
+  {
+    id: "q-87-chiangmai-khaosoi",
+    correctIdx: 0,
+    en: {
+      place: "Chiang Mai · Thailand",
+      question: "How much is a steaming bowl of Northern Thai khao soi coconut curry noodles at a local stall?",
+      options: ["€1.80", "€7.50", "€12.00"],
+      note: "Roughly 60 to 75 THB (~€1.60 to €2.00) topped with crispy fried noodles and pickled mustard greens.",
+    },
+    sr: {
+      place: "Čijang Maj · Tajland",
+      question: "Koliko košta činija severnotajlandskih khao soi kari nudli na lokalnoj tezgi u Čijang Maju?",
+      options: ["1,80 €", "7,50 €", "12,00 €"],
+      note: "Oko 60 do 75 bata (~1,60 do 2,00 €) sa hrskavim nudlama i limetom.",
+    },
+  },
+  {
+    id: "q-88-bangkok-chiangmai-train",
+    correctIdx: 1,
+    en: {
+      place: "Bangkok → Chiang Mai",
+      question: "Roughly how much is an air-conditioned 2nd-class overnight sleeper train berth in Thailand?",
+      options: ["€85.00", "€26.00", "€6.00"],
+      note: "Around €24 to €30 for a clean curtained bed overnight, saving both a hotel night and a flight.",
+    },
+    sr: {
+      place: "Bangkok → Čijang Maj",
+      question: "Koliko otprilike košta krevet u klimatizovanim spavaćim kolima (2. klasa) noćnog voza na Tajlandu?",
+      options: ["85,00 €", "26,00 €", "6,00 €"],
+      note: "Oko 24 do 30 € za čist krevet sa zavesom, štedi i noćenje u hotelu i cenu leta.",
+    },
+  },
+  {
+    id: "q-89-hanoi-pho",
+    correctIdx: 2,
+    en: {
+      place: "Hanoi · Vietnam",
+      question: "What does a fragrant morning bowl of beef phở cost on tiny plastic stools in Hanoi's Old Quarter?",
+      options: ["€8.50", "€5.50", "€2.00"],
+      note: "About 50,000 to 60,000 VND (~€1.80 to €2.20), simmered overnight with star anise and ginger.",
+    },
+    sr: {
+      place: "Hanoj · Vijetnam",
+      question: "Koliko košta mirisna jutarnja činija pho supe na malim plastičnim stolicama u starom delu Hanoja?",
+      options: ["8,50 €", "5,50 €", "2,00 €"],
+      note: "Oko 1,80 do 2,20 € za bogatu supu koja se krčka celu noć sa zvezdastim anisom i đumbirom.",
+    },
+  },
+  {
+    id: "q-90-hanoi-banhmi",
+    correctIdx: 0,
+    en: {
+      place: "Hanoi & Da Nang · Vietnam",
+      question: "How much is a crispy baguette bánh mì sandwich loaded with herbs and pickled veggies?",
+      options: ["€1.10", "€5.20", "€8.00"],
+      note: "Roughly €0.90 to €1.40 from street carts, proof that the best sandwiches rarely need a tablecloth.",
+    },
+    sr: {
+      place: "Hanoj i Da Nang · Vijetnam",
+      question: "Koliko košta hrskavi vijetnamski bánh mì sendvič sa začinskim biljem i povrćem na uličnom štandu?",
+      options: ["1,10 €", "5,20 €", "8,00 €"],
+      note: "Oko 0,90 do 1,40 €, dokaz da najbolji sendviči retko traže beli stolnjak.",
+    },
+  },
+  {
+    id: "q-91-bali-nasicampur",
+    correctIdx: 1,
+    en: {
+      place: "Ubud · Bali, Indonesia",
+      question: "How much does a full plate of nasi campur (rice + 5 local dishes) cost at a family warung?",
+      options: ["€11.50", "€2.50", "€16.00"],
+      note: "Around 35,000 to 45,000 IDR (~€2.10 to €2.80) at genuine Balinese warungs two streets off the tourist strip.",
+    },
+    sr: {
+      place: "Ubud · Bali, Indonezija",
+      question: "Koliko košta pun tanjir nasi campura (pirinač + 5 lokalnih priloga) u porodičnom warungu na Baliju?",
+      options: ["11,50 €", "2,50 €", "16,00 €"],
+      note: "Oko 2,10 do 2,80 € u pravim balinežanskim warunzima dve ulice dalje od glavne turističke ulice.",
+    },
+  },
+  {
+    id: "q-92-bali-scooter",
+    correctIdx: 0,
+    en: {
+      place: "Bali · Indonesia",
+      question: "What does a 24-hour scooter rental typically cost on Bali?",
+      options: ["€5.00", "€22.00", "€35.00"],
+      note: "Roughly €4.50 to €6.00 per day (even less weekly), plus about €2 to fill the fuel tank.",
+    },
+    sr: {
+      place: "Bali · Indonezija",
+      question: "Koliko u proseku košta iznajmljivanje skutera na 24 sata na Baliju?",
+      options: ["5,00 €", "22,00 €", "35,00 €"],
+      note: "Oko 4,50 do 6,00 € dnevno (još jeftinije na nedeljnom nivou), plus oko 2 € za pun rezervoar.",
+    },
+  },
+  {
+    id: "q-93-tokyo-ramen",
+    correctIdx: 2,
+    en: {
+      place: "Tokyo · Japan",
+      question: "How much is a rich ticket-machine bowl of tonkotsu ramen at a neighborhood counter in Tokyo?",
+      options: ["€19.00", "€14.50", "€6.80"],
+      note: "Around ¥1,000 to ¥1,200 (~€6.20 to €7.50) with zero tipping expected in Japan!",
+    },
+    sr: {
+      place: "Tokio · Japan",
+      question: "Koliko košta bogata činija ramena iz automata za porudžbine u kvartovskom lokalu u Tokiju?",
+      options: ["19,00 €", "14,50 €", "6,80 €"],
+      note: "Oko 1.000 do 1.200 jena (~6,20 do 7,50 €), a u Japanu se bakšiš ne ostavlja!",
+    },
+  },
+  {
+    id: "q-94-tokyo-onigiri",
+    correctIdx: 1,
+    en: {
+      place: "Tokyo & Kyoto · Japan",
+      question: "What does a crisp seaweed-wrapped salmon onigiri rice ball cost at 7-Eleven or Lawson in Japan?",
+      options: ["€4.50", "€1.10", "€6.00"],
+      note: "Roughly ¥160 to ¥190 (~€1.00 to €1.25), making Japanese konbini stores a budget traveler's best friend.",
+    },
+    sr: {
+      place: "Tokio i Kjoto · Japan",
+      question: "Koliko košta svež onigiri (pirinčana trouglasta užina sa lososom i algom) u 7-Eleven radnji u Japanu?",
+      options: ["4,50 €", "1,10 €", "6,00 €"],
+      note: "Oko 1,00 do 1,25 €, zbog čega su japanski konbini marketi najbolji prijatelj svakog budžet putnika.",
+    },
+  },
+  {
+    id: "q-95-seoul-metro",
+    correctIdx: 0,
+    en: {
+      place: "Seoul · South Korea",
+      question: "How much is a base ride on Seoul's spotless subway with a T-money card?",
+      options: ["€1.00", "€4.20", "€6.50"],
+      note: "About 1,400 to 1,550 KRW (~€0.95 to €1.10), complete with heated winter seats and free Wi-Fi.",
+    },
+    sr: {
+      place: "Seul · Južna Koreja",
+      question: "Koliko košta osnovna vožnja besprekornim metroom u Seulu uz T-money karticu?",
+      options: ["1,00 €", "4,20 €", "6,50 €"],
+      note: "Oko 0,95 do 1,10 €, uz grejana sedišta zimi i besplatan Wi-Fi u vagonima.",
+    },
+  },
+  {
+    id: "q-96-cdmx-tacos",
+    correctIdx: 2,
+    en: {
+      place: "Mexico City · Mexico",
+      question: "What do 4 sizzling street tacos al pastor with lime and salsa cost in Mexico City?",
+      options: ["€14.00", "€9.50", "€3.50"],
+      note: "Roughly 65 to 80 MXN (~€3.20 to €4.00) at glowing neighborhood taquerías after dusk.",
+    },
+    sr: {
+      place: "Meksiko Siti · Meksiko",
+      question: "Koliko zajedno koštaju 4 vruća ulična takosa al pastor sa limetom i salsom u Meksiko Sitiju?",
+      options: ["14,00 €", "9,50 €", "3,50 €"],
+      note: "Oko 3,20 do 4,00 € na lokalnim uličnim štandovima čim padne veče.",
+    },
+  },
+  {
+    id: "q-97-cdmx-metro",
+    correctIdx: 0,
+    en: {
+      place: "Mexico City · Mexico",
+      question: "How much is a single ride across the entire 12-line Mexico City Metro network?",
+      options: ["€0.25", "€2.80", "€5.00"],
+      note: "Just 5 MXN (~€0.25) regardless of distance, one of the lowest flat subway fares on Earth.",
+    },
+    sr: {
+      place: "Meksiko Siti · Meksiko",
+      question: "Koliko košta pojedinačna vožnja bilo gde kroz celu mrežu od 12 linija metroa u Meksiko Sitiju?",
+      options: ["0,25 €", "2,80 €", "5,00 €"],
+      note: "Samo 5 pezosa (~0,25 €) bez obzira na udaljenost, jedna od najjeftinijih karata na svetu.",
+    },
+  },
+  {
+    id: "q-98-cusco-menu",
+    correctIdx: 1,
+    en: {
+      place: "Cusco · Peru",
+      question: "How much is a Peruvian 'menú del día' lunch (quinoa soup, main, chicha drink) at San Pedro Market?",
+      options: ["€13.00", "€3.20", "€18.50"],
+      note: "Roughly 10 to 15 PEN (~€2.50 to €3.80) cooked fresh right beside mountain produce stalls.",
+    },
+    sr: {
+      place: "Kusko · Peru",
+      question: "Koliko košta dnevni ručak (supa od kinoe, glavno jelo i sok) na pijaci San Pedro u Kusku?",
+      options: ["13,00 €", "3,20 €", "18,50 €"],
+      note: "Oko 2,50 do 3,80 €, sveže skuvano odmah uz šarene andske pijačne tezge.",
+    },
+  },
+  {
+    id: "q-99-nyc-ferry",
+    correctIdx: 0,
+    en: {
+      place: "New York City · USA",
+      question: "How much does the Staten Island Ferry passing right beside the Statue of Liberty cost?",
+      options: ["€0.00", "€18.00", "€9.50"],
+      note: "Completely free (€0) 24/7! Skip the €35 harbor tour boats for the exact same Lady Liberty view.",
+    },
+    sr: {
+      place: "Njujork · SAD",
+      question: "Koliko košta vožnja Staten Island trajektom koji prolazi tik pored Kipa slobode u Njujorku?",
+      options: ["0,00 €", "18,00 €", "9,50 €"],
+      note: "Potpuno besplatno (0 €) 24/7! Preskoči turističke brodove od 35 € za isti pogled na Kip slobode.",
+    },
+  },
+  {
+    id: "q-100-azores-tea",
+    correctIdx: 2,
+    en: {
+      place: "São Miguel · Azores",
+      question: "How much does tasting freshly brewed local green tea at Europe's oldest tea plantation (Gorreana) cost?",
+      options: ["€14.00", "€8.50", "€0.00"],
+      note: "€0! Walking the terraced emerald tea fields and sipping a cup on the terrace at Gorreana is completely free.",
+    },
+    sr: {
+      place: "Sao Migel · Azori",
+      question: "Koliko košta obilazak i degustacija čaja na najstarijoj plantaži čaja u Evropi (Gorreana) na Azorima?",
+      options: ["14,00 €", "8,50 €", "0,00 €"],
+      note: "0 €! Šetnja kroz zelene terase plantaže i šolja svežeg azorskog čaja na terasi su potpuno besplatni.",
+    },
+  },
+];
