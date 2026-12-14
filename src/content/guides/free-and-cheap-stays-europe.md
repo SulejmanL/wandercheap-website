@@ -58,8 +58,18 @@ Europe's sleeper train revival (ÖBB Nightjet, European Sleeper, RegioJet, and I
 
 A 6-berth or 4-berth couchette booked 4 to 8 weeks ahead routinely runs **€39 to €69**. You board downtown at 9:30 PM, wake up in a new country at 7:30 AM, and erase both a hotel bill and a €25 airport bus ride in one stroke.
 
+<figure class="inline-postcard">
+  <img src="/images/inline/nightjet-train.webp" alt="Blue ÖBB Nightjet overnight sleeper train parked at a European platform ready for departure" width="720" height="480" loading="lazy" decoding="async" />
+  <figcaption>ÖBB Nightjet sleeper trains turn overnight cross-border travel into a cozy €45 hotel on rails.</figcaption>
+</figure>
+
 ## 4. The Sunday-to-Thursday Rhythm
 
 Across European cities from Lisbon to Prague, **Friday and Saturday nights jump 35 to 70%** because of weekend city-breakers.
 
 Flip your itinerary whenever possible: spend **Friday and Saturday in a smaller countryside town or mountain village** (where prices barely budge), then slide into big cities like Palermo, Granada, or Budapest from **Sunday through Thursday** at rock-bottom weekday rates.
+
+<div class="field-box">
+  <p class="field-box-title">Honest Check: When These Hacks Are NOT For You</p>
+  <p>Skip monastery convents if you love clubbing past midnight (curfews are real), and skip house sitting on a 4-day whirlwind sightseeing sprint since pets deserve calm daily walks and real attention.</p>
+</div>

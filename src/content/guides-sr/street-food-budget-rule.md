@@ -47,6 +47,11 @@ Tezga koja pravi samo **jednu čorbu**, **dve vrste takosa** ili **tri pite iz r
 
 > **Zanimljivost:** Mišlenov vodič zvanično je dokazao da beli stolnjaci nemaju nikakve veze sa vrhunskom kuhinjom kada je dodelio Mišlenove zvezdice skromnim uličnim tezgama u Singapuru i Bangkoku, među kojima su **ulični vok baka Jay Fai** i **Hill Street Tai Hwa Pork Noodle**, gde nezaboravna činija i dalje košta manje od 6 €. Plastične stolice stvarno kriju kulinarske kraljeve.
 
+<figure class="inline-postcard">
+  <img src="/images/inline/street-market.webp" alt="Večernje tezge uličnog marketa pod šarenim tendama sa lokalcima okupljenim oko malih stolova" width="720" height="480" loading="lazy" decoding="async" />
+  <figcaption>Veliki lokalni promet na večernjim tezgama pobeđuje mlake turističke restorane i po ukusu i po bezbednosti.</figcaption>
+</figure>
+
 ## Vreme obroka je pola bezbednosti
 
 | Kada jedeš | Šta se dešava u kuhinji | Presuda |
@@ -59,4 +64,7 @@ Tezga koja pravi samo **jednu čorbu**, **dve vrste takosa** ili **tri pite iz r
 
 ## Nosi sitan keš i dobar apetit
 
-Najbolji obroci od 3 € na svetu retko primaju kartice. Drži sitne lokalne novčanice u posebnom džepu, nauči kako se na lokalnom jeziku kaže **„preukusno“** i slobodno pitaj domaćina u smeštaju: *„Gde ste vi juče ručali?“*, a nikako *„Gde jedu turisti?“*. Ta dva pitanja otvaraju dva potpuno različita grada (a povremeno ti donesu i poziv da probaš legendarnu domaću pitu nečije tetke).
+<div class="field-box">
+  <p class="field-box-title">Jedno pitanje koje menja ceo obrok</p>
+  <p>Nikada ne pitaj domaćina u smeštaju <em>„Gde jedu turisti?“</em>. Umesto toga pitaj: <strong>„Gde ste vi juče ručali?“</strong> Ta dva pitanja otvaraju dva potpuno različita grada, a povremeno ti donesu i poziv da probaš legendarnu domaću pitu nečije tetke.</p>
+</div>

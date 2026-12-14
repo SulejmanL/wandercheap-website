@@ -54,6 +54,11 @@ When you stay in one cozy town for **4 to 8 weeks**, something wonderful happens
 
 > **Fun fact:** Tiny **Bansko** in Bulgaria used to go almost completely silent the second ski season melted in April. Then remote workers discovered its €350 sunny mountain apartments and blazing fiber internet. Today, this 9,000-person alpine town hosts **Bansko Nomad Fest**, one of Europe's largest remote-work gatherings every June, proving that fast Wi-Fi plus €1.50 espresso can transform an entire valley.
 
+<figure class="inline-postcard">
+  <img src="/images/inline/bansko-mountains.webp" alt="Snow-dusted Pirin Mountain peaks rising brightly above the cozy town of Bansko, Bulgaria" width="720" height="480" loading="lazy" decoding="async" />
+  <figcaption>Bansko under the Pirin peaks offers €350 monthly studios, fast fiber, and mountain air.</figcaption>
+</figure>
+
 ## 4 Cozy Monthly Bases Where €1,050/Month Feels Effortless
 
 | Base City | Monthly Studio Rent | Typical Fiber Wi-Fi | Monthly Cozy Total | Best Season |
@@ -78,3 +83,8 @@ The fastest way to burn out as a remote worker abroad is trying to sightsee ever
 3. **Carry a collapsible laptop stand + compact mouse:** Costs €17, weighs nothing, and saves you from paying €80 for emergency neck massages because you worked hunched over a café table for a month.
 4. **Keep a local 5G SIM as your backup Wi-Fi:** Costs €8 to €14 a month and turns any sudden apartment router hiccup into a 10-second hotspot switch instead of a missed client call.
 5. **Don't chase "nomad bubble" cafés for every meal:** An occasional €9 avocado toast is lovely, sure. Just balance it with the €3 neighborhood kitchen around the corner that actually makes the city feel like home (and where nobody asks you to pitch your startup over breakfast).
+
+<div class="field-box">
+  <p class="field-box-title">Quiet Monthly Budget Leaks to Plug Early</p>
+  <p>Before signing a monthly lease, ask the host for a live <strong>speedtest.net</strong> screenshot taken inside the apartment, always click <strong>"Decline conversion"</strong> at foreign ATMs, and book 3 nights in a guesthouse first so you hear how quiet the street really is at 11 PM.</p>
+</div>

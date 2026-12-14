@@ -48,43 +48,44 @@ faq:
     a: "Veoma bezbedan i odličan za šetnju. Sololaki, Vera i Čugureti živi su do kasno uveče, Bolt vožnja po gradu košta 1,50 do 3 €, a mlađi lokalci uglavnom dobro govore engleski."
 ---
 
-Ako želiš putovanje koje deluje potpuno egzotično bez dvanaestočasovnog leta na drugi kontinent, stavi **Tbilisi** na vrh prolećne mape.
+Stari Tbilisi obično osetiš mirisom još pre nego što ostaviš ranac u sobi. Negde ispod nivoa trotoara, niz pet izlizanih kamenih stepenica, pekar vadi vrele polumesece *shoti* hleba sa zida užarene glinene peći (*tone*). Spusti **0,70 €** na drveni pult, odlomi hrskavi ćošak i gledaj trojicu deda preko puta ulice kako žustro igraju tavlu.
 
-Smešten u strmoj rečnoj dolini pod obroncima Kavkaza, glavni grad Gruzije spaja pastelne kupole termalnih kupatila, čipkaste drvene balkone, podzemne pekare i najstariju neprekinutu vinsku tradiciju na planeti. U jednoj desetominutnoj šetnji prođeš pored crkve iz šestog veka, futurističkog staklenog mosta i dvorišta u kom trojica deda žustro igraju tavlu. Najlepše od svega: budžet ovde traje neverovatno dugo sa oko **32 € dnevno**.
+U jednoj desetominutnoj šetnji ovde prođeš pored crkve iz šestog veka, pastelnih izrezbarenih drvenih balkona nad kaldrmom i staklenog pešačkog mosta iznad reke Kure. Najlepše od svega: proleće u Gruziji deluje potpuno egzotično dok tvoj budžet mirno stoji oko **32 € dnevno**.
 
-> **Zanimljivost:** Arheolozi su odmah južno od Tbilisija pronašli glinene ćupove za vino (*qvevri*) stare čitavih **8.000 godina**, što Gruziju čini pravom kolevkom vina. Čak se i reč „vino“ u mnogim jezicima povezuje sa drevnom gruzijskom rečju *ghvino*. Lokalni vinari i danas fermentišu grožđe pod zemljom u ogromnim amforama obloženim pčelinjim voskom, a čaša košta svega 2,50 €.
+> **8.000 godina vina:** Arheolozi su južno od Tbilisija pronašli glinene ćupove za vino (*qvevri*) stare **8.000 godina**, što Gruziju čini pravom kolevkom vina. Čak se i sama reč „vino“ u mnogim jezicima dovodi u vezu sa drevnom gruzijskom rečju *ghvino*. Lokalni vinari i danas fermentišu ćilibarno vino pod zemljom u amforama obloženim pčelinjim voskom, a čaša košta 2,50 €.
 
-## Zašto je proleće čarobno u Tbilisiju
+## Termalne kupole i visoki Kavkaz
 
-Zimski sneg još belasa vrhove Visokog Kavkaza na horizontu dok se dvorišta Tbilisija greju na sunčanih 22 °C. Jorgovani cvetaju preko starih zidova, vinske terase se otvaraju u **Sololakiju**, a planinski put do Kazbegija postaje prohodan za nezaboravne izlete.
+Tbilisi nosi ime po staroj reči *tbili* („toplo“). Legenda kaže da je kralj Vahtang Gorgasali u petom veku lovio kada mu je fazan pao pravo u vreli sumporni izvor i izašao skuvan. Oduševljen besplatnom toplom vodom, odmah je premestio prestonicu ovde.
 
-| Stanica | Preporučeno vreme | Prosečan budžet | Glavni adut |
-| :--- | :--- | :--- | :--- |
-| **Tbilisi (Sololaki / Vera)** | 4 noći | 34 € / dan | Drvena dvorišta, vinski podrumi i sumporna kupatila |
-| **Mcheta (Mtskheta)** | Pola dana (1,50 € kombi) | 28 € / dan | Manastir Džvari na brdu iznad spoja dve reke |
-| **Signagi (Kaheti vinska dolina)** | 2 noći | 30 € / dan | Grad na brdu sa degustacijom vina iz amfora za 3 € |
-| **Stepancminda (Kazbegi)** | 1 do 2 noći | 33 € / dan | Dramatična crkva pod vrhom Kazbek od 5.000 m |
+Danas možeš rezervisati **privatnu prostoriju sa pločicama** u četvrti **Abanotubani** (Kupatilo br. 5 ili Gulo's Thermal Spa) za **14 do 22 € po satu** (podeljeno na dvoje). Ponesi svoj peškir, a za dodatnih 8 € dobijaš tradicionalno ribanje grubom rukavicom koje briše tri godine sedenja za računarom.
 
-## Prati miris do podzemnih *tone* pekara
+<div class="inline-pair">
+  <figure class="inline-postcard">
+    <img src="/images/inline/tbilisi-baths.webp" alt="Kupole od cigle istorijskih sumpornih kupatila u četvrti Abanotubani u Starom Tbilisiju" width="720" height="480" loading="lazy" decoding="async" />
+    <figcaption>Kupole od cigle u Abanotubaniju kriju prirodne sumporne bazene ispod Starog Tbilisija.</figcaption>
+  </figure>
+  <figure class="inline-postcard">
+    <img src="/images/inline/kazbegi-gergeti.webp" alt="Crkva Svete Trojice Gergeti na zelenom planinskom grebenu pod oblacima Kavkaza u Kazbegiju" width="720" height="480" loading="lazy" decoding="async" />
+    <figcaption>Crkva Gergeti u Kazbegiju, tri sata severno niz čuveni planinski put.</figcaption>
+  </figure>
+</div>
 
-Na svakih par blokova u Starom Tbilisiju kamene stepenice vode u mali podrum sa okruglom glinenom peći (*tone*). Spustiš 0,70 € na pult i izlaziš sa vrelim hrskavim *shoti* hlebom.
+## Gozbe za 10 € dnevno
 
-Evo kako izgleda potpuno običan dan hrane za 10 € u Gruziji:
+Zaboravi hotelski doručak zauvek. Spoji vruć *imeruli hačapuri* punjen sirom iz pekare sa kafom (**3,20 €**), nastavi za ručak sa 8 začinjenih *khinkalija* (**4,00 €**, jedu se isključivo rukama da ne probušiš supu unutra!), a veče zaokruži rolnicama od patlidžana sa orasima (*badrijani*) i bokalom domaćeg vina (**7 do 9 €**).
 
-- **Doručak:** Topao *imeruli hačapuri* punjen sirom pravo iz komšijske pekare plus kafa za **3,20 €**.
-- **Ručak:** Tanjir od 8 začinjenih *khinkalija* (sočne punjene knedle koje se jedu rukama, nikako viljuškom!) za **4,00 €**.
-- **Večera:** Rolnice od patlidžana sa pastom od oraha (*badrijani*), sveža salata i bokal domaćeg ćilibarnog *qvevri* vina za **7 do 9 €**.
+## Kako stići jeftino i gde spavati
 
-> **Trik sa aerodromom Kutaisi:** Direktni letovi za Tbilisi znaju da budu 220 €+. Umesto toga pogledaj Wizz Air letove za **Kutaisi (KUT)** za 35 do 75 €, a zatim odmah ispred izlaza sedni na udobni Georgian Bus ili Omnibus koji te za **7 do 8 €** vozi pravo u centar Tbilisija.
+- **Trik sa aerodromom Kutaisi:** Direktni letovi za Tbilisi znaju da pređu 220 €. Proveri Wizz Air za **Kutaisi (KUT)** za 35 do 75 € povratno, pa odmah ispred izlaza uđi na udobni Georgian Bus koji te za **7 do 8 €** vozi pravo u centar Tbilisija.
+- **Spavaj u Sololakiju ili Veri:** Privatne sobe u kućama iz 19. veka sa drvenim balkonima u proleće koštaju **16 do 26 €/noć**.
+- **Laki izleti iz grada:** Uzmi kombi za 1,50 € do **Mchete** (pola dana), ostani 2 noći u vinskom **Signagiju** (degustacije za 3 €) ili idi na sever do **Kazbegija** čim proleće očisti planinske prevoje.
 
-## Gde odsesti: izaberi Sololaki ili Veru
-
-Preskoči bezlične hotele na magistrali i rezerviši porodični pansion ili apartman u kvartu **Sololaki** (kuće iz 19. veka sa spiralnim drvenim stepenicama, 5 minuta od Trga slobode) ili u **Veri** (zelen, opušten kraj pun malih vinskih barova i tihih kafića).
-
-Čiste privatne sobe u proleće redovno koštaju **16 do 26 € za noć**, a domaćini te često dočekaju domaćim slatkom ili čašom vina iz porodičnog vinograda.
-
-## Ne propusti sumporna kupatila u Abanotubaniju
-
-Ime Tbilisi bukvalno znači „toplo mesto“ od stare gruzijske reči *tbili*. Lokalna legenda kaže da je kralj Vahtang Gorgasali u petom veku lovio u šumi kada mu je fazan (ili soko, zavisno od toga ko priča posle dve čaše vina) pao pravo u vreli sumporni izvor i izašao skuvan. Oduševljen besplatnom toplom vodom, odmah je premestio prestonicu ovde.
-
-Preskoči skupe luksuzne spa centre i rezerviši **privatnu prostoriju sa pločicama** u Kupatilu br. 5 ili Gulo's Thermal Spa za **14 do 22 € po satu** (što lako deliš na dvoje) i ponesi svoj peškir. Za dodatnih 8 € maser će te istrljati grubom rukavicom tako temeljno da ćeš imati osećaj da si skinuo tri godine kancelarijskog stresa.
+<div class="field-box">
+  <p class="field-box-title">3 gruzijske reči koje otvaraju sva vrata</p>
+  <ul>
+    <li><strong>Gamarjoba</strong> (ga-mar-džo-ba): Zdravo. Bukvalno znači „želim ti pobedu“.</li>
+    <li><strong>Madloba</strong> (mad-lo-ba): Hvala. Izgovori to sa osmehom u podzemnoj pekari i često dobiješ dodatno pecivo.</li>
+    <li><strong>Gaumarjos!</strong> (gau-mar-džos): Živeli! Obavezno čim domaćin sipa domaće vino iz porodičnog podruma.</li>
+  </ul>
+</div>

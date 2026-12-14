@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Jugoistočna Azija"
 budgetBadge: "27 € / DAN"
 dailyBudgetNum: 27
-readTime: "4 min čitanja"
+readTime: "3 min čitanja"
 pubDate: 2026-04-10
 heroImage: "/images/thailand.webp"
 heroAlt: "Topla ulica noćnog marketa u Čijang Maju osvetljena fenjerima sa parom iz vokova i putnicima kraj lokalnih tezgi"
@@ -48,41 +48,38 @@ faq:
     a: "Jeste! Van velikih praznika (Loy Krathong i Nova godina), čiste privatne sobe u četvrti Santitham ili južno od Starog grada redovno koštaju 11 do 16 € za noć."
 ---
 
-Severni Tajland je mesto koje skeptične putnike pretvara u doživotne zaljubljenike u pametna putovanja. Ne zato što se nečega odričeš, naprotiv. Za **manje od 27 € dnevno** spavaš u sunčanoj privatnoj sobi sa čistom belom posteljinom, piješ sjajnu lokalno prženu kafu i večeraš pod fenjerima za manje novca nego što košta gradska autobuska karta na Zapadu.
+Severni Tajland je mesto koje skeptične putnike pretvara u doživotne zaljubljenike u pametna putovanja. Za **manje od 27 € dnevno** spavaš u sunčanoj privatnoj sobi sa čistom posteljinom, piješ kafu sa lokalnih planinskih plantaža i večeraš pod fenjerima noćnih bazara.
 
-> **Zanimljivost:** Stari grad Čijang Maja i danas je uokviren pravilnim kvadratnim kanalom i zidovima od crvene cigle koje je davne **1296. godine** podigao kralj Mengrai, a cela provincija ima više od **300 budističkih hramova**. Čuveno severno jelo *khao soi* zapravo je ukusna lekcija iz istorije trgovine, nastala kad su muslimanski karavani iz kineske provincije Junan spojili svoje nudle sa lokalnim tajlandskim karijem od kokosa.
+> **Kanal star 730 godina:** Stari grad Čijang Maja i danas je uokviren kvadratnim kanalom i zidovima od crvene cigle koje je **1296. godine** podigao kralj Mengrai, a cela provincija ima više od **300 budističkih hramova**. Čuveno jelo *khao soi* zapravo je ukusna lekcija iz istorije trgovine, nastala kad su karavani iz kineske provincije Junan spojili svoje nudle sa lokalnim karijem od kokosa.
 
-## Uzmi noćni voz sa ležajevima iz Bangkoka
+## Jedan savršen dan u Čijang Maju za 27 € (po satima)
 
-Naravno, jeftin let od Bangkoka do Čijang Maja traje sat vremena, *ako* ne računaš dva sata u aerodromskoj gužvi, merenje ručnog prtljaga na gejtu i mlaku vodu od 7 €.
+- **06:45 · Zlatno svetlo na Doi Suthepu (2,50 € vožnja):** Uhvati rani crveni *songthaew* kamionet uz planinu pre turističkih autobusa. Svež vazduh, pesma monaha i zlatne stupe iznad maglovite doline.
+- **09:30 · Sporo jutro u Santithamu (2,80 €):** Preskoči glasne hostele kod kapije Tha Phae i odsedni u **Santithamu** (privatne klimatizovane sobe sa balkonom koštaju **11 do 16 €/noć**). Naruči ledeni lokalni amerikano i topli mango sticky rice u hladovini.
+- **13:00 · Činija od 1,60 € koja kvari sve ostale:** Sedi na plastičnu stolicu za vreli **khao soi** sa hrskavim prženim nudlama, ukiseljenim lišćem slačice i svežom limetom.
+- **19:00 · Noćni bazar Chang Phueak (3,90 €):** Naruči dugo dinstanu svinjetinu (*khao kha moo*) uz povrće iz voka i svežu palačinku sa bananom za 1 € razvučenu tanje od papira za deset sekundi.
 
-Umesto toga, uzmi **klimatizovani noćni voz druge klase sa ležajevima** (oko **900 do 1.050 THB / 24 do 28 €**). Štediš jednu noć hotela, budiš se dok pored prozora prolaze maglovite severne planine i stižeš odmoran pravo u Čijang Maj. Ako možeš, izaberi **donji ležaj**, jer je malo širi i ima prozor.
+<div class="inline-pair">
+  <figure class="inline-postcard">
+    <img src="/images/inline/khao-soi.webp" alt="Vrela činija severnotajlandskog khao soi kokos karija sa hrskavim nudlama i limetom" width="720" height="480" loading="lazy" decoding="async" />
+    <figcaption>Činija khao soija za 1,60 € sa hrskavim nudlama, ljubičastim lukom i limetom.</figcaption>
+  </figure>
+  <figure class="inline-postcard">
+    <img src="/images/inline/doi-suthep.webp" alt="Zlatna pagoda hrama Wat Phra That Doi Suthep pod vedrim nebom severnog Tajlanda" width="720" height="480" loading="lazy" decoding="async" />
+    <figcaption>Hram Wat Phra That Doi Suthep najmirniji je ako stigneš gore pre 7:30 ujutru.</figcaption>
+  </figure>
+</div>
 
-## Gde odsesti: preskoči buku, izaberi Santitham
+## Noćni voz i mirni izleti sa strane
 
-Ako želiš mirna jutra umesto karaoka do 3 ujutru, preskoči glasne ulice oko kapije Tha Phae i pogledaj kvart **Santitham** (odmah severozapadno od Starog grada).
+Zameni stresnu vožnju do aerodroma u Bangkoku **klimatizovanim noćnim vozom druge klase** (**900 do 1.050 THB / 24 do 28 €**). Izaberi **donji ležaj** (širi je i ima prozor), uštedi noć hotela i probudi se uz pogled na severne planine.
 
-- Privatne sobe u porodičnim pansionima sa klimom i balkonom koštaju **11 do 16 € za noć**.
-- Okružen si lokalnim barovima sa nudlama, malim pržionicama kafe i perionicama veša na novčiće za **40 THB (1,05 €)** po mašini.
-- Do Starog grada imaš 12 minuta hoda, a Grab motor košta manje od **1,10 €**.
+Kad se smestiš, uhvati lokalni voz od 1,40 € do uspavanog **Lampanga** (drvene kuće uz reku i vikend ulica bez gužve) ili ostani dve noći pod liticama **Čijang Daoa** u kućicama kraj pirinčanih polja za manje od 17 €/noć.
 
-## Kako zapravo izgleda 8,50 € dnevno za hranu
-
-Evo potpuno normalnog dana bez ikakve štednje na ukusu u Čijang Maju:
-
-| Obrok | Šta naručuješ | Realna cena |
-| :--- | :--- | :--- |
-| **Jutro** | Lokalni ledeni amerikano + topli mango sticky rice | 105 THB (2,80 €) |
-| **Ručak** | Vrela činija *khao soija* (severni kokos kari sa nudlama) | 60 THB (1,60 €) |
-| **Popodne** | Svež smuti od marakuje sa uličnih kolica | 40 THB (1,05 €) |
-| **Večera** | Noćni market Chang Phueak: dinstana svinjetina + povrće iz voka | 110 THB (2,90 €) |
-
-Ukupno za četiri sjajne stanice: **oko 8,35 €**. A ako ostane mesta za slatko, sveža palačinka sa bananom (roti) sa vrelog gvozdenog tiganja košta još jedan evro, uz besplatnu predstavu kako prodavac za deset sekundi razvuče testo tanje od papira.
-
-> **Zlatno pravilo Čijang Maja:** Ako tezga pravi samo *jedno* jelo i ispred nje stoji red lokalnih radnika sa kacigama koji čekaju plastičnu stolicu, ne razmišljaj ni sekund, nego odmah stani u red.
-
-## Lagani izleti vredni vremena
-
-- **Lampang (1,5 h lokalnim vozom, ~1,40 €):** Uspavani gradić na reci sa starim drvenim kućama, prelepim vikend bazarom i skoro nimalo gužve.
-- **Doi Suthep u svitanje:** Uhvati rani crveni kamionet uz planinu pre 7:30 ujutru. Svež vazduh, zlatno svetlo na hramu i mir umesto turističkih autobusa.
-- **Čijang Dao:** Dramatične krečnjačke litice na 90 minuta severno, termalni izvori i porodične kućice usred pirinčanih polja za manje od 17 €/noć.
+<div class="field-box">
+  <p class="field-box-title">Šta preskočiti na severu Tajlanda</p>
+  <ul>
+    <li><strong>Kraj februara do sredine aprila:</strong> Sezona poljoprivrednog paljenja donosi gust dim u Čijang Maj i Pai. Ciljaj novembar do januara.</li>
+    <li><strong>Restorane sa menijem od 8 strana:</strong> Ako tezga pravi samo <em>jedno</em> jelo i ispred nje čekaju lokalni radnici sa kacigama, stani u taj red odmah.</li>
+  </ul>
+</div>

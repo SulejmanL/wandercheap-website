@@ -54,6 +54,11 @@ Kada u jednom prijatnom mestu ostaneš **4 do 8 nedelja**, tvom računu se deša
 
 > **Zanimljivost:** Malo **Bansko** u Bugarskoj nekada je skoro potpuno utihnulo čim bi se sneg otopio u aprilu. Onda su ljudi koji rade na daljinu otkrili njegove sunčane planinske stanove za 350 € i munjevitu optiku. Danas ovaj gradić od 9.000 stanovnika svakog juna organizuje **Bansko Nomad Fest**, jedan od najvećih evropskih skupova za rad na daljinu, kao dokaz da brz internet i espreso od 1,50 € mogu da ožive celu dolinu.
 
+<figure class="inline-postcard">
+  <img src="/images/inline/bansko-mountains.webp" alt="Snegom posuti vrhovi planine Pirin iznad gradića Bansko u Bugarskoj pod vedrim nebom" width="720" height="480" loading="lazy" decoding="async" />
+  <figcaption>Bansko pod vrhovima Pirina nudi garsonjere za 350 € mesečno, optički internet i planinski vazduh.</figcaption>
+</figure>
+
 ## 4 prijatne mesečne baze gde 1.050 €/mes ide bez muke
 
 | Grad baza | Mesečna garsonjera | Tipična optika | Ukupno mesečno | Najbolja sezona |
@@ -78,3 +83,8 @@ Najbrži način da sagoriš radeći na daljinu u inostranstvu jeste da svakog ra
 3. **Ponesi sklopivo postolje za laptop i mali miš:** Košta 17 €, ne teži skoro ništa i štedi ti 80 € na hitne masaže vrata posle mesec dana pogrbljenog rada za niskim stolom.
 4. **Drži lokalnu 5G SIM karticu kao rezervni Wi-Fi:** Košta 8 do 14 € mesečno i svaki iznenadni prekid rutera pretvara u hotspot za 10 sekundi umesto propuštenog poziva sa klijentom.
 5. **Ne juri „nomad“ kafiće za svaki obrok:** Povremeni avokado tost od 9 € je lep, ali ga izbalansiraj lokalnom kuhinjom od 3 € iza ugla zbog koje grad stvarno počinje da deluje kao dom (i gde ti niko ne nudi da čuje prezentaciju svog startapa uz doručak).
+
+<div class="field-box">
+  <p class="field-box-title">Tiha mesečna curenja novca koja vredi zapušiti odmah</p>
+  <p>Pre potpisivanja mesečnog najma traži domaćinu svež screenshot sa <strong>speedtest.net</strong> iz samog stana, na bankomatu uvek biraj <strong>„Decline conversion“</strong> i rezerviši prvo 3 noći u pansionu da uživo čuješ koliko je ulica mirna u 23 h.</p>
+</div>

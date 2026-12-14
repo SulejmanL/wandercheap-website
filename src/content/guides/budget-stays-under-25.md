@@ -45,6 +45,11 @@ Prices drop 30 to 50% immediately, street noise disappears, and the bakery downs
 
 > **Fun fact:** Moving just 15 minutes away from a famous cathedral does not only shrink your room rate. Hospitality studies across European capitals show that everyday café coffee, groceries, and lunch menus inside the "postcard ring" carry a **25 to 60% tourist markup** compared to residential streets two stops away. One smart neighborhood pick quietly lowers every receipt of your entire day.
 
+<figure class="inline-postcard">
+  <img src="/images/inline/budapest-quarter.webp" alt="Sunlit historic European neighborhood terracotta rooftops stretching toward the river" width="720" height="480" loading="lazy" decoding="async" />
+  <figcaption>Stepping two metro stops outside the main tourist square drops room prices 35% and unlocks local bakeries.</figcaption>
+</figure>
+
 ## 2. How to Spot a Quiet Boutique Hostel in 20 Seconds
 
 Modern boutique hostels are nothing like the cramped bunk rooms of 2008, as long as you know how to filter out the party ones. Before clicking book, check these four green flags:
@@ -69,3 +74,11 @@ On apartment and guesthouse platforms, many hosts automatically set **weekly dis
 | **Cozy Stay w/ Shared Kitchen** | €19 | €2 market fruit, eggs & coffee | **€21** |
 
 A guesthouse that costs €4 more per night with a sunny garden breakfast or a spotless shared kitchen almost always wins on both budget *and* morning happiness. Plus, nothing starts a travel morning better than drinking €0.40 moka-pot coffee in your slippers before the tour buses even turn their engines on.
+
+<div class="field-box">
+  <p class="field-box-title">The 20-Second Pre-Book Inspection</p>
+  <ul>
+    <li><strong>Green flags:</strong> Bed privacy curtains, individual outlets, quiet hours listed, and 3-star reviews that still praise cleanliness.</li>
+    <li><strong>Walk away if:</strong> Photos highlight a basement nightclub, "free nightly pub crawl," or reviews mention paper-thin walls facing a boulevard.</li>
+  </ul>
+</div>

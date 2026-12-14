@@ -45,6 +45,11 @@ Cene odmah padaju za 30 do 50%, ulična buka nestaje, a pekara u prizemlju ima n
 
 > **Zanimljivost:** Pomeranje samo 15 minuta dalje od čuvene katedrale ne obara samo cenu kreveta. Istraživanja cena u evropskim prestonicama pokazuju da kafa, pecivo i ručak unutar „zone razglednice“ nose **25 do 60% turističke marže** u poređenju sa mirnim stambenim ulicama dve stanice dalje. Jedan pametan izbor kvarta tiho snižava svaki račun celog dana.
 
+<figure class="inline-postcard">
+  <img src="/images/inline/budapest-quarter.webp" alt="Sunčani krovovi od terakote mirnog istorijskog evropskog kvarta prema reci" width="720" height="480" loading="lazy" decoding="async" />
+  <figcaption>Samo dve stanice van glavnog turističkog trga spuštaju cene soba za 35% i otvaraju lokalne pekare.</figcaption>
+</figure>
+
 ## 2. Kako za 20 sekundi prepoznati miran butik hostel
 
 Moderni butik hosteli nemaju nikakve veze sa skučenim sobama iz 2008, pod uslovom da znaš kako da izbaciš glasne hostele za žurke. Pre rezervacije proveri ove četiri stvari:
@@ -69,3 +74,11 @@ Na platformama za apartmane i pansione mnogi domaćini automatski uključuju **n
 | **Soba sa čistom zajedničkom kuhinjom** | 19 € | 2 € voće, jaja i kafa sa pijace | **21 €** |
 
 Pansion koji košta 4 € više po noći, ali uključuje domaći doručak u bašti ili urednu kuhinju, skoro uvek pobeđuje i po novčaniku *i* po jutarnjem raspoloženju. A i ništa ne započinje putno jutro bolje od kafe iz moka bokala za 0,40 € u papučama, pre nego što turistički autobusi uopšte upale motore.
+
+<div class="field-box">
+  <p class="field-box-title">Inspekcija od 20 sekundi pre klika na Rezerviši</p>
+  <ul>
+    <li><strong>Zelene zastavice:</strong> Zavese na krevetima, utičnica uz jastuk, jasno istaknut kućni red i recenzije sa 3 zvezdice koje i dalje hvale čistoću.</li>
+    <li><strong>Produži dalje ako:</strong> Slike ističu klub u podrumu, „free pub crawl“ ili recenzije pominju tanke zidove ka bulevaru.</li>
+  </ul>
+</div>

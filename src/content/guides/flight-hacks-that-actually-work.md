@@ -32,6 +32,11 @@ Save yourself the lost sleep. Airlines use automated fare-bucket inventory syste
 
 > **Fun fact:** Even inside the exact same economy cabin, an airline splits identical seats into **10 to 20 invisible "fare buckets"** labeled by letters like Q, K, L, and Y. That is why the person sitting in 14A can legally pay €190 while the person sharing their armrest in 14B paid €610 for the exact same knee bruise and tiny pretzel bag. Once the cheapest bucket sells out, the algorithm jumps straight to the next tier.
 
+<figure class="inline-postcard">
+  <img src="/images/inline/wing-clouds.webp" alt="Commercial Airbus A320 passenger jet climbing cleanly through sunlit European clouds" width="720" height="480" loading="lazy" decoding="async" />
+  <figcaption>Same cabin, same flight, wildly different prices depending on which fare bucket and hub you book.</figcaption>
+</figure>
+
 ## 1. Search by Region First, Not by City
 
 Most people pick the exact destination first and then accept whatever painful fare pops up. Flip the order.
@@ -72,3 +77,11 @@ A **32L to 38L soft-sided backpack** squishes cleanly under the seat, keeps you 
 | **Standard Carrier (Main Hub)** | €98 | Included | +€6 metro (20 min) | **€104** |
 
 Always compare the **door-to-city-center total**, not the teaser banner price. Sometimes the "cheap" flight is just a clever disguise for a 5 AM bus ride from an airfield named after a city 85 kilometers away.
+
+<div class="field-box">
+  <p class="field-box-title">Quick Myth Buster</p>
+  <ul>
+    <li><strong>Myth:</strong> "Tuesday at 3 AM is the cheapest moment to buy." <strong>Reality:</strong> Flying <em>on</em> a Tuesday or Wednesday is cheaper; the day you click Buy barely matters.</li>
+    <li><strong>Myth:</strong> "Incognito mode unlocks secret prices." <strong>Reality:</strong> Checking nearby mega-hubs (Milan, Vienna, Madrid) saves 10x more than clearing cookies ever will.</li>
+  </ul>
+</div>

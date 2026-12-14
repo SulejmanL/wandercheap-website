@@ -6,7 +6,7 @@ category: "flight-hacks"
 region: "Europe"
 budgetBadge: "€25 FLIGHTS"
 dailyBudgetNum: 22
-readTime: "4 min read"
+readTime: "5 min read"
 pubDate: 2026-04-13
 heroImage: "/images/euflights.webp"
 heroAlt: "Cozy European morning departure scene with a compact olive travel backpack, ceramic espresso cup, and leather journal by a sunlit café window"
@@ -67,7 +67,21 @@ Budget airline checkout flows are designed like an obstacle course. Here is your
 You do not need to fly round-trip on the same airline. One of the smartest ways to tour Europe in spring is **mixing two airlines plus a scenic train**:
 
 - Fly **Wizz Air** into Milan Bergamo for €28
-- Take a €19 regional train south to Bologna or Florence
+- Take a €19 regional or high-speed train south to Bologna or Florence
 - Fly home on **Ryanair** out of Pisa or Bologna for €32
 
+<figure class="inline-postcard">
+  <img src="/images/inline/europe-train.webp" alt="Red Italian Frecciarossa train waiting beneath the iron arches of Milano Centrale station" width="720" height="480" loading="lazy" decoding="async" />
+  <figcaption>Pairing a €28 one-way budget flight into Milan with Italian rail beats most pricey round-trip fares.</figcaption>
+</figure>
+
 No backtracking, zero wasted travel days, and two cities for the price of one standard ticket.
+
+<div class="field-box">
+  <p class="field-box-title">60-Second Pre-Gate Checklist</p>
+  <ul>
+    <li><strong>Soft 24L to 28L backpack</strong> (40 x 30 x 20 cm) with front pocket slimmed down.</li>
+    <li><strong>Online check-in completed</strong> on the app at least 3 hours before departure (saves €45+ penalty).</li>
+    <li><strong>Native currency selected</strong> at checkout instead of the airline's inflated exchange rate.</li>
+  </ul>
+</div>

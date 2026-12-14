@@ -58,8 +58,18 @@ Povratak noćnih vozova u Evropi (ÖBB Nightjet, European Sleeper, RegioJet i it
 
 Ležaj u kušetu sa 4 ili 6 mesta kupljen 4 do 8 nedelja unapred redovno košta **39 do 69 €**. Ukrcaš se u centru grada u 21:30, budiš se u novoj zemlji u 7:30 i jednim potezom brišeš i cenu hotela i 25 € za aerodromski autobus.
 
+<figure class="inline-postcard">
+  <img src="/images/inline/nightjet-train.webp" alt="Plavi noćni voz ÖBB Nightjet na evropskoj stanici spreman za polazak" width="720" height="480" loading="lazy" decoding="async" />
+  <figcaption>ÖBB Nightjet noćni vozovi pretvaraju prelazak granice u miran hotel na šinama za oko 45 €.</figcaption>
+</figure>
+
 ## 4. Ritam od nedelje do četvrtka
 
 U skoro svakom evropskom gradu od Lisabona do Praga, **petak i subota noć skaču za 35 do 70%** zbog vikend turista.
 
 Obrni raspored kad god možeš: provedi **petak i subotu u manjem mestu ili planinskom gradiću** (gde cene jedva mrdaju), a u veće gradove poput Palerma, Granade ili Budimpešte uđi od **nedelje do četvrtka** po najnižim radnim tarifama.
+
+<div class="field-box">
+  <p class="field-box-title">Iskreno: kada ove fore NISU za tebe</p>
+  <p>Preskoči samostanske konake ako voliš izlaske posle ponoći (zaključavanje kapije je stvarno), i preskoči house sitting na brzom četvorodnevnom sprintu jer ljubimci zaslužuju mirne šetnje i pravu pažnju.</p>
+</div>

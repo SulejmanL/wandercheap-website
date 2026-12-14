@@ -48,43 +48,44 @@ faq:
     a: "Very safe and easy to explore on foot. Sololaki, Vera, and Chugureti are lively well into the evening, Bolt rides across town cost €1.50 to €3, and younger locals widely speak English."
 ---
 
-If you want a trip that feels genuinely exotic without flying twelve hours to another continent, put **Tbilisi** at the top of your spring map.
+You usually smell Old Tbilisi before you even check into your room. Somewhere below street level, down five worn stone steps, a baker is pulling blistered crescents of *shoti* bread off the inside wall of a roaring clay oven (*tone*). Drop **€0.70** on the wooden ledge, tear off a steaming corner, and watch three grandfathers fiercely argue over backgammon across the lane.
 
-Perched in a steep river valley at the edge of the Caucasus Mountains, Georgia's capital mixes pastel Persian-style bath domes, intricately carved wooden balconies, underground artisan bakeries, and the oldest continuous wine tradition on earth. In a single ten-minute stroll, you pass a sixth-century hillside church, a futuristic glass bridge, and a courtyard where three grandfathers are fiercely arguing over backgammon. Best of all, your money stretches effortlessly here at around **€32 a day**.
+In a single ten-minute walk here, you pass a sixth-century church, pastel carved wooden balconies leaning over cobbled courtyards, and a glass pedestrian bridge gleaming above the Kura River. Best of all, spring in Georgia feels wildly exotic while staying peacefully around **€32 a day**.
 
-> **Fun fact:** Archaeologists uncovered clay wine jars (*qvevri*) just south of Tbilisi dating back **8,000 years**, making Georgia the literal birthplace of wine. Even the English word "wine" is widely traced back to the ancient Georgian word *ghvino*. Local winemakers still ferment grapes underground in giant beeswax-lined clay vessels today, and a glass pours for €2.50.
+> **8,000 years of wine:** Archaeologists uncovered clay wine jars (*qvevri*) just south of Tbilisi dating back **8,000 years**, making Georgia the literal birthplace of wine. Even the English word "wine" traces back to the ancient Georgian *ghvino*. Local winemakers still ferment amber wine underground in beeswax-lined clay vessels, and a generous glass costs €2.50.
 
-## Why Spring Is Magic in Tbilisi
+## Steaming Domes & High Caucasus Views
 
-Winter snow still dusts the High Caucasus peaks in the distance while Tbilisi's courtyards warm up to a sunny 22°C. Lilacs bloom over stone walls, wine terraces reopen in **Sololaki**, and mountain roads to Kazbegi clear up for unforgettable day trips.
+Tbilisi gets its name from *tbili* ("warm"). Legend says King Vakhtang Gorgasali was hunting in the fifth century when his pheasant fell straight into a steaming sulfur spring and came out boiled. Impressed by the free hot plumbing, he moved the capital right here.
 
-| Stop | Suggested Time | Avg. Cozy Budget | Highlight |
-| :--- | :--- | :--- | :--- |
-| **Tbilisi (Sololaki / Vera)** | 4 nights | €34 / day | Carved wooden courtyards, wine cellars & sulfur baths |
-| **Mtskheta** | Half-day (€1.50 van) | €28 / day | Hilltop Jvari Monastery above two merging rivers |
-| **Signagi (Kakheti Wine Valley)** | 2 nights | €30 / day | Walled hilltop town with €3 natural amber wine tastings |
-| **Stepantsminda (Kazbegi)** | 1 to 2 nights | €33 / day | Dramatic alpine church framed by 5,000m Mount Kazbek |
+Today you can book a **private tiled sulfur bath room** in **Abanotubani** (Bathhouse No. 5 or Gulo's Thermal Spa) for **€14 to €22 an hour** split between two people. Bring your own towel, and splurge €8 for a traditional scrub that erases three years of desk posture.
 
-## Follow Your Nose to Underground *Tone* Bakeries
+<div class="inline-pair">
+  <figure class="inline-postcard">
+    <img src="/images/inline/tbilisi-baths.webp" alt="Domed brick roofs of the historic Abanotubani sulfur bathhouses in Old Tbilisi" width="720" height="480" loading="lazy" decoding="async" />
+    <figcaption>Abanotubani brick domes hide steaming natural sulfur pools right beneath Old Tbilisi.</figcaption>
+  </figure>
+  <figure class="inline-postcard">
+    <img src="/images/inline/kazbegi-gergeti.webp" alt="Gergeti Trinity Church perched on a green mountain ridge beneath Caucasus clouds in Kazbegi" width="720" height="480" loading="lazy" decoding="async" />
+    <figcaption>Gergeti Trinity Church in Kazbegi, three hours north along the Georgian Military Highway.</figcaption>
+  </figure>
+</div>
 
-Every few blocks in Old Tbilisi, stone steps lead down into a tiny cellar with a circular clay oven (*tone*). Slap €0.70 on the counter and walk out holding a steaming crescent of crisp *shoti* bread.
+## Eating Like Royalty on €10 a Day
 
-Here is what an average €10 food day looks like in Georgia:
+Skip hotel breakfasts forever. Pair a warm cheese-filled *imeruli khachapuri* from a corner bakery with coffee (**€3.20**), follow it at lunch with 8 spiced *khinkali* soup dumplings (**€4.00**, eaten strictly with your hands so you do not pierce the broth!), and close the evening with walnut-stuffed eggplant rolls (*badrijani*) and a carafe of house amber wine (**€7 to €9**).
 
-- **Breakfast:** Warm cheese-filled *imeruli khachapuri* straight from a corner bakery plus coffee for **€3.20**.
-- **Lunch:** A steaming plate of 8 spiced *khinkali* (juicy mountain soup dumplings; eat them with your hands, never a fork!) for **€4.00**.
-- **Dinner:** Roasted eggplant rolls with walnut garlic paste (*badrijani*), fresh tomato herb salad, and a generous carafe of local *qvevri* amber wine for **€7 to €9**.
+## Getting There Cheaply & Picking Your Base
 
-> **The Kutaisi Airport hack:** Direct flights into Tbilisi International can cost €220+. Instead, check Wizz Air flights into **Kutaisi (KUT)** for €35 to €75, then hop on the comfortable Georgian Bus or Omnibus shuttle right outside arrivals directly to central Tbilisi for **€7 to €8**.
+- **The Kutaisi Airport trick:** Direct flights into Tbilisi International often jump past €220. Check Wizz Air into **Kutaisi (KUT)** for €35 to €75 return, then ride the comfortable Georgian Bus shuttle right outside arrivals straight into Tbilisi for **€7 to €8**.
+- **Sleep in Sololaki or Vera:** Family-run 19th-century townhouse rooms with carved balconies run **€16 to €26/night** in spring.
+- **Easy escapes from town:** Take a €1.50 minibus to **Mtskheta** (half-day), spend 2 nights sipping €3 tastings in hilltop **Signagi**, or ride north to **Stepantsminda (Kazbegi)** once spring clears the mountain passes.
 
-## Where to Stay: Pick Sololaki or Vera
-
-Skip sterile chain hotels on the highway and book a family guesthouse or boutique apartment in **Sololaki** (atmospheric 19th-century townhouses with creaky spiral staircases, 5 minutes from Freedom Square) or **Vera** (leafy, creative, packed with cozy wine bars and quiet cafés).
-
-Clean private rooms in spring routinely run **€16 to €26 a night**, and many hosts greet you with homemade fruit jam or a glass of their uncle's vineyard wine.
-
-## Don't Miss the Abanotubani Sulfur Baths
-
-Tbilisi literally translates to "warm place" from the old Georgian word *tbili*. Local legend says King Vakhtang Gorgasali was hunting in the fifth century when his pheasant (or falcon, depending on who tells the story after two glasses of wine) fell straight into a steaming sulfur spring and came out boiled. Impressed by the free hot plumbing, he moved the capital right here.
-
-Skip pricey luxury spas and book a **private tiled sulfur bath room** at Bathhouse No. 5 or Gulo's Thermal Spa for **€14 to €22 per hour** (easily split between two people) and bring your own towel to keep costs tiny. For an extra €8, a bathhouse attendant will scrub you with a coarse mitt so thoroughly you will feel like you just shed three years of office stress.
+<div class="field-box">
+  <p class="field-box-title">3 Georgian Words That Open Every Door</p>
+  <ul>
+    <li><strong>Gamarjoba</strong> (ga-mar-jo-ba): Hello. Literally wishes the other person "victory."</li>
+    <li><strong>Madloba</strong> (mad-lo-ba): Thank you. Pair it with a smile at any cellar bakery and watch an extra pastry appear.</li>
+    <li><strong>Gaumarjos!</strong> (gau-mar-jos): Cheers! Essential the moment a host pours their uncle's homemade wine.</li>
+  </ul>
+</div>

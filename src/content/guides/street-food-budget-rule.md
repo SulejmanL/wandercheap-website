@@ -47,6 +47,11 @@ A stall that only makes **one soup**, **two kinds of tacos**, or **three baked p
 
 > **Fun fact:** The Michelin Guide officially proved that white tablecloths have nothing to do with great cooking when it awarded Michelin stars to humble hawker stalls in Singapore and Bangkok, including **Jay Fai's open-flame street wok** and **Hill Street Tai Hwa Pork Noodle**, where an unforgettable bowl still costs under €6. Plastic stools really do hold culinary royalty.
 
+<figure class="inline-postcard">
+  <img src="/images/inline/street-market.webp" alt="Evening street food market stalls glowing under canopies with locals gathering around plastic stools" width="720" height="480" loading="lazy" decoding="async" />
+  <figcaption>High local turnover at evening food markets beats lukewarm tourist buffets on both flavor and safety.</figcaption>
+</figure>
+
 ## Timing Is Half of Street-Food Safety
 
 | When You Eat | What's Happening in the Kitchen | Verdict |
@@ -59,4 +64,7 @@ A stall that only makes **one soup**, **two kinds of tacos**, or **three baked p
 
 ## Carry Small Cash & Bring an Appetite
 
-The world's best €3 meals rarely take American Express. Keep small local bills tucked in a separate pocket, learn how to say **"delicious"** in the local language, and don't be shy about asking your guesthouse host: *"Where did you eat lunch yesterday?"* rather than *"Where should tourists eat?"* Those two questions return completely different cities (and occasionally get you invited to try someone's cousin's legendary homemade pie).
+<div class="field-box">
+  <p class="field-box-title">The One Question That Changes Every Meal</p>
+  <p>Never ask your guesthouse host, <em>"Where should tourists eat?"</em> Ask instead: <strong>"Where did you eat lunch yesterday?"</strong> Those two questions unlock two completely different cities, and occasionally earn you an invite to taste someone's cousin's legendary homemade pie.</p>
+</div>

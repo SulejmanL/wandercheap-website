@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Andaluzija · Španija"
 budgetBadge: "44 € / DAN"
 dailyBudgetNum: 44
-readTime: "4 min čitanja"
+readTime: "3 min čitanja"
 pubDate: 2026-04-14
 heroImage: "/images/andalusia.webp"
 heroAlt: "Pogled u zlatni sat na tvrđavu Alhambra u Granadi u toplim tonovima terakote ispod snežnih prolećnih vrhova Sijera Nevade"
@@ -48,43 +48,41 @@ faq:
     a: "Rezerviši 4 do 8 nedelja unapred direktno na zvaničnom sajtu Alhambre (tickets.alhambra-patronato.es) za oko 19 €. Nikada ne plaćaj 65 €+ kod posrednika."
 ---
 
-Južna Španija deluje napola kao Mediteran, a napola kao severnoafrička oaza. Nigde drugde u Zapadnoj Evropi ne možeš provesti jutro ispod mavarskih lukova, piti začinjeni čaj od nane u sokaku koji miriše na jasmin i izaći na sunčani trg uz zvuk gitare.
+Južna Španija deluje napola kao Mediteran, a napola kao severnoafrička oaza. Nigde drugde u Zapadnoj Evropi ne možeš provesti jutro pod mavarskim lukovima, piti začinjeni čaj od nane u sokaku koji miriše na cvet narandže i završiti veče slušajući gitariste pod osvetljenim zidinama palate. **April i maj** su bez premca najbolji period pre nego što letnja jara prebaci 40 °C.
 
-A **april i maj** su ubedljivo najbolji meseci u godini za ovo putovanje. Letnja jara još nije stigla, cene su znatno niže nego u Barseloni ili Madridu, a **Granada i Kordoba** cvetaju na svakom ćošku.
+## Šta rade turisti vs. pametan lokalni potez
 
-## Ekonomija besplatnih tapasa u Granadi
+Većina posetilaca u Andaluziji potroši 90 € dnevno samo zato što prati rute pravljene za brze turističke grupe. Obrni ove četiri navike i račun odmah pada na **44 € dnevno**:
 
-U većem delu Španije tapasi koštaju 4 do 7 € po tanjiru. **Granada odbija da prati to pravilo.** Uđi u živahan lokalni bar u četvrti **Realejo** ili oko **Calle Elvira**, naruči piće za **2,60 do 3,00 €**, i pun tanjirić besplatnog tapasa automatski stiže pored čaše.
+| Šta rade turisti u žurbi | Pametna lokalna zamena | Ušteda |
+| :--- | :--- | :--- |
+| Plaćaju 18 € za tapase tik uz Katedralu | Piju čašu od 2,80 € u četvrti **Realejo** gde tapasi stižu gratis | ~10 € / veče |
+| Kupuju kartu za Alhambru za 65 € kod preprodavaca | Bukiraju 6 nedelja ranije na `tickets.alhambra-patronato.es` | ~45 € |
+| Plaćaju 13 € za ulaz u Meskitu u podne | Ulaze **besplatno** pon do sub od **08:30 do 09:30** | 13 € + nula gužve |
+| Iznajmljuju auto pa grebu retrovizore u sokacima | Voze se **Alsa busevima** (10 do 14 €) i Renfe vozovima | 35 €+ / dan |
 
-> **Zanimljivost:** Reč *tapa* na španskom bukvalno znači „poklopac“. Nekada davno andaluzijski krčmari su stavljali parče hleba ili pršute pravo preko čaše šerija da voćne mušice ne upadnu unutra. Granada je tu foru jednostavno podigla na viši nivo dok „poklopac“ nije postao ceo tanjir ćuftica, grilovanog mesa ili hrskavog patlidžana.
+> **Zašto „tapa“ znači poklopac:** Nekada davno andaluzijski krčmari su stavljali parče hleba ili pršute pravo preko čaše šerija da voćne mušice ne upadnu unutra. Granada je tu foru podigla na sledeći nivo dok tri pića od 2,80 € nisu postala poštena večera u tri sleda.
 
-Evo kako bez imalo muke izgleda ukusan dan hrane za 12 €:
+## Dva grada koja vreme nije uspelo da izravna
 
-- **Jutro:** *Café con leche* i hrskav tost sa rendanim svežim paradajzom i maslinovim uljem (*tostada con tomate*) za **3,20 €**.
-- **Popodnevna pauza:** Sladak marokanski čaj od nane i kolač od badema u nekoj od čajdžinica (*teterías*) u ulici Calle Calderería Nueva za **3,50 €**.
-- **Veče:** Dve ili tri stanice po tapas barovima u Realeju za **6 do 8,50 € ukupno**, odakle izlaziš potpuno sit.
+U **10. veku** Kordoba je bila jedna od najvećih metropola planete, sa oko 400.000 stanovnika, javnim bibliotekama i popločanim ulicama sa uličnim svetiljkama dok je ostatak srednjovekovne Evrope hodao po mraku. Provedi jutro u šumi crveno-belih lukova **Meskite**, pa prošetaj četvrti San Basilio dok meštani zalivaju stotine plavih visećih saksija.
 
-> **Besplatni jutarnji trik za Kordobu:** Čuvena **Meskita (Mezquita-Catedral)** sa crveno-belim lukovima otvorena je **potpuno besplatno** od ponedeljka do subote između 8:30 i 9:30 ujutru. Dođi u 8:20 zbog blagog jutarnjeg svetla, nula gužve i uštede od 13 €.
+<div class="inline-pair">
+  <figure class="inline-postcard">
+    <img src="/images/inline/cordoba-mezquita.webp" alt="Pogled iz vazduha na prostranu Meskitu-Katedralu u Kordobi okruženu belim andaluzijskim ulicama" width="720" height="480" loading="lazy" decoding="async" />
+    <figcaption>Meskita u Kordobi otvara vrata potpuno besplatno radnim danima i subotom pre 9:30.</figcaption>
+  </figure>
+  <figure class="inline-postcard">
+    <img src="/images/inline/granada-albaicin.webp" alt="Bele stepenaste kuće i čempresi istorijske četvrti Albaicín u Granadi" width="720" height="480" loading="lazy" decoding="async" />
+    <figcaption>Brdovita četvrt Albaicín u Granadi najlepše sija sat vremena pre zalaska sunca.</figcaption>
+  </figure>
+</div>
 
-## Povezivanje Granade i Kordobe autobusom ili vozom
+## Gde spavati i moj omiljeni besplatni zalazak
 
-Preskoči rent-a-car. Vožnja kroz uske mavarske uličice je najbrži način da ostaneš i bez retrovizora i bez živaca.
+U Granadi izaberi **Realejo** (zelen, miran kraj odmah ispod Alhambre) ili **donji Albaicín** da ne bi svako veče nosio ranac uz 400 stepenika. U Kordobi odsedni oko **Plaza de la Corredera** ili **San Basilija** (25 do 36 €/noć za sunčane privatne sobe).
 
-| Deonica | Najbolja opcija | Tipična cena | Trajanje |
-| :--- | :--- | :--- | :--- |
-| **Aerodrom Malaga → Granada** | Direktan Alsa autobus | 10 do 14 € | 1 h 45 min |
-| **Granada → Kordoba** | Alsa autobus / Renfe Avant | 12 do 22 € | 1 h 35 min do 2 h 15 min |
-| **Kordoba → Sevilja** | Regionalni voz (Media Distancia) | 14 € | 1 h 15 min |
-
-## Gde odsesti za najviše šarma i miran san
-
-- **U Granadi:** Izaberi **Realejo** (istorijski kraj odmah ispod Alhambre, miran, zelen i pun studentskih lokala) ili **donji Albaicín** da ne bi svako veče nosio ranac uz 400 kaldrmisanih stepenika.
-- **U Kordobi:** Smesti se istočno od centra oko **Plaza de la Corredera** ili u četvrti **San Basilio** (čuvenoj po belim cvetnim dvorištima), gde sunčane privatne sobe u proleće koštaju **25 do 36 € za noć**.
-
-## Tri besplatna trenutka koja pamtiš duže od plaćenih tura
-
-Pre nego što uopšte uđeš u neki muzej u Kordobi, zastani na tren i seti se da je u **10. veku** ovaj grad bio jedna od najvećih metropola na svetu, sa oko 400.000 stanovnika, javnim bibliotekama i popločanim ulicama sa uličnim svetiljkama dok je ostatak srednjovekovne Evrope još tapkao u mraku.
-
-1. **Zalazak sunca sa Mirador de San Nicolás** u Granadi (ili produži dva minuta uzbrdo do **Mirador de San Miguel Alto** za isti sjajni pogled na Alhambru uz deset puta manje ljudi i nula laktanja sa stativima).
-2. **Šetnja kroz Jevrejsku četvrt (*Judería*) i San Basilio u Kordobi** u 9:00 ujutru dok meštani zalivaju stotine plavih visećih saksija.
-3. **Večernja šetnja kraj reke niz Paseo de los Tristes** dok ulični gitaristi sviraju ispod osvetljenih zidina tvrđave.
+<div class="field-box">
+  <p class="field-box-title">Moj omiljeni besplatni trenutak</p>
+  <p>Preskoči gužvu sa stativima na Mirador de San Nicolás. Produži dva minuta uzbrdo do <strong>Mirador de San Miguel Alto</strong> sa pecivom od 1,50 € i gledaj kako Alhambra menja boju u toplu bakarnu ispod snežnih vrhova Sijera Nevade sa deset puta manje ljudi.</p>
+</div>

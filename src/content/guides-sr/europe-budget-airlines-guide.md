@@ -6,7 +6,7 @@ category: "flight-hacks"
 region: "Evropa"
 budgetBadge: "LETOVI OD 25 €"
 dailyBudgetNum: 22
-readTime: "4 min čitanja"
+readTime: "5 min čitanja"
 pubDate: 2026-04-13
 heroImage: "/images/euflights.webp"
 heroAlt: "Jutarnji polazak u Evropi sa kompaktnim maslinastim rancem, šoljom espresa i kožnom putnom sveskom kraj sunčanog prozora kafića"
@@ -67,7 +67,21 @@ Proces kupovine kod jeftinih kompanija napravljen je kao poligon sa preprekama. 
 Ne moraš da se vraćaš istom kompanijom ni sa istog aerodroma. Jedan od najpametnijih načina za prolećnu turu po Evropi jeste **kombinacija dve kompanije i jednog voza**:
 
 - Odleti **Wizz Airom** u Milano Bergamo za 28 €
-- Uzmi regionalni voz za 19 € na jug do Bolonje ili Firence
+- Uzmi regionalni ili brzi voz za 19 € na jug do Bolonje ili Firence
 - Vrati se **Ryanairom** iz Pize ili Bolonje za 32 €
 
+<figure class="inline-postcard">
+  <img src="/images/inline/europe-train.webp" alt="Crveni italijanski brzi voz Frecciarossa ispod čeličnih lukova stanice Milano Centrale" width="720" height="480" loading="lazy" decoding="async" />
+  <figcaption>Spajanje jeftinog leta do Milana (28 €) sa italijanskim vozovima pobeđuje većinu skupih povratnih karata.</figcaption>
+</figure>
+
 Nema vraćanja istim putem, nula izgubljenih dana i dva grada po ceni jedne obične povratne karte.
+
+<div class="field-box">
+  <p class="field-box-title">Čeklista od 60 sekundi pred gejt</p>
+  <ul>
+    <li><strong>Meki ranac od 24 do 28 L</strong> (40 x 30 x 20 cm) bez nabijenog prednjeg džepa.</li>
+    <li><strong>Online check-in završen</strong> u aplikaciji bar 3 sata pre leta (štedi kaznu od 45 €+).</li>
+    <li><strong>Izvorna valuta karte izabrana</strong> na naplati umesto nepovoljnog kursa avio kompanije.</li>
+  </ul>
+</div>

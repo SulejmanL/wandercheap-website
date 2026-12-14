@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Balkan · Evropa"
 budgetBadge: "35 € / DAN"
 dailyBudgetNum: 35
-readTime: "5 min čitanja"
+readTime: "4 min čitanja"
 pubDate: 2026-04-12
 heroImage: "/images/balkans.webp"
 heroAlt: "Zlatni sat iznad Bokokotorskog zaliva sa mirne kamene terase kafića sa pogledom na krovove od terakote i tirkizno more"
@@ -50,50 +50,46 @@ faq:
 
 Ako su te letnje cene hotela u Zapadnoj Evropi naterale da ozbiljno proveravaš može li da se prespava u iznajmljenom Fiatu Pandi, udahni duboko i pogledaj malo ka jugoistoku.
 
-Između **Crne Gore, Bosne i Hercegovine i Albanije** dobijaš dramatične jadranske fjordove, stare kamene mostove, planinski vazduh i onu vrstu kafićke kulture gde se sedenje uz espreso od 1,80 € puna dva sata smatra osnovnom građanskom dužnošću.
+Između **Crne Gore, Bosne i Hercegovine i Albanije** dobijaš jadranske fjordove, stare kamene mostove, miris borovine i kafićku kulturu gde se sedenje uz espreso od 1,80 € puna dva sata smatra osnovnom građanskom dužnošću. Umesto jurnjave kroz sedam zemalja za deset dana, smesti dve lagane nedelje u **tri potpuno različite baze** za oko **35 € dnevno**.
 
-Evo iskrenog plana bez ulepšavanja za dve lagane nedelje kroz **Bokokotorski zaliv, Sarajevo i Berat** za oko **35 € dnevno**, bez odricanja od dobrog sna.
+## Baza 1: Bokokotorski zaliv (Prošetaj 15 minuta do Dobrote)
 
-## Zašto ova ruta sa 3 baze radi tako dobro
+Spavanje unutar kotorskih zidina usred leta deluje romantično tačno dok u 2 ujutru ne čuješ povorku iz paba kako odjekuje od starog kamena i shvatiš da si platio 95 € za potkrovlje. Prošetaj 15 minuta ravnim šetalištem uz more ka **Dobroti**. Porodične kamene kuće u maju ili septembru izdaju sunčane sobe sa pogledom za **22 do 32 €/noć**, sa kamenim stepenicama za ulazak u more preko puta ulice.
 
-Većina putnika pokuša da ugura sedam balkanskih država u deset dana i na kraju ceo region vidi samo kroz prašnjav prozor autobusa. Kada izabereš **tri različite baze** (more, planinska prestonica, kameni grad na brdu), prepoloviš trošak prevoza i do trećeg dana te već poznaje konobar u omiljenom kafiću.
+> **Mačke gazde Kotora:** Kreni na Kotorsku tvrđavu u 7:00 ujutru pre vrućine i kruzera. Stazu ćeš deliti sa druželjubivim planinskim mačkama. Kotor čak ima zvanični **Muzej mačaka**, u čast mačaka koje su mletački trgovački brodovi doveli pre više vekova da čuvaju žito od miševa.
 
-| Stanica | Preporučeno | Prosečan budžet | Kakav je osećaj |
+## Baza 2: Sarajevo (Plus jednodnevni voz za Mostar)
+
+Uhvati jutarnji planinski autobus na sever (6 do 7 sati, **20 do 24 €**; sedi na levu stranu pri izlasku iz Crne Gore zbog pogleda na zaliv). Malo ko zna da je **Sarajevo pokrenulo jednu od prvih električnih tramvajskih linija u Evropi još 1895. godine**, pre Beča.
+
+Dnevni računi ovde greju dušu: svež *burek* i jogurt iz pekare (**2,50 €**), desetka *ćevapa* u toplom somunu (**4,50 do 5,50 €**), bosanska kafa u džezvi uz ratluk (**1,80 €**) i besplatan zalazak sa **Žute tabije**. Obavezno uhvati jutarnji voz za **Mostar** duž tirkizne Neretve za **7 €**.
+
+<div class="inline-pair">
+  <figure class="inline-postcard">
+    <img src="/images/inline/mostar-bridge.webp" alt="Čuveni kameni Stari most iz 16. veka iznad smaragdne reke Neretve u Mostaru" width="720" height="480" loading="lazy" decoding="async" />
+    <figcaption>Stari most u Mostaru udaljen je svega dva sata prelepe vožnje vozom od Sarajeva za 7 €.</figcaption>
+  </figure>
+  <figure class="inline-postcard">
+    <img src="/images/inline/berat-windows.webp" alt="Istorijske kamene kuće i kaldrmisana ulica starog bazara u južnoj Albaniji" width="720" height="480" loading="lazy" decoding="async" />
+    <figcaption>Stari kameni gradovi Albanije (Berat i Đirokastra) i dalje nude privatne sobe ispod 25 €.</figcaption>
+  </figure>
+</div>
+
+## Baza 3: Berat, Albanija („Grad hiljadu prozora“)
+
+Spusti se preko Podgorice ili Skadra u **Berat**, gde bele kamene kuće na padini stoje tako pažljivo poređane da svaka ima jutarnje sunce bez zaklanjanja komšije iza sebe. Porodični pansioni u četvrtima **Mangalem** i **Gorica** koštaju **18 do 25 €/noć** sa domaćim *byrekom*, smokvama i medom, a bogata večera uz kućno vino ostaje oko **9 do 12 €**.
+
+| Stanica | Preporučeno | Prosečan budžet | Šta obavezno probati |
 | :--- | :--- | :--- | :--- |
-| **Bokokotorski zaliv (Dobrota / Perast), CG** | 4 noći | 40 € / dan | Venecijanske kamene ulice pod strmim planinama |
-| **Sarajevo (sa izletom u Mostar), BiH** | 5 noći | 31 € / dan | Kujundžijske radnje, bosanska kafa i zelena brda |
-| **Berat, Albanija** | 4 noći | 28 € / dan | Bele kuće na padini i tiha večernja šetnja kraj reke |
+| **Dobrota / Kotor, CG** | 4 noći | 40 € / dan | Grilovane lignje i njeguški sir |
+| **Sarajevo i Mostar, BiH** | 5 noći | 31 € / dan | *Burek*, *ćevapi* i domaća *kuvana jela* |
+| **Berat, Albanija** | 4 noći | 28 € / dan | Punjene paprike i pečena *fërgesë* |
 
-## Stanica 1: Bokokotorski zaliv i zašto je Dobrota bolja od Starog grada
-
-Spavanje *unutar* kotorskih zidina u špicu sezone deluje romantično tačno do trenutka kada u 2 ujutru čuješ povorku iz paba kako odjekuje od pet vekova starog kamena i shvatiš da si platio 95 € za potkrovlje bez prozora.
-
-Umesto toga, prošetaj 15 do 20 minuta ravnim šetalištem uz more ka **Dobroti**. Porodične kamene kuće tamo izdaju sunčane privatne sobe sa pogledom na zaliv za **22 do 32 € za noć** u predsezoni i postsezoni. Dobijaš mirna jutra, kamene stepenice za ulazak u more bukvalno preko puta ulice i laganu šetnju u Stari grad u sumrak kada turisti sa kruzera već otplove.
-
-> **Trik za Kotorsku tvrđavu (i jedna mačja zanimljivost):** Preskoči podnevnu vrućinu i kreni uzbrdo u 7:00 ujutru. Stazu ćeš deliti sa tri planinske mačke umesto sa 400 selfi štapova. Zanimljivost: Kotor je toliko zaljubljen u mačke da usred Starog grada ima zvanični **Muzej mačaka**. Pre više vekova mletački trgovački brodovi doveli su mačke u luku da čuvaju žito od miševa, i grad ih od tada tretira kao male čupave gazde.
-
-## Stanica 2: Sarajevo i najdarežljiviji budžet za kafu u Evropi
-
-Uhvati jutarnji autobus na sever kroz planine (oko 6 do 7 sati vožnje, **20 do 24 €**; sedi na levu stranu pri izlasku iz Crne Gore zbog pogleda na zaliv).
-
-Sarajevo je jedna od retkih evropskih prestonica gde novac vredi mnogo, a da nikada ne osećaš da štediš. Uz to krije i detalj koji iznenadi većinu posetilaca: **Sarajevo je pokrenulo jednu od prvih električnih tramvajskih linija u Evropi još 1895. godine**, pre Beča i nekoliko velikih zapadnih prestonica (a prethodno je konjski tramvaj testiran baš ovde pre nego što je stigao u Beč).
-
-Evo kako izgleda tvoj realni dnevni račun:
-
-- **Doručak:** Svež *burek* (ili sirnica i zeljanica) uz jogurt iz lokalne pekare za **2,50 € ukupno**.
-- **Ručak:** Desetka *ćevapa* u toplom somunu sa lukom i kajmakom za **4,50 do 5,50 €**.
-- **Popodnevni ritual:** Tradicionalna bosanska kafa u džezvi uz ratluk za **1,80 €**.
-- **Najbolji besplatan pogled:** Prošetaj 15 minuta uzbrdo do **Žute tabije** sat vremena pre zalaska sunca sa pecivom iz pekare. Nula ulaznica, a ceo grad na dlanu.
-
-## Stanica 3: Berat u Albaniji za hiljadu prozora i spore večere
-
-Iz Sarajeva kreni na jug preko Podgorice ili Skadra ka Albaniji i smesti se u **Berat** („grad hiljadu prozora“). Njegove bele kamene kuće na strmini zidane su tako pažljivo da svaka porodica dobije jutarnje sunce i pogled na dolinu a da ne zakloni komšiju iza sebe, zbog čega je ceo stari kraj pod UNESCO zaštitom. Izaberi porodični pansion u četvrti **Mangalem** ili **Gorica**. Mnogi u cenu sobe od **18 do 25 €/noć** već uključuju domaći doručak sa toplim *byrekom*, domaćim medom, smokvama i jakom kafom.
-
-Večera u porodičnom lokalu sa punjenim paprikama, svežom salatom, grilovanim sirom i domaćim vinom redovno izađe oko **9 do 12 € po osobi**.
-
-## 4 male navike koje štede 140 €+ na ovom putu
-
-1. **Uvek imaj 10 do 20 € u sitnim novčanicama.** Vozači autobusa skoro uvek naplaćuju 1 do 2 € u kešu za kofer u prtljažniku, a male pekare u 7:30 ujutru retko vole novčanicu od 50 €.
-2. **Pametno reši mobilni internet.** Crna Gora, BiH i Albanija nisu u standardnoj EU roming zoni (iako imaju međusobni Zapadni Balkan roming za domaće kartice). Ako putuješ sa stranom karticom, regionalni eSIM ili lokalna turistička kartica od 10 € spasava račun.
-3. **Glavni obrok jedi za ručak.** Mnoge lokalne kuhinje između 12:00 i 15:00 služe *kuvana jela* za 4 do 6 € koja imaju ukus kao da ih je lično nadgledala nečija baka.
-4. **Ne preplaćuj karte unapred online.** Red vožnje proveri na GetByBus ili Busticket4.me, a kupovina karte direktno na stanici 30 minuta ranije često izbegava dodatne online provizije.
+<div class="field-box">
+  <p class="field-box-title">Bonton na stanici i sitnice koje štede živce</p>
+  <ul>
+    <li><strong>Uvek nosi sitne kovanice od 1 i 2 €:</strong> Vozači autobusa skoro uvek naplaćuju prtljag u kešu kod gepeka, a pekare u 7:30 ne vole novčanicu od 50 €.</li>
+    <li><strong>Proveri roming van EU:</strong> Ako putuješ sa EU karticom, uzmi lokalni turistički SIM za 10 € ili regionalni eSIM (domaće kartice iz regiona imaju Zapadni Balkan roming).</li>
+    <li><strong>Reč koja mami osmeh u Albaniji:</strong> <em>Faleminderit</em> (Hvala) u Beratu otvara vrata svakog porodičnog lokala.</li>
+  </ul>
+</div>

@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Balkans · Europe"
 budgetBadge: "€35 / DAY"
 dailyBudgetNum: 35
-readTime: "6 min read"
+readTime: "4 min read"
 pubDate: 2026-04-12
 heroImage: "/images/balkans.webp"
 heroAlt: "Golden-hour view over Kotor Bay from a quiet stone café terrace overlooking terracotta rooftops and turquoise water"
@@ -50,50 +50,46 @@ faq:
 
 If Western Europe's summer hotel prices have you nervously checking whether you can sleep inside a rental Fiat Panda, take a breath and look slightly southeast.
 
-Between **Montenegro, Bosnia & Herzegovina, and Albania**, you get dramatic Adriatic fjords, Ottoman stone bridges, mountain pine air, and the kind of café culture where sitting over a €1.80 espresso for two hours is considered basic civil duty.
+Between **Montenegro, Bosnia & Herzegovina, and Albania**, you get dramatic Adriatic fjords, Ottoman stone bridges, pine-scented mountain air, and a café culture where nursing a €1.80 espresso for two hours is considered basic civil duty. Instead of rushing seven countries in ten days, anchor two slow weeks around **three contrasting bases** at roughly **€35 a day**.
 
-Here is the honest, no-fluff blueprint for spending two slow weeks across **Kotor Bay, Sarajevo, and Berat** at around **€35 a day**, without giving up a good night's sleep.
+## Base 1: Kotor Bay (Walk 15 Minutes to Dobrota)
 
-## Why This 3-Stop Loop Works So Well
+Sleeping inside Kotor's medieval walls in peak summer is fun right up until a 2 AM bar crawl echoes off 500-year-old limestone and you realize you paid €95 for an attic. Walk 15 minutes north along the flat waterfront into **Dobrota** instead. Family stone houses rent sunny bay-view rooms for **€22 to €32/night** in May or September, with stone swimming ladders right across the lane.
 
-Most travelers try to cram seven Balkan countries into ten days and end up seeing the entire region through a dusty bus window. Picking **three contrasting bases** (coast, mountain capital, hilltop stone town) cuts your transport spend in half and actually lets you recognize the barista by day three.
+> **Cat landlords of Kotor:** Hike Kotor Fortress at 7:00 AM to beat both the heat and cruise crowds. You will share the switchbacks with friendly mountain cats. Kotor even has an official **Cats Museum**, honoring the felines Venetian trading ships brought centuries ago to protect grain stores from rats.
 
-| Stop | Suggested Stay | Avg. Cozy Budget | What It Feels Like |
+## Base 2: Sarajevo (Plus a Mostar Day Trip)
+
+Catch the morning mountain bus north (6 to 7 hours, **€20 to €24**; sit on the left leaving Montenegro for bay views). Few visitors realize **Sarajevo launched one of Europe's very first electric tram lines in 1895**, beating Vienna by years.
+
+Your daily receipts here feel wonderfully generous: fresh flaky *burek* plus yogurt from a corner *pekara* (**€2.50**), ten *ćevapi* in warm *somun* (**€4.50 to €5.50**), copper-pot Bosnian coffee with Turkish delight (**€1.80**), and a free sunset panorama from **Yellow Fortress (Žuta Tabija)**. Take the scenic 2-hour morning train down to **Mostar** along the turquoise Neretva River for **€7**.
+
+<div class="inline-pair">
+  <figure class="inline-postcard">
+    <img src="/images/inline/mostar-bridge.webp" alt="Iconic 16th-century Stari Most stone bridge arching over the emerald Neretva River in Mostar" width="720" height="480" loading="lazy" decoding="async" />
+    <figcaption>Mostar's Stari Most makes an effortless €7 train day trip from Sarajevo.</figcaption>
+  </figure>
+  <figure class="inline-postcard">
+    <img src="/images/inline/berat-windows.webp" alt="Historic Ottoman hillside stone houses and cobblestone bazaar street in southern Albania" width="720" height="480" loading="lazy" decoding="async" />
+    <figcaption>Albania's historic Ottoman stone towns (Berat and Gjirokastër) keep private rooms under €25.</figcaption>
+  </figure>
+</div>
+
+## Base 3: Berat, Albania ("City of a Thousand Windows")
+
+Hop south via Podgorica or Shkodër into **Berat**, where whitewashed Ottoman houses climb the slope so carefully that every home gets morning light without blocking the neighbor behind. Family guesthouses in **Mangalem** or **Gorica** charge **€18 to €25/night** with homemade *byrek*, figs, and honey included, and a full family grill dinner with house wine stays around **€9 to €12**.
+
+| Stop | Suggested Stay | Avg. Cozy Spend | Best Local Dish |
 | :--- | :--- | :--- | :--- |
-| **Kotor Bay (Dobrota / Perast), Montenegro** | 4 nights | €40 / day | Venetian stone alleys meets dramatic fjord peaks |
-| **Sarajevo (with Mostar day trip), Bosnia** | 5 nights | €31 / day | Copper alleys, Bosnian coffee, lush green hills |
-| **Berat, Albania** | 4 nights | €28 / day | Whitewashed hillside houses & slow river evenings |
+| **Dobrota / Kotor, Montenegro** | 4 nights | €40 / day | Grilled squid & Njeguški cheese |
+| **Sarajevo & Mostar, Bosnia** | 5 nights | €31 / day | *Burek*, *ćevapi* & *kuvana jela* |
+| **Berat, Albania** | 4 nights | €28 / day | Stuffed peppers & baked *fërgesë* |
 
-## Stop 1: Kotor Bay (Sleep 15 Minutes Outside the Old Town)
-
-Sleeping *inside* Kotor's medieval walls in peak season is fun right up until you hear a 2 AM bar crawl echoing off 500-year-old limestone and realize you paid €95 for a windowless attic.
-
-Instead, walk 15 to 20 minutes north along the flat waterfront promenade into **Dobrota**. Family-run stone guesthouses here rent sunny private rooms with bay views for **€22 to €32 a night** in shoulder season. You get quiet mornings, stone swimming ladders right across the lane, and an easy sunset walk back into the old town after the cruise-ship day-trippers have sailed away.
-
-> **The Kotor Fortress hack (plus a cat fact):** Skip the midday heat and hike up at 7:00 AM. You'll share the switchbacks with three mountain cats instead of 400 selfie sticks. Fun fact: Kotor is genuinely obsessed with cats and even has an official **Cats Museum** inside the old town. Centuries ago, Venetian trading ships brought cats into the port to guard grain stores from rats, and the city has treated them like tiny furry landlords ever since.
-
-## Stop 2: Sarajevo and Europe's Most Generous Coffee Budget
-
-Catch the scenic morning bus north through the mountains (roughly 6 to 7 hours, **€20 to €24**; sit on the left side leaving Montenegro for bay views).
-
-Sarajevo is one of the rare European capitals where your money stretches without ever feeling cheap. It is also quietly historic in ways most visitors never guess: **Sarajevo launched one of Europe's very first electric tram lines in 1895**, beating Vienna and several major Western capitals by years (before that, it ran a horse-drawn tram tested here specifically to see if Vienna should build one too).
-
-Here is what your daily wallet actually sees:
-
-- **Breakfast:** Fresh *burek* (flaky meat, cheese, or spinach pie) plus a cup of drinkable yogurt from a neighborhood *pekara* for **€2.50 total**.
-- **Lunch:** A plate of ten *ćevapi* in warm *somun* bread with onions and *kajmak* for **€4.50 to €5.50**.
-- **Afternoon ritual:** Traditional copper-pot Bosnian coffee with a cube of Turkish delight for **€1.80**.
-- **Best free view:** Walk 15 minutes uphill to **Yellow Fortress (Žuta Tabija)** an hour before sunset with a bakery snack. Zero entry fee, panoramic mountain skyline.
-
-## Stop 3: Berat, Albania for Whitewashed Windows and Slow Dinners
-
-From Sarajevo, hop south via Podgorica or Shkodër into Albania and settle into **Berat** ("the city of a thousand windows"). Its steep whitewashed Ottoman houses were carefully stacked up the hillside so every family got morning sunlight and valley views without blocking the neighbor behind them, which is why the whole quarter sits on the UNESCO World Heritage list. Stay in a family guesthouse in the **Mangalem** or **Gorica** quarter. Many include a homemade breakfast of warm *byrek*, local honey, figs, and strong coffee right in the **€18 to €25/night** room price.
-
-Dinner at a family-run *zgara* (grill) with stuffed peppers, fresh village salad, grilled local cheese, and house wine routinely lands around **€9 to €12 per person**.
-
-## 4 Tiny Rules That Save €140+ on This Trip
-
-1. **Always carry €10 to €20 in small bills.** Balkan intercity bus drivers almost always charge €1 to €2 cash to put your bag underneath the bus, and tiny corner bakeries rarely love a €50 note at 7:30 AM.
-2. **Use local SIMs or eSIMs smartly.** Montenegro, Bosnia, and Albania sit outside standard EU roaming zones. A regional Balkan eSIM or a €10 local tourist SIM saves you from coming home to a telecom bill larger than your flight.
-3. **Eat your big meal at lunch.** Many family kitchens offer daily cooked stews (*kuvana jela*) between 12:00 and 15:00 for €4 to €6 that taste like somebody's grandmother personally vetoed every shortcut.
-4. **Don't overbook transfers online.** Checking timetables on GetByBus or Busticket4.me is great for planning, and buying at the station 30 minutes early often avoids small online booking fees.
+<div class="field-box">
+  <p class="field-box-title">Bus Station Etiquette & 3 Handy Phrases</p>
+  <ul>
+    <li><strong>Always carry €1 to €2 coins:</strong> Balkan bus drivers collect a small cash luggage fee right by the cargo hold, and tiny bakeries dislike €50 notes at 7:30 AM.</li>
+    <li><strong>Check non-EU roaming:</strong> Montenegro, Bosnia, and Albania sit outside EU roaming zones. Grab a €10 tourist SIM or regional Balkan eSIM.</li>
+    <li><strong>Say hello like a local:</strong> <em>Dobar dan</em> (Good day) and <em>Hvala</em> (Thank you) in Montenegro and Bosnia; <em>Faleminderit</em> (Thank you) in Albania.</li>
+  </ul>
+</div>

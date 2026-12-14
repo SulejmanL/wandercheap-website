@@ -32,6 +32,11 @@ Sačuvaj san. Avio kompanije koriste automatizovane sisteme tarifnih kvota i tvo
 
 > **Zanimljivost:** Čak i unutar potpuno iste ekonomske kabine, avio kompanije dele identična sedišta u **10 do 20 nevidljivih „tarifnih kofa“** označenih slovima poput Q, K, L i Y. Zato osoba na sedištu 14A može potpuno legalno da plati 190 €, dok osoba pored nje na 14B plaća 610 € za isto mesto za kolena i istu kesicu kikirikija. Čim se najjeftinija kofa isprazni, algoritam automatski skače na sledeći nivo.
 
+<figure class="inline-postcard">
+  <img src="/images/inline/wing-clouds.webp" alt="Putnički avion Airbus A320 u penjanju kroz sunčane evropske oblake" width="720" height="480" loading="lazy" decoding="async" />
+  <figcaption>Ista kabina i isti let, ali potpuno drugačija cena zavisno od tarifne kofe i polaznog čvorišta.</figcaption>
+</figure>
+
 ## 1. Pretražuj prvo po regionu, a ne po gradu
 
 Većina ljudi prvo izabere tačan grad, a onda bespomoćno prihvati bilo koju cenu koja iskoči. Obrni redosled.
@@ -72,3 +77,11 @@ Niskobudžetne kompanije ne zarađuju na tvom sedištu od 29 €. Zarađuju na k
 | **Klasična kompanija (glavni aerodrom)** | 98 € | Uključeno | +6 € metro (20 min) | **104 €** |
 
 Uvek poredi **ukupnu cenu od vrata do centra grada**, a ne samo cenu sa banera. Ponekad je „jeftin let“ samo vešta maska za autobus u 5 ujutru sa aerodroma udaljenog 85 kilometara od grada čije ime nosi.
+
+<div class="field-box">
+  <p class="field-box-title">Brzo razbijanje mitova</p>
+  <ul>
+    <li><strong>Mit:</strong> „Utorak u 3 ujutru je najjeftiniji za kupovinu.“ <strong>Realnost:</strong> Jeftinije je <em>leteti</em> utorkom ili sredom; dan kada klikneš Kupi skoro ništa ne menja.</li>
+    <li><strong>Mit:</strong> „Incognito otključava tajne cene.“ <strong>Realnost:</strong> Provera obližnjih velikih aerodroma (Milano, Beč, Budimpešta) štedi deset puta više nego brisanje kolačića.</li>
+  </ul>
+</div>

@@ -50,40 +50,50 @@ faq:
 
 Ako su te prolećne cene hotela na italijanskom kopnu naterale da se zapitaš da li Rim sad naplaćuje kiriju na sat, pogledaj južnije prema **Palermu**.
 
-Prestonica Sicilije ne liči ni na jedan drugi grad u Evropi. Crvene arapske kupole stoje iznad normanskih mozaika, barokni balkoni preliveni su jasminom, a bučne pijace na otvorenom služe vrelu uličnu hranu za sitniš. Lako ti se desi da zaobilaziš čoveka koji prodaje sveže kaktusove smokve iz gepeka Fiata iz 1998. dok operska pevačica tri sprata iznad tebe vežba skale. Dođi u **aprilu, maju ili početkom juna** i dobijaš vreme za kupanje bez paklenih avgustovskih 40 °C.
+Prestonica Sicilije ne liči ni na jedan drugi grad u Evropi. Crvene arapske kupole stoje iznad normanskih mozaika, barokni balkoni preliveni su jasminom, a lako ti se desi da zaobilaziš čoveka koji prodaje sveže kaktusove smokve iz gepeka Fiata iz 1998. dok operska pevačica tri sprata iznad tebe vežba skale. Umesto suvog spiska, prošetajmo kroz **48 realnih sati u zapadnoj Siciliji**.
 
-> **Zanimljivost:** Katedrala u Palermu imala je jednu od najluđih „promena karijere“ u arhitekturi. Tokom dve hiljade godina isto mesto bilo je rimski hram, vizantijska crkva, velika džamija pod Arapima i konačno normanska katedrala. Ako priđeš prvom stubu sa leve strane južnog ulaza, i danas možeš da vidiš stih iz Kurana uklesan direktno u kamen.
+## Dan 1: Pijace, arapske kupole i gozba za 11 €
 
-## Zašto je proleće idealan trenutak
+### 08:30 · Espreso za šankom i pijaca Ballarò
+Kreni kao lokalac: popij jutarnji espreso stojeći za šankom (*al banco*) za **1,20 €** uz topli *cornetto* sa pistaćima (**1,60 €**). Sedenje za stolom na turističkom trgu lako utrostruči račun za istu šoljicu.
 
-U julu i avgustu grad se usija, a cene na obali skoče duplo preko noći. U proleće imaš duga sunčana popodneva, rascvetale jakarande i lokalce koji i dalje čine većinu gostiju u svakom kafiću.
+Odmah zatim ušetaj na **Mercato di Ballarò**. Prodavci viču, cenjkaju se i prže zalogaje na ovoj istoj kaldrmi već više od **1.000 godina** još od arapskog perioda. Uzmi hrskavu zlatnu *arancinu* i *pane e panelle* (sendvič sa leblebijom i limunom) za **4,50 € ukupno**.
 
-| Baza ili izlet | Prevoz iz Palerma | Prosečan budžet | Najbolji prolećni doživljaj |
-| :--- | :--- | :--- | :--- |
-| **Palermo (Kalsa / Centro)** | Baza (4 noći) | 45 € / dan | Doručak na pijaci Ballarò i arapsko-normanske ulice |
-| **Čefalu (Cefalù)** | 50 min vozom (6,50 €) | Jednodnevni izlet | Jutarnje kupanje pod strmom stenom i starim gradom |
-| **Monreale** | 30 min busom (1,60 €) | Pola dana | Zlatni mozaici katedrale i pogled na dolinu |
-| **Eriče i Trapani** | 2 h busom (9,50 €) | 2 noći | Kameni grad u oblacima i bazeni morske soli |
+### 11:30 · Katedrala sa četiri karijere
+Deset minuta hoda zapadno stoji **Katedrala u Palermu**. Tokom dve hiljade godina ovo isto mesto bilo je rimski hram, vizantijska crkva, velika džamija i konačno normanska katedrala. Priđi prvom stubu sa leve strane južnog ulaza i videćeš stih iz Kurana uklesan direktno u kamen.
 
-## Jedi kao car za 11 € dnevno na palermitanskim pijacama
+<figure class="inline-postcard">
+  <img src="/images/inline/palermo-cathedral.webp" alt="Arapsko-normanska fasada i kupole Katedrale u Palermu pod vedrim sicilijanskim nebom" width="720" height="480" loading="lazy" decoding="async" />
+  <figcaption>Katedrala u Palermu spaja arapsku geometriju, normanske kule i barokne kupole u jednom bloku.</figcaption>
+</figure>
 
-Palermo ima jednu od najboljih tradicija ulične hrane u Evropi. Pijaca Ballarò viče, cenjka se i prži vruće zalogaje na ovoj istoj kaldrmi već više od **1.000 godina** još od arapskog perioda (čak joj i ime potiče od starog arapskog sela u blizini). Preskoči restorane sa belim stolnjacima na glavnom trgu i ušetaj pravo na **Mercato di Ballarò** ili **Mercato del Capo**:
+### 19:30 · Mirna večera u Kalsi
+Preskoči gužvu iza pijace Vucciria i spusti se u **Kalsu** kraj obale. Naruči domaću *pastu alla Norma* ili grilovanu sabljarku uz čašu lokalnog Nero d'Avola za **11 do 14 €**, pa završi sveže punjenim rikota *kanolom* (**2,50 €**).
 
-- **Jutarnji ritual:** Espreso za šankom u lokalnom baru plus topli *cornetto* sa pistaćima ili *brioche con granita* za **2,80 € ukupno**.
-- **Ručak na pijaci:** Hrskava zlatna *arancina* (punjena lopta od pirinča) i *pane e panelle* (sendvič sa hrskavim pločicama od leblebije i limunom) za **4,50 € ukupno**.
-- **Popodnevna pauza:** Sveže punjen *cannolo* sa rikotom iz stare poslastičarnice za **2,50 €**.
-- **Večera u tratoriji:** Domaća *pasta alla Norma* ili grilovana sabljarka uz čašu lokalnog crnog vina Nero d'Avola za **11 do 14 €**.
+## Dan 2: Voz za 6,50 € do Čefalua (ili brda Monrealea)
 
-> **Pravilo šanka u Italiji:** Jutarnji espreso popijen stojeći za šankom (*al banco*) košta 1,20 €. Sedenje za stolom na turističkom trgu lako utrostruči račun za potpuno istu šoljicu.
+Sedni na jutarnji regionalni Trenitalia voz na stanici Palermo Centrale. Pedeset minuta kasnije (**6,50 €**) izlaziš na peščani zaliv **Čefalua** pod visokom stenom. U aprilu i maju more je već prijatno, na plaži ima mesta, a izbegavaš letnje cene od 180 €/noć.
 
-## Gde spavati mirno bez preplaćivanja
+<figure class="inline-postcard">
+  <img src="/images/inline/cefalu-coast.webp" alt="Krovovi od terakote u Čefaluu iznad tirkiznog sicilijanskog zaliva pod strmom stenom" width="720" height="480" loading="lazy" decoding="async" />
+  <figcaption>Čefalu je na samo 50 minuta vozom istočno od Palerma, idealan za prolećno kupanje.</figcaption>
+</figure>
 
-Preskoči uske ulice sa barovima odmah iza pijace Vucciria ako ceniš dobar san. Umesto toga potraži smeštaj u kvartu **Kalsa** (zeleni trgovi, morski povetarac, korak od Botaničke bašte) ili mirnim ulicama oko **Via Libertà i Politeame**.
+Ako više voliš zlatne mozaike od plaže, zameni voz gradskim autobusom **AMAT 389** do **Monrealea** (**1,60 €** sa kioska umesto 35 € preko agencije).
 
-U aprilu i maju svetle privatne B&B sobe sa visokim kapcima i uključenim doručkom redovno koštaju **26 do 38 € po osobi** (odnosno 45 do 60 € za dvoje).
+## Gde spavati i realni troškovi prevoza
 
-## 3 jednostavna poteza koja štede 80 €+ na Siciliji
+| Potez ili baza | Pametna opcija | Realna prolećna cena |
+| :--- | :--- | :--- |
+| **Aerodrom do grada** | Trinacria Express voz (50 min) | 6,80 € (taksi je 45 €+) |
+| **Mirna privatna soba** | Porodični B&B u Kalsi ili Politeami | 26 do 38 € / osobi |
+| **Izlet sa noćenjem** | Autobus za kameni Eriče i Trapani | 9,50 € u jednom pravcu |
 
-1. **Uzmi aerodromski voz, a ne taksi.** Trinacria Express vozi direktno od aerodroma Palermo Punta Raisi do stanice Palermo Centrale za 50 minuta i košta **6,80 €**, umesto 45 €+ za taksi.
-2. **Idi u Monreale gradskim autobusom AMAT 389.** Agencije naplaćuju 35 € za potpuno istu vožnju uzbrdo od 30 minuta koja košta **1,60 €** uz kartu sa kioska (*tabaccheria*).
-3. **Nosi sitne evro kovanice za pijace.** Prodavci rade brzo i obožavaju tačan sitniš kad ti pruže vruć fišek prženih morskih plodova ili svežih jagoda. I mali savet za mir u kući: ne pitaj lokalca da li se kaže *arancina* (ženski rod) ili *arancino* (muški rod) osim ako nisi spreman na dvadesetominutnu strastvenu debatu Palerma protiv Katanije. U Palermu samo reci *arancina* i nasmej se.
+<div class="field-box">
+  <p class="field-box-title">Šta preskočiti u Palermu</p>
+  <ul>
+    <li><strong>Turističke menije na Piazza Pretoria:</strong> Ista pasta, dupla cena i upola manje ukusa nego dve ulice dalje.</li>
+    <li><strong>Reč „arancino“:</strong> Osim ako nisi spreman za dvadesetominutnu debatu Palerma protiv Katanije, ovde uvek reci <em>arancina</em> (ženski rod) i nasmej se.</li>
+    <li><strong>Avgust:</strong> Podnevna vrućina prelazi 40 °C, a cene soba na moru skaču 45%. Proleće i rana jesen pobeđuju svaki put.</li>
+  </ul>
+</div>
