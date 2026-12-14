@@ -1,3 +1,225 @@
+const MCP_SERVER_INFO = {
+  name: "com.wandercheap/travel-guides",
+  version: "1.0.0",
+};
+
+const MCP_TOOLS = [
+  {
+    name: "search_wandercheap_guides",
+    description:
+      "Search WanderCheap (Lutaj lagano) budget travel guides by destination, keyword, category, language (en or sr), or maximum daily budget in EUR.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: {
+          type: "string",
+          description: "City, country, or topic keyword (e.g. Malta, Sicily, Plovdiv, flights, stays).",
+        },
+        lang: {
+          type: "string",
+          enum: ["en", "sr"],
+          description: "Language of guides to return (en or sr). Defaults to en.",
+        },
+        maxDailyBudgetEur: {
+          type: "number",
+          description: "Optional maximum daily budget in euros.",
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "estimate_trip_budget",
+    description:
+      "Calculate a realistic European or global trip budget in EUR given destination price tier (budget, mid, pricey), days, travelers, room sharing, and optional flight cost per person.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        destination: {
+          type: "string",
+          description: "Destination name (e.g. Malta, Plovdiv, Rome, Bali).",
+        },
+        tier: {
+          type: "string",
+          enum: ["budget", "mid", "pricey"],
+          description: "Price level: budget (~34 EUR/day), mid (~58 EUR/day), pricey (~104 EUR/day).",
+        },
+        days: {
+          type: "number",
+          description: "Trip length in days (1 to 90).",
+        },
+        travelers: {
+          type: "number",
+          description: "Number of travelers (1 to 20).",
+        },
+        shareRoom: {
+          type: "boolean",
+          description: "Whether travelers share rooms (~25% stay savings when travelers > 1).",
+        },
+        flightPerPersonEur: {
+          type: "number",
+          description: "Optional round-trip flight cost per person in EUR.",
+        },
+      },
+      required: ["destination", "days"],
+      additionalProperties: false,
+    },
+  },
+];
+
+function mcpHeaders(extra = {}) {
+  return {
+    "Content-Type": "application/json; charset=utf-8",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Accept, MCP-Protocol-Version, Mcp-Session-Id",
+    ...extra,
+  };
+}
+
+function jsonRpcResult(id, result) {
+  return new Response(JSON.stringify({ jsonrpc: "2.0", id: id ?? null, result }), {
+    status: 200,
+    headers: mcpHeaders(),
+  });
+}
+
+function jsonRpcError(id, code, message, status = 200) {
+  return new Response(JSON.stringify({ jsonrpc: "2.0", id: id ?? null, error: { code, message } }), {
+    status,
+    headers: mcpHeaders(),
+  });
+}
+
+async function handleMcpRequest(request, env) {
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: mcpHeaders() });
+  }
+
+  if (request.method === "GET") {
+    return new Response(
+      JSON.stringify({
+        name: MCP_SERVER_INFO.name,
+        version: MCP_SERVER_INFO.version,
+        transport: "streamable-http",
+        serverCard: "https://wandercheap.com/.well-known/mcp/server-card.json",
+        tools: MCP_TOOLS.map((t) => t.name),
+      }),
+      { status: 200, headers: mcpHeaders() },
+    );
+  }
+
+  if (request.method !== "POST") {
+    return jsonRpcError(null, -32600, "Method not allowed. Use POST for MCP JSON-RPC.", 405);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonRpcError(null, -32700, "Parse error: invalid JSON body.", 400);
+  }
+
+  const { id, method, params } = body || {};
+
+  if (method === "notifications/initialized" || method === "notifications/cancelled") {
+    return new Response(null, { status: 202, headers: mcpHeaders() });
+  }
+
+  if (method === "ping") {
+    return jsonRpcResult(id, {});
+  }
+
+  if (method === "initialize") {
+    return jsonRpcResult(id, {
+      protocolVersion: "2025-03-26",
+      capabilities: { tools: { listChanged: false } },
+      serverInfo: MCP_SERVER_INFO,
+    });
+  }
+
+  if (method === "tools/list") {
+    return jsonRpcResult(id, { tools: MCP_TOOLS });
+  }
+
+  if (method === "tools/call") {
+    const toolName = params?.name;
+    const args = params?.arguments || {};
+
+    if (toolName === "search_wandercheap_guides") {
+      const origin = new URL(request.url).origin;
+      const idxRes = await env.ASSETS.fetch(new Request(`${origin}/guides-index.json`));
+      if (!idxRes.ok) {
+        return jsonRpcError(id, -32603, "Could not load guides index.");
+      }
+      const data = await idxRes.json();
+      const q = String(args.query || "").toLowerCase().trim();
+      const targetLang = args.lang === "sr" ? "sr" : "en";
+      const maxEur = typeof args.maxDailyBudgetEur === "number" ? args.maxDailyBudgetEur : Infinity;
+      const matches = (data.guides || []).filter((g) => {
+        if (g.lang !== targetLang) return false;
+        if (g.dailyBudgetEur > maxEur) return false;
+        if (!q) return true;
+        return `${g.title} ${g.region} ${g.description} ${g.category}`.toLowerCase().includes(q);
+      });
+      return jsonRpcResult(id, {
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify({ count: matches.length, currency: "EUR", guides: matches }, null, 2),
+          },
+        ],
+      });
+    }
+
+    if (toolName === "estimate_trip_budget") {
+      const presets = {
+        budget: { stay: 18, food: 10, transport: 3, fun: 3 },
+        mid: { stay: 32, food: 16, transport: 5, fun: 5 },
+        pricey: { stay: 62, food: 26, transport: 8, fun: 8 },
+      };
+      const p = presets[args.tier] || presets.mid;
+      const days = Math.max(1, Math.min(90, Number(args.days) || 7));
+      const people = Math.max(1, Math.min(20, Number(args.travelers) || 2));
+      const share = args.shareRoom !== false;
+      const flight = Math.max(0, Number(args.flightPerPersonEur) || 0);
+      const stayMult = people > 1 && share ? people * 0.75 : people;
+      const stayTotal = Math.round(p.stay * days * stayMult);
+      const foodTotal = Math.round(p.food * days * people);
+      const transportTotal = Math.round(p.transport * days * people);
+      const funTotal = Math.round(p.fun * days * people);
+      const flightsTotal = Math.round(flight * people);
+      const grandTotal = stayTotal + foodTotal + transportTotal + funTotal + flightsTotal;
+
+      return jsonRpcResult(id, {
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify(
+              {
+                destination: String(args.destination || "Custom"),
+                currency: "EUR",
+                days,
+                travelers: people,
+                breakdownEur: { stayTotal, foodTotal, transportTotal, funTotal, flightsTotal },
+                grandTotalEur: grandTotal,
+                perPersonEur: Math.round(grandTotal / people),
+                calculatorUrl: "https://wandercheap.com/calculator",
+              },
+              null,
+              2,
+            ),
+          },
+        ],
+      });
+    }
+
+    return jsonRpcError(id, -32602, `Unknown tool: ${toolName}`);
+  }
+
+  return jsonRpcError(id, -32601, `Method not found: ${method}`);
+}
+
 function wantsMarkdown(request) {
   if (request.method !== "GET" && request.method !== "HEAD") return false;
   const accept = (request.headers.get("accept") || "").toLowerCase();
@@ -32,6 +254,10 @@ function resolveMarkdownPath(pathname) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
+      return handleMcpRequest(request, env);
+    }
 
     if (wantsMarkdown(request)) {
       const mdPath = resolveMarkdownPath(url.pathname);

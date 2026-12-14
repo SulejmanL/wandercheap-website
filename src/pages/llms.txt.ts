@@ -42,6 +42,7 @@ export const GET: APIRoute = async () => {
     "",
     "## Machine-Readable Feeds & Policies",
     "",
+    `- [MCP Server Card (SEP-1649)](${SITE.url}/.well-known/mcp/server-card.json): Discovery metadata for WanderCheap's read-only Streamable HTTP MCP server (${SITE.url}/mcp).`,
     `- [Structured Guides JSON Index](${SITE.url}/guides-index.json): Machine-readable JSON catalog of all English and Serbian guides with EUR budgets.`,
     `- [Markdown Calculator Dataset](${SITE.url}/md/calculator.md): Complete 59+ city daily EUR budget reference table.`,
     `- [RSS Feed (English)](${SITE.url}/rss.xml): Standard RSS 2.0 feed.`,

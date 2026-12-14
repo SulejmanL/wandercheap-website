@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.wandercheap/travel-guides",
+  "version": "1.0.0",
+  "title": "WanderCheap (Lutaj lagano) Budget Travel MCP Server",
+  "description": "Read-only Model Context Protocol server for searching bilingual (English & Serbian) budget travel field guides with realistic EUR daily budgets and estimating total trip costs.",
+  "websiteUrl": "https://wandercheap.com",
+  "endpoint": "https://wandercheap.com/mcp",
+  "serverInfo": {
+    "name": "com.wandercheap/travel-guides",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://wandercheap.com/mcp"
+  },
+  "supportedProtocolVersions": ["2025-03-26", "2024-11-05"],
+  "authentication": {
+    "required": false
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "icons": [
+    {
+      "src": "https://wandercheap.com/logo-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ]
+}

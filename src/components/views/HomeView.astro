@@ -3,7 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GuideCard from "../GuideCard.astro";
 import NewsletterBox from "../NewsletterBox.astro";
-import { CATEGORIES } from "../../data/site";
+import { CATEGORIES, SITE } from "../../data/site";
 import { getCategoryLabel, localizePath, UI, type Lang } from "../../data/i18n";
 
 interface Props {
@@ -19,6 +19,67 @@ const peekGuide = allGuides.find((g) => g.id === "shoulder-season-portugal") ?? 
 const heroSmall = heroGuide?.data.heroImage.replace(/\.webp$/, "-sm.webp");
 const peekSmall = peekGuide?.data.heroImage.replace(/\.webp$/, "-sm.webp");
 const guidesHref = localizePath("/guides", lang);
+
+const homeUrl = lang === "sr" ? `${SITE.url}/sr` : `${SITE.url}/`;
+const homeSchemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: t.siteTitle,
+    description: t.siteDesc,
+    url: homeUrl,
+    inLanguage: lang,
+    mainEntity: {
+      "@type": "ItemList",
+      name: lang === "sr" ? "Vodiči za jeftina putovanja" : "Budget Travel Field Guides",
+      numberOfItems: allGuides.length,
+      itemListElement: allGuides.map((g, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        url: `${SITE.url}${localizePath(`/guides/${g.id}`, lang)}`,
+        name: g.data.title,
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: lang === "sr" ? "Lutaj lagano | WanderCheap Blog" : "WanderCheap Budget Travel Blog",
+    description: t.siteDesc,
+    url: homeUrl,
+    inLanguage: lang,
+    publisher: {
+      "@type": "Organization",
+      name: SITE.name,
+      url: SITE.url,
+    },
+    blogPost: allGuides.slice(0, 8).map((g) => ({
+      "@type": "BlogPosting",
+      headline: g.data.title,
+      description: g.data.description,
+      url: `${SITE.url}${localizePath(`/guides/${g.id}`, lang)}`,
+      image: new URL(g.data.heroImage, SITE.url).toString(),
+      datePublished: g.data.pubDate.toISOString(),
+      author: {
+        "@type": "Person",
+        name: SITE.author,
+      },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: lang === "sr" ? "WanderCheap Kalkulator putnog budžeta" : "WanderCheap Trip Budget Calculator",
+    url: `${SITE.url}${localizePath("/calculator", lang)}`,
+    applicationCategory: "TravelApplication",
+    operatingSystem: "Any",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "EUR",
+    },
+  },
+];
 ---
 
 <BaseLayout
@@ -26,6 +87,7 @@ const guidesHref = localizePath("/guides", lang);
   title={t.siteTitle}
   description={t.siteDesc}
   preloadImage={heroSmall}
+  jsonLd={homeSchemas}
 >
   <!-- Cozy Editorial Hero with Tilted Postcard Stack -->
   <section class="relative overflow-hidden pb-14 pt-10 sm:pb-20 sm:pt-16">
