@@ -18,3 +18,15 @@
 
 /og-image.png
   Cache-Control: public, max-age=604800
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/md/*
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/guides-index.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600

@@ -8,6 +8,11 @@ interface Props {
 }
 const { compact = false, lang = "en" } = Astro.props;
 const t = UI[lang];
+const webMcpFormAttrs: Record<string, string> = {
+  toolname: "subscribe_wandercheap_newsletter",
+  tooldescription:
+    "Subscribe an email address to WanderCheap's free weekly Sunday Postcard budget travel dispatch.",
+};
 ---
 
 <section
@@ -32,6 +37,7 @@ const t = UI[lang];
 
     <div class="lg:col-span-5">
       <form
+        {...webMcpFormAttrs}
         data-wc-newsletter
         data-webhook={SITE.newsletterWebhook}
         data-lang={lang}

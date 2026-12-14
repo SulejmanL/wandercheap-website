@@ -41,8 +41,24 @@ const organizationSchema = {
   "@type": "Organization",
   name: SITE.name,
   alternateName: "Lutaj lagano",
+  description: SITE.description,
   url: SITE.url,
   email: SITE.email,
+  founder: {
+    "@type": "Person",
+    name: SITE.author,
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "RS",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "editorial & reader support",
+    email: SITE.email,
+    url: `${SITE.url}/contact`,
+    availableLanguage: ["English", "Serbian"],
+  },
   logo: {
     "@type": "ImageObject",
     url: `${SITE.url}/logo-512.png`,
@@ -91,6 +107,18 @@ const termsHref = localizePath("/terms", lang);
 const rssHref = localizePath("/rss", lang);
 const rssXmlHref = lang === "sr" ? "/sr/rss.xml" : "/rss.xml";
 
+const cleanPath = currentPath.length > 1 && currentPath.endsWith("/") ? currentPath.slice(0, -1) : currentPath;
+const mdHref =
+  cleanPath === "/"
+    ? "/md/index.md"
+    : cleanPath === "/sr"
+      ? "/md/sr.md"
+      : cleanPath === "/calculator" || cleanPath === "/sr/calculator"
+        ? "/md/calculator.md"
+        : cleanPath.startsWith("/guides/") || cleanPath.startsWith("/sr/guides/")
+          ? `/md${cleanPath}.md`
+          : "/llms.txt";
+
 const navCats = CATEGORIES.filter((c) =>
   ["destination-guides", "flight-hacks", "budget-stays"].includes(c.slug),
 );
@@ -108,6 +136,7 @@ const navCats = CATEGORIES.filter((c) =>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS Feed (${lang.toUpperCase()})`} href={rssXmlHref} />
+    <link rel="alternate" type="text/markdown" title={`${SITE.name} Markdown`} href={mdHref} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="sr" href={srUrl} />
@@ -383,8 +412,8 @@ const navCats = CATEGORIES.filter((c) =>
               <li><a href={guidesHref} class="text-ink/80 transition hover:text-teal">{t.allFieldGuides}</a></li>
               <li><a href={aboutHref} class="text-ink/80 transition hover:text-teal">{t.aboutUs}</a></li>
               <li><a href={contactHref} class="text-ink/80 transition hover:text-teal">{t.contact}</a></li>
-              <li><a href={privacyHref} class="text-ink/80 transition hover:text-teal">{t.privacy}</a></li>
-              <li><a href={termsHref} class="text-ink/80 transition hover:text-teal">{t.terms}</a></li>
+              <li><a href={privacyHref} rel="privacy-policy" class="text-ink/80 transition hover:text-teal">{t.privacy}</a></li>
+              <li><a href={termsHref} rel="terms-of-service" class="text-ink/80 transition hover:text-teal">{t.terms}</a></li>
               <li><a href={rssHref} class="text-ink/80 transition hover:text-teal">{t.rssFeed}</a></li>
             </ul>
           </div>
@@ -394,7 +423,15 @@ const navCats = CATEGORIES.filter((c) =>
 
         <div class="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-muted sm:flex-row sm:items-center">
           <p>&copy; {new Date().getFullYear()} WanderCheap. {t.copyright}</p>
-          <p class="font-mono text-teal/85">wandercheap.com</p>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
+            <a href={`mailto:${SITE.email}`} class="text-teal-deep transition hover:text-terra hover:underline underline-offset-4">
+              {SITE.email}
+            </a>
+            <span aria-hidden="true" class="text-sand-300">·</span>
+            <a href="/llms.txt" class="text-ink/70 transition hover:text-teal">llms.txt</a>
+            <span aria-hidden="true" class="text-sand-300">·</span>
+            <span class="text-teal/85">wandercheap.com</span>
+          </div>
         </div>
       </div>
     </footer>
@@ -415,6 +452,97 @@ const navCats = CATEGORIES.filter((c) =>
           } catch {}
         });
       });
+
+      // Progressive WebMCP tool registration for in-browser AI agents
+      try {
+        const mc = (typeof document !== "undefined" && document.modelContext) || (typeof navigator !== "undefined" && navigator.modelContext);
+        if (mc && typeof mc.registerTool === "function") {
+          mc.registerTool({
+            name: "search_wandercheap_guides",
+            description: "Search WanderCheap (Lutaj lagano) budget travel guides by destination, keyword, category, language (en or sr), or maximum daily budget in EUR.",
+            inputSchema: {
+              type: "object",
+              properties: {
+                query: { type: "string", description: "City, country, or topic keyword (e.g. Malta, Sicily, flights, stays)." },
+                lang: { type: "string", enum: ["en", "sr"], description: "Language of guides to return (en or sr)." },
+                maxDailyBudgetEur: { type: "number", description: "Optional maximum daily budget in euros." }
+              },
+              additionalProperties: false
+            },
+            execute: async (args) => {
+              const res = await fetch("/guides-index.json");
+              const data = await res.json();
+              const q = String(args?.query || "").toLowerCase().trim();
+              const targetLang = args?.lang || document.documentElement.lang || "en";
+              const maxEur = typeof args?.maxDailyBudgetEur === "number" ? args.maxDailyBudgetEur : Infinity;
+              const matches = (data.guides || []).filter((g) => {
+                if (g.lang !== targetLang) return false;
+                if (g.dailyBudgetEur > maxEur) return false;
+                if (!q) return true;
+                return `${g.title} ${g.region} ${g.description} ${g.category}`.toLowerCase().includes(q);
+              });
+              return {
+                content: [{
+                  type: "text",
+                  text: JSON.stringify({ count: matches.length, guides: matches }, null, 2)
+                }]
+              };
+            }
+          });
+
+          mc.registerTool({
+            name: "estimate_trip_budget",
+            description: "Calculate a realistic European or global trip budget in EUR given daily cost tier (budget, mid, pricey), trip length in days, travelers, room sharing, and optional round-trip flight cost per person.",
+            inputSchema: {
+              type: "object",
+              properties: {
+                destination: { type: "string", description: "Destination name (e.g. Malta, Plovdiv, Rome, Bali)." },
+                tier: { type: "string", enum: ["budget", "mid", "pricey"], description: "Destination price level: budget (~34 EUR/day), mid (~58 EUR/day), pricey (~104 EUR/day)." },
+                days: { type: "number", description: "Number of days (2 to 60)." },
+                travelers: { type: "number", description: "Number of travelers (1 to 10)." },
+                shareRoom: { type: "boolean", description: "Whether travelers share rooms (~25% stay savings when travelers > 1)." },
+                flightPerPersonEur: { type: "number", description: "Optional round-trip flight cost per person in EUR." }
+              },
+              required: ["destination", "days"],
+              additionalProperties: false
+            },
+            execute: async (args) => {
+              const presets = {
+                budget: { stay: 18, food: 10, transport: 3, fun: 3 },
+                mid: { stay: 32, food: 16, transport: 5, fun: 5 },
+                pricey: { stay: 62, food: 26, transport: 8, fun: 8 }
+              };
+              const p = presets[args?.tier] || presets.mid;
+              const days = Math.max(1, Math.min(90, Number(args?.days) || 7));
+              const people = Math.max(1, Math.min(20, Number(args?.travelers) || 2));
+              const share = args?.shareRoom !== false;
+              const flight = Math.max(0, Number(args?.flightPerPersonEur) || 0);
+              const stayMult = people > 1 && share ? people * 0.75 : people;
+              const stayTotal = Math.round(p.stay * days * stayMult);
+              const foodTotal = Math.round(p.food * days * people);
+              const transportTotal = Math.round(p.transport * days * people);
+              const funTotal = Math.round(p.fun * days * people);
+              const flightsTotal = Math.round(flight * people);
+              const grandTotal = stayTotal + foodTotal + transportTotal + funTotal + flightsTotal;
+              return {
+                content: [{
+                  type: "text",
+                  text: JSON.stringify({
+                    destination: String(args?.destination || "Custom"),
+                    currency: "EUR",
+                    days,
+                    travelers: people,
+                    breakdownEur: { stayTotal, foodTotal, transportTotal, funTotal, flightsTotal },
+                    grandTotalEur: grandTotal,
+                    perPersonEur: Math.round(grandTotal / people),
+                    calculatorUrl: "https://wandercheap.com/calculator"
+                  }, null, 2)
+                }]
+              };
+            }
+          });
+        }
+      } catch {}
     </script>
   </body>
 </html>

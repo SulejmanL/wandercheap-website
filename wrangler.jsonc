@@ -1,10 +1,34 @@
 {
   "name": "wandercheap-website",
+  "main": "./worker.js",
   "compatibility_date": "2026-01-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/",
+      "/sr",
+      "/guides",
+      "/guides/*",
+      "/sr/guides",
+      "/sr/guides/*",
+      "/calculator",
+      "/sr/calculator",
+      "/start-here",
+      "/sr/start-here",
+      "/about",
+      "/sr/about",
+      "/contact",
+      "/sr/contact",
+      "/privacy",
+      "/sr/privacy",
+      "/terms",
+      "/sr/terms",
+      "/category/*",
+      "/sr/category/*"
+    ]
   },
   "routes": [
     {

@@ -1,4 +1,9 @@
+# WanderCheap (https://wandercheap.com)
+# Content Signals Policy (https://contentsignals.org)
+# Search indexing and real-time AI search/assistant citations are welcome; model training is restricted.
+
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://wandercheap.com/sitemap-index.xml
