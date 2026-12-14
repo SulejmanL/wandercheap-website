@@ -46,6 +46,7 @@ export function getCategoryLabel(slug: CategorySlug, lang: Lang): { label: strin
 
 export const UI = {
   en: {
+    siteTitle: "WanderCheap | See the world. Keep your rent money.",
     siteTagline: "See the world. Keep your rent money.",
     siteDesc:
       "Cozy, honest budget travel guides, flight hacks that actually work, local food maps, and realistic daily budgets for curious travelers.",
@@ -179,9 +180,10 @@ export const UI = {
     latestEntries: "Latest entries in this feed",
   },
   sr: {
+    siteTitle: "Lutaj lagano: Jeftina putovanja | WanderCheap",
     siteTagline: "Obiđi svet. Sačuvaj kiriju.",
     siteDesc:
-      "Topli, iskreni vodiči za putovanja na budžetu, trikovi za jeftine letove koji stvarno rade, lokalna hrana i realni dnevni troškovi.",
+      "Lutaj lagano: jeftina putovanja sa realnim dnevnim budžetima u evrima, trikovi za jeftine letove, lokalna hrana i miran smeštaj bez turističkih zamki.",
     skip: "Preskoči na sadržaj",
     startHere: "Odakle početi",
     calculator: "Kalkulator putovanja",
@@ -192,7 +194,7 @@ export const UI = {
     aboutContact: "O nama i kontakt",
     footerBlurb:
       "Iskrene beleške sa putovanja, pravi dnevni računi i trikovi za letove za ljude koji vole topla jutra u novim gradovima bez prodaje bubrega za avionsku kartu.",
-    footerTag: "Realne brojke · Ušuškan smeštaj · Nula turističkih zamki",
+    footerTag: "Lutaj lagano · Realne brojke · Nula turističkih zamki",
     exploreGuides: "Istraži vodiče",
     allFieldGuides: "Svi vodiči",
     aboutUs: "O nama",
@@ -202,7 +204,7 @@ export const UI = {
     rssFeed: "RSS Feed",
     copyright: "Pravljeno uz toplu kafu i jeftine letove.",
     // Home
-    heroKicker: "Putni dnevnik za realne budžete",
+    heroKicker: "Lutaj lagano · Jeftina putovanja",
     heroLine1: "Obiđi svet.",
     heroLine2: "Sačuvaj kiriju.",
     heroSub:

@@ -25,7 +25,7 @@ const {
 } = Astro.props;
 
 const t = UI[lang];
-const resolvedTitle = title ?? `${SITE.name} | ${t.siteTagline}`;
+const resolvedTitle = title ?? t.siteTitle;
 const resolvedDesc = description ?? t.siteDesc;
 
 const currentPath = Astro.url.pathname;
@@ -40,6 +40,7 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: SITE.name,
+  alternateName: "Lutaj lagano",
   url: SITE.url,
   email: SITE.email,
   logo: {
@@ -53,7 +54,8 @@ const organizationSchema = {
 const defaultSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: SITE.name,
+  name: lang === "sr" ? "Lutaj lagano | WanderCheap" : SITE.name,
+  alternateName: lang === "sr" ? "WanderCheap" : "Lutaj lagano",
   url: lang === "sr" ? `${SITE.url}/sr` : SITE.url,
   inLanguage: lang,
   description: resolvedDesc,
@@ -149,6 +151,18 @@ const navCats = CATEGORIES.filter((c) =>
     {schemas.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
+
+    {lang === "sr" && (
+      <script is:inline>
+        try {
+          if (sessionStorage.getItem("wc_just_switched_sr") === "1") {
+            sessionStorage.removeItem("wc_just_switched_sr");
+            document.documentElement.classList.add("wc-sr-just-switched");
+            setTimeout(() => document.documentElement.classList.remove("wc-sr-just-switched"), 950);
+          }
+        } catch {}
+      </script>
+    )}
   </head>
 
   <body class="min-h-screen flex flex-col bg-paper text-ink antialiased">
@@ -162,8 +176,8 @@ const navCats = CATEGORIES.filter((c) =>
     <!-- Cozy sticky travel-journal header -->
     <header class="sticky top-0 z-40 border-b border-sand-200/90 bg-paper/90 backdrop-blur-md">
       <div class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-1.5 px-3 sm:gap-3 sm:px-8">
-        <a href={homeHref} class="group inline-flex items-center shrink-0" aria-label="WanderCheap home">
-          <Logo />
+        <a href={homeHref} class="group inline-flex items-center shrink-0" aria-label={lang === "sr" ? "WanderCheap Lutaj lagano početna" : "WanderCheap home"}>
+          <Logo lang={lang} inHeader />
         </a>
 
         <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
@@ -244,6 +258,7 @@ const navCats = CATEGORIES.filter((c) =>
             <a
               href={srPath}
               hreflang="sr"
+              data-lang-switch="sr"
               aria-current={lang === "sr" ? "page" : undefined}
               class={`group inline-flex items-center gap-1 rounded-full px-1.5 py-1.5 sm:px-2.5 transition-all duration-300 ${
                 lang === "sr"
@@ -330,7 +345,7 @@ const navCats = CATEGORIES.filter((c) =>
         <div class="grid gap-10 md:grid-cols-12">
           <div class="md:col-span-5">
             <a href={homeHref} class="group inline-flex items-center">
-              <Logo />
+              <Logo lang={lang} />
             </a>
             <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">
               {t.footerBlurb}
@@ -393,6 +408,13 @@ const navCats = CATEGORIES.filter((c) =>
           btn.setAttribute("aria-expanded", String(open));
         });
       }
+      document.querySelectorAll('[data-lang-switch="sr"]').forEach((el) => {
+        el.addEventListener("click", () => {
+          try {
+            sessionStorage.setItem("wc_just_switched_sr", "1");
+          } catch {}
+        });
+      });
     </script>
   </body>
 </html>

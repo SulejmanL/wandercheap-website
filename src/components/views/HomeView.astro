@@ -3,7 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GuideCard from "../GuideCard.astro";
 import NewsletterBox from "../NewsletterBox.astro";
-import { CATEGORIES, SITE } from "../../data/site";
+import { CATEGORIES } from "../../data/site";
 import { getCategoryLabel, localizePath, UI, type Lang } from "../../data/i18n";
 
 interface Props {
@@ -23,7 +23,7 @@ const guidesHref = localizePath("/guides", lang);
 
 <BaseLayout
   lang={lang}
-  title={`${SITE.name} | ${t.siteTagline}`}
+  title={t.siteTitle}
   description={t.siteDesc}
   preloadImage={heroSmall}
 >

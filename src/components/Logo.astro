@@ -1,9 +1,13 @@
 ---
+import type { Lang } from "../data/i18n";
+
 interface Props {
   size?: "sm" | "md" | "lg";
   inverted?: boolean;
+  lang?: Lang;
+  inHeader?: boolean;
 }
-const { size = "md", inverted = false } = Astro.props;
+const { size = "md", inverted = false, lang = "en", inHeader = false } = Astro.props;
 const iconSize = size === "sm" ? "h-8 w-auto" : size === "lg" ? "h-12 w-auto" : "h-[26px] sm:h-9 w-auto";
 const textSize = size === "sm" ? "text-[1.25rem]" : size === "lg" ? "text-[2rem]" : "text-[1.12rem] sm:text-[1.52rem]";
 const gapSize = size === "sm" ? "gap-2" : size === "lg" ? "gap-3" : "gap-1.5 sm:gap-2.5";
@@ -19,7 +23,7 @@ const planeAccent = inverted ? "#FAF7F2" : "#3E6B5C";
   <svg
     viewBox="0 0 80 64"
     fill="none"
-    class={`${iconSize} shrink-0 transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-[1.04]`}
+    class={`${iconSize} shrink-0 overflow-visible transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-[1.04]`}
     aria-hidden="true"
   >
     <defs>
@@ -49,13 +53,27 @@ const planeAccent = inverted ? "#FAF7F2" : "#3E6B5C";
     />
 
     <!-- Crisp two-tone origami paper airplane soaring clear above the right leg -->
-    <path d="M 52.5 13.8 L 78 4.2 L 64 17.8 Z" fill={planeAccent} />
-    <path d="M 66.4 19.2 L 78 4.2 L 72.4 24.8 Z" fill={primaryGreen} />
-    <path d="M 64 17.8 L 68.4 20.6 L 65.8 23.6 Z" fill={secondaryGreen} />
+    <g class={inHeader ? "wc-plane-anim" : undefined}>
+      <path d="M 52.5 13.8 L 78 4.2 L 64 17.8 Z" fill={planeAccent} />
+      <path d="M 66.4 19.2 L 78 4.2 L 72.4 24.8 Z" fill={primaryGreen} />
+      <path d="M 64 17.8 L 68.4 20.6 L 65.8 23.6 Z" fill={secondaryGreen} />
+    </g>
   </svg>
 
   <!-- Editorial Fraunces serif wordmark (Option A: Deep Eucalyptus + Warm Caramel) -->
-  <span class="font-serif">
-    <strong class="font-bold" style={`color: ${primaryGreen};`}>Wander</strong><span class="font-medium" style={`color: ${wordmarkCaramel};`}>Cheap</span>
+  <span class="inline-flex flex-col leading-none">
+    <span class="font-serif">
+      <strong class="font-bold" style={`color: ${primaryGreen};`}>Wander</strong><span class="font-medium" style={`color: ${wordmarkCaramel};`}>Cheap</span>
+    </span>
+    {lang === "sr" && (
+      <span
+        class={`mt-[2px] font-mono text-[8px] sm:text-[9px] font-semibold uppercase tracking-[0.2em] ${
+          inHeader ? "wc-sr-sub-anim" : ""
+        }`}
+        style={`color: ${primaryGreen}; opacity: 0.88;`}
+      >
+        Lutaj lagano
+      </span>
+    )}
   </span>
 </span>

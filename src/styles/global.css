@@ -278,6 +278,40 @@
   margin-bottom: 0;
 }
 
+/* Lowkey SR switch animation (only triggered on EN -> SR transition) */
+@keyframes wcSubReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 0.88;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wcPlaneGlide {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  45% {
+    transform: translate(2.5px, -2px) rotate(-4deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+html.wc-sr-just-switched .wc-sr-sub-anim {
+  animation: wcSubReveal 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.wc-sr-just-switched .wc-plane-anim {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wcPlaneGlide 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;
