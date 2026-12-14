@@ -3,6 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GuideCard from "../GuideCard.astro";
 import NewsletterBox from "../NewsletterBox.astro";
+import TravelPlaybox from "../TravelPlaybox.astro";
 import { CATEGORIES, SITE } from "../../data/site";
 import { getCategoryLabel, localizePath, UI, type Lang } from "../../data/i18n";
 
@@ -229,6 +230,9 @@ const homeSchemas = [
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
     <div class="airmail-rule"></div>
   </div>
+
+  <!-- Interactive Postcard of the Day, Budget Compass & Price Quiz -->
+  <TravelPlaybox lang={lang} />
 
   <!-- Latest Field Guides (filtered live by Hero buttons) -->
   <section id="field-guides" class="py-14 sm:py-20">

@@ -508,9 +508,14 @@ const allGuidesHref = localizePath("/guides", lang);
       const customTemplates = JSON.parse(root.getAttribute("data-templates") || "[]");
       const featuredIds = new Set(allDests.filter((d) => d.featured).map((d) => d.id));
 
-      let dest = allDests[0];
+      const params = new URLSearchParams(window.location.search);
+      const paramDest = params.get("dest");
+      const paramDays = Number(params.get("days") || "0");
+      const initialDest = (paramDest && allDests.find((d) => d.id === paramDest)) || allDests[0];
+
+      let dest = initialDest;
       let tierIdx = 1;
-      let days = 7;
+      let days = paramDays >= 2 && paramDays <= 30 ? paramDays : 7;
       let people = 2;
       let shareRoom = true;
       let flightPerPerson = dest.flightDefault;
@@ -891,6 +896,8 @@ const allGuidesHref = localizePath("/guides", lang);
         });
       }
 
+      if (daysInput) daysInput.value = String(days);
+      if (flightInput) flightInput.value = String(flightPerPerson);
       syncPriceInputs();
       render();
     }

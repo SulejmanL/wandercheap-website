@@ -1,0 +1,775 @@
+---
+import { localizePath, type Lang } from "../data/i18n";
+import { getCompassCities, getPriceQuiz, getTravelCurios } from "../data/travelPlaybox";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+const isSr = lang === "sr";
+
+const curios = getTravelCurios(lang);
+const quiz = getPriceQuiz(lang);
+const compassCities = getCompassCities(lang);
+const initialCurio = curios[0];
+
+const guidePrefix = localizePath("/guides/", lang);
+const calcHref = localizePath("/calculator", lang);
+---
+
+<section id="travel-playbox" class="py-10 sm:py-14" aria-labelledby="wc-playbox-heading">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div
+      id="wc-playbox"
+      data-lang={lang}
+      data-guide-prefix={guidePrefix}
+      data-calc-href={calcHref}
+      data-curios={JSON.stringify(curios)}
+      data-quiz={JSON.stringify(quiz)}
+      data-compass={JSON.stringify(compassCities)}
+      class="rounded-[2.25rem] border border-sand-200 bg-cream/75 journal-dots p-5 sm:p-8 lg:p-10 shadow-[0_24px_60px_-34px_rgba(31,42,40,0.24)]"
+    >
+      <!-- Top Header & 3 Mode Switcher Pills -->
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-lg">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
+            {isSr ? "Interaktivna sveska · Svaki dan nova priča" : "Interactive Journal · New Story Every Day"}
+          </p>
+          <h2 id="wc-playbox-heading" class="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            {isSr ? "Razglednica dana, kompas i kviz cena" : "Postcard of the Day, Compass & Price Quiz"}
+          </h2>
+        </div>
+
+        <!-- Mini mode switcher pills -->
+        <div
+          class="inline-flex shrink-0 flex-wrap lg:flex-nowrap gap-1.5 rounded-2xl border border-sand-200 bg-white/90 p-1.5 shadow-xs"
+          role="tablist"
+          aria-label={isSr ? "Interaktivni režimi" : "Interactive modes"}
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-pb-tab="curio"
+            class="cursor-pointer whitespace-nowrap rounded-xl bg-teal px-3 py-2 text-xs font-bold text-white shadow-xs transition"
+          >
+            ✦ {isSr ? "Razglednica dana" : "Postcard of the Day"}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-pb-tab="compass"
+            class="cursor-pointer whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal"
+          >
+            🧭 {isSr ? "Zavrti kompas" : "Spin the Compass"}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-pb-tab="quiz"
+            class="cursor-pointer whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal"
+          >
+            🎯 {isSr ? "Pogodi cenu" : "Guess the Price"}
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL 1: 3D Flip Postcard of the Day -->
+      <div data-pb-panel="curio" class="mt-6">
+        <div class="wc-flip-scene">
+          <div id="wc-flip-card" class="wc-flip-card">
+            <!-- FRONT SIDE -->
+            <div class="wc-flip-face wc-flip-front rounded-[1.75rem] border border-sand-200 bg-white p-6 sm:p-8 shadow-[0_18px_44px_-28px_rgba(31,42,40,0.22)]">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span
+                    id="wc-curio-stamp"
+                    class="inline-flex items-center gap-1.5 rounded-full border border-teal/25 bg-teal-soft px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-teal-deep"
+                  >
+                    {isSr ? "✦ Priča dana" : "✦ Today's Curio"}
+                  </span>
+                  <span
+                    id="wc-curio-meta"
+                    class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted"
+                  >
+                    {initialCurio.city} · {initialCurio.country} · {initialCurio.era}
+                  </span>
+                </div>
+
+                <!-- Vintage postage stamp graphic -->
+                <div class="hidden sm:flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-terra/40 bg-paper px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-terra">
+                  <span>AIR MAIL</span>
+                  <span id="wc-curio-counter" class="text-teal-deep">01 / {String(curios.length).padStart(2, "0")}</span>
+                </div>
+              </div>
+
+              <div class="mt-5 max-w-3xl">
+                <p
+                  id="wc-curio-teaser"
+                  class="font-serif text-2xl font-semibold leading-snug text-ink sm:text-[1.9rem]"
+                >
+                  {initialCurio.teaser}
+                </p>
+                <p class="mt-3 text-sm text-muted">
+                  {isSr
+                    ? "Okreni razglednicu da otkriješ istorijsku pozadinu i realnu cenu na licu mesta."
+                    : "Flip the postcard to uncover the historical backstory and the real local price."}
+                </p>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-sand-200 pt-5">
+                <button
+                  type="button"
+                  id="wc-curio-flip-btn"
+                  class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-teal px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-terra"
+                >
+                  <span>{isSr ? "Okreni razglednicu ↻" : "Flip postcard ↻"}</span>
+                </button>
+                <button
+                  type="button"
+                  id="wc-curio-next-btn"
+                  class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-sand-300 bg-paper px-4 py-2.5 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+                >
+                  <span>{isSr ? "Izvuci drugu zanimljivost →" : "Draw another curio →"}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- BACK SIDE -->
+            <div class="wc-flip-face wc-flip-back rounded-[1.75rem] border border-teal/30 bg-[#FAF6EE] p-6 sm:p-8 shadow-[0_18px_44px_-28px_rgba(31,42,40,0.22)]">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span
+                  id="wc-curio-back-place"
+                  class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-teal-deep"
+                >
+                  {initialCurio.city} · {initialCurio.country}
+                </span>
+                <span
+                  id="wc-curio-price-pill"
+                  class="rounded-full border border-terra/30 bg-white px-3.5 py-1 font-mono text-xs font-bold text-terra"
+                >
+                  {initialCurio.priceFact}
+                </span>
+              </div>
+
+              <p
+                id="wc-curio-backstory"
+                class="mt-4 max-w-3xl text-base leading-relaxed text-ink sm:text-[1.08rem]"
+              >
+                {initialCurio.backstory}
+              </p>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-sand-200 pt-5">
+                <a
+                  id="wc-curio-link"
+                  href={initialCurio.slug ? `${guidePrefix}${initialCurio.slug}` : `${calcHref}?dest=${initialCurio.destId}`}
+                  class="inline-flex items-center gap-1.5 rounded-full bg-terra px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-teal"
+                >
+                  {isSr ? "Otvori vodič za ovu destinaciju →" : "Read this destination guide →"}
+                </a>
+                <button
+                  type="button"
+                  id="wc-curio-flip-back-btn"
+                  class="cursor-pointer rounded-full border border-sand-300 bg-white px-4 py-2.5 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+                >
+                  {isSr ? "← Nazad na pitanje" : "← Flip back"}
+                </button>
+                <button
+                  type="button"
+                  id="wc-curio-next-back-btn"
+                  class="cursor-pointer rounded-full border border-sand-300 bg-white px-4 py-2.5 text-xs font-semibold text-teal-deep transition hover:border-teal"
+                >
+                  {isSr ? "Sledeća razglednica →" : "Next postcard →"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: Spin the Budget Compass -->
+      <div data-pb-panel="compass" class="mt-6 hidden">
+        <div class="grid gap-6 rounded-[1.75rem] border border-sand-200 bg-white p-6 sm:p-8 lg:grid-cols-12">
+          <div class="space-y-4 lg:col-span-6">
+            <div>
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                {isSr ? "01 · Ukupan budžet (sa letom po osobi)" : "01 · Total budget (incl. flight per person)"}
+              </p>
+              <div class="mt-2 flex flex-wrap gap-2" id="wc-comp-budgets">
+                {[250, 400, 600, 950].map((val, i) => (
+                  <button
+                    type="button"
+                    data-comp-budget={val}
+                    class={`cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-xs font-bold transition ${
+                      i === 1
+                        ? "border-teal bg-teal text-white"
+                        : "border-sand-300 bg-paper text-ink hover:border-teal"
+                    }`}
+                  >
+                    {isSr ? `do ${val} €` : `up to €${val}`}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                  {isSr ? "02 · Trajanje" : "02 · Trip length"}
+                </p>
+                <div class="mt-2 flex gap-2" id="wc-comp-days">
+                  {[3, 5, 7].map((d, i) => (
+                    <button
+                      type="button"
+                      data-comp-days={d}
+                      class={`flex-1 cursor-pointer rounded-xl border py-2 font-mono text-xs font-bold transition ${
+                        i === 1
+                          ? "border-teal bg-teal-soft text-teal-deep"
+                          : "border-sand-300 bg-paper text-ink hover:border-teal"
+                      }`}
+                    >
+                      {isSr ? `${d} dana` : `${d} days`}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                  {isSr ? "03 · Vajb putovanja" : "03 · Travel vibe"}
+                </p>
+                <div class="mt-2 flex flex-wrap gap-1.5" id="wc-comp-vibes">
+                  {[
+                    { id: "all", label: isSr ? "Sve" : "Any" },
+                    { id: "sea", label: isSr ? "More" : "Sea" },
+                    { id: "city", label: isSr ? "Grad" : "City" },
+                    { id: "nature", label: isSr ? "Priroda" : "Nature" },
+                  ].map((v, i) => (
+                    <button
+                      type="button"
+                      data-comp-vibe={v.id}
+                      class={`cursor-pointer rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                        i === 0
+                          ? "border-teal bg-teal-soft text-teal-deep"
+                          : "border-sand-300 bg-paper text-ink hover:border-teal"
+                      }`}
+                    >
+                      {v.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="wc-comp-spin"
+              class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-terra sm:w-auto"
+            >
+              <span id="wc-comp-icon" aria-hidden="true">🧭</span>
+              <span>{isSr ? "Zavrti kompas i predloži grad" : "Spin the compass"}</span>
+            </button>
+          </div>
+
+          <!-- Compass Result Card -->
+          <div class="flex flex-col justify-between rounded-3xl border border-sand-200 bg-paper p-5 sm:p-6 lg:col-span-6">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-terra">
+                  {isSr ? "✦ Predlog kompasa" : "✦ Compass Match"}
+                </span>
+                <span
+                  id="wc-comp-cost"
+                  class="rounded-full border border-teal/25 bg-white px-3 py-1 font-mono text-xs font-bold text-teal-deep"
+                ></span>
+              </div>
+              <h3 id="wc-comp-city" class="mt-2.5 font-serif text-2xl font-semibold text-ink sm:text-3xl"></h3>
+              <p id="wc-comp-country" class="font-mono text-xs text-muted"></p>
+              <p id="wc-comp-fact" class="mt-3 text-sm leading-relaxed text-ink/90"></p>
+            </div>
+
+            <div class="mt-5 flex flex-wrap gap-2.5 border-t border-sand-200 pt-4">
+              <a
+                id="wc-comp-calc-link"
+                href={calcHref}
+                class="inline-flex items-center rounded-full bg-teal px-4 py-2 text-xs font-bold text-white transition hover:bg-terra"
+              >
+                {isSr ? "Otvori u kalkulatoru →" : "Open in calculator →"}
+              </a>
+              <a
+                id="wc-comp-guide-link"
+                href="#"
+                class="hidden items-center rounded-full border border-sand-300 bg-white px-4 py-2 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+              >
+                {isSr ? "Pročitaj vodič →" : "Read full guide →"}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: Guess the Local Price Mini-Quiz -->
+      <div data-pb-panel="quiz" class="mt-6 hidden">
+        <div class="rounded-[1.75rem] border border-sand-200 bg-white p-6 sm:p-8">
+          <div id="wc-quiz-active">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span
+                id="wc-quiz-place"
+                class="rounded-full border border-terra/25 bg-paper px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-terra"
+              ></span>
+              <span id="wc-quiz-progress" class="font-mono text-xs font-bold text-teal-deep"></span>
+            </div>
+
+            <h3 id="wc-quiz-question" class="mt-4 max-w-2xl font-serif text-2xl font-semibold leading-snug text-ink sm:text-[1.7rem]"></h3>
+
+            <div id="wc-quiz-options" class="mt-5 grid gap-3 sm:grid-cols-3"></div>
+
+            <div id="wc-quiz-feedback" class="mt-5 hidden rounded-2xl border border-sand-200 bg-paper p-4">
+              <p id="wc-quiz-verdict" class="font-mono text-xs font-bold uppercase tracking-wider"></p>
+              <p id="wc-quiz-note" class="mt-1 text-sm text-ink/90"></p>
+              <button
+                type="button"
+                id="wc-quiz-next"
+                class="mt-3 cursor-pointer rounded-full bg-teal px-5 py-2 text-xs font-bold text-white transition hover:bg-terra"
+              >
+                {isSr ? "Sledeće pitanje →" : "Next question →"}
+              </button>
+            </div>
+          </div>
+
+          <div id="wc-quiz-done" class="hidden text-center py-4">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
+              {isSr ? "✦ Kviz završen" : "✦ Quiz Complete"}
+            </p>
+            <h3 id="wc-quiz-rank" class="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl"></h3>
+            <p id="wc-quiz-score-line" class="mt-2 text-sm text-muted"></p>
+            <div class="mt-6 flex flex-wrap justify-center gap-3">
+              <button
+                type="button"
+                id="wc-quiz-restart"
+                class="cursor-pointer rounded-full bg-teal px-5 py-2.5 text-xs font-bold text-white transition hover:bg-terra"
+              >
+                {isSr ? "Igraj novu turu ↻" : "Play another round ↻"}
+              </button>
+              <button
+                type="button"
+                id="wc-quiz-copy"
+                class="cursor-pointer rounded-full border border-sand-300 bg-paper px-5 py-2.5 font-mono text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+              >
+                {isSr ? "Kopiraj rezultat" : "Copy score"}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wc-flip-scene {
+    perspective: 1200px;
+  }
+  .wc-flip-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .wc-flip-card.is-flipped {
+    transform: rotateY(180deg);
+  }
+  .wc-flip-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .wc-flip-back {
+    transform: rotateY(180deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wc-flip-card {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  const box = document.getElementById("wc-playbox");
+  if (box) {
+    const lang = box.getAttribute("data-lang") || "en";
+    const isSr = lang === "sr";
+    const guidePrefix = box.getAttribute("data-guide-prefix") || "/guides/";
+    const calcHref = box.getAttribute("data-calc-href") || "/calculator";
+    const curios = JSON.parse(box.getAttribute("data-curios") || "[]");
+    const allQuiz = JSON.parse(box.getAttribute("data-quiz") || "[]");
+    const compassData = JSON.parse(box.getAttribute("data-compass") || "[]");
+
+    const fmtEur = (n) => (isSr ? `${Math.round(n)} €` : `€${Math.round(n)}`);
+
+    // --- Tab switching ---
+    const tabs = box.querySelectorAll("[data-pb-tab]");
+    const panels = box.querySelectorAll("[data-pb-panel]");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-pb-tab");
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          t.className = active
+            ? "cursor-pointer whitespace-nowrap rounded-xl bg-teal px-3 py-2 text-xs font-bold text-white shadow-xs transition"
+            : "cursor-pointer whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal";
+        });
+        panels.forEach((p) => {
+          p.classList.toggle("hidden", p.getAttribute("data-pb-panel") !== target);
+        });
+      });
+    });
+
+    // --- Mode 1: Postcard of the Day ---
+    const flipCard = document.getElementById("wc-flip-card");
+    const curioStamp = document.getElementById("wc-curio-stamp");
+    const curioMeta = document.getElementById("wc-curio-meta");
+    const curioCounter = document.getElementById("wc-curio-counter");
+    const curioTeaser = document.getElementById("wc-curio-teaser");
+    const curioBackPlace = document.getElementById("wc-curio-back-place");
+    const curioPricePill = document.getElementById("wc-curio-price-pill");
+    const curioBackstory = document.getElementById("wc-curio-backstory");
+    const curioLink = document.getElementById("wc-curio-link");
+
+    const now = new Date();
+    const startOfYear = new Date(now.getFullYear(), 0, 0);
+    const dayOfYear = Math.floor((now.getTime() - startOfYear.getTime()) / 86400000);
+    const todayIdx = curios.length ? dayOfYear % curios.length : 0;
+    let curioIdx = todayIdx;
+
+    const renderCurio = (idx, flipped) => {
+      const c = curios[idx];
+      if (!c) return;
+      if (flipCard) flipCard.classList.toggle("is-flipped", Boolean(flipped));
+      if (curioStamp) {
+        curioStamp.textContent =
+          idx === todayIdx
+            ? isSr
+              ? "✦ Razglednica dana"
+              : "✦ Today's Postcard"
+            : isSr
+              ? "✦ Iz arhive priča"
+              : "✦ From the Archive";
+      }
+      if (curioMeta) curioMeta.textContent = `${c.city} · ${c.country} · ${c.era}`;
+      if (curioCounter) {
+        curioCounter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(curios.length).padStart(2, "0")}`;
+      }
+      if (curioTeaser) curioTeaser.textContent = c.teaser;
+      if (curioBackPlace) curioBackPlace.textContent = `${c.city} · ${c.country} · ${c.era}`;
+      if (curioPricePill) curioPricePill.textContent = c.priceFact;
+      if (curioBackstory) curioBackstory.textContent = c.backstory;
+      if (curioLink) {
+        if (c.slug) {
+          curioLink.setAttribute("href", `${guidePrefix}${c.slug}`);
+          curioLink.textContent = isSr ? "Otvori vodič za ovu destinaciju →" : "Read this destination guide →";
+        } else {
+          curioLink.setAttribute("href", `${calcHref}?dest=${encodeURIComponent(c.destId)}&days=5`);
+          curioLink.textContent = isSr ? "Izračunaj budžet za ovaj grad →" : "Estimate budget for this city →";
+        }
+      }
+    };
+
+    const nextCurio = () => {
+      curioIdx = (curioIdx + 1) % curios.length;
+      renderCurio(curioIdx, false);
+    };
+
+    document.getElementById("wc-curio-flip-btn")?.addEventListener("click", () => {
+      flipCard?.classList.add("is-flipped");
+    });
+    document.getElementById("wc-curio-flip-back-btn")?.addEventListener("click", () => {
+      flipCard?.classList.remove("is-flipped");
+    });
+    document.getElementById("wc-curio-next-btn")?.addEventListener("click", nextCurio);
+    document.getElementById("wc-curio-next-back-btn")?.addEventListener("click", () => {
+      flipCard?.classList.remove("is-flipped");
+      setTimeout(nextCurio, 220);
+    });
+
+    renderCurio(todayIdx, false);
+
+    // --- Mode 2: Spin the Budget Compass ---
+    let compBudget = 400;
+    let compDays = 5;
+    let compVibe = "all";
+    let lastCompId = "";
+    let spinning = false;
+
+    const compBudgetBtns = box.querySelectorAll("[data-comp-budget]");
+    const compDayBtns = box.querySelectorAll("[data-comp-days]");
+    const compVibeBtns = box.querySelectorAll("[data-comp-vibe]");
+    const compSpinBtn = document.getElementById("wc-comp-spin");
+    const compCityEl = document.getElementById("wc-comp-city");
+    const compCountryEl = document.getElementById("wc-comp-country");
+    const compCostEl = document.getElementById("wc-comp-cost");
+    const compFactEl = document.getElementById("wc-comp-fact");
+    const compCalcLink = document.getElementById("wc-comp-calc-link");
+    const compGuideLink = document.getElementById("wc-comp-guide-link");
+
+    const getMatchingCities = () => {
+      const byVibe = compVibe === "all" ? compassData : compassData.filter((c) => c.vibe === compVibe);
+      const within = byVibe.filter((c) => c.cozyDailyEur * compDays + c.flightEur <= compBudget + 40);
+      if (within.length > 0) return within;
+      // Fallback: cheapest options matching vibe
+      return [...byVibe].sort((a, b) => a.cozyDailyEur * compDays + a.flightEur - (b.cozyDailyEur * compDays + b.flightEur)).slice(0, 3);
+    };
+
+    const renderCompassCity = (city) => {
+      if (!city) return;
+      const total = city.cozyDailyEur * compDays + city.flightEur;
+      if (compCityEl) compCityEl.textContent = city.name;
+      if (compCountryEl) {
+        compCountryEl.textContent = `${city.country} · ${fmtEur(city.cozyDailyEur)}${isSr ? "/dan" : "/day"} + ${isSr ? "let ~" : "flight ~"}${fmtEur(city.flightEur)}`;
+      }
+      if (compCostEl) {
+        compCostEl.textContent = `${compDays}d ≈ ${fmtEur(total)}`;
+      }
+      if (compFactEl) compFactEl.textContent = city.fact;
+      if (compCalcLink) {
+        compCalcLink.setAttribute("href", `${calcHref}?dest=${encodeURIComponent(city.destId)}&days=${compDays}`);
+      }
+      if (compGuideLink) {
+        if (city.slug) {
+          compGuideLink.setAttribute("href", `${guidePrefix}${city.slug}`);
+          compGuideLink.classList.remove("hidden");
+          compGuideLink.classList.add("inline-flex");
+        } else {
+          compGuideLink.classList.add("hidden");
+          compGuideLink.classList.remove("inline-flex");
+        }
+      }
+    };
+
+    const spinCompass = (animate) => {
+      if (spinning) return;
+      const pool = getMatchingCities();
+      if (!pool.length) return;
+      const nonRepeat = pool.length > 1 ? pool.filter((c) => c.destId !== lastCompId) : pool;
+      const chosen = nonRepeat[Math.floor(Math.random() * nonRepeat.length)];
+      lastCompId = chosen.destId;
+
+      if (!animate) {
+        renderCompassCity(chosen);
+        return;
+      }
+
+      spinning = true;
+      let ticks = 0;
+      const iv = setInterval(() => {
+        const preview = compassData[Math.floor(Math.random() * compassData.length)];
+        renderCompassCity(preview);
+        ticks++;
+        if (ticks >= 7) {
+          clearInterval(iv);
+          renderCompassCity(chosen);
+          spinning = false;
+        }
+      }, 75);
+    };
+
+    compBudgetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        compBudget = Number(btn.getAttribute("data-comp-budget") || "400");
+        compBudgetBtns.forEach((b) => {
+          b.className =
+            b === btn
+              ? "cursor-pointer rounded-full border border-teal bg-teal px-3.5 py-1.5 font-mono text-xs font-bold text-white transition"
+              : "cursor-pointer rounded-full border border-sand-300 bg-paper px-3.5 py-1.5 font-mono text-xs font-bold text-ink hover:border-teal transition";
+        });
+        spinCompass(false);
+      });
+    });
+
+    compDayBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        compDays = Number(btn.getAttribute("data-comp-days") || "5");
+        compDayBtns.forEach((b) => {
+          b.className =
+            b === btn
+              ? "flex-1 cursor-pointer rounded-xl border border-teal bg-teal-soft py-2 font-mono text-xs font-bold text-teal-deep transition"
+              : "flex-1 cursor-pointer rounded-xl border border-sand-300 bg-paper py-2 font-mono text-xs font-bold text-ink hover:border-teal transition";
+        });
+        spinCompass(false);
+      });
+    });
+
+    compVibeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        compVibe = btn.getAttribute("data-comp-vibe") || "all";
+        compVibeBtns.forEach((b) => {
+          b.className =
+            b === btn
+              ? "cursor-pointer rounded-xl border border-teal bg-teal-soft px-3 py-2 text-xs font-semibold text-teal-deep transition"
+              : "cursor-pointer rounded-xl border border-sand-300 bg-paper px-3 py-2 text-xs font-semibold text-ink hover:border-teal transition";
+        });
+        spinCompass(false);
+      });
+    });
+
+    compSpinBtn?.addEventListener("click", () => spinCompass(true));
+    spinCompass(false);
+
+    // --- Mode 3: Guess the Price 5-Round Quiz ---
+    const quizActive = document.getElementById("wc-quiz-active");
+    const quizDone = document.getElementById("wc-quiz-done");
+    const quizPlace = document.getElementById("wc-quiz-place");
+    const quizProgress = document.getElementById("wc-quiz-progress");
+    const quizQuestion = document.getElementById("wc-quiz-question");
+    const quizOptions = document.getElementById("wc-quiz-options");
+    const quizFeedback = document.getElementById("wc-quiz-feedback");
+    const quizVerdict = document.getElementById("wc-quiz-verdict");
+    const quizNote = document.getElementById("wc-quiz-note");
+    const quizNextBtn = document.getElementById("wc-quiz-next");
+    const quizRank = document.getElementById("wc-quiz-rank");
+    const quizScoreLine = document.getElementById("wc-quiz-score-line");
+    const quizCopyBtn = document.getElementById("wc-quiz-copy");
+
+    let quizDeck = [];
+    let qIdx = 0;
+    let score = 0;
+    let answered = false;
+
+    const shuffle = (arr) => {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    const startQuiz = () => {
+      quizDeck = shuffle(allQuiz).slice(0, 5);
+      qIdx = 0;
+      score = 0;
+      quizDone?.classList.add("hidden");
+      quizActive?.classList.remove("hidden");
+      renderQuestion();
+    };
+
+    const renderQuestion = () => {
+      const q = quizDeck[qIdx];
+      if (!q || !quizOptions) return;
+      answered = false;
+      quizFeedback?.classList.add("hidden");
+      if (quizPlace) quizPlace.textContent = q.place;
+      if (quizProgress) {
+        quizProgress.textContent = isSr
+          ? `Pitanje ${qIdx + 1} / ${quizDeck.length} · Bodovi: ${score}`
+          : `Question ${qIdx + 1} / ${quizDeck.length} · Score: ${score}`;
+      }
+      if (quizQuestion) quizQuestion.textContent = q.question;
+      if (quizNextBtn) {
+        quizNextBtn.textContent =
+          qIdx + 1 === quizDeck.length
+            ? isSr
+              ? "Prikaži rezultat →"
+              : "See final rank →"
+            : isSr
+              ? "Sledeće pitanje →"
+              : "Next question →";
+      }
+
+      quizOptions.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = opt;
+        btn.className =
+          "cursor-pointer rounded-2xl border border-sand-300 bg-paper px-4 py-3.5 font-mono text-base font-bold text-ink transition hover:border-teal hover:bg-teal-soft/50";
+        btn.addEventListener("click", () => {
+          if (answered) return;
+          answered = true;
+          const isRight = i === q.correctIdx;
+          if (isRight) score++;
+
+          Array.from(quizOptions.children).forEach((child, ci) => {
+            if (ci === q.correctIdx) {
+              child.className =
+                "rounded-2xl border-2 border-teal bg-teal-soft px-4 py-3.5 font-mono text-base font-bold text-teal-deep";
+            } else if (ci === i) {
+              child.className =
+                "rounded-2xl border-2 border-terra bg-terra/10 px-4 py-3.5 font-mono text-base font-bold text-terra";
+            } else {
+              child.className =
+                "rounded-2xl border border-sand-200 bg-paper/60 px-4 py-3.5 font-mono text-base font-bold text-muted opacity-65";
+            }
+          });
+
+          if (quizVerdict) {
+            quizVerdict.textContent = isRight
+              ? isSr
+                ? "✓ Tačno!"
+                : "✓ Spot on!"
+              : isSr
+                ? `✕ Blizu, tačan odgovor je ${q.options[q.correctIdx]}`
+                : `✕ Close, the real local price is ${q.options[q.correctIdx]}`;
+            quizVerdict.className = isRight
+              ? "font-mono text-xs font-bold uppercase tracking-wider text-teal-deep"
+              : "font-mono text-xs font-bold uppercase tracking-wider text-terra";
+          }
+          if (quizNote) quizNote.textContent = q.note;
+          if (quizProgress) {
+            quizProgress.textContent = isSr
+              ? `Pitanje ${qIdx + 1} / ${quizDeck.length} · Bodovi: ${score}`
+              : `Question ${qIdx + 1} / ${quizDeck.length} · Score: ${score}`;
+          }
+          quizFeedback?.classList.remove("hidden");
+        });
+        quizOptions.appendChild(btn);
+      });
+    };
+
+    const getRank = (s) => {
+      if (s >= 5) return isSr ? "🏆 Majstor malog budžeta" : "🏆 Budget Travel Grandmaster";
+      if (s >= 3) return isSr ? "🎒 Pametni lokalni putnik" : "🎒 Savvy Local Explorer";
+      return isSr ? "🕶️ Turista u potrazi za kafom" : "🕶️ Airport-Water Survivor";
+    };
+
+    quizNextBtn?.addEventListener("click", () => {
+      if (qIdx + 1 < quizDeck.length) {
+        qIdx++;
+        renderQuestion();
+      } else {
+        quizActive?.classList.add("hidden");
+        quizDone?.classList.remove("hidden");
+        if (quizRank) quizRank.textContent = getRank(score);
+        if (quizScoreLine) {
+          quizScoreLine.textContent = isSr
+            ? `Pogodio si ${score} od ${quizDeck.length} realnih lokalnih cena širom Evrope.`
+            : `You nailed ${score} out of ${quizDeck.length} real local prices across Europe.`;
+        }
+      }
+    });
+
+    document.getElementById("wc-quiz-restart")?.addEventListener("click", startQuiz);
+
+    quizCopyBtn?.addEventListener("click", async () => {
+      const summary = isSr
+        ? `WanderCheap (Lutaj lagano) Kviz cena: ${score}/${quizDeck.length} (${getRank(score)}) · https://wandercheap.com/sr`
+        : `WanderCheap Local Price Quiz: ${score}/${quizDeck.length} (${getRank(score)}) · https://wandercheap.com`;
+      try {
+        await navigator.clipboard.writeText(summary);
+        const orig = quizCopyBtn.textContent;
+        quizCopyBtn.textContent = isSr ? "Kopirano!" : "Copied!";
+        setTimeout(() => {
+          quizCopyBtn.textContent = orig;
+        }, 2000);
+      } catch {
+        window.prompt("Score:", summary);
+      }
+    });
+
+    startQuiz();
+  }
+</script>
