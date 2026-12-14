@@ -8,7 +8,7 @@ budgetBadge: "UNDER $25/NT"
 dailyBudgetNum: 22
 readTime: "6 min read"
 pubDate: 2026-12-04
-heroImage: "/images/stays.jpg"
+heroImage: "/images/stays.webp"
 heroAlt: "Sunlit cozy guesthouse bedroom with crisp white linen bedding, woven pendant lamp, and open shutters over terracotta roofs"
 featured: false
 quickFacts:

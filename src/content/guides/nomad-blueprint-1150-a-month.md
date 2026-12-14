@@ -8,7 +8,7 @@ budgetBadge: "$1,150 / MO"
 dailyBudgetNum: 38
 readTime: "8 min read"
 pubDate: 2026-12-02
-heroImage: "/images/nomad.jpg"
+heroImage: "/images/nomad.webp"
 heroAlt: "Sunlit European corner cafe terrace with open laptop, iced espresso, leather journal, and sunglasses on a round bistro table"
 featured: false
 quickFacts:

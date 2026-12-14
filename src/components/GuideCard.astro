@@ -10,6 +10,7 @@ interface Props {
 const { guide, priority = false } = Astro.props;
 const { data, id } = guide;
 const cat = getCategory(data.category);
+const smallImg = data.heroImage.replace(/\.webp$/, "-sm.webp");
 ---
 
 <article
@@ -22,10 +23,12 @@ const cat = getCategory(data.category);
 >
   <a href={`/guides/${id}`} class="relative block aspect-[4/3] overflow-hidden bg-cream">
     <img
-      src={data.heroImage}
+      src={smallImg}
+      srcset={`${smallImg} 640w, ${data.heroImage} 960w`}
+      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
       alt={data.heroAlt}
-      width="800"
-      height="600"
+      width="640"
+      height="480"
       loading={priority ? "eager" : "lazy"}
       decoding={priority ? "sync" : "async"}
       class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"

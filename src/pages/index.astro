@@ -11,12 +11,14 @@ const allGuides = (await getCollection("guides")).sort(
 
 const heroGuide = allGuides.find((g) => g.id === "balkans-on-38-a-day") ?? allGuides[0];
 const peekGuide = allGuides.find((g) => g.id === "shoulder-season-portugal") ?? allGuides[1];
+const heroSmall = heroGuide?.data.heroImage.replace(/\.webp$/, "-sm.webp");
+const peekSmall = peekGuide?.data.heroImage.replace(/\.webp$/, "-sm.webp");
 ---
 
 <BaseLayout
   title={`${SITE.name} — ${SITE.tagline}`}
   description={SITE.description}
-  preloadImage={heroGuide?.data.heroImage}
+  preloadImage={heroSmall}
 >
   <!-- Cozy Editorial Hero with Tilted Postcard Stack -->
   <section class="relative overflow-hidden pb-14 pt-10 sm:pb-20 sm:pt-16">
@@ -85,26 +87,26 @@ const peekGuide = allGuides.find((g) => g.id === "shoulder-season-portugal") ?? 
 
         <!-- Right: Cozy layered travel postcard showcase -->
         <div class="relative mx-auto w-full max-w-lg lg:col-span-6 lg:max-w-none">
-          <!-- Peeking second postcard behind -->
+          <!-- Decorative peeking second postcard behind (non-interactive to avoid overlapping tap targets) -->
           {peekGuide && (
-            <a
-              href={`/guides/${peekGuide.id}`}
-              aria-label={`Featured guide: ${peekGuide.data.title}`}
-              class="hidden sm:block absolute -right-2 -top-4 w-56 rotate-[5deg] rounded-3xl border border-sand-200 bg-white p-2.5 pb-4 shadow-lg transition duration-300 hover:rotate-[2deg] hover:z-20"
+            <div
+              aria-hidden="true"
+              class="pointer-events-none hidden sm:block absolute -right-2 -top-4 w-56 rotate-[5deg] rounded-3xl border border-sand-200 bg-white p-2.5 pb-4 shadow-lg"
             >
               <img
-                src={peekGuide.data.heroImage}
-                alt={peekGuide.data.heroAlt}
-                width="400"
-                height="300"
+                src={peekSmall}
+                alt=""
+                width="320"
+                height="240"
                 loading="lazy"
+                decoding="async"
                 class="aspect-[4/3] w-full rounded-2xl object-cover"
               />
               <div class="mt-2.5 flex items-center justify-between px-1">
                 <span class="font-serif text-xs font-semibold text-ink">Portugal</span>
                 <span class="font-mono text-[10px] font-bold text-terra">{peekGuide.data.budgetBadge}</span>
               </div>
-            </a>
+            </div>
           )}
 
           <!-- Main sunlit postcard -->
@@ -115,10 +117,12 @@ const peekGuide = allGuides.find((g) => g.id === "shoulder-season-portugal") ?? 
             >
               <div class="relative overflow-hidden rounded-[1.4rem] bg-cream">
                 <img
-                  src={heroGuide.data.heroImage}
+                  src={heroSmall}
+                  srcset={`${heroSmall} 640w, ${heroGuide.data.heroImage} 960w`}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 512px, 520px"
                   alt={heroGuide.data.heroAlt}
-                  width="960"
-                  height="720"
+                  width="640"
+                  height="480"
                   loading="eager"
                   fetchpriority="high"
                   class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
@@ -183,8 +187,8 @@ const peekGuide = allGuides.find((g) => g.id === "shoulder-season-portugal") ?? 
       </div>
 
       <div id="wc-guides-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {allGuides.map((guide, i) => (
-          <GuideCard guide={guide} priority={i < 3} />
+        {allGuides.map((guide) => (
+          <GuideCard guide={guide} />
         ))}
       </div>
     </div>

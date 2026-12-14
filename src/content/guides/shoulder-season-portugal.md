@@ -8,7 +8,7 @@ budgetBadge: "$52 / DAY"
 dailyBudgetNum: 52
 readTime: "7 min read"
 pubDate: 2026-12-06
-heroImage: "/images/portugal.jpg"
+heroImage: "/images/portugal.webp"
 heroAlt: "Morning sunlit cobblestone street in Portugal lined with pastel tiled facades and a vintage yellow tram"
 featured: true
 quickFacts:

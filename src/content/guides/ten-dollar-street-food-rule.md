@@ -8,7 +8,7 @@ budgetBadge: "$10 / DAY FOOD"
 dailyBudgetNum: 15
 readTime: "6 min read"
 pubDate: 2026-12-03
-heroImage: "/images/streetfood.jpg"
+heroImage: "/images/streetfood.webp"
 heroAlt: "Overhead sunlit wooden street-eatery table with steaming bowls of fresh herb-topped noodles, crusty bread, and ceramic coffee cups"
 featured: false
 quickFacts:
