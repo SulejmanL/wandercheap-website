@@ -79,6 +79,8 @@ const schemas = jsonLd
   : [organizationSchema, defaultSchema];
 
 const homeHref = localizePath("/", lang);
+const startHref = localizePath("/start-here", lang);
+const calcHref = localizePath("/calculator", lang);
 const guidesHref = localizePath("/guides", lang);
 const aboutHref = localizePath("/about", lang);
 const contactHref = localizePath("/contact", lang);
@@ -86,6 +88,10 @@ const privacyHref = localizePath("/privacy", lang);
 const termsHref = localizePath("/terms", lang);
 const rssHref = localizePath("/rss", lang);
 const rssXmlHref = lang === "sr" ? "/sr/rss.xml" : "/rss.xml";
+
+const navCats = CATEGORIES.filter((c) =>
+  ["destination-guides", "flight-hacks", "budget-stays"].includes(c.slug),
+);
 ---
 
 <!doctype html>
@@ -161,14 +167,24 @@ const rssXmlHref = lang === "sr" ? "/sr/rss.xml" : "/rss.xml";
         </a>
 
         <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
-          {CATEGORIES.map((cat) => {
+          <a
+            href={startHref}
+            class={`whitespace-nowrap rounded-full px-2.5 py-2 text-[0.86rem] font-medium transition-colors ${
+              currentPath === startHref
+                ? "bg-teal-soft font-semibold text-teal-deep"
+                : "text-ink/80 hover:bg-cream hover:text-teal"
+            }`}
+          >
+            {t.startHere}
+          </a>
+          {navCats.map((cat) => {
             const href = localizePath(`/category/${cat.slug}`, lang);
             const active = currentPath === href;
             const cLabel = getCategoryLabel(cat.slug, lang);
             return (
               <a
                 href={href}
-                class={`rounded-full px-3 py-2 text-[0.9rem] font-medium transition-colors ${
+                class={`whitespace-nowrap rounded-full px-2.5 py-2 text-[0.86rem] font-medium transition-colors ${
                   active
                     ? "bg-teal-soft font-semibold text-teal-deep"
                     : "text-ink/80 hover:bg-cream hover:text-teal"
@@ -179,8 +195,18 @@ const rssXmlHref = lang === "sr" ? "/sr/rss.xml" : "/rss.xml";
             );
           })}
           <a
+            href={calcHref}
+            class={`whitespace-nowrap rounded-full px-2.5 py-2 text-[0.86rem] font-medium transition-colors ${
+              currentPath === calcHref
+                ? "bg-teal-soft font-semibold text-teal-deep"
+                : "text-ink/80 hover:bg-cream hover:text-teal"
+            }`}
+          >
+            {t.calcShort}
+          </a>
+          <a
             href={aboutHref}
-            class={`rounded-full px-3 py-2 text-[0.9rem] font-medium transition-colors ${
+            class={`whitespace-nowrap rounded-full px-2.5 py-2 text-[0.86rem] font-medium transition-colors ${
               currentPath === aboutHref
                 ? "bg-teal-soft font-semibold text-teal-deep"
                 : "text-ink/80 hover:bg-cream hover:text-teal"
@@ -246,7 +272,7 @@ const rssXmlHref = lang === "sr" ? "/sr/rss.xml" : "/rss.xml";
           </a>
           <a
             href={`${homeHref}#newsletter`}
-            class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-teal px-4 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_10px_24px_-10px_rgba(62,107,92,0.5)] transition hover:-translate-y-0.5 hover:bg-terra"
+            class="hidden xl:inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-teal px-3.5 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_10px_24px_-10px_rgba(62,107,92,0.5)] transition hover:-translate-y-0.5 hover:bg-terra"
           >
             {t.weeklyPostcards}
           </a>
@@ -267,7 +293,13 @@ const rssXmlHref = lang === "sr" ? "/sr/rss.xml" : "/rss.xml";
       <!-- Mobile menu drawer -->
       <div id="wc-mobile-nav" class="hidden border-t border-sand-200 bg-paper px-5 pb-6 pt-3 lg:hidden">
         <div class="grid gap-1">
-          <a href={guidesHref} class="rounded-2xl px-3.5 py-2.5 text-base font-semibold text-teal hover:bg-cream">
+          <a href={startHref} class="rounded-2xl px-3.5 py-2.5 text-base font-semibold text-terra hover:bg-cream">
+            {t.startHere}
+          </a>
+          <a href={calcHref} class="rounded-2xl px-3.5 py-2.5 text-base font-semibold text-teal hover:bg-cream">
+            {t.calculator}
+          </a>
+          <a href={guidesHref} class="rounded-2xl px-3.5 py-2.5 text-base font-medium text-ink/90 hover:bg-cream hover:text-teal">
             {t.allGuidesSearch}
           </a>
           {CATEGORIES.map((cat) => {
@@ -331,6 +363,8 @@ const rssXmlHref = lang === "sr" ? "/sr/rss.xml" : "/rss.xml";
               WanderCheap
             </h2>
             <ul class="mt-4 space-y-2.5 text-sm">
+              <li><a href={startHref} class="text-ink/80 transition hover:text-teal">{t.startHere}</a></li>
+              <li><a href={calcHref} class="text-ink/80 transition hover:text-teal">{t.calculator}</a></li>
               <li><a href={guidesHref} class="text-ink/80 transition hover:text-teal">{t.allFieldGuides}</a></li>
               <li><a href={aboutHref} class="text-ink/80 transition hover:text-teal">{t.aboutUs}</a></li>
               <li><a href={contactHref} class="text-ink/80 transition hover:text-teal">{t.contact}</a></li>

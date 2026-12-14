@@ -1,0 +1,51 @@
+---
+import { SITE } from "../data/site";
+import { localizePath, UI, type Lang } from "../data/i18n";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+const t = UI[lang];
+const aboutHref = localizePath("/about", lang);
+const startHref = localizePath("/start-here", lang);
+---
+
+<aside
+  aria-label={SITE.author}
+  class="mt-12 rounded-3xl border border-sand-200 bg-white p-6 sm:p-7 shadow-[0_14px_34px_-26px_rgba(31,42,40,0.22)]"
+>
+  <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+    <!-- Warm botanical monogram seal -->
+    <div
+      class="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-teal font-serif text-xl font-bold tracking-tight text-paper ring-2 ring-[#C4893B]/35 shadow-sm"
+      aria-hidden="true"
+    >
+      SL
+    </div>
+
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <p class="font-serif text-lg font-semibold text-ink">{SITE.author}</p>
+        <span class="font-mono text-[11px] font-medium text-muted">{t.authorRole}</span>
+        <span class="inline-flex rounded-full border border-teal/20 bg-teal-soft px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-teal-deep">
+          {t.authorBadge}
+        </span>
+      </div>
+
+      <p class="mt-2.5 text-sm leading-relaxed text-muted">
+        {t.authorBio}
+      </p>
+
+      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold">
+        <a href={aboutHref} class="text-teal transition hover:text-terra hover:underline underline-offset-4">
+          {t.authorAboutCta}
+        </a>
+        <a href={startHref} class="text-terra transition hover:text-teal hover:underline underline-offset-4">
+          {t.authorStartCta}
+        </a>
+      </div>
+    </div>
+  </div>
+</aside>

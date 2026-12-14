@@ -7,7 +7,7 @@ region: "Ceo svet"
 budgetBadge: "10 € / DAN HRANA"
 dailyBudgetNum: 14
 readTime: "6 min čitanja"
-pubDate: 2026-12-03
+pubDate: 2026-04-02
 heroImage: "/images/streetfood.webp"
 heroAlt: "Sunčani drveni sto lokalne radnje gledan odozgo sa činijama svežih nudli sa začinskim biljem, hrskavim hlebom i keramičkim šoljama kafe"
 featured: false

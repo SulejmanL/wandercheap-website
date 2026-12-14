@@ -7,7 +7,7 @@ region: "Zapadna Evropa"
 budgetBadge: "48 € / DAN"
 dailyBudgetNum: 48
 readTime: "7 min čitanja"
-pubDate: 2026-12-06
+pubDate: 2026-04-08
 heroImage: "/images/portugal.webp"
 heroAlt: "Jutarnja sunčana kaldrmisana ulica u Portugalu sa fasadama od pastelnih pločica i starim žutim tramvajem"
 featured: true

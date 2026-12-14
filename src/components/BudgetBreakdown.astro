@@ -1,5 +1,5 @@
 ---
-import { UI, type Lang } from "../data/i18n";
+import { localizePath, UI, type Lang } from "../data/i18n";
 
 interface Tier {
   label: string;
@@ -20,12 +20,17 @@ interface Props {
 const { tiers, lang = "en", heading } = Astro.props;
 const t = UI[lang];
 const resolvedHeading = heading ?? t.budgetHeading;
+const initialTotal = tiers[0]?.total ?? 35;
+const calcHref = localizePath("/calculator", lang);
 ---
 
 {tiers.length > 0 && (
   <section
     class="my-10 rounded-3xl border border-sand-200 bg-cream/75 p-5 sm:p-7"
     data-budget-widget
+    data-lang={lang}
+    data-day-one={t.dayOne}
+    data-days-many={t.daysLabel}
     aria-label={resolvedHeading}
   >
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -43,6 +48,7 @@ const resolvedHeading = heading ?? t.budgetHeading;
             role="tab"
             aria-selected={idx === 0 ? "true" : "false"}
             data-tier-btn={idx}
+            data-tier-daily={tier.total}
             class={`cursor-pointer rounded-full px-3.5 py-2.5 text-xs font-semibold transition sm:py-2 ${
               idx === 0
                 ? "bg-teal text-white shadow-sm"
@@ -81,16 +87,112 @@ const resolvedHeading = heading ?? t.budgetHeading;
         </p>
       </div>
     ))}
+
+    <!-- Interactive Trip Length & Travelers Multiplier -->
+    <div class="mt-5 rounded-2xl border border-sand-200 bg-white p-4 sm:p-5">
+      <div class="grid items-center gap-4 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <div class="flex items-center justify-between text-xs">
+            <label class="font-mono font-semibold uppercase tracking-wider text-muted" for={`wc-days-${lang}`}>
+              {t.tripLength}
+            </label>
+            <span data-days-label class="font-mono font-bold text-teal-deep">7 {t.daysLabel}</span>
+          </div>
+          <input
+            id={`wc-days-${lang}`}
+            type="range"
+            min="1"
+            max="30"
+            value="7"
+            data-days-slider
+            class="mt-2 h-2 w-full cursor-pointer accent-teal"
+          />
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            {[3, 7, 14, 30].map((d) => (
+              <button
+                type="button"
+                data-days-preset={d}
+                class={`cursor-pointer rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold transition ${
+                  d === 7
+                    ? "bg-teal-soft text-teal-deep border border-teal/30"
+                    : "border border-sand-200 bg-paper text-muted hover:text-teal"
+                }`}
+              >
+                {d} {t.daysLabel}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-muted">{t.travelers}</p>
+          <div class="mt-2 inline-flex rounded-full border border-sand-200 bg-paper p-0.5">
+            {[1, 2].map((p) => (
+              <button
+                type="button"
+                data-people-btn={p}
+                class={`cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-bold transition ${
+                  p === 1 ? "bg-teal text-white" : "text-muted hover:text-ink"
+                }`}
+              >
+                {p}×
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="flex flex-col items-start justify-between gap-1 rounded-2xl bg-paper px-4 py-3 md:col-span-4 md:items-end">
+          <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">{t.estimatedTripTotal}</p>
+          <p data-trip-total class="font-serif text-2xl font-bold text-terra">
+            {lang === "sr" ? `${initialTotal * 7} €` : `€${initialTotal * 7}`}
+          </p>
+          <a href={calcHref} class="font-mono text-[11px] font-semibold text-teal hover:text-terra">
+            {t.openFullCalc}
+          </a>
+        </div>
+      </div>
+    </div>
   </section>
 )}
 
 <script is:inline>
   document.querySelectorAll("[data-budget-widget]").forEach((widget) => {
+    const lang = widget.getAttribute("data-lang") || "en";
+    const dayOne = widget.getAttribute("data-day-one") || "day";
+    const daysMany = widget.getAttribute("data-days-many") || "days";
     const btns = widget.querySelectorAll("[data-tier-btn]");
     const panels = widget.querySelectorAll("[data-tier-panel]");
+    const slider = widget.querySelector("[data-days-slider]");
+    const daysLabel = widget.querySelector("[data-days-label]");
+    const presets = widget.querySelectorAll("[data-days-preset]");
+    const peopleBtns = widget.querySelectorAll("[data-people-btn]");
+    const totalEl = widget.querySelector("[data-trip-total]");
+
+    let activeDaily = Number(btns[0]?.getAttribute("data-tier-daily") || "35");
+    let days = Number(slider?.value || "7");
+    let people = 1;
+
+    const formatEur = (amount) => {
+      const n = Math.round(amount).toLocaleString(lang === "sr" ? "de-DE" : "en-US");
+      return lang === "sr" ? `${n} €` : `€${n}`;
+    };
+
+    const renderTotal = () => {
+      const total = activeDaily * days * people;
+      if (daysLabel) daysLabel.textContent = `${days} ${days === 1 ? dayOne : daysMany}`;
+      if (totalEl) totalEl.textContent = formatEur(total);
+      presets.forEach((p) => {
+        const match = Number(p.getAttribute("data-days-preset")) === days;
+        p.className = match
+          ? "cursor-pointer rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold transition bg-teal-soft text-teal-deep border border-teal/30"
+          : "cursor-pointer rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold transition border border-sand-200 bg-paper text-muted hover:text-teal";
+      });
+    };
+
     btns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = btn.getAttribute("data-tier-btn");
+        activeDaily = Number(btn.getAttribute("data-tier-daily") || "35");
         btns.forEach((b) => {
           const active = b.getAttribute("data-tier-btn") === target;
           b.setAttribute("aria-selected", String(active));
@@ -101,7 +203,38 @@ const resolvedHeading = heading ?? t.budgetHeading;
         panels.forEach((p) => {
           p.classList.toggle("hidden", p.getAttribute("data-tier-panel") !== target);
         });
+        renderTotal();
       });
     });
+
+    if (slider) {
+      slider.addEventListener("input", () => {
+        days = Number(slider.value || "7");
+        renderTotal();
+      });
+    }
+
+    presets.forEach((p) => {
+      p.addEventListener("click", () => {
+        days = Number(p.getAttribute("data-days-preset") || "7");
+        if (slider) slider.value = String(days);
+        renderTotal();
+      });
+    });
+
+    peopleBtns.forEach((pb) => {
+      pb.addEventListener("click", () => {
+        people = Number(pb.getAttribute("data-people-btn") || "1");
+        peopleBtns.forEach((b) => {
+          const active = b === pb;
+          b.className = active
+            ? "cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-bold transition bg-teal text-white"
+            : "cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-bold transition text-muted hover:text-ink";
+        });
+        renderTotal();
+      });
+    });
+
+    renderTotal();
   });
 </script>

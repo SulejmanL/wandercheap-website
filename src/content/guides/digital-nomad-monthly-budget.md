@@ -7,7 +7,7 @@ region: "Global Nomad Hubs"
 budgetBadge: "€1,050 / MO"
 dailyBudgetNum: 35
 readTime: "8 min read"
-pubDate: 2026-12-02
+pubDate: 2026-04-01
 heroImage: "/images/nomad.webp"
 heroAlt: "Sunlit European corner cafe terrace with open laptop, iced espresso, leather journal, and sunglasses on a round bistro table"
 featured: false

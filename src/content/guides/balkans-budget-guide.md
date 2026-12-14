@@ -7,7 +7,7 @@ region: "Balkans · Europe"
 budgetBadge: "€35 / DAY"
 dailyBudgetNum: 35
 readTime: "8 min read"
-pubDate: 2026-12-10
+pubDate: 2026-04-12
 heroImage: "/images/balkans.webp"
 heroAlt: "Golden-hour view over Kotor Bay from a quiet stone café terrace overlooking terracotta rooftops and turquoise water"
 featured: true

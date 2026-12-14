@@ -7,7 +7,7 @@ region: "Southeast Asia"
 budgetBadge: "€27 / DAY"
 dailyBudgetNum: 27
 readTime: "7 min read"
-pubDate: 2026-12-08
+pubDate: 2026-04-10
 heroImage: "/images/thailand.webp"
 heroAlt: "Warm lantern-lit night market street in Chiang Mai with rising wok steam and travelers strolling past local stalls"
 featured: true

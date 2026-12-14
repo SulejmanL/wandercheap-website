@@ -7,7 +7,7 @@ region: "Western Europe"
 budgetBadge: "€48 / DAY"
 dailyBudgetNum: 48
 readTime: "7 min read"
-pubDate: 2026-12-06
+pubDate: 2026-04-08
 heroImage: "/images/portugal.webp"
 heroAlt: "Morning sunlit cobblestone street in Portugal lined with pastel tiled facades and a vintage yellow tram"
 featured: true

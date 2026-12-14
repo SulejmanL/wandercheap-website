@@ -7,7 +7,7 @@ region: "Worldwide"
 budgetBadge: "€10 / DAY FOOD"
 dailyBudgetNum: 14
 readTime: "6 min read"
-pubDate: 2026-12-03
+pubDate: 2026-04-02
 heroImage: "/images/streetfood.webp"
 heroAlt: "Overhead sunlit wooden street-eatery table with steaming bowls of fresh herb-topped noodles, crusty bread, and ceramic coffee cups"
 featured: false

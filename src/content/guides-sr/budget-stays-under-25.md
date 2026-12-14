@@ -7,7 +7,7 @@ region: "Ceo svet"
 budgetBadge: "ISPOD 25 €/NOĆ"
 dailyBudgetNum: 20
 readTime: "6 min čitanja"
-pubDate: 2026-12-04
+pubDate: 2026-04-04
 heroImage: "/images/stays.webp"
 heroAlt: "Sunčana ušuškana spavaća soba u pansionu sa belom lanenom posteljinom, pletenom lampom i otvorenim kapcima prema krovovima od terakote"
 featured: false

@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BudgetBreakdown from "../BudgetBreakdown.astro";
+import AuthorBox from "../AuthorBox.astro";
 import GuideCard from "../GuideCard.astro";
 import NewsletterBox from "../NewsletterBox.astro";
 import { getCategory, SITE } from "../../data/site";
@@ -43,6 +44,7 @@ const articleSchema = {
   author: {
     "@type": "Person",
     name: SITE.author,
+    url: new URL(localizePath("/about", lang), SITE.url).toString(),
   },
   publisher: {
     "@type": "Organization",
@@ -232,6 +234,8 @@ const formattedDate = data.pubDate.toLocaleDateString(lang === "sr" ? "sr-Latn-R
               </div>
             </section>
           )}
+          <!-- E-E-A-T Author Box -->
+          <AuthorBox lang={lang} />
         </div>
 
         <!-- Sticky Table of Contents sidebar -->

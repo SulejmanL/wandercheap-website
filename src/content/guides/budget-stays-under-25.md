@@ -7,7 +7,7 @@ region: "Worldwide"
 budgetBadge: "UNDER €25/NT"
 dailyBudgetNum: 20
 readTime: "6 min read"
-pubDate: 2026-12-04
+pubDate: 2026-04-04
 heroImage: "/images/stays.webp"
 heroAlt: "Sunlit cozy guesthouse bedroom with crisp white linen bedding, woven pendant lamp, and open shutters over terracotta roofs"
 featured: false

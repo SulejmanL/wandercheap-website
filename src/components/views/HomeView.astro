@@ -14,7 +14,7 @@ interface Props {
 const { lang = "en", allGuides } = Astro.props;
 const t = UI[lang];
 
-const heroGuide = allGuides.find((g) => g.id === "balkans-on-38-a-day") ?? allGuides[0];
+const heroGuide = allGuides.find((g) => g.id === "balkans-budget-guide") ?? allGuides[0];
 const peekGuide = allGuides.find((g) => g.id === "shoulder-season-portugal") ?? allGuides[1];
 const heroSmall = heroGuide?.data.heroImage.replace(/\.webp$/, "-sm.webp");
 const peekSmall = peekGuide?.data.heroImage.replace(/\.webp$/, "-sm.webp");

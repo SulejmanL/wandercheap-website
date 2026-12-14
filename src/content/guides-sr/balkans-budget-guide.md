@@ -7,7 +7,7 @@ region: "Balkan · Evropa"
 budgetBadge: "35 € / DAN"
 dailyBudgetNum: 35
 readTime: "8 min čitanja"
-pubDate: 2026-12-10
+pubDate: 2026-04-12
 heroImage: "/images/balkans.webp"
 heroAlt: "Zlatni sat iznad Bokokotorskog zaliva sa mirne kamene terase kafića sa pogledom na krovove od terakote i tirkizno more"
 featured: true

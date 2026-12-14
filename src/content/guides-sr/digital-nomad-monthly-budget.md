@@ -7,7 +7,7 @@ region: "Globalne nomad baze"
 budgetBadge: "1.050 € / MES"
 dailyBudgetNum: 35
 readTime: "8 min čitanja"
-pubDate: 2026-12-02
+pubDate: 2026-04-01
 heroImage: "/images/nomad.webp"
 heroAlt: "Sunčana terasa evropskog kafića na ćošku sa otvorenim laptopom, ledenim espresom, kožnom sveskom i naočarima za sunce na okruglom stolu"
 featured: false

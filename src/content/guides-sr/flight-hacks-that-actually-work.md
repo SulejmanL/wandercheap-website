@@ -7,7 +7,7 @@ region: "Ceo svet"
 budgetBadge: "JEFTINI LETOVI"
 dailyBudgetNum: 23
 readTime: "6 min čitanja"
-pubDate: 2026-12-05
+pubDate: 2026-04-06
 heroImage: "/images/flights.webp"
 heroAlt: "Topli zalazak sunca kroz prozor aviona iznad zlatnih oblaka i obale uz putnu svesku i šolju kafe"
 featured: false

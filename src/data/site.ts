@@ -5,7 +5,8 @@ export const SITE = {
   tagline: "See the world. Keep your rent money.",
   description:
     "Cozy, honest budget travel guides, flight hacks that actually work, local food maps, and realistic daily budgets for curious travelers.",
-  author: "Sulejman",
+  author: "Sulejman L.",
+  newsletterWebhook: "https://n8n.srv1528732.hstgr.cloud/webhook/wandercheap-newsletter",
 };
 
 export type CategorySlug =

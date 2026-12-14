@@ -7,7 +7,7 @@ region: "Worldwide"
 budgetBadge: "FLIGHT HACKS"
 dailyBudgetNum: 23
 readTime: "6 min read"
-pubDate: 2026-12-05
+pubDate: 2026-04-06
 heroImage: "/images/flights.webp"
 heroAlt: "Warm sunset view from an airplane window above golden clouds and coastline with a travel notebook and coffee cup"
 featured: false

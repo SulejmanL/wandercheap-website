@@ -1,0 +1,165 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NewsletterBox from "../NewsletterBox.astro";
+import { SITE } from "../../data/site";
+import { localizePath, type Lang } from "../../data/i18n";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+const isSr = lang === "sr";
+
+const title = isSr ? `Odakle početi | ${SITE.name}` : `Start Here | ${SITE.name}`;
+const description = isSr
+  ? "Brza mapa u 3 koraka za tvoje prvo putovanje na pametnom budžetu: jeftini letovi, miran smeštaj ispod 25 € i izbor destinacije."
+  : "A simple 3-step roadmap to plan your first cozy budget trip: cheaper flights, quiet stays under €25, and picking your first destination.";
+
+const steps = isSr
+  ? [
+      {
+        num: "01",
+        tag: "Korak 1 · Avionske karte",
+        title: "Prepolovi cenu leta bez mitova o brisanju kolačića",
+        body: "Većina putovanja propadne pre poletanja jer karta pojede pola budžeta. Nauči pravilo pretrage po regionu, pozicione aerodrome i open-jaw karte u 6 minuta čitanja.",
+        links: [
+          { label: "Kako plaćati 310 € umesto 740 € za letove →", href: localizePath("/guides/flight-hacks-that-actually-work", lang) },
+        ],
+      },
+      {
+        num: "02",
+        tag: "Korak 2 · Smeštaj i lokalna hrana",
+        title: "Spavaj mirno ispod 25 € i jedi kao lokalac za 10 €/dan",
+        body: "Ne moraš u bučan žurka hostel da bi putovao jeftino. Pravilo dve stanice van centra i kratki lokalni meniji donose tiši san, bolju hranu i duplo niži račun.",
+        links: [
+          { label: "Spavaj kao čovek za 17 € za noć →", href: localizePath("/guides/budget-stays-under-25", lang) },
+          { label: "Pravilo ulične hrane od 10 € →", href: localizePath("/guides/street-food-budget-rule", lang) },
+        ],
+      },
+      {
+        num: "03",
+        tag: "Korak 3 · Prva destinacija i tačna računica",
+        title: "Izaberi jednu od proverenih destinacija i izračunaj budžet",
+        body: "Otvori naš interaktivni kalkulator putovanja, ubaci broj dana i odmah vidi koliko ti treba za Balkan, Severni Tajland ili Portugal van špica sezone.",
+        links: [
+          { label: "Otvori kalkulator putnog budžeta →", href: localizePath("/calculator", lang) },
+          { label: "Balkan za 35 €/dan →", href: localizePath("/guides/balkans-budget-guide", lang) },
+          { label: "Severni Tajland za 27 €/dan →", href: localizePath("/guides/northern-thailand-budget-guide", lang) },
+          { label: "Portugal van sezone za 48 €/dan →", href: localizePath("/guides/shoulder-season-portugal", lang) },
+        ],
+      },
+    ]
+  : [
+      {
+        num: "01",
+        tag: "Step 1 · Airfare First",
+        title: "Cut your flight cost in half without cookie-clearing myths",
+        body: "Most trips stall before takeoff because flights swallow half the budget. Learn region-first search, positioning hubs, and open-jaw routing in a 6-minute read.",
+        links: [
+          { label: "How to stop paying €740 for €310 flights →", href: localizePath("/guides/flight-hacks-that-actually-work", lang) },
+        ],
+      },
+      {
+        num: "02",
+        tag: "Step 2 · Cozy Sleep & Local Food",
+        title: "Sleep well under €25 and eat better than €40 tourist traps",
+        body: "Budget travel never has to mean loud party dorms or sad sandwiches. The two-stops-out neighborhood rule and short local menus give you quieter rooms and unforgettable meals.",
+        links: [
+          { label: "Sleep well for €17 a night →", href: localizePath("/guides/budget-stays-under-25", lang) },
+          { label: "The €10 street food rule →", href: localizePath("/guides/street-food-budget-rule", lang) },
+        ],
+      },
+      {
+        num: "03",
+        tag: "Step 3 · Pick a Route & Run the Math",
+        title: "Choose a tested destination and calculate your exact trip cost",
+        body: "Plug your days and travelers into our interactive trip calculator, then open the full day-by-day receipt guide for the Balkans, Northern Thailand, or shoulder-season Portugal.",
+        links: [
+          { label: "Open Interactive Trip Calculator →", href: localizePath("/calculator", lang) },
+          { label: "The Balkans on €35/day →", href: localizePath("/guides/balkans-budget-guide", lang) },
+          { label: "Northern Thailand on €27/day →", href: localizePath("/guides/northern-thailand-budget-guide", lang) },
+          { label: "Shoulder-Season Portugal on €48/day →", href: localizePath("/guides/shoulder-season-portugal", lang) },
+        ],
+      },
+    ];
+---
+
+<BaseLayout lang={lang} title={title} description={description}>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-4xl px-5 sm:px-8">
+      <div class="inline-flex items-center gap-2 rounded-full border border-sand-300 bg-cream px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-deep">
+        <span class="text-terra" aria-hidden="true">✦</span>
+        {isSr ? "Brza mapa za nove čitaoce" : "Quick Roadmap for New Readers"}
+      </div>
+
+      <h1 class="mt-4 font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl">
+        {isSr ? "Prvi put na WanderCheap? Kreni odavde." : "New to WanderCheap? Start right here."}
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+        {isSr
+          ? "Umesto da lutaš kroz desetine tekstova, složili smo tačan redosled u 3 koraka koji od svake ideje pravi realno, mirno i finansijski pametno putovanje."
+          : "Instead of digging through dozens of tabs, follow this simple 3-step roadmap to turn any travel idea into a calm, realistic, budget-friendly trip."}
+      </p>
+
+      <div class="mt-10 space-y-6">
+        {steps.map((step) => (
+          <section class="rounded-[2rem] border border-sand-200 bg-white p-6 sm:p-8 shadow-[0_18px_44px_-30px_rgba(31,42,40,0.2)]">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-teal font-mono text-sm font-bold text-white">
+                {step.num}
+              </span>
+              <span class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-terra">
+                {step.tag}
+              </span>
+            </div>
+
+            <h2 class="mt-4 font-serif text-2xl font-semibold text-ink sm:text-3xl">
+              {step.title}
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+              {step.body}
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              {step.links.map((l, idx) => (
+                <a
+                  href={l.href}
+                  class={`inline-flex items-center rounded-full px-4 py-2.5 text-xs font-bold transition ${
+                    idx === 0
+                      ? "bg-teal text-white hover:bg-terra"
+                      : "border border-sand-300 bg-paper text-ink hover:border-teal hover:text-teal"
+                  }`}
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <!-- Slow Digital Nomad Bonus Strip -->
+      <div class="mt-8 rounded-3xl border border-sand-200 bg-cream/80 p-6 sm:p-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-teal">
+            {isSr ? "Bonus · Rad na daljinu" : "Bonus · Remote Work"}
+          </p>
+          <h3 class="mt-1 font-serif text-xl font-semibold text-ink">
+            {isSr ? "Planiraš da ostaneš mesec dana ili duže?" : "Thinking about staying a month or longer?"}
+          </h3>
+        </div>
+        <a
+          href={localizePath("/guides/digital-nomad-monthly-budget", lang)}
+          class="shrink-0 inline-flex items-center justify-center rounded-full border border-teal/30 bg-white px-5 py-2.5 text-xs font-bold text-teal transition hover:bg-teal hover:text-white"
+        >
+          {isSr ? "Nomad vodič (1.050 €/mes) →" : "Nomad Blueprint (€1,050/mo) →"}
+        </a>
+      </div>
+
+      <div class="mt-14">
+        <NewsletterBox compact lang={lang} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

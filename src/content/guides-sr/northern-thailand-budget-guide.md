@@ -7,7 +7,7 @@ region: "Jugoistočna Azija"
 budgetBadge: "27 € / DAN"
 dailyBudgetNum: 27
 readTime: "7 min čitanja"
-pubDate: 2026-12-08
+pubDate: 2026-04-10
 heroImage: "/images/thailand.webp"
 heroAlt: "Topla ulica noćnog marketa u Čijang Maju osvetljena fenjerima sa parom iz vokova i putnicima kraj lokalnih tezgi"
 featured: true
