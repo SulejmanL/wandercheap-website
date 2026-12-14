@@ -1,16 +1,22 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { getCategory } from "../data/site";
+import { getCategoryLabel, localizePath, UI, type Lang } from "../data/i18n";
 
 interface Props {
-  guide: CollectionEntry<"guides">;
+  guide: CollectionEntry<"guides"> | CollectionEntry<"guidesSr">;
+  lang?: Lang;
   priority?: boolean;
 }
 
-const { guide, priority = false } = Astro.props;
+const { guide, lang = "en", priority = false } = Astro.props;
 const { data, id } = guide;
 const cat = getCategory(data.category);
+const cLabel = getCategoryLabel(data.category, lang);
+const t = UI[lang];
 const smallImg = data.heroImage.replace(/\.webp$/, "-sm.webp");
+const guideHref = localizePath(`/guides/${id}`, lang);
+const catHref = localizePath(`/category/${data.category}`, lang);
 ---
 
 <article
@@ -19,9 +25,9 @@ const smallImg = data.heroImage.replace(/\.webp$/, "-sm.webp");
   data-category={data.category}
   data-budget={data.dailyBudgetNum}
   data-region={data.region.toLowerCase()}
-  data-search={`${data.title} ${data.subtitle} ${data.region} ${cat.label}`.toLowerCase()}
+  data-search={`${data.title} ${data.subtitle} ${data.region} ${cLabel.label}`.toLowerCase()}
 >
-  <a href={`/guides/${id}`} class="relative block aspect-[4/3] overflow-hidden bg-cream">
+  <a href={guideHref} class="relative block aspect-[4/3] overflow-hidden bg-cream">
     <img
       src={smallImg}
       srcset={`${smallImg} 640w, ${data.heroImage} 960w`}
@@ -33,7 +39,6 @@ const smallImg = data.heroImage.replace(/\.webp$/, "-sm.webp");
       decoding={priority ? "sync" : "async"}
       class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
     />
-    <!-- Floating warm terracotta stamp -->
     <span class="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full bg-terra px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-white shadow-md">
       {data.budgetBadge}
     </span>
@@ -45,16 +50,16 @@ const smallImg = data.heroImage.replace(/\.webp$/, "-sm.webp");
   <div class="flex flex-1 flex-col p-5 sm:p-6">
     <div class="flex items-center justify-between gap-2">
       <a
-        href={`/category/${data.category}`}
+        href={catHref}
         class={`inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition hover:opacity-85 ${cat.badgeColor}`}
       >
-        {cat.shortLabel}
+        {cLabel.shortLabel}
       </a>
       <span class="font-mono text-[11px] text-muted">{data.readTime}</span>
     </div>
 
     <h3 class="mt-3 font-serif text-[1.28rem] font-semibold leading-[1.24] tracking-[-0.015em] text-ink transition-colors group-hover:text-teal">
-      <a href={`/guides/${id}`} class="hover:underline decoration-terra/50 underline-offset-4">
+      <a href={guideHref} class="hover:underline decoration-terra/50 underline-offset-4">
         {data.title}
       </a>
     </h3>
@@ -64,12 +69,12 @@ const smallImg = data.heroImage.replace(/\.webp$/, "-sm.webp");
     </p>
 
     <div class="mt-5 flex items-center justify-between border-t border-sand-200/80 pt-3.5 text-xs">
-      <span class="font-mono text-muted">Coffee: <strong class="text-ink">{data.quickFacts.coffeePrice}</strong></span>
+      <span class="font-mono text-muted">{t.coffeeLabel} <strong class="text-ink">{data.quickFacts.coffeePrice}</strong></span>
       <a
-        href={`/guides/${id}`}
+        href={guideHref}
         class="inline-flex items-center gap-1 font-semibold text-teal transition-colors group-hover:text-terra"
       >
-        Read guide <span aria-hidden="true">→</span>
+        {t.readGuide} <span aria-hidden="true">→</span>
       </a>
     </div>
   </div>

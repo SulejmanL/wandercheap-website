@@ -1,0 +1,278 @@
+import { CATEGORIES, type CategorySlug } from "./site";
+
+export type Lang = "en" | "sr";
+
+export function localizePath(path: string, lang: Lang): string {
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  const stripped = clean === "/sr" ? "/" : clean.startsWith("/sr/") ? clean.slice(3) : clean;
+  if (lang === "en") return stripped;
+  return stripped === "/" ? "/sr" : `/sr${stripped}`;
+}
+
+export function getCategoryLabel(slug: CategorySlug, lang: Lang): { label: string; shortLabel: string; blurb: string } {
+  if (lang === "en") {
+    const found = CATEGORIES.find((c) => c.slug === slug) ?? CATEGORIES[0];
+    return { label: found.label, shortLabel: found.shortLabel, blurb: found.blurb };
+  }
+  const srMap: Record<CategorySlug, { label: string; shortLabel: string; blurb: string }> = {
+    "destination-guides": {
+      label: "Vodiči za destinacije",
+      shortLabel: "Destinacije",
+      blurb: "Realni dnevni budžeti, lagani itinereri i mirni kvartovi bez turističkih zamki.",
+    },
+    "flight-hacks": {
+      label: "Trikovi za letove",
+      shortLabel: "Letovi",
+      blurb: "Pozicioni letovi, pakovanje u ranac i fore koje zaista spuštaju cenu karte.",
+    },
+    "budget-stays": {
+      label: "Pametan smeštaj",
+      shortLabel: "Smeštaj",
+      blurb: "Ušuškani pansioni, mirni butik hosteli i kako da spavaš kao čovek za manje od 25 €.",
+    },
+    "eat-like-a-local": {
+      label: "Lokalna hrana",
+      shortLabel: "Hrana",
+      blurb: "Ulična hrana na plastičnim stolicama, jutarnje pekare i pijace gde 4 € kupuje gozbu.",
+    },
+    "nomad-slow-travel": {
+      label: "Nomad i sporo putovanje",
+      shortLabel: "Nomad",
+      blurb: "Rad na daljinu sa sunčanih mesta uz brz Wi-Fi, mesečne troškove i bez sagorevanja.",
+    },
+  };
+  return srMap[slug];
+}
+
+export const UI = {
+  en: {
+    siteTagline: "See the world. Keep your rent money.",
+    siteDesc:
+      "Cozy, honest budget travel guides, flight hacks that actually work, local food maps, and realistic daily budgets for curious travelers.",
+    skip: "Skip to content",
+    about: "About",
+    weeklyPostcards: "Weekly Postcards",
+    allGuidesSearch: "All Field Guides & Search",
+    aboutContact: "About & Contact",
+    footerBlurb:
+      "Honest budget travel notes, real daily receipts, and flight tricks for people who want warm mornings in new cities without selling a kidney for airfare.",
+    footerTag: "Real numbers · Cozy stays · Zero tourist traps",
+    exploreGuides: "Explore Guides",
+    allFieldGuides: "All Field Guides",
+    aboutUs: "About Us",
+    contact: "Contact",
+    privacy: "Privacy Policy",
+    terms: "Terms of Use",
+    rssFeed: "RSS Feed",
+    copyright: "Made with warm coffee and cheap flights.",
+    // Home
+    heroKicker: "Field notes for real budgets",
+    heroLine1: "See the world.",
+    heroLine2: "Keep your rent money.",
+    heroSub:
+      "Cozy $30/day travel guides, plastic-stool dinners that beat $45 tourist traps, and flight tricks that actually work — written with real receipts and zero luxury-hotel guilt.",
+    vibePrompt: "What's your vibe today? Filter the field notes ↓",
+    filterAll: "All Guides",
+    filterUnder40: "Under $40/day",
+    filterUnder60: "Under $60/day",
+    filterHacks: "Flights, Stays & Food",
+    trust1: "✓ Real daily spreadsheets",
+    trust2: "✓ Quiet cozy neighborhoods",
+    trust3: "✓ Zero $9 airport water",
+    featuredDispatch: "Featured Dispatch",
+    morningEspresso: "Morning espresso:",
+    freshKicker: "Fresh From the Notebook",
+    freshTitle: "Cozy Field Guides & Playbooks",
+    showingGuides: (n: number) => `Showing ${n} ${n === 1 ? "guide" : "guides"}`,
+    searchAllCta: "Search all guides →",
+    pillarsKicker: "5 Ways We Travel Smarter",
+    pillarsTitle: "Pick a corner of the map",
+    explore: "Explore →",
+    manifestoKicker: "Our Little Manifesto",
+    manifestoTitle: "“Budget travel” shouldn't mean sleeping next to a snoring trombone.",
+    manifestoBody:
+      "Most budget blogs assume you either want a $600 resort or a 16-bed hostel above a techno club. WanderCheap lives in the cozy middle: slow mornings, neighborhood bakeries, clean private rooms or quiet boutique stays, and honest math.",
+    p1Tag: "01 · SLOW DOWN",
+    p1Title: "Stay 5 nights, spend half",
+    p1Body:
+      "Speed is the most expensive part of travel. Moving every 48 hours burns money on transfers and impulse meals.",
+    p2Tag: "02 · PLASTIC STOOLS",
+    p2Title: "Follow the tiny chairs",
+    p2Body:
+      "If a restaurant has laminated menus in 6 languages and a guy waving you inside, keep walking two blocks left.",
+    p3Tag: "03 · REAL RECEIPTS",
+    p3Title: "No mystery budgets",
+    p3Body:
+      "Every guide breaks down what a bed, morning coffee, bus ticket, and good dinner actually cost — not 2016 blog prices.",
+    // Card
+    coffeeLabel: "Coffee:",
+    readGuide: "Read guide",
+    // Guide page
+    home: "Home",
+    updated: "Updated",
+    noteLabel: "Note:",
+    bestTime: "Best Time",
+    sweetSpot: "Sweet Spot",
+    currency: "Currency",
+    morningCoffee: "Morning Coffee",
+    interactiveReceipt: "Interactive Receipt",
+    budgetHeading: "Real Daily Budget Breakdown",
+    sleep: "Sleep",
+    foodCoffee: "Food & Coffee",
+    gettingAround: "Getting Around",
+    sightsExtras: "Sights & Extras",
+    vibe: "Vibe:",
+    daySuffix: "/day",
+    inThisGuide: "In This Guide",
+    browseAllBack: "← Browse all field guides",
+    quickAnswers: "Quick Answers",
+    faqHeading: "Frequently Asked Questions",
+    keepWandering: "Keep Wandering",
+    moreGuides: "More cozy guides you'll like",
+    allGuidesShort: "All guides →",
+    // Newsletter
+    nlBadge: "Sunday Postcard · Free",
+    nlTitle1: "One cozy travel dispatch a week.",
+    nlTitle2: "Zero $9 airport water.",
+    nlBody:
+      "Real daily budgets, quiet neighborhoods tourists walk right past, and the occasional mistake fare — sent Sunday mornings so you can read it with coffee.",
+    nlPlaceholder: "you@somewhere-sunny.com",
+    nlBtn: "Send postcards",
+    nlNote: "No spam, no 47-email funnels. Unsubscribe in one click.",
+    nlSuccess: "You're on the list — pack light, first postcard lands Sunday!",
+    // Library
+    libKicker: "Field Guide Library",
+    libTitle: "Every guide, receipt & trick in one place.",
+    libSub: "Type a country, city, or topic (like “Thailand”, “Balkans”, or “flights”) to filter instantly.",
+    libPlaceholder: "Search Kotor, Thailand, flights, stays...",
+    allCategories: "All Categories",
+    emptyTitle: "No postcards match that yet.",
+    emptySub: "Try clearing your search or picking another category.",
+    backAllGuides: "← All Field Guides",
+    backHome: "← Back to WanderCheap",
+    // RSS page
+    rssKicker: "✦ RSS 2.0 Web Feed",
+    rssTitle: "Follow WanderCheap without algorithms.",
+    rssBody:
+      "Copy the feed URL below and paste it into Feedly, Inoreader, NetNewsWire, or any RSS reader. Every new budget guide shows up automatically — zero spam, zero tracking.",
+    copyFeed: "Copy Feed URL",
+    copied: "Copied!",
+    rawXml: "Raw XML ↗",
+    latestEntries: "Latest entries in this feed",
+  },
+  sr: {
+    siteTagline: "Obiđi svet. Sačuvaj kiriju.",
+    siteDesc:
+      "Topli, iskreni vodiči za putovanja na budžetu, trikovi za jeftine letove koji stvarno rade, lokalna hrana i realni dnevni troškovi.",
+    skip: "Preskoči na sadržaj",
+    about: "O nama",
+    weeklyPostcards: "Nedeljne razglednice",
+    allGuidesSearch: "Svi vodiči i pretraga",
+    aboutContact: "O nama i kontakt",
+    footerBlurb:
+      "Iskrene beleške sa putovanja, pravi dnevni računi i trikovi za letove za ljude koji vole topla jutra u novim gradovima bez prodaje bubrega za avionsku kartu.",
+    footerTag: "Realne brojke · Ušuškan smeštaj · Nula turističkih zamki",
+    exploreGuides: "Istraži vodiče",
+    allFieldGuides: "Svi vodiči",
+    aboutUs: "O nama",
+    contact: "Kontakt",
+    privacy: "Politika privatnosti",
+    terms: "Uslovi korišćenja",
+    rssFeed: "RSS Feed",
+    copyright: "Pravljeno uz toplu kafu i jeftine letove.",
+    // Home
+    heroKicker: "Putni dnevnik za realne budžete",
+    heroLine1: "Obiđi svet.",
+    heroLine2: "Sačuvaj kiriju.",
+    heroSub:
+      "Topli vodiči za 30 $/dan, večere na plastičnim stolicama koje su bolje od turističkih zamki od 45 $ i trikovi za letove koji stvarno rade — sa pravim računima i bez griže savesti.",
+    vibePrompt: "Kakav ti je plan danas? Filtriraj vodiče ↓",
+    filterAll: "Svi vodiči",
+    filterUnder40: "Ispod 40 $/dan",
+    filterUnder60: "Ispod 60 $/dan",
+    filterHacks: "Letovi, smeštaj i hrana",
+    trust1: "✓ Realne tabele troškova",
+    trust2: "✓ Mirni lokalni kvartovi",
+    trust3: "✓ Nula aerodromske vode od 9 $",
+    featuredDispatch: "Izdvojena razglednica",
+    morningEspresso: "Jutarnji espreso:",
+    freshKicker: "Sveže iz sveske",
+    freshTitle: "Topli vodiči i praktični trikovi",
+    showingGuides: (n: number) => `Prikazano ${n} ${n === 1 ? "vodič" : "vodiča"}`,
+    searchAllCta: "Pretraži sve vodiče →",
+    pillarsKicker: "5 načina da putuješ pametnije",
+    pillarsTitle: "Izaberi ćošak mape",
+    explore: "Istraži →",
+    manifestoKicker: "Naš mali manifest",
+    manifestoTitle: "„Putovanje na budžetu“ ne mora da znači spavanje pored hrkača iz 16-krevetne sobe.",
+    manifestoBody:
+      "Većina blogova ide u dve krajnosti: ili resort od 600 $ za noć, ili žurka-hostel iznad tehno kluba. WanderCheap živi u onoj prijatnoj sredini: lagana jutra, lokalne pekare, čiste privatne sobe i poštena računica.",
+    p1Tag: "01 · USPORI",
+    p1Title: "Ostani 5 noći, potroši pola",
+    p1Body:
+      "Brzina je najskuplji deo putovanja. Selidba na svaka 48 sata guta novac na transfere i brzinske skupe obroke.",
+    p2Tag: "02 · PLASTIČNE STOLICE",
+    p2Title: "Prati male stolove",
+    p2Body:
+      "Ako restoran ima plastificiran meni na 6 jezika i čoveka koji te vuče za rukav unutra, samo produži dve ulice levo.",
+    p3Tag: "03 · REALNI RAČUNI",
+    p3Title: "Bez magičnih budžeta",
+    p3Body:
+      "Svaki vodič tačno pokazuje koliko danas koštaju krevet, jutarnja kafa, autobus i dobra večera — a ne cene iz 2016.",
+    // Card
+    coffeeLabel: "Kafa:",
+    readGuide: "Pročitaj vodič",
+    // Guide page
+    home: "Početna",
+    updated: "Ažurirano",
+    noteLabel: "Napomena:",
+    bestTime: "Najbolje vreme",
+    sweetSpot: "Idealni budžet",
+    currency: "Valuta",
+    morningCoffee: "Jutarnja kafa",
+    interactiveReceipt: "Interaktivni račun",
+    budgetHeading: "Realna podela dnevnog budžeta",
+    sleep: "Smeštaj",
+    foodCoffee: "Hrana i kafa",
+    gettingAround: "Lokalni prevoz",
+    sightsExtras: "Obilasci i sitnice",
+    vibe: "Utisak:",
+    daySuffix: "/dan",
+    inThisGuide: "U ovom vodiču",
+    browseAllBack: "← Svi vodiči",
+    quickAnswers: "Brzi odgovori",
+    faqHeading: "Najčešća pitanja",
+    keepWandering: "Nastavi istraživanje",
+    moreGuides: "Još toplih vodiča za tebe",
+    allGuidesShort: "Svi vodiči →",
+    // Newsletter
+    nlBadge: "Nedeljna razglednica · Besplatno",
+    nlTitle1: "Jedna topla putna razglednica nedeljno.",
+    nlTitle2: "Bez aerodromske vode od 9 $.",
+    nlBody:
+      "Realni dnevni troškovi, mirni kvartovi pored kojih turisti samo prođu i povremene greške u cenama letova — stiže nedeljom ujutru uz kafu.",
+    nlPlaceholder: "ti@negde-suncano.com",
+    nlBtn: "Pošalji razglednice",
+    nlNote: "Bez spama i dosadnih kampanja. Odjava u jednom kliku.",
+    nlSuccess: "Upisan si na listu — spakuj ranac lagano, prva razglednica stiže u nedelju!",
+    // Library
+    libKicker: "Biblioteka vodiča",
+    libTitle: "Svaki vodič, račun i trik na jednom mestu.",
+    libSub: "Ukucaj državu, grad ili temu (npr. „Tajland“, „Balkan“, „letovi“) za trenutni filter.",
+    libPlaceholder: "Pretraži Kotor, Tajland, letove, smeštaj...",
+    allCategories: "Sve kategorije",
+    emptyTitle: "Još nema razglednica za tu pretragu.",
+    emptySub: "Probaj da obrišeš pretragu ili izabereš drugu kategoriju.",
+    backAllGuides: "← Svi vodiči",
+    backHome: "← Nazad na WanderCheap",
+    // RSS page
+    rssKicker: "✦ RSS 2.0 Web Feed",
+    rssTitle: "Prati WanderCheap bez algoritama.",
+    rssBody:
+      "Kopiraj link ispod i nalepi ga u Feedly, Inoreader, NetNewsWire ili bilo koji RSS čitač. Svaki novi vodič stiže automatski — nula spama i praćenja.",
+    copyFeed: "Kopiraj RSS link",
+    copied: "Kopirano!",
+    rawXml: "Sirovi XML ↗",
+    latestEntries: "Najnoviji vodiči u ovom feed-u",
+  },
+} as const;

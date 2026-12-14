@@ -11,44 +11,51 @@ const budgetTierSchema = z.object({
   vibe: z.string(),
 });
 
-const guides = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/guides" }),
-  schema: z.object({
-    title: z.string(),
-    subtitle: z.string(),
-    description: z.string(),
-    category: z.enum([
-      "destination-guides",
-      "flight-hacks",
-      "budget-stays",
-      "eat-like-a-local",
-      "nomad-slow-travel",
-    ]),
-    region: z.string(),
-    budgetBadge: z.string(),
-    dailyBudgetNum: z.number(),
-    readTime: z.string(),
-    pubDate: z.coerce.date(),
-    heroImage: z.string(),
-    heroAlt: z.string(),
-    featured: z.boolean().default(false),
-    quickFacts: z.object({
-      bestTime: z.string(),
-      sweetSpot: z.string(),
-      currency: z.string(),
-      coffeePrice: z.string(),
-    }),
-    quickJoke: z.string(),
-    budgetTiers: z.array(budgetTierSchema).optional(),
-    faq: z
-      .array(
-        z.object({
-          q: z.string(),
-          a: z.string(),
-        }),
-      )
-      .optional(),
+const guideSchema = z.object({
+  title: z.string(),
+  subtitle: z.string(),
+  description: z.string(),
+  category: z.enum([
+    "destination-guides",
+    "flight-hacks",
+    "budget-stays",
+    "eat-like-a-local",
+    "nomad-slow-travel",
+  ]),
+  region: z.string(),
+  budgetBadge: z.string(),
+  dailyBudgetNum: z.number(),
+  readTime: z.string(),
+  pubDate: z.coerce.date(),
+  heroImage: z.string(),
+  heroAlt: z.string(),
+  featured: z.boolean().default(false),
+  quickFacts: z.object({
+    bestTime: z.string(),
+    sweetSpot: z.string(),
+    currency: z.string(),
+    coffeePrice: z.string(),
   }),
+  quickJoke: z.string(),
+  budgetTiers: z.array(budgetTierSchema).optional(),
+  faq: z
+    .array(
+      z.object({
+        q: z.string(),
+        a: z.string(),
+      }),
+    )
+    .optional(),
 });
 
-export const collections = { guides };
+const guides = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/guides" }),
+  schema: guideSchema,
+});
+
+const guidesSr = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/guides-sr" }),
+  schema: guideSchema,
+});
+
+export const collections = { guides, guidesSr };

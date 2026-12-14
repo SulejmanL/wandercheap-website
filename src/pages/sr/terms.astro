@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { SITE } from "../../data/site";
+---
+
+<BaseLayout
+  lang="sr"
+  title={`Uslovi korišćenja | ${SITE.name}`}
+  description="Uslovi korišćenja i napomene o tačnosti putnih cena na sajtu WanderCheap."
+>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-5 sm:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">Pravno</p>
+      <h1 class="mt-2 font-serif text-4xl font-semibold text-ink">Uslovi korišćenja</h1>
+      <p class="mt-2 font-mono text-xs text-muted">Poslednje ažuriranje: decembar 2026.</p>
+
+      <div class="prose-wander mt-8">
+        <p>
+          Svi putni vodiči, dnevni budžeti i preporuke objavljeni na sajtu{" "}
+          <strong>wandercheap.com</strong> namenjeni su isključivo za informisanje i inspiraciju.
+        </p>
+        <h2>1. Cene putovanja i lokalna pravila</h2>
+        <p>
+          Cene letova, smeštaja, devizni kursevi, redovi vožnje i vizna pravila često se menjaju.
+          Iako se trudimo da brojke budu iskrene i ažurne, uvek proveri aktuelne uslove ulaska i
+          cene direktno kod zvaničnih izvora pre rezervacije.
+        </p>
+        <h2>2. Vlasništvo nad sadržajem</h2>
+        <p>
+          Originalni tekstovi, tabele budžeta i vizuali na sajtu WanderCheap pripadaju sajtu
+          WanderCheap i ne smeju se kopirati ili ponovo objavljivati u celosti bez dozvole. Kratki
+          citati sa linkom ka izvoru su uvek dobrodošli.
+        </p>
+        <h2>3. Pitanja</h2>
+        <p>
+          Javi nam se u bilo kom trenutku na <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

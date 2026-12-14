@@ -1,4 +1,6 @@
 ---
+import { UI, type Lang } from "../data/i18n";
+
 interface Tier {
   label: string;
   total: number;
@@ -11,24 +13,27 @@ interface Tier {
 
 interface Props {
   tiers: Tier[];
+  lang?: Lang;
   heading?: string;
 }
 
-const { tiers, heading = "Real Daily Budget Breakdown" } = Astro.props;
+const { tiers, lang = "en", heading } = Astro.props;
+const t = UI[lang];
+const resolvedHeading = heading ?? t.budgetHeading;
 ---
 
 {tiers.length > 0 && (
   <section
     class="my-10 rounded-3xl border border-sand-200 bg-cream/75 p-5 sm:p-7"
     data-budget-widget
-    aria-label={heading}
+    aria-label={resolvedHeading}
   >
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-terra">
-          Interactive Receipt
+          {t.interactiveReceipt}
         </p>
-        <h2 class="mt-1 font-serif text-2xl font-semibold text-ink">{heading}</h2>
+        <h2 class="mt-1 font-serif text-2xl font-semibold text-ink">{resolvedHeading}</h2>
       </div>
 
       <div class="inline-flex flex-wrap gap-1.5 rounded-2xl border border-sand-200 bg-paper p-1.5 sm:rounded-full sm:p-1" role="tablist">
@@ -44,7 +49,7 @@ const { tiers, heading = "Real Daily Budget Breakdown" } = Astro.props;
                 : "text-muted hover:text-ink"
             }`}
           >
-            {tier.label} · ${tier.total}/day
+            {tier.label} · ${tier.total}{t.daySuffix}
           </button>
         ))}
       </div>
@@ -54,24 +59,24 @@ const { tiers, heading = "Real Daily Budget Breakdown" } = Astro.props;
       <div data-tier-panel={idx} class={idx === 0 ? "mt-5" : "mt-5 hidden"}>
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div class="rounded-2xl border border-sand-200 bg-white p-4">
-            <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">Sleep</p>
+            <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">{t.sleep}</p>
             <p class="mt-1 text-base font-bold text-ink">{tier.stay}</p>
           </div>
           <div class="rounded-2xl border border-sand-200 bg-white p-4">
-            <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">Food &amp; Coffee</p>
+            <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">{t.foodCoffee}</p>
             <p class="mt-1 text-base font-bold text-ink">{tier.food}</p>
           </div>
           <div class="rounded-2xl border border-sand-200 bg-white p-4">
-            <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">Getting Around</p>
+            <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">{t.gettingAround}</p>
             <p class="mt-1 text-base font-bold text-ink">{tier.transport}</p>
           </div>
           <div class="rounded-2xl border border-sand-200 bg-white p-4">
-            <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">Sights &amp; Extras</p>
+            <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">{t.sightsExtras}</p>
             <p class="mt-1 text-base font-bold text-ink">{tier.fun}</p>
           </div>
         </div>
         <p class="mt-4 flex items-start gap-2 rounded-2xl bg-white/80 px-4 py-3 text-sm text-muted">
-          <span class="font-mono font-bold text-terra">Vibe:</span>
+          <span class="font-mono font-bold text-terra">{t.vibe}</span>
           <span>{tier.vibe}</span>
         </p>
       </div>

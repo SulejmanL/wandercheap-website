@@ -1,0 +1,10 @@
+---
+import { getCollection } from "astro:content";
+import RssView from "../../components/views/RssView.astro";
+
+const guides = (await getCollection("guidesSr")).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+---
+
+<RssView lang="sr" guides={guides} />

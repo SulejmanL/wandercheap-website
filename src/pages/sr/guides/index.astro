@@ -1,0 +1,10 @@
+---
+import { getCollection } from "astro:content";
+import GuidesListView from "../../../components/views/GuidesListView.astro";
+
+const allGuides = (await getCollection("guidesSr")).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+---
+
+<GuidesListView lang="sr" allGuides={allGuides} />

@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { SITE } from "../../data/site";
+---
+
+<BaseLayout
+  lang="sr"
+  title={`Politika privatnosti | ${SITE.name}`}
+  description="Kako WanderCheap postupa sa analitikom poseta, prijavama na newsletter i privatnošću."
+>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-5 sm:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">Pravno</p>
+      <h1 class="mt-2 font-serif text-4xl font-semibold text-ink">Politika privatnosti</h1>
+      <p class="mt-2 font-mono text-xs text-muted">Poslednje ažuriranje: decembar 2026.</p>
+
+      <div class="prose-wander mt-8">
+        <p>
+          WanderCheap (<strong>wandercheap.com</strong>) poštuje tvoju privatnost. Prikupljamo što
+          manje podataka kako bi ovaj blog ostao brz, koristan i besplatan za čitanje.
+        </p>
+        <h2>1. Podaci koje prikupljamo</h2>
+        <p>
+          Ako se dobrovoljno prijaviš na naš newsletter ili nam pošalješ email, tvoju adresu
+          koristimo isključivo za slanje traženog sadržaja ili odgovor na poruku. Nikada ne
+          prodajemo, ne iznajmljujemo i ne delimo email adrese čitalaca.
+        </p>
+        <h2>2. Analitika i kolačići</h2>
+        <p>
+          Možemo koristiti web analitiku fokusiranu na privatnost kako bismo znali koji su putni
+          vodiči najkorisniji (npr. pregledi stranica i opšti trendovi po uređajima). Kolačiće možeš
+          isključiti u podešavanjima pregledača u bilo kom trenutku.
+        </p>
+        <h2>3. Spoljni linkovi</h2>
+        <p>
+          Naši vodiči povremeno vode ka zvaničnim sajtovima za prevoz, turističkim organizacijama
+          ili alatima za putovanje. Kada napustiš wandercheap.com, primenjuju se njihove politike
+          privatnosti.
+        </p>
+        <h2>4. Kontakt</h2>
+        <p>
+          Ako imaš pitanja o privatnosti ili želiš da uklonimo tvoju email adresu sa liste, piši na{" "}
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

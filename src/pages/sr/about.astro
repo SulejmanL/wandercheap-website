@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NewsletterBox from "../../components/NewsletterBox.astro";
+import { SITE } from "../../data/site";
+---
+
+<BaseLayout
+  lang="sr"
+  title={`O nama | ${SITE.name}`}
+  description="Zašto postoji WanderCheap: realni dnevni budžeti, topla putovanja bez bacanja para i bez elitizma luksuznih hotela."
+>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-4xl px-5 sm:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
+        O sajtu WanderCheap
+      </p>
+      <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl">
+        Putuj više, troši pametnije i dalje spavaj kao čovek.
+      </h1>
+
+      <div class="prose-wander mt-8">
+        <p>
+          Većina putnih blogova živi u dve čudne krajnosti. Polovina opušteno preporučuje
+          &bdquo;skriveni dragulj&ldquo; butik hotel koji košta 480 $ za noć bez doručka. Druga
+          polovina tvrdi da možeš videti svet samo ako stopiraš preko tri granice i jedeš hladne
+          instant nudle u 20-krevetnoj sobi.
+        </p>
+        <p>
+          <strong>WanderCheap živi u onoj prijatnoj sredini.</strong> Ovo je putni dnevnik za ljude
+          koji vole da se probude uz espreso od 1,80 € na sunčanoj terasi, voze se laganim lokalnim
+          vozovima, nalaze mirne pansione dve ulice dalje od turističke vreve i prate realne brojke
+          kako bi putovanja bila navika — a ne finansijska kriza jednom u pet godina.
+        </p>
+
+        <h2>Po čemu su ovi vodiči drugačiji</h2>
+        <ul>
+          <li>
+            <strong>Iskreni, aktuelni dnevni budžeti:</strong> Svaki vodič ima realnu podelu na
+            skromni, prijatan i komforniji tempo — a ne cene iz 2017. prepisane sa starog foruma.
+          </li>
+          <li>
+            <strong>Bez lažnih mitova o letovima:</strong> Preskačemo bajke o &bdquo;brisanju
+            kolačića utorkom u ponoć&ldquo; i fokusiramo se na fore koje zaista obaraju cenu:
+            open-jaw rute, pozicioni aerodromi, vansezonski prozori i putovanje samo sa rancem.
+          </li>
+          <li>
+            <strong>Kvartovi na prvom mestu:</strong> Pola tajne jeftinog a lepog putovanja jeste da
+            znaš koji miran kraj leži 12 minuta hoda od starog grada za upola nižu cenu noćenja.
+          </li>
+        </ul>
+
+        <blockquote>
+          <p>
+            Ne treba ti bogatstvo da vidiš Bokokotorski zaliv u svitanje ili pojedeš khao soi za
+            2,50 $ u Čijang Maju — treba ti samo poštena mapa i za nijansu manji kofer.
+          </p>
+        </blockquote>
+
+        <h2>Javi se</h2>
+        <p>
+          Imaš omiljenu lokalnu kafanu za 4 €, destinaciju koju želiš da razložimo u sledećem vodiču
+          ili pitanje oko plana puta? Piši nam kad god poželiš preko{" "}
+          <a href="/sr/contact">kontakt stranice</a> ili direktno na{" "}
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+      </div>
+
+      <div class="mt-14">
+        <NewsletterBox compact lang="sr" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

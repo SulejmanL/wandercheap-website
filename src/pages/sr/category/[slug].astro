@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import CategoryView from "../../../components/views/CategoryView.astro";
+import { CATEGORIES, type CategoryInfo } from "../../../data/site";
+
+export async function getStaticPaths() {
+  return CATEGORIES.map((category) => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: CategoryInfo;
+}
+
+const { category } = Astro.props;
+const guides = (await getCollection("guidesSr"))
+  .filter((g) => g.data.category === category.slug)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+---
+
+<CategoryView lang="sr" category={category} guides={guides} />

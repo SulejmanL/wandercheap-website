@@ -1,0 +1,10 @@
+---
+import { getCollection } from "astro:content";
+import HomeView from "../../components/views/HomeView.astro";
+
+const allGuides = (await getCollection("guidesSr")).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+---
+
+<HomeView lang="sr" allGuides={allGuides} />
