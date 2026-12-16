@@ -1,7 +1,7 @@
 ---
 title: "Thessaloniki & Northern Greece on €38/Day: UNESCO Food & Turquoise Coves"
 subtitle: "Why Greece's second city delivers sizzling €2.50 bougatsa, sunset waterfront strolls, and easy buses to Halkidiki beaches at half the island prices."
-description: "A practical €38/day budget travel guide to Thessaloniki and Northern Greece with UNESCO street food spots, Byzantine hilltop walks, and Halkidiki beach buses."
+description: "A practical €38/day budget guide to Thessaloniki and Northern Greece with UNESCO street food spots, Ano Poli walks, and Halkidiki beach buses."
 category: "destination-guides"
 region: "Northern Greece · Europe"
 budgetBadge: "€38 / DAY"
@@ -93,3 +93,5 @@ If warm weather calls for saltwater, hop on a **KTEL Chalkidikis** coach heading
     <li><strong>Dine after 20:30:</strong> Showing up at a taverna at 18:30 means eating alone beside empty chairs. Join the 21:00 rhythm in <strong>Bit Pazar</strong> or <strong>Ano Poli</strong> for live music and fresh small plates.</li>
   </ul>
 </div>
+
+Want to price out a long weekend by the Aegean? [Run your Thessaloniki budget in our trip calculator](/calculator?dest=thessaloniki&days=5), brush up on spotting authentic taverns with [the €10 street food rule](/guides/street-food-budget-rule), or combine northern Greece overland with [Plovdiv on €30 a day](/guides/plovdiv-bulgaria-budget-guide).

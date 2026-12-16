@@ -68,3 +68,5 @@ A stall that only makes **one soup**, **two kinds of tacos**, or **three baked p
   <p class="field-box-title">The One Question That Changes Every Meal</p>
   <p>Never ask your guesthouse host, <em>"Where should tourists eat?"</em> Ask instead: <strong>"Where did you eat lunch yesterday?"</strong> Those two questions unlock two completely different cities, and occasionally earn you an invite to taste someone's cousin's legendary homemade pie.</p>
 </div>
+
+Hungry to test this rule on the road? Put it straight to work in UNESCO food capital [Thessaloniki on €38/day](/guides/thessaloniki-greece-budget-guide), [Palermo's 1,000-year street markets](/guides/palermo-sicily-budget-guide), or [build your daily food budget in our trip calculator](/calculator).

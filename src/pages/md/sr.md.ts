@@ -8,9 +8,9 @@ export const GET: APIRoute = async () => {
   );
 
   const lines = [
-    "# Lutaj lagano: Jeftina putovanja | WanderCheap",
+    "# Putuj lagano: Jeftina putovanja | WanderCheap",
     "",
-    "> Lutaj lagano: jeftina putovanja sa realnim dnevnim budžetima u evrima, trikovi za jeftine letove, lokalna hrana i miran smeštaj bez turističkih zamki.",
+    "> Putuj lagano: jeftina putovanja sa realnim dnevnim budžetima u evrima, trikovi za jeftine letove, lokalna hrana i miran smeštaj bez turističkih zamki.",
     "",
     `- **Adresa**: ${SITE.url}/sr`,
     `- **Engleska verzija**: ${SITE.url}/`,

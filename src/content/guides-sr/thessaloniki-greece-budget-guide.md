@@ -93,3 +93,5 @@ Kad te toplo sunce povuče ka slanoj vodi, sedni na **KTEL Chalkidikis** autobus
     <li><strong>Večeraj posle 20:30:</strong> Ako uđeš u tavernu u 18:30, sedećeš sam među praznim stolicama. Uhvati lokalni ritam oko 21:00 u <strong>Bit Pazaru</strong> ili <strong>Ano Poliju</strong> za živu atmosferu i sveže meze.</li>
   </ul>
 </div>
+
+Želiš da proveriš koliko bi koštao produženi vikend kraj Egeja? [Otvori Solun u našem kalkulatoru putovanja](/sr/calculator?dest=thessaloniki&days=5), pročitaj [pravilo ulične hrane za 10 €](/sr/guides/street-food-budget-rule) ili spoji severnu Grčku kopnom sa [Plovdivom za 30 €/dan](/sr/guides/plovdiv-bulgaria-budget-guide).

@@ -85,3 +85,5 @@ Nema vraćanja istim putem, nula izgubljenih dana i dva grada po ceni jedne obi�
     <li><strong>Izvorna valuta karte izabrana</strong> na naplati umesto nepovoljnog kursa avio kompanije.</li>
   </ul>
 </div>
+
+Kad uhvatiš povratnu kartu od 25 €, [izračunaj ostatak troškova u našem kalkulatoru za 59+ gradova](/sr/calculator) i primeni ove trikove na prolećnim hitovima kao što su [Malta i Gozo](/sr/guides/malta-valletta-gozo-guide) ili [Palermo i Sicilija](/sr/guides/palermo-sicily-budget-guide).

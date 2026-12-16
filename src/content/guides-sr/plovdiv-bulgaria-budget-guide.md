@@ -96,3 +96,5 @@ Kad poželiš svež planinski vazduh, prošetaj do južne autobuske stanice **Ro
     <li><strong>Sitniš za male pekare:</strong> Kartice rade bez problema u Kapani i marketima, ali 10 do 15 € u manjim novčanicama olakšava kupovinu jutarnje <em>banice</em> i karata za minibus.</li>
   </ul>
 </div>
+
+Zanima te koliko daleko budžet ide u Bugarskoj? [Ubaci Plovdiv u naš kalkulator putnog budžeta](/sr/calculator?dest=plovdiv&days=5), pogledaj savete za [miran smeštaj ispod 25 €](/sr/guides/budget-stays-under-25) ili nastavi laganu rutu kroz [Balkan za 35 € dnevno](/sr/guides/balkans-budget-guide).

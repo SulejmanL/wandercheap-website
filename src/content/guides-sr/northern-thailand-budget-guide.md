@@ -83,3 +83,5 @@ Kad se smestiš, uhvati lokalni voz od 1,40 € do uspavanog **Lampanga** (drven
     <li><strong>Restorane sa menijem od 8 strana:</strong> Ako tezga pravi samo <em>jedno</em> jelo i ispred nje čekaju lokalni radnici sa kacigama, stani u taj red odmah.</li>
   </ul>
 </div>
+
+Planiraš spor krug kroz Čijang Maj i Pai? [Izračunaj ukupan trošak za severni Tajland](/sr/calculator?dest=thailand&days=14), spusti cenu daleke avionske karte uz [trikove za jeftine letove](/sr/guides/flight-hacks-that-actually-work) i savladaj noćne pijace uz [pravilo ulične hrane za 10 €](/sr/guides/street-food-budget-rule).

@@ -13,7 +13,7 @@ export const GET: APIRoute = async () => {
     `> ${SITE.description}`,
     "",
     `- **Canonical URL**: ${SITE.url}/`,
-    `- **Serbian Version (Lutaj lagano)**: ${SITE.url}/sr`,
+    `- **Serbian Version (Putuj lagano)**: ${SITE.url}/sr`,
     `- **Interactive Trip Budget Calculator (59+ Cities)**: ${SITE.url}/calculator`,
     `- **Contact Email**: ${SITE.email}`,
     `- **Agent Index**: ${SITE.url}/llms.txt`,

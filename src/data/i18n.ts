@@ -180,10 +180,10 @@ export const UI = {
     latestEntries: "Latest entries in this feed",
   },
   sr: {
-    siteTitle: "Lutaj lagano: Jeftina putovanja | WanderCheap",
+    siteTitle: "Putuj lagano: Jeftina putovanja | WanderCheap",
     siteTagline: "Obiđi svet. Sačuvaj kiriju.",
     siteDesc:
-      "Lutaj lagano: jeftina putovanja sa realnim dnevnim budžetima u evrima, trikovi za jeftine letove, lokalna hrana i miran smeštaj bez turističkih zamki.",
+      "Putuj lagano: jeftina putovanja sa realnim dnevnim budžetima u evrima, trikovi za jeftine letove, lokalna hrana i miran smeštaj bez turističkih zamki.",
     skip: "Preskoči na sadržaj",
     startHere: "Odakle početi",
     calculator: "Kalkulator putovanja",
@@ -194,7 +194,7 @@ export const UI = {
     aboutContact: "O nama i kontakt",
     footerBlurb:
       "Iskrene beleške sa putovanja, pravi dnevni računi i trikovi za letove za ljude koji vole topla jutra u novim gradovima bez prodaje bubrega za avionsku kartu.",
-    footerTag: "Lutaj lagano · Realne brojke · Nula turističkih zamki",
+    footerTag: "Putuj lagano · Realne brojke · Nula turističkih zamki",
     exploreGuides: "Istraži vodiče",
     allFieldGuides: "Svi vodiči",
     aboutUs: "O nama",
@@ -204,7 +204,7 @@ export const UI = {
     rssFeed: "RSS Feed",
     copyright: "Pravljeno uz toplu kafu i jeftine letove.",
     // Home
-    heroKicker: "Lutaj lagano · Jeftina putovanja",
+    heroKicker: "Putuj lagano · Jeftina putovanja",
     heroLine1: "Obiđi svet.",
     heroLine2: "Sačuvaj kiriju.",
     heroSub:

@@ -89,3 +89,5 @@ Zaboravi hotelski doručak zauvek. Spoji vruć *imeruli hačapuri* punjen sirom 
     <li><strong>Gaumarjos!</strong> (gau-mar-džos): Živeli! Obavezno čim domaćin sipa domaće vino iz porodičnog podruma.</li>
   </ul>
 </div>
+
+Razmišljaš o putu na Kavkaz ili sporijem mesecu rada na daljinu? [Proveri Tbilisi u našem kalkulatoru](/sr/calculator?dest=tbilisi&days=7), uporedi mesečne troškove u [nomad vodiču za 1.050 €/mesec](/sr/guides/digital-nomad-monthly-budget) i pronađi povoljne letove u [low-cost vodiču](/sr/guides/europe-budget-airlines-guide).

@@ -73,3 +73,5 @@ Obrni raspored kad god možeš: provedi **petak i subotu u manjem mestu ili plan
   <p class="field-box-title">Iskreno: kada ove fore NISU za tebe</p>
   <p>Preskoči samostanske konake ako voliš izlaske posle ponoći (zaključavanje kapije je stvarno), i preskoči house sitting na brzom četvorodnevnom sprintu jer ljubimci zaslužuju mirne šetnje i pravu pažnju.</p>
 </div>
+
+Spoji ove ideje sa našim praktičnim [vodičem za miran smeštaj ispod 25 €](/sr/guides/budget-stays-under-25) i proveri koliko štediš na dužem boravku u [kalkulatoru putovanja](/sr/calculator) za [Andaluziju](/sr/guides/andalusia-spring-budget-guide) ili [Portugal](/sr/guides/shoulder-season-portugal).

@@ -40,7 +40,7 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: SITE.name,
-  alternateName: "Lutaj lagano",
+  alternateName: "Putuj lagano",
   description: SITE.description,
   url: SITE.url,
   email: SITE.email,
@@ -70,8 +70,8 @@ const organizationSchema = {
 const defaultSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: lang === "sr" ? "Lutaj lagano | WanderCheap" : SITE.name,
-  alternateName: lang === "sr" ? "WanderCheap" : "Lutaj lagano",
+  name: lang === "sr" ? "Putuj lagano | WanderCheap" : SITE.name,
+  alternateName: lang === "sr" ? "WanderCheap" : "Putuj lagano",
   url: lang === "sr" ? `${SITE.url}/sr` : SITE.url,
   inLanguage: lang,
   description: resolvedDesc,
@@ -218,7 +218,7 @@ const navCats = CATEGORIES.filter((c) =>
     <!-- Cozy sticky travel-journal header -->
     <header class="sticky top-0 z-40 border-b border-sand-200/90 bg-paper/90 backdrop-blur-md">
       <div class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-1.5 px-3 sm:gap-3 sm:px-8">
-        <a href={homeHref} class="group inline-flex items-center shrink-0" aria-label={lang === "sr" ? "WanderCheap Lutaj lagano početna" : "WanderCheap home"}>
+        <a href={homeHref} class="group inline-flex items-center shrink-0" aria-label={lang === "sr" ? "WanderCheap Putuj lagano početna" : "WanderCheap home"}>
           <Logo lang={lang} inHeader />
         </a>
 
@@ -472,7 +472,7 @@ const navCats = CATEGORIES.filter((c) =>
         if (mc && typeof mc.registerTool === "function") {
           mc.registerTool({
             name: "search_wandercheap_guides",
-            description: "Search WanderCheap (Lutaj lagano) budget travel guides by destination, keyword, category, language (en or sr), or maximum daily budget in EUR.",
+            description: "Search WanderCheap (Putuj lagano) budget travel guides by destination, keyword, category, language (en or sr), or maximum daily budget in EUR.",
             inputSchema: {
               type: "object",
               properties: {

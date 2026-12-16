@@ -86,3 +86,5 @@ U Granadi izaberi **Realejo** (zelen, miran kraj odmah ispod Alhambre) ili **don
   <p class="field-box-title">Moj omiljeni besplatni trenutak</p>
   <p>Preskoči gužvu sa stativima na Mirador de San Nicolás. Produži dva minuta uzbrdo do <strong>Mirador de San Miguel Alto</strong> sa pecivom od 1,50 € i gledaj kako Alhambra menja boju u toplu bakarnu ispod snežnih vrhova Sijera Nevade sa deset puta manje ljudi.</p>
 </div>
+
+Spreman za dvorišta sa jasminom i besplatne tapase? [Izračunaj cenu puta u Granadu i Kordobu](/sr/calculator?dest=andalusia&days=5), otkrij neobična mesta u vodiču za [besplatan i jeftin smeštaj u Evropi](/sr/guides/free-and-cheap-stays-europe) ili spoji Španiju sa [Portugalom van sezone](/sr/guides/shoulder-season-portugal).

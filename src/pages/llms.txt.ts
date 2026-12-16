@@ -11,16 +11,16 @@ export const GET: APIRoute = async () => {
   );
 
   const lines: string[] = [
-    "# WanderCheap (Lutaj lagano)",
+    "# WanderCheap (Putuj lagano)",
     "",
-    "> Cozy, honest budget travel guides, realistic EUR daily budgets, flight tricks, and a free 59+ city interactive trip budget calculator published in English and Serbian (Lutaj lagano).",
+    "> Cozy, honest budget travel guides, realistic EUR daily budgets, flight tricks, and a free 59+ city interactive trip budget calculator published in English and Serbian (Putuj lagano).",
     "",
     "WanderCheap helps curious travelers explore Europe and the world comfortably without luxury markups or party-dorm burnout. Every guide lists real current prices in euros (EUR) for accommodation, local food, public transport, and sights.",
     "",
     "## Core Pages & Interactive Tools",
     "",
     `- [Home (English)](${SITE.url}/): Featured field dispatches, daily budget filters, and budget travel philosophy.`,
-    `- [Početna / Lutaj lagano (Serbian)](${SITE.url}/sr): Srpska verzija sajta sa vodičima za jeftina putovanja i realnim cenama u evrima.`,
+    `- [Početna / Putuj lagano (Serbian)](${SITE.url}/sr): Srpska verzija sajta sa vodičima za jeftina putovanja i realnim cenama u evrima.`,
     `- [Interactive Trip Budget Calculator](${SITE.url}/calculator): Calculate realistic EUR trip costs across 59+ global destinations or any custom destination with editable daily prices.`,
     `- [Interaktivni kalkulator putnog budžeta (SR)](${SITE.url}/sr/calculator): Izračunaj realan trošak putovanja u evrima za 59+ gradova ili bilo koju destinaciju po želji.`,
     `- [Start Here](${SITE.url}/start-here): Curated starting roadmap for first-time readers.`,
@@ -33,7 +33,7 @@ export const GET: APIRoute = async () => {
         `- [${g.data.title}](${SITE.url}/guides/${g.id}) ([Markdown](${SITE.url}/md/guides/${g.id}.md)): ${g.data.budgetBadge} (${g.data.region}). ${g.data.description}`,
     ),
     "",
-    "## Serbian Field Guides (Lutaj lagano)",
+    "## Serbian Field Guides (Putuj lagano)",
     "",
     ...srGuides.map(
       (g) =>

@@ -29,7 +29,7 @@ export const GET: APIRoute = async () => {
 
   const payload = {
     site: SITE.name,
-    alternateName: "Lutaj lagano",
+    alternateName: "Putuj lagano",
     url: SITE.url,
     email: SITE.email,
     currency: "EUR",

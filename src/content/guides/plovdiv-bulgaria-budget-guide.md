@@ -96,3 +96,5 @@ When you crave cool pine air, walk to Plovdiv's **Rhodopi (South) Bus Station** 
     <li><strong>Cash for tiny bakeries:</strong> Cards work smoothly in Kapana cafes and supermarkets, while keeping €10 to €15 in small notes makes buying morning <em>banitsa</em> and minibus tickets effortless.</li>
   </ul>
 </div>
+
+Curious how far your budget stretches in Bulgaria? [Plug Plovdiv into our trip budget calculator](/calculator?dest=plovdiv&days=5), browse [cozy stays under €25 a night](/guides/budget-stays-under-25), or continue your overland route into [the Balkans on €35 a day](/guides/balkans-budget-guide).

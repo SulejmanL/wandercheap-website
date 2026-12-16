@@ -7,7 +7,7 @@ const MCP_TOOLS = [
   {
     name: "search_wandercheap_guides",
     description:
-      "Search WanderCheap (Lutaj lagano) budget travel guides by destination, keyword, category, language (en or sr), or maximum daily budget in EUR.",
+      "Search WanderCheap (Putuj lagano) budget travel guides by destination, keyword, category, language (en or sr), or maximum daily budget in EUR.",
     inputSchema: {
       type: "object",
       properties: {

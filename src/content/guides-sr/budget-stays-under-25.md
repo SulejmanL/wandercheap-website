@@ -82,3 +82,5 @@ Pansion koji košta 4 € više po noći, ali uključuje domaći doručak u baš
     <li><strong>Produži dalje ako:</strong> Slike ističu klub u podrumu, „free pub crawl“ ili recenzije pominju tanke zidove ka bulevaru.</li>
   </ul>
 </div>
+
+Želiš još kreativnih načina da prepoloviš cenu noćenja? Pogledaj manastirske sobe i čuvanje kuća u vodiču za [besplatan i jeftin smeštaj u Evropi](/sr/guides/free-and-cheap-stays-europe), ili testiraj realne cene noćenja u [kalkulatoru putnog budžeta](/sr/calculator) za [Plovdiv](/sr/guides/plovdiv-bulgaria-budget-guide) i [Balkan](/sr/guides/balkans-budget-guide).

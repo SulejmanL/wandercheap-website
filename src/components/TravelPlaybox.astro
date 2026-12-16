@@ -828,7 +828,7 @@ const calcHref = localizePath("/calculator", lang);
 
     quizCopyBtn?.addEventListener("click", async () => {
       const summary = isSr
-        ? `WanderCheap (Lutaj lagano) Kviz cena: ${score}/${quizDeck.length} (${getRank(score)}) · https://wandercheap.com/sr`
+        ? `WanderCheap (Putuj lagano) Kviz cena: ${score}/${quizDeck.length} (${getRank(score)}) · https://wandercheap.com/sr`
         : `WanderCheap Local Price Quiz: ${score}/${quizDeck.length} (${getRank(score)}) · https://wandercheap.com`;
       try {
         await navigator.clipboard.writeText(summary);

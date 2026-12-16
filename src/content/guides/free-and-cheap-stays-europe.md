@@ -1,7 +1,7 @@
 ---
 title: "How to Stay in Europe for €0 to €25: House Sitting, Convents & Sleeper Trains"
 subtitle: "Real, safe, comfortable ways to slash European lodging costs without noisy party dorms or sketchy couches."
-description: "Authentic ways to stay in Europe for €0 to €25 a night: pet and house sitting, historic monastery guesthouses, overnight sleeper trains, and shoulder-season swaps."
+description: "Authentic ways to stay in Europe for €0 to €25 a night: house sitting, historic monastery guesthouses, sleeper trains, and shoulder-season swaps."
 category: "budget-stays"
 region: "Europe"
 budgetBadge: "€0 TO €25 STAYS"
@@ -73,3 +73,5 @@ Flip your itinerary whenever possible: spend **Friday and Saturday in a smaller 
   <p class="field-box-title">Honest Check: When These Hacks Are NOT For You</p>
   <p>Skip monastery convents if you love clubbing past midnight (curfews are real), and skip house sitting on a 4-day whirlwind sightseeing sprint since pets deserve calm daily walks and real attention.</p>
 </div>
+
+Combine these creative stays with our practical [neighborhood booking playbook under €25](/guides/budget-stays-under-25), and see how much a slower week saves inside our [interactive trip budget calculator](/calculator) for [Andalusia](/guides/andalusia-spring-budget-guide) or [Portugal](/guides/shoulder-season-portugal).

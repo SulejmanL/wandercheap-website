@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Madeira · Portugal"
 budgetBadge: "€50 / DAY"
 dailyBudgetNum: 50
-readTime: "4 min read"
+readTime: "5 min read"
 pubDate: 2026-04-18
 heroImage: "/images/madeira.webp"
 heroAlt: "Dramatic volcanic mountain ridges of Pico do Arieiro in Madeira rising above a bright white sea of Atlantic clouds"
@@ -98,3 +98,5 @@ For dinner, skip the waterfront promenade and duck into a tiled *tasca* in the O
     <li><strong>Bring grippy shoes and a light shell:</strong> Even on a 24°C sunny morning in Funchal, mountain tunnels and wet levada flagstones sit 10 degrees cooler.</li>
   </ul>
 </div>
+
+Planning an Atlantic spring escape? [Calculate your Madeira trip cost in euros](/calculator?dest=madeira&days=7), check our [flight hacks playbook](/guides/flight-hacks-that-actually-work) to avoid overpriced island connections, or pair Funchal with mainland [shoulder-season Portugal](/guides/shoulder-season-portugal).

@@ -72,7 +72,7 @@ export function renderGuideMarkdown(
   lines.push(
     "---",
     isSr
-      ? `Izvor: [WanderCheap / Lutaj lagano](${SITE.url}/sr) · Kontakt: ${SITE.email} · [llms.txt](${SITE.url}/llms.txt)`
+      ? `Izvor: [WanderCheap / Putuj lagano](${SITE.url}/sr) · Kontakt: ${SITE.email} · [llms.txt](${SITE.url}/llms.txt)`
       : `Source: [WanderCheap](${SITE.url}) · Contact: ${SITE.email} · [llms.txt](${SITE.url}/llms.txt)`,
     "",
   );

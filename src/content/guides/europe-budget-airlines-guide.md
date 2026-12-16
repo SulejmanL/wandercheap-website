@@ -85,3 +85,5 @@ No backtracking, zero wasted travel days, and two cities for the price of one st
     <li><strong>Native currency selected</strong> at checkout instead of the airline's inflated exchange rate.</li>
   </ul>
 </div>
+
+Once you lock in a €25 return fare, [map your full ground budget in our 59+ city trip calculator](/calculator) and test these routes on high-value spring escapes like [Malta and Gozo](/guides/malta-valletta-gozo-guide) or [Palermo and western Sicily](/guides/palermo-sicily-budget-guide).

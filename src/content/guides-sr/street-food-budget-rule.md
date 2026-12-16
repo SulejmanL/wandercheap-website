@@ -6,7 +6,7 @@ category: "eat-like-a-local"
 region: "Ceo svet"
 budgetBadge: "10 € / DAN HRANA"
 dailyBudgetNum: 14
-readTime: "3 min čitanja"
+readTime: "4 min čitanja"
 pubDate: 2026-04-02
 heroImage: "/images/streetfood.webp"
 heroAlt: "Sunčani drveni sto lokalne radnje gledan odozgo sa činijama svežih nudli sa začinskim biljem, hrskavim hlebom i keramičkim šoljama kafe"
@@ -68,3 +68,5 @@ Tezga koja pravi samo **jednu čorbu**, **dve vrste takosa** ili **tri pite iz r
   <p class="field-box-title">Jedno pitanje koje menja ceo obrok</p>
   <p>Nikada ne pitaj domaćina u smeštaju <em>„Gde jedu turisti?“</em>. Umesto toga pitaj: <strong>„Gde ste vi juče ručali?“</strong> Ta dva pitanja otvaraju dva potpuno različita grada, a povremeno ti donesu i poziv da probaš legendarnu domaću pitu nečije tetke.</p>
 </div>
+
+Gladan da isprobaš ovo pravilo uživo? Testiraj ga odmah u UNESCO prestonici gastronomije [Solunu za 38 €/dan](/sr/guides/thessaloniki-greece-budget-guide), na [pijacama Palerma starim 1.000 godina](/sr/guides/palermo-sicily-budget-guide) ili [isplaniraj dnevni budžet za hranu u kalkulatoru](/sr/calculator).

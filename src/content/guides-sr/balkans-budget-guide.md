@@ -93,3 +93,5 @@ Spusti se preko Podgorice ili Skadra u **Berat**, gde bele kamene kuće na padin
     <li><strong>Reč koja mami osmeh u Albaniji:</strong> <em>Faleminderit</em> (Hvala) u Beratu otvara vrata svakog porodičnog lokala.</li>
   </ul>
 </div>
+
+Sklapaš rutu od Jadrana do planina? [Podesi svoj balkanski budžet u kalkulatoru](/sr/calculator?dest=balkans&days=7), vidi kako biramo mirne sobe u [vodiču za smeštaj ispod 25 €](/sr/guides/budget-stays-under-25) ili produži istočno do [Plovdiva za 30 €/dan](/sr/guides/plovdiv-bulgaria-budget-guide).

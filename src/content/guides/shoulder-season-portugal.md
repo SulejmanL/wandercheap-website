@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Western Europe"
 budgetBadge: "€48 / DAY"
 dailyBudgetNum: 48
-readTime: "3 min read"
+readTime: "4 min read"
 pubDate: 2026-04-08
 heroImage: "/images/portugal.webp"
 heroAlt: "Morning sunlit cobblestone street in Portugal lined with pastel tiled facades and a vintage yellow tram"
@@ -91,3 +91,5 @@ Between **12:00 and 14:30** on weekdays, neighborhood *tascas* chalk up their **
     <li><strong>Obrigado / Obrigada</strong>: Thank you (men say <em>obrigado</em>, women say <em>obrigada</em>).</li>
   </ul>
 </div>
+
+Putting together a calm Portuguese rail loop? [Estimate your Portugal budget in euros](/calculator?dest=portugal&days=7), snag cheaper regional flights with our [European budget airlines guide](/guides/europe-budget-airlines-guide), or add volcanic trails with our [Madeira €50/day guide](/guides/madeira-budget-guide).

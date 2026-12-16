@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Malta · Mediteran"
 budgetBadge: "48 € / DAN"
 dailyBudgetNum: 48
-readTime: "4 min čitanja"
+readTime: "5 min čitanja"
 pubDate: 2026-04-20
 heroImage: "/images/malta.webp"
 heroAlt: "Zlatna kamena silueta i barokna kupola Valete na Malti iznad mirnog tirkiznog Mediterana"
@@ -97,3 +97,5 @@ Na Gozu obiđi hramove **Ġgantija**, podignute oko **3600. godine pre nove ere*
     <li><strong>Voda iz česme ima slankast ukus:</strong> Malta dobija pijaću vodu desalinizacijom. Sasvim je bezbedna za pranje zuba, ali za piće uzmi velike balone u marketu za 0,80 € ili dopuni bocu u smeštaju.</li>
   </ul>
 </div>
+
+Spreman da isplaniraš datume i troškove? [Izračunaj tačan budžet za Maltu u našem kalkulatoru](/sr/calculator?dest=malta&days=5), proveri kako do najjeftinijih karata u vodiču za [evropske low-cost letove](/sr/guides/europe-budget-airlines-guide) ili spoji ostrvo sa komšijskim [Palermom i Sicilijom](/sr/guides/palermo-sicily-budget-guide).

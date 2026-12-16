@@ -6,7 +6,7 @@ category: "destination-guides"
 region: "Zapadna Evropa"
 budgetBadge: "48 € / DAN"
 dailyBudgetNum: 48
-readTime: "3 min čitanja"
+readTime: "4 min čitanja"
 pubDate: 2026-04-08
 heroImage: "/images/portugal.webp"
 heroAlt: "Jutarnja sunčana kaldrmisana ulica u Portugalu sa fasadama od pastelnih pločica i starim žutim tramvajem"
@@ -91,3 +91,5 @@ Između **12:00 i 14:30** radnim danima, lokalne *tasce* na tabli pišu **Prato 
     <li><strong>Obrigado / Obrigada</strong>: Hvala (muškarci kažu <em>obrigado</em>, žene <em>obrigada</em>).</li>
   </ul>
 </div>
+
+Planiraš laganu portugalsku rutu vozom? [Izračunaj budžet za Portugal u evrima](/sr/calculator?dest=portugal&days=7), uštedi na letu uz naš [low-cost vodič](/sr/guides/europe-budget-airlines-guide) ili dodaj vulkanske staze uz [vodič za Madeiru](/sr/guides/madeira-budget-guide).

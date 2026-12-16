@@ -82,3 +82,5 @@ A guesthouse that costs €4 more per night with a sunny garden breakfast or a s
     <li><strong>Walk away if:</strong> Photos highlight a basement nightclub, "free nightly pub crawl," or reviews mention paper-thin walls facing a boulevard.</li>
   </ul>
 </div>
+
+Want even more ways to trim accommodation bills? Explore monastery rooms and house sitting in [free and cheap stays across Europe](/guides/free-and-cheap-stays-europe), or test real nightly room rates in our [interactive trip budget calculator](/calculator) for [Plovdiv](/guides/plovdiv-bulgaria-budget-guide) and [the Balkans](/guides/balkans-budget-guide).

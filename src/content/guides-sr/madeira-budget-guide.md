@@ -98,3 +98,5 @@ Za večeru preskoči šetalište kraj luke i uđi u malu *tasku* u starom delu (
     <li><strong>Ponesi dobru obuću i tanku jaknu:</strong> Čak i kada je u Funšalu 24 °C i sunčano, na planinskim tunelima i vlažnim levada stazama temperatura je i po 10 stepeni niža.</li>
   </ul>
 </div>
+
+Planiraš prolećni beg na Atlantik? [Izračunaj kompletan trošak Madeire u evrima](/sr/calculator?dest=madeira&days=7), baci pogled na [trikove za jeftinije letove](/sr/guides/flight-hacks-that-actually-work) ili spoji Funšal sa kopnenim [Portugalom van sezone](/sr/guides/shoulder-season-portugal).

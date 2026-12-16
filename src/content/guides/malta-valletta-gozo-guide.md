@@ -97,3 +97,5 @@ On Gozo, visit the **Ġgantija Temples**, built around **3600 BC**, making them 
     <li><strong>Tap water tastes salty:</strong> Malta relies heavily on desalination. It is safe to brush your teeth with, but buy big €0.80 supermarket jugs or use hotel refill stations for drinking water.</li>
   </ul>
 </div>
+
+Ready to map out flights and nights? [Estimate your exact Malta trip budget](/calculator?dest=malta&days=5) with your own dates, pair it with our [European budget airlines playbook](/guides/europe-budget-airlines-guide) for cheap direct fares, or hop north across the sea with our [Palermo and western Sicily guide](/guides/palermo-sicily-budget-guide).

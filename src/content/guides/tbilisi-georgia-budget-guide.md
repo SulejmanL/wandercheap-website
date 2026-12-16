@@ -89,3 +89,5 @@ Skip hotel breakfasts forever. Pair a warm cheese-filled *imeruli khachapuri* fr
     <li><strong>Gaumarjos!</strong> (gau-mar-jos): Cheers! Essential the moment a host pours their uncle's homemade wine.</li>
   </ul>
 </div>
+
+Thinking about a Caucasus escape or a slower remote-work month? [Run Tbilisi in our trip budget calculator](/calculator?dest=tbilisi&days=7), compare monthly living math in our [€1,050/month nomad blueprint](/guides/digital-nomad-monthly-budget), and catch cheap direct flights with our [European budget airlines guide](/guides/europe-budget-airlines-guide).

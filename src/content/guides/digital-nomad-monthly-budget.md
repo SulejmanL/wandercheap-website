@@ -88,3 +88,5 @@ The fastest way to burn out as a remote worker abroad is trying to sightsee ever
   <p class="field-box-title">Quiet Monthly Budget Leaks to Plug Early</p>
   <p>Before signing a monthly lease, ask the host for a live <strong>speedtest.net</strong> screenshot taken inside the apartment, always click <strong>"Decline conversion"</strong> at foreign ATMs, and book 3 nights in a guesthouse first so you hear how quiet the street really is at 11 PM.</p>
 </div>
+
+Comparing bases for your next 30-day remote sprint? [Test a 30-day stay in our interactive trip calculator](/calculator?dest=nomad&days=30), and read deep-dive neighborhood breakdowns for [Tbilisi, Georgia](/guides/tbilisi-georgia-budget-guide) and [Plovdiv, Bulgaria](/guides/plovdiv-bulgaria-budget-guide).

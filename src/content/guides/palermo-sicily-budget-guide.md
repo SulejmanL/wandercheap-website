@@ -97,3 +97,5 @@ If you prefer golden mosaics over beaches, swap the train for the public **AMAT 
     <li><strong>August visits:</strong> Midday heat hits 40°C and coastal rooms surge 45%. Spring and early autumn win every time.</li>
   </ul>
 </div>
+
+Mapping out a spring Sicily itinerary? [Estimate your Palermo trip total](/calculator?dest=palermo&days=5), grab cheaper flights with our [European budget airlines guide](/guides/europe-budget-airlines-guide), or compare southern European sunshine in our [spring Andalusia guide](/guides/andalusia-spring-budget-guide).

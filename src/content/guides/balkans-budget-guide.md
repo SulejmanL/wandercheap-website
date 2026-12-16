@@ -93,3 +93,5 @@ Hop south via Podgorica or Shkodër into **Berat**, where whitewashed Ottoman ho
     <li><strong>Say hello like a local:</strong> <em>Dobar dan</em> (Good day) and <em>Hvala</em> (Thank you) in Montenegro and Bosnia; <em>Faleminderit</em> (Thank you) in Albania.</li>
   </ul>
 </div>
+
+Building an Adriatic and mountain loop? [Customize your Balkans trip cost in our calculator](/calculator?dest=balkans&days=7), check how to pick quiet neighborhood guesthouses in [cozy stays under €25](/guides/budget-stays-under-25), or extend east to [Plovdiv on €30 a day](/guides/plovdiv-bulgaria-budget-guide).

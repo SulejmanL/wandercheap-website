@@ -97,3 +97,5 @@ Ako više voliš zlatne mozaike od plaže, zameni voz gradskim autobusom **AMAT 
     <li><strong>Avgust:</strong> Podnevna vrućina prelazi 40 °C, a cene soba na moru skaču 45%. Proleće i rana jesen pobeđuju svaki put.</li>
   </ul>
 </div>
+
+Sklapaš prolećni plan za Siciliju? [Izračunaj ukupan budžet za Palermo](/sr/calculator?dest=palermo&days=5), ugrabi jeftinije karte uz naš vodič za [evropske low-cost avio-kompanije](/sr/guides/europe-budget-airlines-guide) ili uporedi južnjačko sunce sa [prolećem u Andaluziji](/sr/guides/andalusia-spring-budget-guide).

@@ -83,3 +83,5 @@ Once settled, hop the €1.40 local train to sleepy riverside **Lampang** (teakw
     <li><strong>Restaurants with 8-page picture menus:</strong> If a stall cooks only <em>one</em> dish and has office workers in scooter helmets lined up outside, join that line immediately.</li>
   </ul>
 </div>
+
+Planning a slow loop through Chiang Mai and Pai? [Calculate your Northern Thailand total](/calculator?dest=thailand&days=14), cut your long-haul ticket price with our [flight hacks that actually work](/guides/flight-hacks-that-actually-work), and master night markets using [the €10 street food rule](/guides/street-food-budget-rule).

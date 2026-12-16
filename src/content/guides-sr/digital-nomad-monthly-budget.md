@@ -88,3 +88,5 @@ Najbrži način da sagoriš radeći na daljinu u inostranstvu jeste da svakog ra
   <p class="field-box-title">Tiha mesečna curenja novca koja vredi zapušiti odmah</p>
   <p>Pre potpisivanja mesečnog najma traži domaćinu svež screenshot sa <strong>speedtest.net</strong> iz samog stana, na bankomatu uvek biraj <strong>„Decline conversion“</strong> i rezerviši prvo 3 noći u pansionu da uživo čuješ koliko je ulica mirna u 23 h.</p>
 </div>
+
+Upoređuješ baze za sledećih 30 dana rada na daljinu? [Isprobaj 30-dnevnu računicu u našem kalkulatoru](/sr/calculator?dest=nomad&days=30) i pročitaj detaljne vodiče za kvartove u [Tbilisiju](/sr/guides/tbilisi-georgia-budget-guide) i [Plovdivu](/sr/guides/plovdiv-bulgaria-budget-guide).

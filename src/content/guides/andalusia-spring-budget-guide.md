@@ -86,3 +86,5 @@ Stay in **Realejo** (leafy, quiet, tucked directly beneath the Alhambra) or the 
   <p class="field-box-title">My Favorite Free Moment</p>
   <p>Skip the elbow-to-elbow selfie crowds at Mirador de San Nicolás. Walk two extra minutes uphill to <strong>Mirador de San Miguel Alto</strong> with a €1.50 pastry and watch the Alhambra turn glowing copper against snowy Sierra Nevada peaks with a tenth of the crowd.</p>
 </div>
+
+Ready for jasmine courtyards and free tapas? [Price out your Granada and Córdoba trip](/calculator?dest=andalusia&days=5), discover quiet historic rooms in [free and cheap European stays](/guides/free-and-cheap-stays-europe), or pair southern Spain with [shoulder-season Portugal](/guides/shoulder-season-portugal).
