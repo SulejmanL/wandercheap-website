@@ -6,7 +6,7 @@ import { SITE } from "../data/site";
 
 <BaseLayout
   title={`About | ${SITE.name}`}
-  description="Why WanderCheap exists: real daily budgets, cozy budget travel, and zero luxury-hotel gatekeeping."
+  description="Why WanderCheap exists: estimated daily budgets, cozy budget travel, and zero luxury-hotel gatekeeping."
 >
   <section class="py-12 sm:py-16">
     <div class="mx-auto max-w-4xl px-5 sm:px-8">
@@ -27,16 +27,42 @@ import { SITE } from "../data/site";
         <p>
           <strong>WanderCheap lives in the cozy middle.</strong> This is a field notebook for people
           who love waking up to a €1.80 espresso on a sunny terrace, taking slow local trains,
-          finding quiet guesthouses two streets away from the tourist strip, and tracking real
+          finding quiet guesthouses two streets away from the tourist strip, and tracking honest
           numbers so travel stays a habit rather than a once-every-five-years financial crisis.
         </p>
+
+        <div class="my-6 rounded-2xl border border-sand-200 bg-cream/85 p-6 text-sm leading-relaxed text-ink">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-terra">
+            A quick confession before you pack
+          </p>
+          <p class="mt-2.5">
+            I haven&apos;t actually been to the places in these guides yet. I wish I had. Right now,
+            I&apos;m building this notebook from my desk while planning my own future trips.
+          </p>
+          <p class="mt-2.5">
+            So who writes the guides? Meet <strong>Kompas</strong>, my AI travel assistant. Kompas
+            has never missed a dawn bus, never got stuck in a 16-bed hostel above a techno club,
+            and has never tasted a €1.80 espresso in his life. What he <em>is</em> ridiculously good
+            at is digging through public transport schedules, local bakeries, historical notes, and
+            real price math while I steer the direction and cut out the tourist fluff.
+          </p>
+          <p class="mt-2.5">
+            Because neither of us is standing at the ticket counter today, prices and timetables can
+            shift. Always double-check before you book. Spot something off?{" "}
+            <a href={`mailto:${SITE.email}`} class="font-semibold text-teal underline decoration-terra/50 underline-offset-4">
+              Send me a quick email
+            </a>{" "}
+            and Kompas and I will fix it right away.
+          </p>
+          <p class="mt-3 font-semibold text-ink">Sulejman (and Kompas)</p>
+        </div>
 
         <h2>What makes these guides different</h2>
         <ul>
           <li>
-            <strong>Honest, current daily budgets:</strong> Every destination guide includes a
-            real breakdown across Shoestring, Cozy Budget, and Slow Comfort tiers, instead of 2017 prices
-            copy-pasted from an old forum.
+            <strong>Honest, current daily budgets:</strong> Every destination guide includes an
+            estimated breakdown across Shoestring, Cozy Budget, and Slow Comfort tiers, instead of
+            2017 prices copy-pasted from an old forum.
           </li>
           <li>
             <strong>No fake flight myths:</strong> We skip &ldquo;clear your cookies on a Tuesday

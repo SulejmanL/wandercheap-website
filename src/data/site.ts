@@ -7,6 +7,16 @@ export const SITE = {
     "Cozy, honest budget travel guides, flight hacks that actually work, local food maps, and realistic daily budgets for curious travelers.",
   author: "Sulejman L.",
   newsletterWebhook: "https://n8n.srv1528732.hstgr.cloud/webhook/wandercheap-newsletter",
+  // Public GA4 measurement ID (not a secret). Loaded only after the visitor accepts analytics.
+  ga4Id: "G-4MQHDLB7Y9",
+  // Public Pinterest domain-claim token (a meta tag value, not a secret).
+  pinterestDomainVerify: "cf6833647e1069cf11a408d99d8b2e16",
+  // Real profile URLs only. An empty string hides the link everywhere (footer, schema sameAs).
+  social: {
+    pinterest: "https://www.pinterest.com/wandercheaptravel/",
+    instagram: "",
+    facebook: "",
+  },
 };
 
 export type CategorySlug =
@@ -29,7 +39,7 @@ export const CATEGORIES: CategoryInfo[] = [
     slug: "destination-guides",
     label: "Destination Guides",
     shortLabel: "Destinations",
-    blurb: "Real daily budgets, slow itineraries, and neighborhood picks with zero tourist-trap fluff.",
+    blurb: "Estimated daily budgets, slow itineraries, and neighborhood picks with zero tourist-trap fluff.",
     badgeColor: "bg-teal-soft text-teal-deep border-teal/20",
   },
   {

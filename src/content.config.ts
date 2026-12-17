@@ -13,6 +13,7 @@ const budgetTierSchema = z.object({
 
 const guideSchema = z.object({
   title: z.string(),
+  seoTitle: z.string().max(46).optional(),
   subtitle: z.string(),
   description: z.string(),
   category: z.enum([
@@ -23,10 +24,12 @@ const guideSchema = z.object({
     "nomad-slow-travel",
   ]),
   region: z.string(),
+  pillar: z.string().optional(),
   budgetBadge: z.string(),
   dailyBudgetNum: z.number(),
   readTime: z.string(),
   pubDate: z.coerce.date(),
+  updatedDate: z.coerce.date().optional(),
   heroImage: z.string(),
   heroAlt: z.string(),
   featured: z.boolean().default(false),
@@ -37,6 +40,9 @@ const guideSchema = z.object({
     coffeePrice: z.string(),
   }),
   quickJoke: z.string(),
+  aiNote: z.string().optional(),
+  visited: z.boolean().default(false),
+  firstHandNotes: z.string().optional(),
   budgetTiers: z.array(budgetTierSchema).optional(),
   faq: z
     .array(

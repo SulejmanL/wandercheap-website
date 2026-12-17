@@ -7,7 +7,7 @@ import { SITE } from "../../data/site";
 <BaseLayout
   lang="sr"
   title={`O nama | ${SITE.name}`}
-  description="Zašto postoji WanderCheap: realni dnevni budžeti, topla putovanja bez bacanja para i bez elitizma luksuznih hotela."
+  description="Zašto postoji WanderCheap: procenjeni dnevni budžeti, topla putovanja bez bacanja para i bez elitizma luksuznih hotela."
 >
   <section class="py-12 sm:py-16">
     <div class="mx-auto max-w-4xl px-5 sm:px-8">
@@ -28,14 +28,41 @@ import { SITE } from "../../data/site";
         <p>
           <strong>WanderCheap živi u onoj prijatnoj sredini.</strong> Ovo je putni dnevnik za ljude
           koji vole da se probude uz espreso od 1,80 € na sunčanoj terasi, voze se laganim lokalnim
-          vozovima, nalaze mirne pansione dve ulice dalje od turističke vreve i prate realne brojke
-          kako bi putovanja bila navika, a ne finansijska kriza jednom u pet godina.
+          vozovima, nalaze mirne pansione dve ulice dalje od turističke vreve i prate poštene
+          brojke kako bi putovanja bila navika, a ne finansijska kriza jednom u pet godina.
         </p>
+
+        <div class="my-6 rounded-2xl border border-sand-200 bg-cream/85 p-6 text-sm leading-relaxed text-ink">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-terra">
+            Malo iskreno priznanje pre nego što spakuješ ranac
+          </p>
+          <p class="mt-2.5">
+            Nisam još uvek bio na mestima opisanim u ovim vodičima. Voleo bih da jesam. Za sada ovu
+            putnu svesku gradim od kuće, dok i sam planiram svoja sledeća putovanja.
+          </p>
+          <p class="mt-2.5">
+            Pa ko onda piše vodiče? Upoznaj <strong>Kompasa</strong>, mog AI asistenta za putovanja.
+            Kompas nikada nije zakasnio na jutarnji autobus, nije spavao iznad tehno kluba u sobi sa
+            16 kreveta i nikada u životu nije popio espreso za 1,80 €. Ali ono u čemu jeste
+            neverovatno dobar jeste kopanje po javnim redovima vožnje, lokalnim pekarama,
+            istorijskim pričama i poštenoj računici troškova, dok ga ja usmeravam i izbacujem
+            turističke gluposti.
+          </p>
+          <p class="mt-2.5">
+            Pošto ni on ni ja danas ne stojimo na šalteru autobuske stanice, cene i polasci umeju da
+            se promene. Uvek ih proveri pre polaska. Ako naletiš na grešku,{" "}
+            <a href={`mailto:${SITE.email}`} class="font-semibold text-teal underline decoration-terra/50 underline-offset-4">
+              pošalji mi kratak mejl
+            </a>{" "}
+            i Kompas i ja ćemo to odmah ispraviti.
+          </p>
+          <p class="mt-3 font-semibold text-ink">Sulejman (i Kompas)</p>
+        </div>
 
         <h2>Po čemu su ovi vodiči drugačiji</h2>
         <ul>
           <li>
-            <strong>Iskreni, aktuelni dnevni budžeti:</strong> Svaki vodič ima realnu podelu na
+            <strong>Iskreni, aktuelni dnevni budžeti:</strong> Svaki vodič ima procenjenu podelu na
             skromni, prijatan i komforniji tempo, umesto cena iz 2017. prepisanih sa starog foruma.
           </li>
           <li>

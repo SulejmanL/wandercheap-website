@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Logo from "../components/Logo.astro";
+import Analytics from "../components/Analytics.astro";
 import { CATEGORIES, SITE } from "../data/site";
 import { getCategoryLabel, localizePath, UI, type Lang } from "../data/i18n";
 
@@ -12,6 +13,7 @@ interface Props {
   preloadImage?: string;
   type?: "website" | "article";
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  noindex?: boolean;
 }
 
 const {
@@ -22,6 +24,7 @@ const {
   preloadImage,
   type = "website",
   jsonLd,
+  noindex = false,
 } = Astro.props;
 
 const t = UI[lang];
@@ -29,12 +32,14 @@ const resolvedTitle = title ?? t.siteTitle;
 const resolvedDesc = description ?? t.siteDesc;
 
 const currentPath = Astro.url.pathname;
-const enPath = localizePath(currentPath, "en");
-const srPath = localizePath(currentPath, "sr");
+const enPath = noindex ? "/" : localizePath(currentPath, "en");
+const srPath = noindex ? "/sr" : localizePath(currentPath, "sr");
 const enUrl = new URL(enPath, SITE.url).toString();
 const srUrl = new URL(srPath, SITE.url).toString();
 const canonicalUrl = lang === "sr" ? srUrl : enUrl;
 const ogImageUrl = image.startsWith("http") ? image : new URL(image, SITE.url).toString();
+const socialLinks = Object.entries(SITE.social).filter(([, url]) => Boolean(url)) as Array<[string, string]>;
+const socialLabels: Record<string, string> = { pinterest: "Pinterest", instagram: "Instagram", facebook: "Facebook" };
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -43,6 +48,7 @@ const organizationSchema = {
   alternateName: "Putuj lagano",
   description: SITE.description,
   url: SITE.url,
+  ...(socialLinks.length > 0 && { sameAs: socialLinks.map(([, url]) => url) }),
   email: SITE.email,
   founder: {
     "@type": "Person",
@@ -127,19 +133,10 @@ const navCats = CATEGORIES.filter((c) =>
 <!doctype html>
 <html lang={lang}>
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-4MQHDLB7Y9"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-4MQHDLB7Y9");
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#3E6B5C" />
+    {SITE.pinterestDomainVerify && <meta name="p:domain_verify" content={SITE.pinterestDomainVerify} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
@@ -150,10 +147,16 @@ const navCats = CATEGORIES.filter((c) =>
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS Feed (${lang.toUpperCase()})`} href={rssXmlHref} />
     <link rel="alternate" type="text/markdown" title={`${SITE.name} Markdown`} href={mdHref} />
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="sr" href={srUrl} />
-    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    {noindex ? (
+      <meta name="robots" content="noindex, follow" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="sr" href={srUrl} />
+        <link rel="alternate" hreflang="x-default" href={enUrl} />
+      </>
+    )}
 
     <title>{resolvedTitle}</title>
     <meta name="description" content={resolvedDesc} />
@@ -428,6 +431,18 @@ const navCats = CATEGORIES.filter((c) =>
               <li><a href={privacyHref} rel="privacy-policy" class="text-ink/80 transition hover:text-teal">{t.privacy}</a></li>
               <li><a href={termsHref} rel="terms-of-service" class="text-ink/80 transition hover:text-teal">{t.terms}</a></li>
               <li><a href={rssHref} class="text-ink/80 transition hover:text-teal">{t.rssFeed}</a></li>
+              <li>
+                <button type="button" data-wc-consent-open class="cursor-pointer text-ink/80 transition hover:text-teal">
+                  {t.cookieSettings}
+                </button>
+              </li>
+              {socialLinks.map(([key, url]) => (
+                <li>
+                  <a href={url} target="_blank" rel="me noopener" class="text-ink/80 transition hover:text-teal">
+                    {socialLabels[key] ?? key}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -557,5 +572,6 @@ const navCats = CATEGORIES.filter((c) =>
         }
       } catch {}
     </script>
+    <Analytics lang={lang} />
   </body>
 </html>

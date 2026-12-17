@@ -20,8 +20,8 @@ const pageTitle = isSr
   ? `Interaktivni kalkulator putnog budžeta | ${SITE.name}`
   : `Interactive Trip Budget Calculator | ${SITE.name}`;
 const pageDesc = isSr
-  ? "Izračunaj realan trošak celog putovanja u evrima za preko 50 evropskih i svetskih gradova ili bilo koju svoju destinaciju. Smeštaj, hrana, prevoz i letovi."
-  : "Calculate your realistic total trip cost in euros for 50+ European and global destinations or any custom city you type, including stays, food, transit, and flights.";
+  ? "Izračunaj procenjeni trošak celog putovanja u evrima za 50+ destinacija ili bilo koji grad: smeštaj, hrana, prevoz i letovi."
+  : "Estimate your total trip cost in euros for 50+ destinations or any custom city: stays, food, transit, and flights.";
 
 const appSchema = {
   "@context": "https://schema.org",
@@ -901,5 +901,20 @@ const allGuidesHref = localizePath("/guides", lang);
       syncPriceInputs();
       render();
     }
+  </script>
+
+  <script is:inline>
+    // Counts one "calculator_use" event per page view after the first real interaction (needs analytics consent).
+    (function () {
+      var root = document.getElementById("wc-trip-calc");
+      if (!root) return;
+      var sent = false;
+      function onUse(e) {
+        if (sent || !(e.target instanceof Element) || !e.target.closest("input, button, select")) return;
+        sent = true;
+        if (typeof window.wcTrack === "function") window.wcTrack("calculator_use", { lang: root.getAttribute("data-lang") || "en" });
+      }
+      ["input", "change", "click"].forEach(function (ev) { root.addEventListener(ev, onUse); });
+    })();
   </script>
 </BaseLayout>

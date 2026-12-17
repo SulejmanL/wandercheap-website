@@ -35,7 +35,7 @@ const calcHref = localizePath("/calculator", lang);
       <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div class="max-w-lg">
           <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
-            {isSr ? "Interaktivna sveska · Svaki dan nova priča" : "Interactive Journal · New Story Every Day"}
+            {isSr ? "Interaktivna sveska · Istražene beleške" : "Interactive Journal · Curated Field Notes"}
           </p>
           <h2 id="wc-playbox-heading" class="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             {isSr ? "Razglednica dana, kompas i kviz cena" : "Postcard of the Day, Compass & Price Quiz"}
@@ -302,7 +302,7 @@ const calcHref = localizePath("/calculator", lang);
               </a>
               <a
                 id="wc-comp-guide-link"
-                href="#"
+                href={guidePrefix}
                 class="hidden items-center rounded-full border border-sand-300 bg-white px-4 py-2 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
               >
                 {isSr ? "Pročitaj vodič →" : "Read full guide →"}

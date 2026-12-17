@@ -17,8 +17,10 @@ const feedUrl = `${SITE.url}${xmlPath}`;
 
 <BaseLayout
   lang={lang}
-  title={`${t.rssFeed} | ${SITE.name}`}
-  description={t.rssBody}
+  title={lang === "sr" ? `Prati putem RSS feed-a | ${SITE.name}` : `Subscribe via RSS Feed | ${SITE.name}`}
+  description={lang === "sr"
+    ? "Kopiraj link u Feedly, Inoreader ili bilo koji RSS čitač. Novi vodiči stižu automatski, bez spama i bez praćenja."
+    : "Copy the feed URL into Feedly, Inoreader, or any RSS reader. New budget guides arrive automatically, with no spam and no tracking."}
 >
   <section class="py-12 sm:py-16">
     <div class="mx-auto max-w-4xl px-5 sm:px-8">

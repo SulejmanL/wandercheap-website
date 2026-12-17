@@ -1,0 +1,117 @@
+---
+import { SITE } from "../data/site";
+import { UI, localizePath, type Lang } from "../data/i18n";
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = "en" } = Astro.props;
+const t = UI[lang];
+const privacyHref = localizePath("/privacy", lang);
+// Consent-gated analytics: Google Analytics 4 is NOT loaded until the visitor accepts.
+// The choice is stored in localStorage ("wc_consent": "granted" | "denied").
+// window.wcTrack(name, params) is a safe no-op without consent.
+---
+<div
+  id="wc-consent"
+  role="dialog"
+  aria-live="polite"
+  aria-label={t.cookieSettings}
+  hidden
+  class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-2xl border border-sand-200 bg-white p-4 shadow-[0_18px_48px_-20px_rgba(31,42,40,0.35)] sm:p-5"
+>
+  <p class="text-sm leading-relaxed text-ink">
+    {t.consentText}
+    <a href={privacyHref} class="font-semibold text-teal underline decoration-terra/50 underline-offset-4">{t.privacy}</a>
+  </p>
+  <div class="mt-3 flex flex-wrap gap-2.5">
+    <button
+      type="button"
+      data-wc-consent="granted"
+      class="cursor-pointer rounded-full bg-teal px-5 py-2.5 text-sm font-bold text-white transition hover:bg-terra focus:outline-none focus-visible:ring-2 focus-visible:ring-teal/40"
+    >
+      {t.consentAccept}
+    </button>
+    <button
+      type="button"
+      data-wc-consent="denied"
+      class="cursor-pointer rounded-full border border-sand-300 bg-white px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-teal hover:text-teal focus:outline-none focus-visible:ring-2 focus-visible:ring-teal/40"
+    >
+      {t.consentDecline}
+    </button>
+  </div>
+</div>
+
+<script is:inline define:vars={{ gaId: SITE.ga4Id }}>
+  (function () {
+    var KEY = "wc_consent";
+    var banner = document.getElementById("wc-consent");
+    var loaded = false;
+
+    function read() {
+      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+    function write(v) {
+      try { localStorage.setItem(KEY, v); } catch (e) {}
+    }
+    function loadGA() {
+      if (loaded || !gaId) return;
+      loaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", gaId);
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gaId);
+      document.head.appendChild(s);
+    }
+    function disableGA() {
+      if (gaId) window["ga-disable-" + gaId] = true;
+    }
+    function show() { if (banner) { banner.hidden = false; } }
+    function hide() { if (banner) { banner.hidden = true; } }
+
+    window.wcTrack = function (name, params) {
+      if (read() === "granted" && typeof window.gtag === "function") {
+        window.gtag("event", name, params || {});
+      }
+    };
+
+    var current = read();
+    if (current === "granted") loadGA();
+    else if (current === "denied") disableGA();
+    else show();
+
+    document.addEventListener("click", function (e) {
+      var target = e.target instanceof Element ? e.target : null;
+      if (!target) return;
+
+      var choice = target.closest("[data-wc-consent]");
+      if (choice) {
+        var v = choice.getAttribute("data-wc-consent");
+        write(v);
+        hide();
+        if (v === "granted") { if (gaId) window["ga-disable-" + gaId] = false; loadGA(); }
+        else disableGA();
+        return;
+      }
+      if (target.closest("[data-wc-consent-open]")) { show(); return; }
+
+      var share = target.closest("[data-wc-share]");
+      if (share) {
+        window.wcTrack("share", { method: share.getAttribute("data-wc-share"), page_path: location.pathname });
+        return;
+      }
+
+      var link = target.closest("a[href]");
+      if (!link) return;
+      var url;
+      try { url = new URL(link.href, location.href); } catch (err) { return; }
+      if (url.protocol.indexOf("http") !== 0 || url.hostname === location.hostname) return;
+      var rel = (link.getAttribute("rel") || "").toLowerCase();
+      var payload = { link_url: url.href, link_domain: url.hostname, page_path: location.pathname };
+      window.wcTrack(rel.indexOf("sponsored") !== -1 ? "affiliate_click" : "outbound_click", payload);
+    });
+  })();
+</script>

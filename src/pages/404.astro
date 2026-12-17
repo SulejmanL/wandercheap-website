@@ -3,7 +3,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE } from "../data/site";
 ---
 
-<BaseLayout title={`Page Not Found | ${SITE.name}`} description="That route doesn't exist, so let's get you back to the field guides.">
+<BaseLayout
+  noindex
+  title={`Page Not Found | ${SITE.name}`}
+  description="That route doesn't exist, so let's get you back to the field guides."
+>
   <section class="py-20 sm:py-28">
     <div class="mx-auto max-w-xl px-5 text-center sm:px-8">
       <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-terra">404 · Wrong Turn</p>

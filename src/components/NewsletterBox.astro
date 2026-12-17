@@ -109,6 +109,7 @@ const webMcpFormAttrs: Record<string, string> = {
         status.textContent = `${successMsg} (${email})`;
         status.className = "mt-2.5 text-xs font-semibold text-teal";
         input.value = "";
+        if (typeof window.wcTrack === "function") window.wcTrack("newsletter_signup", { page_path: window.location.pathname, lang });
       } catch {
         status.textContent = errorMsg;
         status.className = "mt-2.5 text-xs font-semibold text-terra";

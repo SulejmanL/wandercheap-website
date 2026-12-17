@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BudgetBreakdown from "../BudgetBreakdown.astro";
 import AuthorBox from "../AuthorBox.astro";
+import ShareButtons from "../ShareButtons.astro";
 import GuideCard from "../GuideCard.astro";
 import NewsletterBox from "../NewsletterBox.astro";
 import { getCategory, SITE } from "../../data/site";
@@ -28,10 +29,14 @@ const guidesHref = localizePath("/guides", lang);
 const catHref = localizePath(`/category/${data.category}`, lang);
 const guideHref = localizePath(`/guides/${guide.id}`, lang);
 
-const related = allGuides
+// Cluster-aware related guides: the pillar first (for cluster members), then the
+// cluster members (for a pillar), then same-category guides.
+const others = allGuides
   .filter((g) => g.id !== guide.id)
-  .sort((a, b) => Number(b.data.category === data.category) - Number(a.data.category === data.category))
-  .slice(0, 3);
+  .sort((a, b) => Number(b.data.category === data.category) - Number(a.data.category === data.category));
+const pillarGuide = data.pillar ? others.find((g) => g.id === data.pillar) : undefined;
+const clusterMembers = others.filter((g) => g.data.pillar === guide.id);
+const related = [...new Set([...(pillarGuide ? [pillarGuide] : []), ...clusterMembers, ...others])].slice(0, 3);
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -41,6 +46,8 @@ const articleSchema = {
   description: data.description,
   image: new URL(data.heroImage, SITE.url).toString(),
   datePublished: data.pubDate.toISOString(),
+  dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
+  mainEntityOfPage: { "@type": "WebPage", "@id": new URL(guideHref, SITE.url).toString() },
   author: {
     "@type": "Person",
     name: SITE.author,
@@ -95,16 +102,50 @@ if (data.faq && data.faq.length > 0) {
   });
 }
 
-const formattedDate = data.pubDate.toLocaleDateString(lang === "sr" ? "sr-Latn-RS" : "en-US", {
+const formattedDate = (data.updatedDate ?? data.pubDate).toLocaleDateString(lang === "sr" ? "sr-Latn-RS" : "en-US", {
   year: "numeric",
   month: "long",
   day: "numeric",
 });
+
+const monthYear = (data.updatedDate ?? data.pubDate).toLocaleDateString(lang === "sr" ? "sr-Latn-RS" : "en-US", {
+  year: "numeric",
+  month: "long",
+});
+
+const aiNoteByCategory: Record<string, { en: string; sr: string }> = {
+  "flight-hacks": {
+    en: "Written by Kompas, my AI assistant, who has never boarded a red-eye flight.",
+    sr: "Napisao Kompas, moj AI asistent, koji nikada nije seo na noćni let.",
+  },
+  "budget-stays": {
+    en: "Written by Kompas, my AI assistant, who has never slept in a hostel bunk.",
+    sr: "Napisao Kompas, moj AI asistent, koji nikada nije prespavao u hostel sobi.",
+  },
+  "eat-like-a-local": {
+    en: "Written by Kompas, my AI assistant, who has never tasted street food.",
+    sr: "Napisao Kompas, moj AI asistent, koji nikada nije probao uličnu hranu.",
+  },
+};
+
+const aiDisclaimerLead =
+  data.aiNote ??
+  aiNoteByCategory[data.category]?.[lang] ??
+  (lang === "sr"
+    ? "Napisao Kompas, moj AI asistent, koji nikada nije probao ovu kafu."
+    : "Written by Kompas, my AI assistant, who has never tasted this coffee.");
+
+const aiDisclaimer =
+  lang === "sr"
+    ? `${aiDisclaimerLead} Poslednji put ažurirano: ${monthYear}.`
+    : `${aiDisclaimerLead} Last updated: ${monthYear}.`;
+
+const showFirstHand = data.visited === true && Boolean(data.firstHandNotes?.trim());
 ---
 
 <BaseLayout
   lang={lang}
-  title={`${data.title} | ${SITE.name}`}
+  title={`${data.seoTitle ?? data.title} | ${SITE.name}`}
   description={data.description}
   image={data.heroImage}
   preloadImage={data.heroImage}
@@ -142,6 +183,11 @@ const formattedDate = data.pubDate.toLocaleDateString(lang === "sr" ? "sr-Latn-R
           <span class="font-mono text-xs text-muted">
             {data.readTime} · {t.updated} {formattedDate}
           </span>
+          {showFirstHand && (
+            <span class="inline-flex rounded-full border border-teal/30 bg-teal-soft px-3 py-1 font-mono text-[11px] font-bold text-teal-deep">
+              {lang === "sr" ? "✓ Sulejman je stvarno bio ovde" : "✓ Sulejman was actually here"}
+            </span>
+          )}
         </div>
 
         <h1 class="mt-4 font-serif text-3xl font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-5xl">
@@ -150,6 +196,20 @@ const formattedDate = data.pubDate.toLocaleDateString(lang === "sr" ? "sr-Latn-R
         <p class="mt-4 text-lg leading-relaxed text-muted sm:text-xl">
           {data.subtitle}
         </p>
+
+        <!-- Transparent AI research note -->
+        <p class="mt-4 rounded-xl border border-sand-200 bg-paper px-3.5 py-2 font-mono text-xs text-muted">
+          {aiDisclaimer}
+        </p>
+
+        {showFirstHand && (
+          <div class="mt-4 rounded-2xl border border-teal/25 bg-teal-soft/50 px-4 py-3.5 text-sm text-ink">
+            <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-teal-deep">
+              {lang === "sr" ? "Beleške iz prve ruke" : "First-hand notes"}
+            </p>
+            <p class="mt-1.5 leading-relaxed">{data.firstHandNotes}</p>
+          </div>
+        )}
 
         <!-- Cozy humorous field-note strip -->
         <div class="mt-6 flex items-start gap-3 rounded-2xl border border-sand-200 bg-cream/85 px-4 py-3.5 text-sm text-teal-deep">
@@ -234,6 +294,13 @@ const formattedDate = data.pubDate.toLocaleDateString(lang === "sr" ? "sr-Latn-R
               </div>
             </section>
           )}
+          <!-- Share (plain links, no third-party scripts) -->
+          <ShareButtons
+            lang={lang}
+            url={new URL(guideHref, SITE.url).toString()}
+            title={data.title}
+            image={`${SITE.url}/pinterest/${guide.id}.jpg`}
+          />
           <!-- E-E-A-T Author Box -->
           <AuthorBox lang={lang} />
         </div>
