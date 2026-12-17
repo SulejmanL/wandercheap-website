@@ -1,13 +1,16 @@
 ---
 title: "Solun i severna Grčka za 38 €/dan: UNESCO hrana i tirkizne uvale"
+seoTitle: "Solun i severna Grčka za 38 €/dan"
 subtitle: "Zašto drugi najveći grad Grčke nudi vruću bugacu za 2,50 €, zalaske na keju i lagane buseve do plaža Halkidikija za pola cene grčkih ostrva."
 description: "Praktičan budžet vodič za Solun i severnu Grčku za 38 €/dan sa UNESCO lokalima ulične hrane, šetnjom kroz Ano Poli i prevozom do Sitonije."
 category: "destination-guides"
+pillar: "balkans-budget-guide"
 region: "Severna Grčka · Evropa"
 budgetBadge: "38 € / DAN"
 dailyBudgetNum: 38
 readTime: "4 min čitanja"
 pubDate: 2026-04-19
+updatedDate: 2026-12-17
 heroImage: "/images/thessaloniki.webp"
 heroAlt: "Istorijska Bela kula duž sunčanog šetališta Soluna pored Egejskog mora u severnoj Grčkoj"
 featured: false
@@ -76,9 +79,9 @@ Kad te toplo sunce povuče ka slanoj vodi, sedni na **KTEL Chalkidikis** autobus
   <figcaption>Borove uvale Sitonije udaljene su oko dva sata regionalnim KTEL autobusom iz Soluna.</figcaption>
 </figure>
 
-## Realan pregled dnevnih cena u Solunu
+## Pregled dnevnih cena u Solunu
 
-| Lokalni užitak ili prevoz | Gde otići | Iskrena cena |
+| Lokalni užitak ili prevoz | Gde otići | Tipična cena |
 | :--- | :--- | :--- |
 | **Aerodrom do centra** | Javni 01X ekspres autobus (40 min) | 2,00 € |
 | **Topla jutarnja bugaca** | Tradicionalna *bugacadika* kod Kapanija | 2,60 € |
@@ -89,9 +92,9 @@ Kad te toplo sunce povuče ka slanoj vodi, sedni na **KTEL Chalkidikis** autobus
   <p class="field-box-title">Kako naručiti kao lokalac u Solunu</p>
   <ul>
     <li><strong>Pazi na razliku giros i suvlaki:</strong> Na severu Grčke <em>suvlaki</em> znači ražnjić na drvenom štapiću, dok je zamotana pita jednostavno <em>pita giros</em> (ovde često stavljaju senf ili kečap uz caciki, pa slobodno reci šta voliš).</li>
-    <li><strong>Koristi novi metro i bus 01X:</strong> Solunski metro vozi kroz centar za samo 0,60 €, a aerodromski 01X za 2,00 € staje duž glavnih bulevara.</li>
+    <li><strong>Koristi novi metro i bus 01X:</strong> <a href="https://www.thessmetro.gr" target="_blank" rel="noopener">Solunski metro</a> vozi kroz centar za samo 0,60 €, a aerodromski 01X za 2,00 € staje duž glavnih bulevara.</li>
     <li><strong>Večeraj posle 20:30:</strong> Ako uđeš u tavernu u 18:30, sedećeš sam među praznim stolicama. Uhvati lokalni ritam oko 21:00 u <strong>Bit Pazaru</strong> ili <strong>Ano Poliju</strong> za živu atmosferu i sveže meze.</li>
   </ul>
 </div>
 
-Želiš da proveriš koliko bi koštao produženi vikend kraj Egeja? [Otvori Solun u našem kalkulatoru putovanja](/sr/calculator?dest=thessaloniki&days=5), pročitaj [pravilo ulične hrane za 10 €](/sr/guides/street-food-budget-rule) ili spoji severnu Grčku kopnom sa [Plovdivom za 30 €/dan](/sr/guides/plovdiv-bulgaria-budget-guide).
+Želiš da proveriš koliko bi koštao produženi vikend kraj Egeja? [Otvori Solun u našem kalkulatoru putovanja](/sr/calculator?dest=thessaloniki&days=5), pročitaj [pravilo ulične hrane za 10 €](/sr/guides/street-food-budget-rule) ili spoji severnu Grčku kopnom sa [Plovdivom za 30 €/dan](/sr/guides/plovdiv-bulgaria-budget-guide) i širom [balkanskom rutom za 35 € dnevno](/sr/guides/balkans-budget-guide).

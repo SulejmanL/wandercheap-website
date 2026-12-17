@@ -1,5 +1,6 @@
 ---
 title: "Portugal van špica sezone: Vozovi uz obalu i peciva za 1,20 € (48 €/dan)"
+seoTitle: "Portugal van sezone za 48 €/dan vozom"
 subtitle: "Zašto poseta Portu, Koimbri i Lagosu u aprilu ili oktobru skoro prepolovi cenu smeštaja, a zadrži isto zlatno sunce."
 description: "Topao vodič za Portugal van glavne sezone za 48 €/dan: živopisni vozovi, mirni kvartovi i pekare koje pobeđuju skupe kafiće."
 category: "destination-guides"
@@ -8,6 +9,7 @@ budgetBadge: "48 € / DAN"
 dailyBudgetNum: 48
 readTime: "4 min čitanja"
 pubDate: 2026-04-08
+updatedDate: 2026-12-17
 heroImage: "/images/portugal.webp"
 heroAlt: "Jutarnja sunčana kaldrmisana ulica u Portugalu sa fasadama od pastelnih pločica i starim žutim tramvajem"
 featured: true
@@ -69,7 +71,7 @@ Zaboravi hotelski doručak od 16 €. Priđi metalnom šanku bilo koje komšijsk
 
 ## 10-dnevna ruta vozom (bez rent-a-cara)
 
-Kupi CP (*Comboios de Portugal*) Promo karte 30 do 60 dana unapred i dobijaš do 65% popusta:
+Kupi [CP (*Comboios de Portugal*)](https://www.cp.pt) Promo karte 30 do 60 dana unapred i dobijaš do 65% popusta:
 
 | Deonica | Prevoz | Rana cena | Trajanje |
 | :--- | :--- | :--- | :--- |

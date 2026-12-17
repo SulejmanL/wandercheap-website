@@ -1,13 +1,16 @@
 ---
 title: "Spavaj kao čovek za 17 € za noć: Ušuškan smeštaj bez kajanja iz žurka hostela"
+seoTitle: "Mirno spavanje za 17 € po noći bez žurki"
 subtitle: "Kako da pronađeš mirne porodične pansione, moderne kapsula hostele i popuste po kvartovima koji prepolove najveći trošak putovanja."
 description: "Praktične strategije da prepoloviš trošak smeštaja, a da i dalje dobiješ tihu sobu, dobar dušek i lep lokalni kraj."
 category: "budget-stays"
+pillar: "balkans-budget-guide"
 region: "Ceo svet"
 budgetBadge: "ISPOD 25 €/NOĆ"
 dailyBudgetNum: 20
 readTime: "4 min čitanja"
 pubDate: 2026-04-04
+updatedDate: 2026-12-17
 heroImage: "/images/stays.webp"
 heroAlt: "Sunčana ušuškana spavaća soba u pansionu sa belom lanenom posteljinom, pletenom lampom i otvorenim kapcima prema krovovima od terakote"
 featured: false
@@ -43,7 +46,7 @@ Otvori mapu i pomeri se **10 do 15 minuta dalje duž direktne metro, tramvajske 
 
 Cene odmah padaju za 30 do 50%, ulična buka nestaje, a pekara u prizemlju ima normalne lokalne cene.
 
-> **Zanimljivost:** Pomeranje samo 15 minuta dalje od čuvene katedrale ne obara samo cenu kreveta. Istraživanja cena u evropskim prestonicama pokazuju da kafa, pecivo i ručak unutar „zone razglednice“ nose **25 do 60% turističke marže** u poređenju sa mirnim stambenim ulicama dve stanice dalje. Jedan pametan izbor kvarta tiho snižava svaki račun celog dana.
+> **Zanimljivost:** Pomeranje samo 15 minuta dalje od čuvene katedrale ne obara samo cenu kreveta. Kafa, pecivo i ručak unutar „zone razglednice“ u praksi redovno nose osetnu turističku maržu u poređenju sa mirnim stambenim ulicama dve stanice dalje. Jedan pametan izbor kvarta tiho snižava svaki trošak celog dana.
 
 <figure class="inline-postcard">
   <img src="/images/inline/budapest-quarter.webp" alt="Sunčani krovovi od terakote mirnog istorijskog evropskog kvarta prema reci" width="720" height="480" loading="lazy" decoding="async" />
@@ -67,7 +70,7 @@ Na platformama za apartmane i pansione mnogi domaćini automatski uključuju **n
 
 ## 4. Matematika doručka i kuhinje
 
-| Opcija smeštaja | Cena noći | Jutarnja kafa + doručak | Realan dnevni trošak |
+| Opcija smeštaja | Cena noći | Jutarnja kafa + doručak | Procenjeni dnevni trošak |
 | :--- | :--- | :--- | :--- |
 | **Obična soba (bez kuhinje)** | 20 € | 8 € doručak u kafiću | **28 €** |
 | **Pansion sa domaćim doručkom** | 24 € | Uključeno | **24 €** |
@@ -83,4 +86,4 @@ Pansion koji košta 4 € više po noći, ali uključuje domaći doručak u baš
   </ul>
 </div>
 
-Želiš još kreativnih načina da prepoloviš cenu noćenja? Pogledaj manastirske sobe i čuvanje kuća u vodiču za [besplatan i jeftin smeštaj u Evropi](/sr/guides/free-and-cheap-stays-europe), ili testiraj realne cene noćenja u [kalkulatoru putnog budžeta](/sr/calculator) za [Plovdiv](/sr/guides/plovdiv-bulgaria-budget-guide) i [Balkan](/sr/guides/balkans-budget-guide).
+Želiš još kreativnih načina da prepoloviš cenu noćenja? Pogledaj manastirske sobe i čuvanje kuća u vodiču za [besplatan i jeftin smeštaj u Evropi](/sr/guides/free-and-cheap-stays-europe), ili testiraj procenjene cene noćenja u [kalkulatoru putnog budžeta](/sr/calculator) za [Plovdiv](/sr/guides/plovdiv-bulgaria-budget-guide) i [Balkan](/sr/guides/balkans-budget-guide).

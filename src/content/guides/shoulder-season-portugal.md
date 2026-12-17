@@ -1,5 +1,6 @@
 ---
 title: "Shoulder-Season Portugal: Coastal Trains & €1.20 Pastries (€48/Day)"
+seoTitle: "Shoulder-Season Portugal on €48/Day by Train"
 subtitle: "Why visiting Porto, Coimbra, and Lagos in April or October cuts your hotel bill nearly in half while keeping the sunshine."
 description: "A cozy €48/day Portugal budget travel guide for shoulder season: scenic trains, affordable neighborhood stays, and bakeries that beat tourist cafés."
 category: "destination-guides"
@@ -8,6 +9,7 @@ budgetBadge: "€48 / DAY"
 dailyBudgetNum: 48
 readTime: "4 min read"
 pubDate: 2026-04-08
+updatedDate: 2026-12-17
 heroImage: "/images/portugal.webp"
 heroAlt: "Morning sunlit cobblestone street in Portugal lined with pastel tiled facades and a vintage yellow tram"
 featured: true
@@ -69,7 +71,7 @@ Skip €16 hotel buffets forever. Step up to the stainless-steel counter of any 
 
 ## The 10-Day No-Car Rail Spine
 
-Book CP (*Comboios de Portugal*) Promo fares 30 to 60 days ahead to unlock up to 65% off:
+Book [CP (*Comboios de Portugal*)](https://www.cp.pt) Promo fares 30 to 60 days ahead to unlock up to 65% off:
 
 | Leg | Transport | Early-Book Fare | Time |
 | :--- | :--- | :--- | :--- |

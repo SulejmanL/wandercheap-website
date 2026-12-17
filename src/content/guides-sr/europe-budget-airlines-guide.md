@@ -1,5 +1,6 @@
 ---
 title: "Evropski low-cost letovi u 2026: Kako proći Wizz Air i Ryanair bez skrivenih kazni"
+seoTitle: "Low-cost letovi u Evropi 2026 bez kazni"
 subtitle: "Kako da letiš po Evropi za 25 do 60 € bez kazni od 65 € na gejtu, nepotrebnog plaćanja sedišta i autobusa od 28 € sa dalekih aerodroma."
 description: "Praktičan vodič za letenje Wizz Airom, Ryanairom i easyJetom u 2026: besplatni ranac ispod sedišta, matematika dalekih aerodroma i trikovi na naplati."
 category: "flight-hacks"
@@ -8,6 +9,7 @@ budgetBadge: "LETOVI OD 25 €"
 dailyBudgetNum: 22
 readTime: "5 min čitanja"
 pubDate: 2026-04-13
+updatedDate: 2026-12-17
 heroImage: "/images/euflights.webp"
 heroAlt: "Jutarnji polazak u Evropi sa kompaktnim maslinastim rancem, šoljom espresa i kožnom putnom sveskom kraj sunčanog prozora kafića"
 featured: false
@@ -19,7 +21,7 @@ quickFacts:
 quickJoke: "Ništa ne spusti ego brže od prolaska kroz aerodromsku kontrolu u četiri džempera da bi uštedeo 32 € za kabinski prtljag."
 faq:
   - q: "Koja veličina ranca prolazi besplatno kod Wizz Aira i Ryanaira bez doplate?"
-    a: "Ciljaj meki ranac dimenzija 40 x 30 x 20 cm (oko 24 do 28 L). Ryanairov zvanični okvir je 40 x 20 x 25 cm (meka tkanina se lako prilagodi), a Wizz Air dozvoljava 40 x 30 x 20 cm. Nikada ne nosi tvrd mini kofer ako imaš samo besplatan lični prtljag."
+    a: "Ciljaj meki ranac dimenzija 40 x 30 x 20 cm (oko 24 do 28 L). I Ryanair i Wizz Air dozvoljavaju 40 x 30 x 20 cm besplatan lični prtljag ispod sedišta. Nikada ne nosi tvrd mini kofer ako imaš samo besplatan lični prtljag."
   - q: "Da li vredi plaćati izbor sedišta na kratkim evropskim letovima?"
     a: "Za letove od 1,5 do 3 sata skoro nikad. Čak i ako putuješ u paru, razdvojeno sedenje na 110 minuta štedi 28 do 50 € povratno, što plaća sjajnu večeru čim sletiš."
   - q: "Zašto mi avio kompanija nudi da platim u domaćoj valuti na naplati?"
@@ -28,7 +30,7 @@ faq:
 
 Let preko Evrope za 29 € zvuči kao san tačno do trenutka kada naplata magično pretvori 29 € u 143 € zbog priority ukrcavanja, izbora sedišta, dodataka za prtljag i autobusa sa aerodroma u drugoj vremenskoj zoni.
 
-Evropske niskobudžetne kompanije (**Ryanair, Wizz Air, easyJet, Vueling**) sjajan su alat da vidiš Siciliju, Andaluziju ili Gruziju sa normalnom platom, *sve dok igraš tačno po njihovim pravilima*.
+Evropske niskobudžetne kompanije (**[Ryanair](https://www.ryanair.com)**, **[Wizz Air](https://wizzair.com)**, **easyJet**, **Vueling**) sjajan su alat da vidiš Siciliju, Andaluziju ili Gruziju sa normalnom platom, *sve dok igraš tačno po njihovim pravilima*.
 
 > **Zanimljivost:** Jesi li se ikad pitao zašto Ryanairova sedišta nemaju džepove na naslonu niti dugme za obaranje? Nije u pitanju puka strogoća. Bez džepova posada čisti avion za samo **25 minuta između dva leta** (jer više ne vadi stare maramice i polu-pojedene perece iz 189 pregrada), a fiksna sedišta su lakša, troše manje goriva i skoro nikad se ne kvare. Svaka ta caka postoji da bi osnovna karta ostala blizu 25 €.
 
@@ -48,10 +50,10 @@ Neki evropski low-cost aerodromi leže 60 do 100 kilometara od grada čije ime s
 
 | Aerodrom na karti | Udaljenost od centra | Povratni bus / voz | Iskrena presuda |
 | :--- | :--- | :--- | :--- |
-| **Milano Bergamo (BGY)** | 50 km | 20 € povratno (55 min) | Odlična ušteda ako je let 30 €+ jeftiniji |
-| **Pariz Bove (BVA)** | 85 km | 34 € povratno (85 min) | Često gubi od Orlija ili klasičnog leta |
-| **Brisel Šarloa (CRL)** | 60 km | 36 € povratno (60 min) | Vredi samo ako je karta ispod 40 € |
-| **Palermo (PMO) / Porto (OPO)** | 15 do 32 km | 5 do 13 € povratno | Lak, brz i jeftin voz pravo u centar |
+| **Milano Bergamo (BGY)** | 50 km | 10 do 20 € povratno (55 min) | Odlična ušteda ako je let 30 €+ jeftiniji |
+| **Pariz Bove (BVA)** | 85 km | 29,90 € onlajn povratno (35 € na licu mesta, 85 min) | Često gubi od Orlija ili klasičnog leta |
+| **Brisel Šarloa (CRL)** | 60 km | 28 do 37 € povratno (60 min) | Vredi samo ako je karta ispod 40 € |
+| **Palermo (PMO) / Porto (OPO)** | 15 do 32 km | 4,50 do 13,60 € povratno | Lak, brz i jeftin voz pravo u centar |
 
 ## 3. Mirno odbij svaki ekran sa dodacima
 
@@ -59,7 +61,7 @@ Proces kupovine kod jeftinih kompanija napravljen je kao poligon sa preprekama. 
 
 1. **Tarifa:** Uvek izaberi **Basic / Value**; ako ti stvarno treba torba od 10 kg, proveri da li je jeftinije dodati samo Priority nego njihov „Regular“ paket.
 2. **Sedišta:** Klikni **„Random free seat“** i ignoriši crveno upozorenje. Sedište u avionu ti je zakonski zagarantovano.
-3. **Online check-in:** Navij alarm na telefonu 24 sata pre leta. Zaboravljen check-in na aplikaciji donosi brutalnu kaznu od **40 do 55 €** na aerodromu.
+3. **Online check-in:** Navij alarm na telefonu 24 sata pre leta. Ryanair koristi 100% digitalne boarding karte u aplikaciji, a zaboravljen online check-in donosi brutalnu kaznu od **40 do 55 €** na aerodromu.
 4. **Odbij konverziju valute:** Na poslednjem ekranu isključi garantovani kurs avio kompanije i plati u izvornoj valuti karte.
 
 ## 4. Spoji jeftine letove u jednom pravcu sa prolećnim vozom
@@ -81,7 +83,7 @@ Nema vraćanja istim putem, nula izgubljenih dana i dva grada po ceni jedne obi�
   <p class="field-box-title">Čeklista od 60 sekundi pred gejt</p>
   <ul>
     <li><strong>Meki ranac od 24 do 28 L</strong> (40 x 30 x 20 cm) bez nabijenog prednjeg džepa.</li>
-    <li><strong>Online check-in završen</strong> u aplikaciji bar 3 sata pre leta (štedi kaznu od 45 €+).</li>
+    <li><strong>Online check-in završen</strong> u aplikaciji bar 3 sata pre leta (Ryanair zatvara 2h ranije, Wizz Air 3h ranije; štedi kaznu od 45 €+).</li>
     <li><strong>Izvorna valuta karte izabrana</strong> na naplati umesto nepovoljnog kursa avio kompanije.</li>
   </ul>
 </div>

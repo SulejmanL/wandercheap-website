@@ -1,13 +1,16 @@
 ---
 title: "Thessaloniki & Northern Greece on €38/Day: UNESCO Food & Turquoise Coves"
+seoTitle: "Thessaloniki on €38/Day: UNESCO Food & Coves"
 subtitle: "Why Greece's second city delivers sizzling €2.50 bougatsa, sunset waterfront strolls, and easy buses to Halkidiki beaches at half the island prices."
 description: "A practical €38/day budget guide to Thessaloniki and Northern Greece with UNESCO street food spots, Ano Poli walks, and Halkidiki beach buses."
 category: "destination-guides"
+pillar: "balkans-budget-guide"
 region: "Northern Greece · Europe"
 budgetBadge: "€38 / DAY"
 dailyBudgetNum: 38
 readTime: "4 min read"
 pubDate: 2026-04-19
+updatedDate: 2026-12-17
 heroImage: "/images/thessaloniki.webp"
 heroAlt: "The historic stone White Tower along Thessaloniki's sunny Aegean seafront promenade in Northern Greece"
 featured: false
@@ -76,9 +79,9 @@ If warm weather calls for saltwater, hop on a **KTEL Chalkidikis** coach heading
   <figcaption>Sithonia's pine-fringed bays sit a couple of hours from Thessaloniki by regional KTEL bus.</figcaption>
 </figure>
 
-## Real Thessaloniki Daily Price Check
+## Thessaloniki Daily Price Check
 
-| Local Treat or Ride | Where to Go | Honest Price |
+| Local Treat or Ride | Where to Go | Typical Price |
 | :--- | :--- | :--- |
 | **Airport to Center** | Public 01X Express Bus (40 min) | €2.00 |
 | **Warm Morning Bougatsa** | Traditional corner *bougatsadiko* near Kapani | €2.60 |
@@ -89,9 +92,9 @@ If warm weather calls for saltwater, hop on a **KTEL Chalkidikis** coach heading
   <p class="field-box-title">How to Order Like a Local in Thessaloniki</p>
   <ul>
     <li><strong>Say "sandwich" instead of "souvlaki" for pita wraps:</strong> Up north, a *souvlaki* means meat on a wooden skewer; locals often call a stuffed pita wrap a *tylichto* or simply ask for a *pita gyros* with mustard or tzatziki.</li>
-    <li><strong>Take the 01X bus, not a random cab:</strong> The new Thessaloniki Metro runs downtown for just €0.60, and the 01X airport bus stops right along the main avenues for €2.00.</li>
+    <li><strong>Take the 01X bus, not a random cab:</strong> The new <a href="https://www.thessmetro.gr" target="_blank" rel="noopener">Thessaloniki Metro</a> runs downtown for just €0.60, and the 01X airport bus stops right along the main avenues for €2.00.</li>
     <li><strong>Dine after 20:30:</strong> Showing up at a taverna at 18:30 means eating alone beside empty chairs. Join the 21:00 rhythm in <strong>Bit Pazar</strong> or <strong>Ano Poli</strong> for live music and fresh small plates.</li>
   </ul>
 </div>
 
-Want to price out a long weekend by the Aegean? [Run your Thessaloniki budget in our trip calculator](/calculator?dest=thessaloniki&days=5), brush up on spotting authentic taverns with [the €10 street food rule](/guides/street-food-budget-rule), or combine northern Greece overland with [Plovdiv on €30 a day](/guides/plovdiv-bulgaria-budget-guide).
+Want to price out a long weekend by the Aegean? [Run your Thessaloniki budget in our trip calculator](/calculator?dest=thessaloniki&days=5), brush up on spotting authentic taverns with [the €10 street food rule](/guides/street-food-budget-rule), or combine northern Greece overland with [Plovdiv on €30 a day](/guides/plovdiv-bulgaria-budget-guide) and the wider [Balkans loop on €35 a day](/guides/balkans-budget-guide).

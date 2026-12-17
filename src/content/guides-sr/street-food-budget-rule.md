@@ -1,5 +1,6 @@
 ---
 title: "Pravilo ulične hrane od 10 €: Jedi bolje nego u turističkim zamkama od 40 €"
+seoTitle: "Pravilo ulične hrane od 10 € dnevno"
 subtitle: "Kako da prepoznaš nezaboravne lokalne kuhinje za 3 do 5 €, izbegneš stomačne muke i pretvoriš svaki obrok u najbolji deo puta."
 description: "Praktičan i topao vodič za sjajnu lokalnu hranu za 9 do 11 € dnevno bilo gde u svetu, kako naći autentična mesta i jesti bezbedno."
 category: "eat-like-a-local"
@@ -8,6 +9,7 @@ budgetBadge: "10 € / DAN HRANA"
 dailyBudgetNum: 14
 readTime: "4 min čitanja"
 pubDate: 2026-04-02
+updatedDate: 2026-12-17
 heroImage: "/images/streetfood.webp"
 heroAlt: "Sunčani drveni sto lokalne radnje gledan odozgo sa činijama svežih nudli sa začinskim biljem, hrskavim hlebom i keramičkim šoljama kafe"
 featured: false
@@ -45,7 +47,7 @@ U Bangkoku, Sarajevu, Lisabonu, Meksiko Sitiju i Hanoju specijalisti uvek pobeđ
 
 Tezga koja pravi samo **jednu čorbu**, **dve vrste takosa** ili **tri pite iz rerne** nema stare sastojke koji mesecima čekaju u zamrzivaču. Sve ide sa pijace u lonac pa u tvoju činiju u roku od par sati. Zato je hrana i **ukusnija** i **daleko bezbednija** nego u polupraznom turističkom restoranu koji podgreva meni od 60 stavki.
 
-> **Zanimljivost:** Mišlenov vodič zvanično je dokazao da beli stolnjaci nemaju nikakve veze sa vrhunskom kuhinjom kada je dodelio Mišlenove zvezdice skromnim uličnim tezgama u Singapuru i Bangkoku, među kojima su **ulični vok baka Jay Fai** i **Hill Street Tai Hwa Pork Noodle**, gde nezaboravna činija i dalje košta manje od 6 €. Plastične stolice stvarno kriju kulinarske kraljeve.
+> **Zanimljivost:** [Mišlenov vodič](https://guide.michelin.com) zvanično je dokazao da beli stolnjaci nemaju nikakve veze sa vrhunskom kuhinjom kada je dodelio Mišlenove zvezdice skromnim uličnim mestima u Bangkoku i Singapuru, među kojima su **ulični vok baka Jay Fai** (čuvena po skupocenom omletu od raka) i singapurski **Hill Street Tai Hwa Pork Noodle**, gde činija sa zvezdicom i dalje kreće od 8 SGD (oko 5,50 €, do 10 € za veće porcije). Plastične stolice stvarno kriju kulinarske kraljeve.
 
 <figure class="inline-postcard">
   <img src="/images/inline/street-market.webp" alt="Večernje tezge uličnog marketa pod šarenim tendama sa lokalcima okupljenim oko malih stolova" width="720" height="480" loading="lazy" decoding="async" />

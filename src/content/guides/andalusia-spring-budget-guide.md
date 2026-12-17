@@ -1,5 +1,6 @@
 ---
 title: "Spring in Andalusia on €44/Day: Granada, Córdoba & Free Tapas"
+seoTitle: "Spring Andalusia on €44/Day: Granada & Córdoba"
 subtitle: "Why April and May are the golden window for Moorish palaces, blooming orange-blossom courtyards, and €2.80 drinks that come with dinner."
 description: "A cozy €44/day spring budget guide to Granada and Córdoba in Andalusia, covering free tapas culture, Albaicín stays, Alhambra timing, and cheap rail links."
 category: "destination-guides"
@@ -8,6 +9,7 @@ budgetBadge: "€44 / DAY"
 dailyBudgetNum: 44
 readTime: "3 min read"
 pubDate: 2026-04-14
+updatedDate: 2026-12-17
 heroImage: "/images/andalusia.webp"
 heroAlt: "Golden-hour view of the Alhambra fortress in Granada glowing warm terracotta beneath snow-capped spring Sierra Nevada peaks"
 featured: false
@@ -45,7 +47,7 @@ faq:
   - q: "Is the free tapas tradition in Granada really still free?"
     a: "Yes! Outside a handful of tourist traps right next to the cathedral, ordering a €2.60 to €3.00 glass of beer, wine, or tinto de verano still brings a free plate of food, from meatballs and grilled pork to salted cod and olives."
   - q: "How far ahead should I book Alhambra tickets?"
-    a: "Book 4 to 8 weeks ahead directly on the official Alhambra website (tickets.alhambra-patronato.es) for about €19. Never pay €65+ on third-party reseller sites."
+    a: "Book 4 to 8 weeks ahead directly on the official Alhambra website (tickets.alhambra-patronato.es) for about €21 to €22.27 online. Never pay €65+ on third-party reseller sites."
 ---
 
 Southern Spain feels half Mediterranean, half desert oasis. Nowhere else in Western Europe can you spend the morning under horseshoe Moorish arches, sip spiced mint tea in an alley smelling of orange blossoms, and finish the night listening to guitarists beneath lit palace walls. **April and May** are the undisputed sweet spot before inland temperatures explode past 40°C.
@@ -57,15 +59,15 @@ Most visitors burn €90 a day in Andalusia simply by following guidebooks writt
 | What Rushed Tourists Do | The Cozy Local Swap | Savings |
 | :--- | :--- | :--- |
 | Pay €18 for sit-down tapas near the Cathedral | Drink €2.80 glasses in **Realejo** where full tapas arrive free | ~€10 / evening |
-| Buy €65 reseller Alhambra tickets last-minute | Book 6 weeks ahead at `tickets.alhambra-patronato.es` | ~€45 |
+| Buy €65 reseller Alhambra tickets last-minute | Book 6 weeks ahead at the [official Alhambra ticket site](https://tickets.alhambra-patronato.es) | ~€43 |
 | Pay €13 to enter Córdoba's Mezquita at noon | Enter **free** Mon to Sat between **08:30 and 09:30 AM** | €13 + zero crowds |
-| Rent a car and scrape mirrors in medieval lanes | Ride **Alsa buses** (€10 to €14) & regional Renfe trains | €35+ / day |
+| Rent a car and scrape mirrors in medieval lanes | Ride **[Alsa buses](https://www.alsa.com)** (€15 to €25 standard, €5 to €11 early promo) & regional Renfe trains | €35+ / day |
 
 > **Why "tapa" means lid:** Back in the day, Andalusian tavern keepers placed a slice of crusty bread or cured ham right over a sherry glass to keep fruit flies out. Granada kept escalating the "lid" until ordering three €2.80 drinks became an honest three-course dinner.
 
 ## Inside Two Cities Time Refused to Flatten
 
-In the **10th century**, Córdoba was one of the largest cities on earth, boasting roughly 400,000 residents, public libraries, and paved streets lit by oil lamps while most of medieval Europe walked in the dark. Spend your morning strolling the red-and-white forest of arches inside the **Mezquita**, then wander San Basilio while neighbors water hundreds of blue hanging flowerpots.
+In the **10th century**, Córdoba was one of the largest cities on earth, boasting roughly 400,000 residents, public libraries, and paved streets lit by oil lamps while most of medieval Europe walked in the dark. Spend your morning strolling the red-and-white forest of arches inside the **[Mezquita](https://mezquita-catedraldecordoba.es)**, then wander San Basilio while neighbors water hundreds of blue hanging flowerpots.
 
 <div class="inline-pair">
   <figure class="inline-postcard">
@@ -78,12 +80,12 @@ In the **10th century**, Córdoba was one of the largest cities on earth, boasti
   </figure>
 </div>
 
-## Where to Sleep & My Favorite Free Sunset
+## Where to Sleep & A Great Free Sunset
 
 Stay in **Realejo** (leafy, quiet, tucked directly beneath the Alhambra) or the **lower Albaicín** in Granada so you never haul a backpack up 400 cobblestone steps at night. In Córdoba, base yourself around **Plaza de la Corredera** or **San Basilio** (€25 to €36/night for sunlit private rooms).
 
 <div class="field-box">
-  <p class="field-box-title">My Favorite Free Moment</p>
+  <p class="field-box-title">Worth-It Free Moment</p>
   <p>Skip the elbow-to-elbow selfie crowds at Mirador de San Nicolás. Walk two extra minutes uphill to <strong>Mirador de San Miguel Alto</strong> with a €1.50 pastry and watch the Alhambra turn glowing copper against snowy Sierra Nevada peaks with a tenth of the crowd.</p>
 </div>
 

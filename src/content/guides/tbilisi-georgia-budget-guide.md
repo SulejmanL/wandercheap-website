@@ -1,5 +1,6 @@
 ---
 title: "Tbilisi & Georgia on €32/Day: Carved Balconies, Sulfur Baths & €3 Feasts"
+seoTitle: "Tbilisi & Georgia on €32/Day: Baths & Feasts"
 subtitle: "How to experience Europe's most exotic mountain capital in spring with boutique guesthouses, 8,000-year-old wine culture, and zero tourist crowds."
 description: "A realistic €32/day spring travel guide to Tbilisi and Georgia covering cozy Sololaki stays, khinkali and khachapuri prices, sulfur baths, and day trips."
 category: "destination-guides"
@@ -8,6 +9,7 @@ budgetBadge: "€32 / DAY"
 dailyBudgetNum: 32
 readTime: "4 min read"
 pubDate: 2026-04-15
+updatedDate: 2026-12-17
 heroImage: "/images/tbilisi.webp"
 heroAlt: "Golden-hour panoramic view over Old Tbilisi, Georgia showing terracotta rooftops, riverfront churches, the Peace Bridge, and Caucasus hills"
 featured: true
@@ -41,7 +43,7 @@ budgetTiers:
     vibe: "Feels wildly luxurious while barely passing €50 a day."
 faq:
   - q: "Is Tbilisi really in Europe and easy to reach on a budget?"
-    a: "Georgia sits right on the crossroads of Eastern Europe and the Caucasus, and budget airlines like Wizz Air fly direct into Kutaisi (3 hours from Tbilisi by €7 shuttle bus) from across Europe for €30 to €80 round trip."
+    a: "Georgia sits right on the crossroads of Eastern Europe and the Caucasus, and budget airlines like Wizz Air fly direct into Kutaisi (3 to 4 hours from Tbilisi by Georgian Bus shuttle for about 30 GEL / €9 to €10) from across Europe for €30 to €80 round trip."
   - q: "When is the best season to visit Georgia?"
     a: "Late April through June and September through October. Spring brings blooming hills, clear mountain roads toward Kazbegi, and pleasant 20 to 25°C days before July's heat arrives."
   - q: "Is Tbilisi safe and walkable for solo travelers?"
@@ -58,7 +60,7 @@ In a single ten-minute walk here, you pass a sixth-century church, pastel carved
 
 Tbilisi gets its name from *tbili* ("warm"). Legend says King Vakhtang Gorgasali was hunting in the fifth century when his pheasant fell straight into a steaming sulfur spring and came out boiled. Impressed by the free hot plumbing, he moved the capital right here.
 
-Today you can book a **private tiled sulfur bath room** in **Abanotubani** (Bathhouse No. 5 or Gulo's Thermal Spa) for **€14 to €22 an hour** split between two people. Bring your own towel, and splurge €8 for a traditional scrub that erases three years of desk posture.
+Today you can book a **private tiled sulfur bath room** in **Abanotubani**, with historic **Bathhouse No. 5** starting around **70 to 150 GEL (€23 to €50/hour)** split between two people, while upscale **Gulo's Thermal Spa** runs **150 to 300 GEL (€50 to €100/hour)**. Bring your own towel, and splurge €5 to €10 (15 to 30 GEL) for a traditional *kisi* scrub that erases three years of desk posture.
 
 <div class="inline-pair">
   <figure class="inline-postcard">
@@ -77,7 +79,7 @@ Skip hotel breakfasts forever. Pair a warm cheese-filled *imeruli khachapuri* fr
 
 ## Getting There Cheaply & Picking Your Base
 
-- **The Kutaisi Airport trick:** Direct flights into Tbilisi International often jump past €220. Check Wizz Air into **Kutaisi (KUT)** for €35 to €75 return, then ride the comfortable Georgian Bus shuttle right outside arrivals straight into Tbilisi for **€7 to €8**.
+- **The Kutaisi Airport trick:** Direct flights into Tbilisi International often jump past €220. Check Wizz Air into **Kutaisi (KUT)** for €35 to €75 return, then ride the comfortable [Georgian Bus](https://georgianbus.com) shuttle right outside arrivals straight into Tbilisi for **about 30 GEL (€9 to €10)**.
 - **Sleep in Sololaki or Vera:** Family-run 19th-century townhouse rooms with carved balconies run **€16 to €26/night** in spring.
 - **Easy escapes from town:** Take a €1.50 minibus to **Mtskheta** (half-day), spend 2 nights sipping €3 tastings in hilltop **Signagi**, or ride north to **Stepantsminda (Kazbegi)** once spring clears the mountain passes.
 

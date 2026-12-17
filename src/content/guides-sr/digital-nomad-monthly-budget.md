@@ -1,13 +1,16 @@
 ---
 title: "Lep život za 1.050 €/mesečno u inostranstvu: Ušuškani kafići, brz Wi-Fi i bez sagorevanja"
-subtitle: "Realni mesečni budžeti za spore digitalne nomade u Čijang Maju, Banskom, Da Nangu i na Balkanu, bez jurnjave iz hostela u hostel."
-description: "Realni plan za sporo putovanje i rad na daljinu za 1.050 €/mesečno sa pravim cenama kirije, coworkinga, interneta i hrane u 4 baze."
+seoTitle: "Život u inostranstvu za 1.050 €/mesečno"
+subtitle: "Procenjeni mesečni budžeti za spore digitalne nomade u Čijang Maju, Banskom, Da Nangu i na Balkanu, bez jurnjave iz hostela u hostel."
+description: "Praktičan plan za sporo putovanje i rad na daljinu za 1.050 €/mesečno sa procenjenim cenama kirije, coworkinga, interneta i hrane u 4 baze."
 category: "nomad-slow-travel"
+pillar: "balkans-budget-guide"
 region: "Globalne nomad baze"
 budgetBadge: "1.050 € / MES"
 dailyBudgetNum: 35
 readTime: "4 min čitanja"
 pubDate: 2026-04-01
+updatedDate: 2026-12-17
 heroImage: "/images/nomad.webp"
 heroAlt: "Sunčana terasa evropskog kafića na ćošku sa otvorenim laptopom, ledenim espresom, kožnom sveskom i naočarima za sunce na okruglom stolu"
 featured: false
@@ -52,7 +55,7 @@ Postoji ogromna razlika između *odmora* na budžetu i *sporog života* na budž
 
 Kada u jednom prijatnom mestu ostaneš **4 do 8 nedelja**, tvom računu se dešava sjajna stvar: cene hotela po noći pretvaraju se u mesečnu kiriju, taksiji do aerodroma nestaju, a dnevni trošak tiho pada na **oko 35 €/dan (1.050 €/mesečno)**, dok ti kvalitet života zapravo raste.
 
-> **Zanimljivost:** Malo **Bansko** u Bugarskoj nekada je skoro potpuno utihnulo čim bi se sneg otopio u aprilu. Onda su ljudi koji rade na daljinu otkrili njegove sunčane planinske stanove za 350 € i munjevitu optiku. Danas ovaj gradić od 9.000 stanovnika svakog juna organizuje **Bansko Nomad Fest**, jedan od najvećih evropskih skupova za rad na daljinu, kao dokaz da brz internet i espreso od 1,50 € mogu da ožive celu dolinu.
+> **Zanimljivost:** Malo **Bansko** u Bugarskoj nekada je skoro potpuno utihnulo čim bi se sneg otopio u aprilu. Onda su ljudi koji rade na daljinu otkrili njegove sunčane planinske stanove za 350 € i munjevitu optiku. Danas ovaj gradić od 9.000 stanovnika svakog juna organizuje **[Bansko Nomad Fest](https://banskonomadfest.com)**, jedan od najvećih evropskih skupova za rad na daljinu, kao dokaz da brz internet i espreso od 1,50 € mogu da ožive celu dolinu.
 
 <figure class="inline-postcard">
   <img src="/images/inline/bansko-mountains.webp" alt="Snegom posuti vrhovi planine Pirin iznad gradića Bansko u Bugarskoj pod vedrim nebom" width="720" height="480" loading="lazy" decoding="async" />
@@ -89,4 +92,4 @@ Najbrži način da sagoriš radeći na daljinu u inostranstvu jeste da svakog ra
   <p>Pre potpisivanja mesečnog najma traži domaćinu svež screenshot sa <strong>speedtest.net</strong> iz samog stana, na bankomatu uvek biraj <strong>„Decline conversion“</strong> i rezerviši prvo 3 noći u pansionu da uživo čuješ koliko je ulica mirna u 23 h.</p>
 </div>
 
-Upoređuješ baze za sledećih 30 dana rada na daljinu? [Isprobaj 30-dnevnu računicu u našem kalkulatoru](/sr/calculator?dest=nomad&days=30) i pročitaj detaljne vodiče za kvartove u [Tbilisiju](/sr/guides/tbilisi-georgia-budget-guide) i [Plovdivu](/sr/guides/plovdiv-bulgaria-budget-guide).
+Upoređuješ baze za sledećih 30 dana rada na daljinu? [Isprobaj 30-dnevnu računicu u našem kalkulatoru](/sr/calculator?dest=nomad&days=30) i pročitaj detaljne vodiče za kvartove u [Tbilisiju](/sr/guides/tbilisi-georgia-budget-guide) i [Plovdivu](/sr/guides/plovdiv-bulgaria-budget-guide), ili se smesti u Sarajevu uz rutu [Balkan za 35 € dnevno](/sr/guides/balkans-budget-guide).

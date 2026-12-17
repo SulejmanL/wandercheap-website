@@ -1,5 +1,6 @@
 ---
 title: "Malta i Gozo za 48 €/dan: Zlatne tvrđave, trajekti za 2 € i prolećno kupanje"
+seoTitle: "Malta i Gozo za 48 €/dan: trajekti i more"
 subtitle: "Kako spojiti baroknu Valetu, tihe kamene ulice Mdine i divlje litice Goza bez plaćanja preskupih cena u Sent Džulijansu."
 description: "Iskren budžet vodič za Maltu i Gozo za 48 €/dan sa lokalnim trajektima od 2 €, pekarama za pastizzi od 0,60 €, mirnim bazama i prolećnim uvalama."
 category: "destination-guides"
@@ -8,6 +9,7 @@ budgetBadge: "48 € / DAN"
 dailyBudgetNum: 48
 readTime: "5 min čitanja"
 pubDate: 2026-04-20
+updatedDate: 2026-12-17
 heroImage: "/images/malta.webp"
 heroAlt: "Zlatna kamena silueta i barokna kupola Valete na Malti iznad mirnog tirkiznog Mediterana"
 featured: false
@@ -48,7 +50,7 @@ faq:
     a: "Klasični Gozo Channel trajekt iz luke Ċirkewwa košta 4,65 € povratno za pešake, a karta se plaća tek pri povratku sa Goza. Brzi trajekt direktno iz Valete košta oko 7,50 € u jednom pravcu."
 ---
 
-Većina mediteranskih ostrva nameće težak kompromis: ili plaćaš hotelske cene za vlasnike jahti, ili spavaš daleko u brdima gledajući maslinjak satima od mora. **Malta** ruši to pravilo jednostavno zato što je malena. Ujutru doručkuješ na zidinama Valete, za **2 €** pređeš brodom preko Velike luke, obiđeš hramove starije od egipatskih piramida i dočekaš zalazak sunca na susednom ostrvu pre večere.
+Većina mediteranskih ostrva nameće težak kompromis: ili plaćaš hotelske cene za vlasnike jahti, ili spavaš daleko u brdima gledajući maslinjak satima od mora. **[Malta](https://www.visitmalta.com)** ruši to pravilo jednostavno zato što je malena. Ujutru doručkuješ na zidinama Valete, za **2 €** pređeš brodom preko Velike luke, obiđeš hramove starije od egipatskih piramida i dočekaš zalazak sunca na susednom ostrvu pre večere.
 
 Još bolje, proleće i jesen donose prijatnih **22 do 26 °C**, bistro more i engleski jezik koji se svuda govori uz malteški. Evo lagane rute kroz tri potpuno različita lica ovog arhipelaga.
 
@@ -56,7 +58,7 @@ Još bolje, proleće i jesen donose prijatnih **22 do 26 °C**, bistro more i en
 
 Valeta je jedna od najmanjih prestonica u Evropi, zauzima jedva pola kvadratnog kilometra, ali su Malteški vitezovi u nju spakovali čak **320 istorijskih spomenika**. Šetnja njenim strmim ulicama od medenog kamena deluje kao filmski set na otvorenom, sa šarenim drvenim balkonima (*gallariji*) koji vise iznad kaldrme.
 
-Ne bacaj 45 € na turističke brodove za obilazak luke. Spusti se liftom **Upper Barrakka** (1 €, a silazak je besplatan) i uđi na javni **trajekt Valeta do Tri grada** za **2 € u jednom pravcu**. Za deset mirnih minuta preko luke stižeš u **Birgu (Vitorioza)**, gde su kamene uličice pune muškatli, a kafa na rivi košta upola manje nego u glavnoj ulici Valete.
+Ne bacaj 45 € na turističke brodove za obilazak luke. Spusti se liftom **Upper Barrakka** (1 €, a silazak je besplatan) i uđi na javni **[trajekt Valeta do Tri grada](https://www.publictransport.com.mt)** za **2 € u jednom pravcu**. Za deset mirnih minuta preko luke stižeš u **Birgu (Vitorioza)**, gde su kamene uličice pune muškatli, a kafa na rivi košta upola manje nego u glavnoj ulici Valete.
 
 <figure class="inline-postcard">
   <img src="/images/inline/gozo-bay.webp" alt="Zlatne kamene zidine, kupola crkve i mirna luka Birgua preko Velike luke na Malti" width="720" height="480" loading="lazy" decoding="async" />
@@ -76,13 +78,13 @@ Izađi odmah ispred glavne kapije Mdine u susedni **Rabat** i prati miris vrelog
 
 ## Stanica 3: Gozo, stariji od Stounhendža
 
-Ostavi makar dva puna dana za **Gozo**, zelenijeg i sporijeg severnog suseda Malte. Autobus 41 ili 42 vozi do luke Ċirkewwa gde peške ulaziš na **Gozo Channel trajekt**. Zanimljiva caka: niko ti ne traži kartu u odlasku, već plaćaš **4,65 €** tek kad se vraćaš sa Goza nazad na Maltu.
+Ostavi makar dva puna dana za **Gozo**, zelenijeg i sporijeg severnog suseda Malte. Autobus 41 ili 42 vozi do luke Ċirkewwa gde peške ulaziš na **[Gozo Channel trajekt](https://www.gozochannel.com)**. Zanimljiva caka: niko ti ne traži kartu u odlasku, već plaćaš **4,65 €** tek kad se vraćaš sa Goza nazad na Maltu.
 
 Na Gozu obiđi hramove **Ġgantija**, podignute oko **3600. godine pre nove ere**, što ih čini skoro hiljadu godina starijim od Keopsove piramide. Zatim sedni na lokalni bus do crvenog peska plaže **Ramla Bay** ili rimskih bazena za so kod mesta **Marsalforn**, gde porodice i danas ručno sakupljaju morsku so.
 
-## Realna računica prevoza i užine na ostrvu
+## Računica prevoza i užine na ostrvu
 
-| Trošak ili potez | Pametan lokalni izbor | Realna prolećna cena |
+| Trošak ili potez | Pametan lokalni izbor | Prolećna cena |
 | :--- | :--- | :--- |
 | **7 dana neograničenih buseva** | Tallinja Explore kartica (Malta + Gozo) | 25 € ukupno (brzo se isplati) |
 | **Prelazak Velike luke** | Javni trajekt Valeta do Birgua ili Slijeme | 2,00 € u jednom pravcu |

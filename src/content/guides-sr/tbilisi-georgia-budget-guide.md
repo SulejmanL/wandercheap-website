@@ -1,5 +1,6 @@
 ---
 title: "Tbilisi i Gruzija za 32 €/dan: Izrezbareni balkoni, sumporna kupatila i gozbe od 3 €"
+seoTitle: "Tbilisi i Gruzija za 32 €/dan: kupatila"
 subtitle: "Kako da doživiš najegzotičniju planinsku prestonicu na ivici Evrope u proleće uz porodične pansione, vinsku tradiciju staru 8.000 godina i bez gužve."
 description: "Realni prolećni budžet vodič za Tbilisi i Gruziju za 32 €/dan: kvart Sololaki, cene khinkalija i hačapurija, sumporna kupatila i izleti na Kavkaz."
 category: "destination-guides"
@@ -8,6 +9,7 @@ budgetBadge: "32 € / DAN"
 dailyBudgetNum: 32
 readTime: "4 min čitanja"
 pubDate: 2026-04-15
+updatedDate: 2026-12-17
 heroImage: "/images/tbilisi.webp"
 heroAlt: "Pogled u zlatni sat na Stari Tbilisi u Gruziji sa krovovima od terakote, crkvama kraj reke, Mostom mira i brdima Kavkaza"
 featured: true
@@ -41,7 +43,7 @@ budgetTiers:
     vibe: "Osećaj potpunog luksuza, a dnevni račun jedva prelazi 50 €."
 faq:
   - q: "Koliko je lako i povoljno stići do Tbilisija iz Evrope?"
-    a: "Gruzija je na samoj granici Evrope i Kavkaza, a Wizz Air leti direktno u Kutaisi (3 sata od Tbilisija udobnim autobusom za 7 €) iz velikog broja evropskih gradova za 30 do 80 € povratno."
+    a: "Gruzija je na samoj granici Evrope i Kavkaza, a Wizz Air leti direktno u Kutaisi (3 do 4 sata od Tbilisija Georgian Bus šatlom za oko 30 GEL / 9 do 10 €) iz velikog broja evropskih gradova za 30 do 80 € povratno."
   - q: "Kada je najbolje godišnje doba za posetu Gruziji?"
     a: "Od kraja aprila do juna i od septembra do oktobra. Proleće donosi procvetala brda, otvorene planinske puteve ka Kazbegiju i prijatnih 20 do 25 °C pre julskih vrućina."
   - q: "Da li je Tbilisi bezbedan i prijatan za solo putnike?"
@@ -58,7 +60,7 @@ U jednoj desetominutnoj šetnji ovde prođeš pored crkve iz šestog veka, paste
 
 Tbilisi nosi ime po staroj reči *tbili* („toplo“). Legenda kaže da je kralj Vahtang Gorgasali u petom veku lovio kada mu je fazan pao pravo u vreli sumporni izvor i izašao skuvan. Oduševljen besplatnom toplom vodom, odmah je premestio prestonicu ovde.
 
-Danas možeš rezervisati **privatnu prostoriju sa pločicama** u četvrti **Abanotubani** (Kupatilo br. 5 ili Gulo's Thermal Spa) za **14 do 22 € po satu** (podeljeno na dvoje). Ponesi svoj peškir, a za dodatnih 8 € dobijaš tradicionalno ribanje grubom rukavicom koje briše tri godine sedenja za računarom.
+Danas možeš rezervisati **privatnu prostoriju sa pločicama** u četvrti **Abanotubani**: istorijsko **Kupatilo br. 5** kreće od **70 do 150 GEL (oko 23 do 50 € po satu)** podeljeno na dvoje, dok moderniji **Gulo's Thermal Spa** košta **150 do 300 GEL (oko 50 do 100 € po satu)**. Ponesi svoj peškir, a za dodatnih 5 do 10 € (15 do 30 GEL) dobijaš tradicionalno *kisi* ribanje grubom rukavicom koje briše tri godine sedenja za računarom.
 
 <div class="inline-pair">
   <figure class="inline-postcard">
@@ -77,7 +79,7 @@ Zaboravi hotelski doručak zauvek. Spoji vruć *imeruli hačapuri* punjen sirom 
 
 ## Kako stići jeftino i gde spavati
 
-- **Trik sa aerodromom Kutaisi:** Direktni letovi za Tbilisi znaju da pređu 220 €. Proveri Wizz Air za **Kutaisi (KUT)** za 35 do 75 € povratno, pa odmah ispred izlaza uđi na udobni Georgian Bus koji te za **7 do 8 €** vozi pravo u centar Tbilisija.
+- **Trik sa aerodromom Kutaisi:** Direktni letovi za Tbilisi znaju da pređu 220 €. Proveri Wizz Air za **Kutaisi (KUT)** za 35 do 75 € povratno, pa odmah ispred izlaza uđi na udobni [Georgian Bus](https://georgianbus.com) koji te za **oko 30 GEL (9 do 10 €)** vozi pravo u centar Tbilisija.
 - **Spavaj u Sololakiju ili Veri:** Privatne sobe u kućama iz 19. veka sa drvenim balkonima u proleće koštaju **16 do 26 €/noć**.
 - **Laki izleti iz grada:** Uzmi kombi za 1,50 € do **Mchete** (pola dana), ostani 2 noći u vinskom **Signagiju** (degustacije za 3 €) ili idi na sever do **Kazbegija** čim proleće očisti planinske prevoje.
 

@@ -1,20 +1,23 @@
 ---
 title: "Plovdiv, Bugarska za 30 €/dan: 8.000 godina istorije i banica za 1,50 €"
+seoTitle: "Plovdiv, Bugarska za 30 €/dan: Stari grad"
 subtitle: "Najstariji stalno naseljeni grad Evrope spaja rimski amfiteatar, šarene kuće iz 19. veka i kreativnu četvrt Kapana za cenu jednog ručka u Zapadnoj Evropi."
 description: "Topao budžet vodič za Plovdiv u Bugarskoj za 30 €/dan sa Starim gradom, kafićima u Kapani, rimskim ruševinama i izletom za 3 € do manastira Bačkovo."
 category: "destination-guides"
+pillar: "balkans-budget-guide"
 region: "Bugarska · Balkan"
 budgetBadge: "30 € / DAN"
 dailyBudgetNum: 30
 readTime: "4 min čitanja"
 pubDate: 2026-04-17
+updatedDate: 2026-12-17
 heroImage: "/images/plovdiv.webp"
 heroAlt: "Antiški mermerni stubovi i sunčana kamena sedišta rimskog pozorišta iz 2. veka u Plovdivu u Bugarskoj"
 featured: false
 quickFacts:
   bestTime: "April do juna i sept do okt"
   sweetSpot: "26 do 38 € / dan"
-  currency: "EUR (€) / BGN"
+  currency: "EUR (€)"
   coffeePrice: "1,40 do 2,00 €"
 quickJoke: "U Plovdivu možeš bukvalno da se spustiš pokretnim stepenicama u modernoj prodavnici garderobe i naletiš pravo na rimski stadion iz 2. veka za 30.000 gledalaca."
 budgetTiers:
@@ -41,14 +44,14 @@ budgetTiers:
     vibe: "Evropski lagani ritam po cenama koje je Zapadna Evropa zaboravila pre dvadeset godina."
 faq:
   - q: "Kako najlakše stići do Plovdiva iz Sofije ili iz Srbije?"
-    a: "Iz Sofije udobni autobusi polaze skoro svakog sata i stižu u Plovdiv za oko 2 sata po ceni od 7 do 8 €, dok voz košta 5 do 6 €. Iz Niša ili Beograda automobilom ili autobusom preko Sofije stižeš za jedno lagano prepodne."
+    a: "Iz Sofije udobni autobusi polaze skoro svakog sata i stižu u Plovdiv za oko 2 sata po ceni od 9 do 11 €, dok BDZ voz košta 5 do 7 €. Iz Niša ili Beograda automobilom ili autobusom preko Sofije stižeš za jedno lagano prepodne."
   - q: "Da li je Plovdiv bezbedan i pogodan za obilazak peške?"
     a: "Izuzetno. Gotovo sve važne tačke, uključujući Stari grad, Rimsko pozorište, kreativnu četvrt Kapana i brdo Nebet Tepe, nalaze se u krugu lagane šetnje od 15 minuta duž širokih pešačkih zona."
   - q: "Da li Bugari stvarno drugačije klimaju glavom za da i ne?"
     a: "Da, naročito starije generacije! Odmahivanje levo-desno često znači da, a klimanje gore-dole ne. Slušaj izgovorene reči 'da' i 'ne' i nasmej se šarmantnoj zbrci."
 ---
 
-Većina evropskih gradova koji se hvale „drevnim šarmom“ naplatiće ti 16 € samo da se proguraš preko prepunog mosta. **Plovdiv** je neprekidno naseljen oko **8.000 godina**, stariji je od Rima, Atine i Istanbula, a opet deluje kao sunčana, opuštena tajna gde prijatan privatni studio košta **17 €** i niko te ne požuruje da ustaneš iz omiljenog kafića.
+Većina evropskih gradova koji se hvale „drevnim šarmom“ naplatiće ti 16 € samo da se proguraš preko prepunog mosta. **[Plovdiv](https://visitplovdiv.com)** je neprekidno naseljen oko **8.000 godina**, stariji je od Rima, Atine i Istanbula, a opet deluje kao sunčana, opuštena tajna gde prijatan privatni studio košta **17 €** i niko te ne požuruje da ustaneš iz omiljenog kafića.
 
 Lokalci imaju jednu neprevodivu reč za životnu filozofiju Plovdiva: **ajljak** (umetnost potpunog, radosnog uživanja bez ikakve griže savesti što si popodnevnu kafu razvukao na dva sata).
 
@@ -56,7 +59,7 @@ Lokalci imaju jednu neprevodivu reč za životnu filozofiju Plovdiva: **ajljak**
 
 Glavna pešačka ulica Plovdiva, **Knjaz Aleksandar I**, jedna je od najdužih u Evropi. Zastani kod Džumaja džamije i pogledaj naniže u sunčanu iskopinu: gledaš u mermerne redove **Rimskog stadiona iz 2. veka** koji je nekada primao 30.000 gledalaca. Želiš potpuno nadrealan budžet trenutak? Uđi pravo u obližnju **H&M prodavnicu**, spusti se pokretnim stepenicama u podrum i stani licem u lice sa ostatkom antičkog zida stadiona sačuvanim odmah iza polica sa džemperima za **0 €**.
 
-Pet minuta uzbrdo stoji kruna grada: **Antičko rimsko pozorište Filipopolja**, podignuto za vreme cara Trajana, koje i danas leti prima koncerte i opere pod vedrim nebom. Ulaznica je svega **3 €**, a mermerna sedišta gledaju pravo ka obrisima Rodopa.
+Pet minuta uzbrdo stoji kruna grada: **Antičko rimsko pozorište Filipopolja**, podignuto za vreme cara Trajana, koje i danas leti prima koncerte i opere pod vedrim nebom. Ulaznica je oko **3,60 €**, a mermerna sedišta gledaju pravo ka obrisima Rodopa.
 
 ## Sloj 2: Oslikane vile i čarobna zamka Kapana
 
@@ -81,10 +84,10 @@ Kad poželiš svež planinski vazduh, prošetaj do južne autobuske stanice **Ro
 
 ## Svakodnevne cene u Plovdivu
 
-| Dnevni trošak | Šta stvarno dobijaš | Realna lokalna cena |
+| Dnevni trošak | Šta dobijaš | Procenjena lokalna cena |
 | :--- | :--- | :--- |
 | **Topla banica + ajran** | Hrskava pita sa sirom i osvežavajući jogurt | 1,80 do 2,30 € |
-| **Sofija do Plovdiva** | Redovan autobus (2 sata) ili voz | 5,50 do 8,00 € |
+| **Sofija do Plovdiva** | Redovan autobus (2 sata) ili [BDZ voz](https://www.bdz.bg) | 5,00 do 11,00 € |
 | **Kombo karta Starog grada** | Ulaz u 5 muzejskih kuća i antičkih lokaliteta | 8,00 € ukupno |
 | **Večera u mehani + vino** | Šopska salata, kavarma i čaša crnog vina | 9,00 do 12,00 € |
 

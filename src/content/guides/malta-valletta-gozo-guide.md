@@ -1,5 +1,6 @@
 ---
 title: "Malta & Gozo on €48/Day: Golden Fortresses, €2 Ferries & Spring Swims"
+seoTitle: "Malta & Gozo on €48/Day: €2 Ferries, Swims"
 subtitle: "How to pair Valletta's baroque waterfront, the silent limestone alleys of Mdina, and Gozo's rugged cliffs without paying St. Julian's resort markups."
 description: "An honest €48/day budget travel guide to Malta and Gozo with Valletta ferry shortcuts, €0.60 pastizzi bakeries, quiet bases, and spring swim spots."
 category: "destination-guides"
@@ -8,6 +9,7 @@ budgetBadge: "€48 / DAY"
 dailyBudgetNum: 48
 readTime: "5 min read"
 pubDate: 2026-04-20
+updatedDate: 2026-12-17
 heroImage: "/images/malta.webp"
 heroAlt: "Golden limestone skyline and baroque dome of Valletta, Malta overlooking calm turquoise Mediterranean water"
 featured: false
@@ -48,7 +50,7 @@ faq:
     a: "The classic Gozo Channel car-and-passenger ferry from Ċirkewwa costs €4.65 round trip for foot passengers, and you only pay on the return journey from Gozo. The fast ferry directly from Valletta to Gozo is about €7.50 each way."
 ---
 
-Most Mediterranean islands force a painful trade: either you pay yacht-club hotel prices or you stay inland staring at an olive grove two hours from the sea. **Malta** breaks that rule simply by being tiny. You can eat breakfast on a Valletta bastion, cross a harbour by boat for **€2**, walk through prehistoric temples older than the Egyptian pyramids, and watch sunset from a sister island before dinner.
+Most Mediterranean islands force a painful trade: either you pay yacht-club hotel prices or you stay inland staring at an olive grove two hours from the sea. **[Malta](https://www.visitmalta.com)** breaks that rule simply by being tiny. You can eat breakfast on a Valletta bastion, cross a harbour by boat for **€2**, walk through prehistoric temples older than the Egyptian pyramids, and watch sunset from a sister island before dinner.
 
 Even better, spring and autumn hit **22 to 26°C** with sunny skies, swimmable coves, and English spoken fluently alongside Maltese everywhere you go. Here is how to build a relaxed island-hopping loop across three distinct corners of the archipelago.
 
@@ -56,7 +58,7 @@ Even better, spring and autumn hit **22 to 26°C** with sunny skies, swimmable c
 
 Valletta is one of the smallest national capitals in Europe, covering barely half a square kilometer, yet the Knights of St. John packed it with **320 historic monuments**. Walking its steep grid streets feels like moving through an open-air honey-stone movie set, complete with painted wooden balconies (*gallariji*) leaning over the lanes.
 
-Do not spend €45 on a harbour sightseeing boat. Walk down to the **Upper Barrakka Lift** (€1, or free going down) and hop on the public **Valletta to Three Cities ferry** for **€2 each way**. In ten quiet minutes across the Grand Harbour you land in **Birgu (Vittoriosa)**, where limestone alleys are draped in potted geraniums and waterfront coffees cost half of Valletta's main-street prices.
+Do not spend €45 on a harbour sightseeing boat. Walk down to the **Upper Barrakka Lift** (€1, or free going down) and hop on the public **[Valletta to Three Cities ferry](https://www.publictransport.com.mt)** for **€2 each way**. In ten quiet minutes across the Grand Harbour you land in **Birgu (Vittoriosa)**, where limestone alleys are draped in potted geraniums and waterfront coffees cost half of Valletta's main-street prices.
 
 <figure class="inline-postcard">
   <img src="/images/inline/gozo-bay.webp" alt="Golden limestone fortifications, church dome, and calm waterfront arches of Birgu across Malta's Grand Harbour" width="720" height="480" loading="lazy" decoding="async" />
@@ -76,13 +78,13 @@ Step just outside Mdina's main gate into neighboring **Rabat** and follow the wa
 
 ## Stop 3: Gozo, Older Than Stonehenge
 
-Give at least two full days to **Gozo**, Malta's greener, slower northern sibling. Take bus 41 or 42 to Ċirkewwa terminal and walk onto the **Gozo Channel ferry**. Oddly enough, nobody checks tickets going out; you only pay **€4.65** when boarding the boat back to Malta.
+Give at least two full days to **Gozo**, Malta's greener, slower northern sibling. Take bus 41 or 42 to Ċirkewwa terminal and walk onto the **[Gozo Channel ferry](https://www.gozochannel.com)**. Oddly enough, nobody checks tickets going out; you only pay **€4.65** when boarding the boat back to Malta.
 
 On Gozo, visit the **Ġgantija Temples**, built around **3600 BC**, making them roughly a thousand years older than the Great Pyramid of Giza. Then catch a local bus out to the red sand of **Ramla Bay** or the checkered Roman-era salt pans near **Marsalforn**, where families still harvest sea salt by hand every spring.
 
-## Real Island Transport & Stay Math
+## Island Transport & Stay Math
 
-| Leg or Expense | Smart Local Move | Real Spring Cost |
+| Leg or Expense | Smart Local Move | Spring Cost |
 | :--- | :--- | :--- |
 | **7-Day Unlimited Buses** | Tallinja Explore Card (Malta + Gozo) | €25 total (saves big over single tickets) |
 | **Grand Harbour Crossing** | Public ferry Valletta to Birgu or Sliema | €2.00 each way |

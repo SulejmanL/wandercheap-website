@@ -1,13 +1,15 @@
 ---
 title: "Slow Mornings & €1.80 Espresso: The Balkans on €35 a Day"
+seoTitle: "Balkans on €35 a Day: Kotor, Sarajevo, Berat"
 subtitle: "How to link Kotor Bay, Sarajevo, and Berat by bus, eat like royalty at corner bakeries, and skip the summer cruise-ship chaos."
-description: "A realistic €35/day Balkans budget travel guide covering Montenegro, Bosnia & Herzegovina, and Albania with real daily prices, cozy stays, and bus routes."
+description: "A €35/day Balkans budget guide covering Montenegro, Bosnia & Herzegovina, and Albania: estimated prices, cozy stays, and bus routes."
 category: "destination-guides"
 region: "Balkans · Europe"
 budgetBadge: "€35 / DAY"
 dailyBudgetNum: 35
 readTime: "4 min read"
 pubDate: 2026-04-12
+updatedDate: 2026-12-17
 heroImage: "/images/balkans.webp"
 heroAlt: "Golden-hour view over Kotor Bay from a quiet stone café terrace overlooking terracotta rooftops and turquoise water"
 featured: true
@@ -41,7 +43,7 @@ budgetTiers:
     vibe: "Feels like a €185/day Mediterranean trip at a third of the bill."
 faq:
   - q: "Do I need to rent a car to travel between Montenegro, Bosnia, and Albania?"
-    a: "Not at all. Intercity buses connect Kotor, Mostar, Sarajevo, Shkodër, and Berat daily for €8 to €22 per leg. Bring small cash bills for the €1 to €2 luggage fee drivers charge."
+    a: "Not at all. Intercity buses connect Kotor, Mostar, Sarajevo, Shkodër, and Berat daily for €8 to €45 per leg depending on distance. Bring small cash bills for the €1 to €2 luggage fee drivers charge."
   - q: "Is the Balkans safe for solo budget travelers?"
     a: "Yes. If anything, people here are aggressively friendly. Petty theft is low compared to major Western European capitals, and café culture means solo travelers blend right in."
   - q: "When is Kotor Bay cheapest and least crowded?"
@@ -54,15 +56,15 @@ Between **Montenegro, Bosnia & Herzegovina, and Albania**, you get dramatic Adri
 
 ## Base 1: Kotor Bay (Walk 15 Minutes to Dobrota)
 
-Sleeping inside Kotor's medieval walls in peak summer is fun right up until a 2 AM bar crawl echoes off 500-year-old limestone and you realize you paid €95 for an attic. Walk 15 minutes north along the flat waterfront into **Dobrota** instead. Family stone houses rent sunny bay-view rooms for **€22 to €32/night** in May or September, with stone swimming ladders right across the lane.
+Sleeping inside [Kotor's medieval walls](https://whc.unesco.org/en/list/125) in peak summer is fun right up until a 2 AM bar crawl echoes off 500-year-old limestone and you realize you paid €95 for an attic. Walk 15 minutes north along the flat waterfront into **Dobrota** instead. Family stone houses rent sunny bay-view rooms for **€22 to €32/night** in May or September, with stone swimming ladders right across the lane.
 
 > **Cat landlords of Kotor:** Hike Kotor Fortress at 7:00 AM to beat both the heat and cruise crowds. You will share the switchbacks with friendly mountain cats. Kotor even has an official **Cats Museum**, honoring the felines Venetian trading ships brought centuries ago to protect grain stores from rats.
 
 ## Base 2: Sarajevo (Plus a Mostar Day Trip)
 
-Catch the morning mountain bus north (6 to 7 hours, **€20 to €24**; sit on the left leaving Montenegro for bay views). Few visitors realize **Sarajevo launched one of Europe's very first electric tram lines in 1895**, beating Vienna by years.
+Catch the morning mountain bus north (7 to 7.5 hours, **€35 to €50**; sit on the left leaving Montenegro for bay views). Few visitors realize **Sarajevo launched one of Europe's very first electric tram lines in 1895**, beating Vienna by years.
 
-Your daily receipts here feel wonderfully generous: fresh flaky *burek* plus yogurt from a corner *pekara* (**€2.50**), ten *ćevapi* in warm *somun* (**€4.50 to €5.50**), copper-pot Bosnian coffee with Turkish delight (**€1.80**), and a free sunset panorama from **Yellow Fortress (Žuta Tabija)**. Take the scenic 2-hour morning train down to **Mostar** along the turquoise Neretva River for **€7**.
+Your estimated daily budget here feels wonderfully generous: fresh flaky *burek* plus yogurt from a corner *pekara* (**€2.50**), ten *ćevapi* in warm *somun* (**€4.50 to €5.50**), copper-pot Bosnian coffee with Turkish delight (**€1.80**), and a free sunset panorama from **Yellow Fortress (Žuta Tabija)**. Take the scenic [2-hour morning train](https://www.zfbh.ba) down to **Mostar** along the turquoise Neretva River for **€7.20** (14.10 BAM).
 
 <div class="inline-pair">
   <figure class="inline-postcard">
@@ -77,7 +79,7 @@ Your daily receipts here feel wonderfully generous: fresh flaky *burek* plus yog
 
 ## Base 3: Berat, Albania ("City of a Thousand Windows")
 
-Hop south via Podgorica or Shkodër into **Berat**, where whitewashed Ottoman houses climb the slope so carefully that every home gets morning light without blocking the neighbor behind. Family guesthouses in **Mangalem** or **Gorica** charge **€18 to €25/night** with homemade *byrek*, figs, and honey included, and a full family grill dinner with house wine stays around **€9 to €12**.
+Hop south via Podgorica or Shkodër into **[Berat](https://whc.unesco.org/en/list/569)**, where whitewashed Ottoman houses climb the slope so carefully that every home gets morning light without blocking the neighbor behind. Family guesthouses in **Mangalem** or **Gorica** charge **€18 to €25/night** with homemade *byrek*, figs, and honey included, and a full family grill dinner with house wine stays around **€9 to €12**.
 
 | Stop | Suggested Stay | Avg. Cozy Spend | Best Local Dish |
 | :--- | :--- | :--- | :--- |
@@ -94,4 +96,4 @@ Hop south via Podgorica or Shkodër into **Berat**, where whitewashed Ottoman ho
   </ul>
 </div>
 
-Building an Adriatic and mountain loop? [Customize your Balkans trip cost in our calculator](/calculator?dest=balkans&days=7), check how to pick quiet neighborhood guesthouses in [cozy stays under €25](/guides/budget-stays-under-25), or extend east to [Plovdiv on €30 a day](/guides/plovdiv-bulgaria-budget-guide).
+Building an Adriatic and mountain loop? [Customize your Balkans trip cost in our calculator](/calculator?dest=balkans&days=7), check how to pick quiet neighborhood guesthouses in [cozy stays under €25](/guides/budget-stays-under-25), extend east to [Plovdiv on €30 a day](/guides/plovdiv-bulgaria-budget-guide), or head south to [Thessaloniki on €38 a day](/guides/thessaloniki-greece-budget-guide).

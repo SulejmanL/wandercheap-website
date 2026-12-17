@@ -1,5 +1,6 @@
 ---
 title: "Northern Thailand on €27/Day: Night Markets, Trains & Zero Party Dorms"
+seoTitle: "Northern Thailand on €27/Day: Chiang Mai & Pai"
 subtitle: "How to enjoy Chiang Mai, Pai, and Lampang with private air-conditioned rooms, €1.80 khao soi bowls, and calm mountain mornings."
 description: "An honest €27/day Northern Thailand budget guide covering Chiang Mai, Pai, sleeper trains, street food, and quiet boutique guesthouses."
 category: "destination-guides"
@@ -8,6 +9,7 @@ budgetBadge: "€27 / DAY"
 dailyBudgetNum: 27
 readTime: "3 min read"
 pubDate: 2026-04-10
+updatedDate: 2026-12-17
 heroImage: "/images/thailand.webp"
 heroAlt: "Warm lantern-lit night market street in Chiang Mai with rising wok steam and travelers strolling past local stalls"
 featured: true
@@ -50,7 +52,7 @@ faq:
 
 Northern Thailand is the place that turns skeptical first-time budget travelers into lifelong converts. For **under €27 a day**, you sleep in a sunlit private room with crisp sheets, sip locally roasted coffee grown in the surrounding hills, and eat beneath lantern-lit markets.
 
-> **A 730-year-old moat:** Chiang Mai's Old City is still framed by a neat square moat and red-brick walls laid out in **1296** by King Mengrai, and the surrounding province holds more than **300 Buddhist temples**. Even the famous local dish *khao soi* is living trade history, born when Yunnanese Muslim caravan traders blended their egg noodles with northern Thai coconut curry.
+> **A 730-year-old moat:** [Chiang Mai's Old City](https://www.tourismthailand.org) is still framed by a neat square moat and red-brick walls laid out in **1296** by King Mengrai, and the surrounding province holds more than **300 Buddhist temples**. Even the famous local dish *khao soi* is living trade history, born when Yunnanese Muslim caravan traders blended their egg noodles with northern Thai coconut curry.
 
 ## One Perfect €27 Day in Chiang Mai (Clock Included)
 
@@ -72,9 +74,9 @@ Northern Thailand is the place that turns skeptical first-time budget travelers 
 
 ## Take the Sleeper Train & Add Slow Side Trips
 
-Trade the stressful Bangkok airport dash for the **second-class AC overnight sleeper train** (**900 to 1,050 THB / €24 to €28**). Book a **lower berth** (wider, with a window), save a hotel night, and wake up rolling past misty mountains.
+Trade the stressful Bangkok airport dash for the **second-class AC overnight sleeper train** (**840 to 1,041 THB / €22 to €28**). Book a **lower berth** (wider, with a window), save a hotel night, and wake up rolling past misty mountains.
 
-Once settled, hop the €1.40 local train to sleepy riverside **Lampang** (teakwood houses, calm weekend street market) or spend two nights under the limestone cliffs of **Chiang Dao** (rice-paddy homestays under €17/night).
+Once settled, hop the 73 to 100 THB (€2 to €2.70) local 3rd-class train to sleepy riverside **Lampang** (teakwood houses, calm weekend street market) or spend two nights under the limestone cliffs of **Chiang Dao** (rice-paddy homestays under €17/night).
 
 <div class="field-box">
   <p class="field-box-title">What to Skip in Northern Thailand</p>

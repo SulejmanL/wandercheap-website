@@ -1,5 +1,6 @@
 ---
 title: "Madeira za 50 €/dan: Vrhovi iznad oblaka, levade i ponča za 3 €"
+seoTitle: "Madeira za 50 €/dan: Levade i autobusi"
 subtitle: "Kako doživeti portugalsko vulkansko ostrvo večnog proleća javnim autobusima, šumskim stazama i lokalnim tavernama bez rent-a-cara od 70 €/dan."
 description: "Pametan budžet vodič za Madeiru u Portugalu za 50 €/dan sa bazom u Funšalu, trikovima za mikroklimu, levada šetnjama i javnim prevozom."
 category: "destination-guides"
@@ -8,6 +9,7 @@ budgetBadge: "50 € / DAN"
 dailyBudgetNum: 50
 readTime: "4 min čitanja"
 pubDate: 2026-04-18
+updatedDate: 2026-12-17
 heroImage: "/images/madeira.webp"
 heroAlt: "Dramatični vulkanski grebeni vrha Pico do Arieiro na Madeiri iznad belog mora atlantskih oblaka"
 featured: false
@@ -43,7 +45,7 @@ faq:
   - q: "Da li mi je neophodan rent-a-car za budžet putovanje na Madeiru?"
     a: "Nije za ceo boravak. Smesti se u centru Funšala i koristi regionalne SIGA autobuse (fiksna karta od 2,60 € za veći deo ostrva), uz povremeni deljeni kombi od 20 do 25 € za izlazak sunca na Pico do Arieiro. Auto uzmi na dan ili dva samo ako deliš trošak sa društvom."
   - q: "Da li su levada šetnje na Madeiri besplatne?"
-    a: "Mnoge lokalne staze su potpuno besplatne, dok je Madeira uvela skromnu ekološku taksu od 3 € za posetioce na zvaničnim PR stazama (plaća se lako onlajn preko SIMplifica portala) za održavanje ograda i staza."
+    a: "Mnoge lokalne staze su potpuno besplatne, dok je Madeira za posetioce uvela taksu od 4,50 € po standardnoj PR stazi (10,50 € za celu PR1 rutu Pico do Areeiro do Pico Ruivo), uz obaveznu onlajn rezervaciju termina preko SIMplifica portala."
   - q: "Zašto se vreme na Madeiri toliko razlikuje sa jedne na drugu stranu ostrva?"
     a: "Strmi vulkanski vrhovi visoki do 1.862 metra zadržavaju atlantske oblake na severnoj padini dok južna obala ostaje sunčana. Svakog jutra baci pogled na besplatne kamere uživo na NetMadeira pre polaska."
 ---
@@ -58,7 +60,7 @@ Madeira pakuje pola tuceta klimatskih zona na ostrvo dugačko jedva 57 kilometar
 
 ## Pravilo 2: Šetaj drevnim levadama umesto skupih tura
 
-Još od 15. veka stanovnici Madeire uklesali su više od **2.100 kilometara uskih kamenih kanala za navodnjavanje** zvanih *levadas* duž strmih litica, kako bi sproveli kišnicu sa maglovitog severa do sunčanih plantaža banana na jugu. Danas staze za održavanje tik uz te žuboreće kanale čine neke od najlepših ravnih pešačkih ruta na svetu, vijugajući pravo kroz **UNESCO šumu Laurisilva**, ostatak suptropske lovorove šume koja je pre milionima godina prekrivala južnu Evropu.
+Još od 15. veka stanovnici Madeire uklesali su više od **2.100 kilometara uskih kamenih kanala za navodnjavanje** zvanih *levadas* duž strmih litica, kako bi sproveli kišnicu sa maglovitog severa do sunčanih plantaža banana na jugu. Danas staze za održavanje tik uz te žuboreće kanale čine neke od najlepših ravnih pešačkih ruta na svetu, vijugajući pravo kroz **[UNESCO šumu Laurisilva](https://whc.unesco.org/en/list/934)**, ostatak suptropske lovorove šume koja je pre milionima godina prekrivala južnu Evropu.
 
 <div class="inline-pair">
   <figure class="inline-postcard">
@@ -83,11 +85,11 @@ Za večeru preskoči šetalište kraj luke i uđi u malu *tasku* u starom delu (
 
 ## Pametna računica za Madeiru
 
-| Potez ili lokalni klasik | Pametna opcija | Realna cena |
+| Potez ili lokalni klasik | Pametna opcija | Procenjena cena |
 | :--- | :--- | :--- |
 | **Aerodrom do Funšala** | Javni SIGA autobus (linija 113 / 208) | 2,60 € (Aerobus je 6,50 €) |
 | **Vožnje po ostrvu** | Regionalni SIGA busevi sa obale Funšala | 2,60 € većina ruta |
-| **Ulaz na PR staze** | Zvanična SIMplifica eko-taksa | 3,00 € po klasifikovanoj stazi |
+| **Ulaz na PR staze** | Zvanična SIMplifica eko-taksa (termin onlajn) | 4,50 € standardna PR (10,50 € cela PR1) |
 | **Bolo do caco + ponča** | Kvartovska taverna u Zona Velha | 6,50 € zajedno |
 
 <div class="field-box">

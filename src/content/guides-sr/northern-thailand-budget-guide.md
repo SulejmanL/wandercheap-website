@@ -1,5 +1,6 @@
 ---
 title: "Severni Tajland za 27 €/dan: Noćni bazari, vozovi i nula žurka hostela"
+seoTitle: "Severni Tajland za 27 €/dan: Čijang Maj i Pai"
 subtitle: "Kako da uživaš u Čijang Maju, Paiju i Lampangu uz privatne klimatizovane sobe, khao soi od 1,80 € i mirna planinska jutra."
 description: "Iskren vodič za Severni Tajland za 27 €/dan: Čijang Maj, Pai, noćni voz sa ležajevima, ulična hrana i mirni porodični pansioni."
 category: "destination-guides"
@@ -8,6 +9,7 @@ budgetBadge: "27 € / DAN"
 dailyBudgetNum: 27
 readTime: "3 min čitanja"
 pubDate: 2026-04-10
+updatedDate: 2026-12-17
 heroImage: "/images/thailand.webp"
 heroAlt: "Topla ulica noćnog marketa u Čijang Maju osvetljena fenjerima sa parom iz vokova i putnicima kraj lokalnih tezgi"
 featured: true
@@ -50,7 +52,7 @@ faq:
 
 Severni Tajland je mesto koje skeptične putnike pretvara u doživotne zaljubljenike u pametna putovanja. Za **manje od 27 € dnevno** spavaš u sunčanoj privatnoj sobi sa čistom posteljinom, piješ kafu sa lokalnih planinskih plantaža i večeraš pod fenjerima noćnih bazara.
 
-> **Kanal star 730 godina:** Stari grad Čijang Maja i danas je uokviren kvadratnim kanalom i zidovima od crvene cigle koje je **1296. godine** podigao kralj Mengrai, a cela provincija ima više od **300 budističkih hramova**. Čuveno jelo *khao soi* zapravo je ukusna lekcija iz istorije trgovine, nastala kad su karavani iz kineske provincije Junan spojili svoje nudle sa lokalnim karijem od kokosa.
+> **Kanal star 730 godina:** [Stari grad Čijang Maja](https://www.tourismthailand.org) i danas je uokviren kvadratnim kanalom i zidovima od crvene cigle koje je **1296. godine** podigao kralj Mengrai, a cela provincija ima više od **300 budističkih hramova**. Čuveno jelo *khao soi* zapravo je ukusna lekcija iz istorije trgovine, nastala kad su karavani iz kineske provincije Junan spojili svoje nudle sa lokalnim karijem od kokosa.
 
 ## Jedan savršen dan u Čijang Maju za 27 € (po satima)
 
@@ -72,9 +74,9 @@ Severni Tajland je mesto koje skeptične putnike pretvara u doživotne zaljublje
 
 ## Noćni voz i mirni izleti sa strane
 
-Zameni stresnu vožnju do aerodroma u Bangkoku **klimatizovanim noćnim vozom druge klase** (**900 do 1.050 THB / 24 do 28 €**). Izaberi **donji ležaj** (širi je i ima prozor), uštedi noć hotela i probudi se uz pogled na severne planine.
+Zameni stresnu vožnju do aerodroma u Bangkoku **klimatizovanim noćnim vozom druge klase** (**840 do 1.041 THB / 22 do 28 €**). Izaberi **donji ležaj** (širi je i ima prozor), uštedi noć hotela i probudi se uz pogled na severne planine.
 
-Kad se smestiš, uhvati lokalni voz od 1,40 € do uspavanog **Lampanga** (drvene kuće uz reku i vikend ulica bez gužve) ili ostani dve noći pod liticama **Čijang Daoa** u kućicama kraj pirinčanih polja za manje od 17 €/noć.
+Kad se smestiš, uhvati lokalni voz 3. klase za 73 do 100 THB (oko 2 do 2,70 €) do uspavanog **Lampanga** (drvene kuće uz reku i vikend ulica bez gužve) ili ostani dve noći pod liticama **Čijang Daoa** u kućicama kraj pirinčanih polja za manje od 17 €/noć.
 
 <div class="field-box">
   <p class="field-box-title">Šta preskočiti na severu Tajlanda</p>

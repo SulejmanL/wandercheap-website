@@ -1,5 +1,6 @@
 ---
 title: "Palermo i zapadna Sicilija za 45 €/dan: Arapske kupole, arancine za 2,50 € i prolećno more"
+seoTitle: "Palermo i zapadna Sicilija za 45 €/dan"
 subtitle: "Zašto poseta Palermu, Čefaluu i Eričeu u aprilu ili maju donosi žive pijace, toplo more i upola niži račun za smeštaj nego leti."
 description: "Iskren prolećni budžet vodič za Palermo i zapadnu Siciliju za 45 €/dan sa realnim cenama ulične hrane, mirnim kvartovima i lokalnim vozovima."
 category: "destination-guides"
@@ -8,6 +9,7 @@ budgetBadge: "45 € / DAN"
 dailyBudgetNum: 45
 readTime: "4 min čitanja"
 pubDate: 2026-04-16
+updatedDate: 2026-12-17
 heroImage: "/images/palermo.webp"
 heroAlt: "Sunčana ulica u Palermu na Siciliji u zlatni sat sa crvenim arapsko-normanskim kupolama u daljini, gajbama crvenih narandži i kamenim balkonima"
 featured: true
@@ -43,14 +45,14 @@ faq:
   - q: "Zašto je proleće mnogo bolje za Palermo od avgusta?"
     a: "U aprilu, maju i početkom juna dnevne temperature su prijatnih 22 do 26 °C, dvorišta mirišu na cvet narandže, a privatne sobe koštaju 35 do 45% manje nego u julu i avgustu."
   - q: "Da li mi treba rent-a-car za zapadnu Siciliju?"
-    a: "Ne ako ti je baza Palermo. Regionalni Trenitalia voz stiže u Čefalu za 50 minuta za oko 6,50 €, a redovni autobusi voze do Trapanija, Eričea i Monrealea za 3 do 10 €."
+    a: "Ne ako ti je baza Palermo. Regionalni Trenitalia voz stiže u Čefalu za 50 minuta za 7,10 do 9,00 €, a redovni autobusi voze do Trapanija, Eričea i Monrealea za 3 do 11 €."
   - q: "Koji je najbolji miran kvart za smeštaj u Palermu?"
     a: "Kalsa (blizu obale i botaničke bašte) ili Politeama odmah severno od starog centra. Iz oba kraja peške stižeš do svih pijaca, a noću spavaš mirno bez buke iz barova."
 ---
 
 Ako su te prolećne cene hotela na italijanskom kopnu naterale da se zapitaš da li Rim sad naplaćuje kiriju na sat, pogledaj južnije prema **Palermu**.
 
-Prestonica Sicilije ne liči ni na jedan drugi grad u Evropi. Crvene arapske kupole stoje iznad normanskih mozaika, barokni balkoni preliveni su jasminom, a lako ti se desi da zaobilaziš čoveka koji prodaje sveže kaktusove smokve iz gepeka Fiata iz 1998. dok operska pevačica tri sprata iznad tebe vežba skale. Umesto suvog spiska, prošetajmo kroz **48 realnih sati u zapadnoj Siciliji**.
+Prestonica Sicilije ne liči ni na jedan drugi grad u Evropi. Crvene arapske kupole stoje iznad normanskih mozaika, barokni balkoni preliveni su jasminom, a lako ti se desi da zaobilaziš čoveka koji prodaje sveže kaktusove smokve iz gepeka Fiata iz 1998. dok operska pevačica tri sprata iznad tebe vežba skale. Umesto suvog spiska, prošetajmo kroz **48 opuštenih sati u zapadnoj Siciliji**.
 
 ## Dan 1: Pijace, arapske kupole i gozba za 11 €
 
@@ -60,7 +62,7 @@ Kreni kao lokalac: popij jutarnji espreso stojeći za šankom (*al banco*) za **
 Odmah zatim ušetaj na **Mercato di Ballarò**. Prodavci viču, cenjkaju se i prže zalogaje na ovoj istoj kaldrmi već više od **1.000 godina** još od arapskog perioda. Uzmi hrskavu zlatnu *arancinu* i *pane e panelle* (sendvič sa leblebijom i limunom) za **4,50 € ukupno**.
 
 ### 11:30 · Katedrala sa četiri karijere
-Deset minuta hoda zapadno stoji **Katedrala u Palermu**. Tokom dve hiljade godina ovo isto mesto bilo je rimski hram, vizantijska crkva, velika džamija i konačno normanska katedrala. Priđi prvom stubu sa leve strane južnog ulaza i videćeš stih iz Kurana uklesan direktno u kamen.
+Deset minuta hoda zapadno stoji **[Katedrala u Palermu](https://whc.unesco.org/en/list/1487)**. Tokom dve hiljade godina ovo isto mesto bilo je rimski hram, vizantijska crkva, velika džamija i konačno normanska katedrala. Priđi prvom stubu sa leve strane južnog ulaza i videćeš stih iz Kurana uklesan direktno u kamen.
 
 <figure class="inline-postcard">
   <img src="/images/inline/palermo-cathedral.webp" alt="Arapsko-normanska fasada i kupole Katedrale u Palermu pod vedrim sicilijanskim nebom" width="720" height="480" loading="lazy" decoding="async" />
@@ -70,20 +72,20 @@ Deset minuta hoda zapadno stoji **Katedrala u Palermu**. Tokom dve hiljade godin
 ### 19:30 · Mirna večera u Kalsi
 Preskoči gužvu iza pijace Vucciria i spusti se u **Kalsu** kraj obale. Naruči domaću *pastu alla Norma* ili grilovanu sabljarku uz čašu lokalnog Nero d'Avola za **11 do 14 €**, pa završi sveže punjenim rikota *kanolom* (**2,50 €**).
 
-## Dan 2: Voz za 6,50 € do Čefalua (ili brda Monrealea)
+## Dan 2: Voz uz obalu za 7,10–9,00 € do Čefalua (ili brda Monrealea)
 
-Sedni na jutarnji regionalni Trenitalia voz na stanici Palermo Centrale. Pedeset minuta kasnije (**6,50 €**) izlaziš na peščani zaliv **Čefalua** pod visokom stenom. U aprilu i maju more je već prijatno, na plaži ima mesta, a izbegavaš letnje cene od 180 €/noć.
+Sedni na jutarnji [regionalni Trenitalia voz](https://www.trenitalia.com) na stanici Palermo Centrale. Pedeset minuta kasnije (**7,10 do 9,00 €**) izlaziš na peščani zaliv **Čefalua** pod visokom stenom. U aprilu i maju more je već prijatno, na plaži ima mesta, a izbegavaš letnje cene od 180 €/noć.
 
 <figure class="inline-postcard">
   <img src="/images/inline/cefalu-coast.webp" alt="Krovovi od terakote u Čefaluu iznad tirkiznog sicilijanskog zaliva pod strmom stenom" width="720" height="480" loading="lazy" decoding="async" />
   <figcaption>Čefalu je na samo 50 minuta vozom istočno od Palerma, idealan za prolećno kupanje.</figcaption>
 </figure>
 
-Ako više voliš zlatne mozaike od plaže, zameni voz gradskim autobusom **AMAT 389** do **Monrealea** (**1,60 €** sa kioska umesto 35 € preko agencije).
+Ako više voliš zlatne mozaike od plaže, zameni voz gradskim autobusom **[AMAT 389](https://www.amat.pa.it)** do **Monrealea** (**1,60 €** sa kioska umesto 35 € preko agencije).
 
 ## Gde spavati i realni troškovi prevoza
 
-| Potez ili baza | Pametna opcija | Realna prolećna cena |
+| Potez ili baza | Pametna opcija | Procenjena prolećna cena |
 | :--- | :--- | :--- |
 | **Aerodrom do grada** | Trinacria Express voz (50 min) | 6,80 € (taksi je 45 €+) |
 | **Mirna privatna soba** | Porodični B&B u Kalsi ili Politeami | 26 do 38 € / osobi |

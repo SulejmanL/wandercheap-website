@@ -1,5 +1,6 @@
 ---
 title: "The €10 Street Food Rule: Eat Better Than €40 Tourist Traps"
+seoTitle: "The €10 Street Food Rule: Skip Tourist Traps"
 subtitle: "How to spot unforgettable €3 to €5 neighborhood kitchens, avoid stomach drama, and turn every meal into the best part of your trip."
 description: "A joyful, practical guide to eating amazing local food on €9 to €11 a day anywhere in the world, spotting authentic spots and staying healthy."
 category: "eat-like-a-local"
@@ -8,6 +9,7 @@ budgetBadge: "€10 / DAY FOOD"
 dailyBudgetNum: 14
 readTime: "4 min read"
 pubDate: 2026-04-02
+updatedDate: 2026-12-17
 heroImage: "/images/streetfood.webp"
 heroAlt: "Overhead sunlit wooden street-eatery table with steaming bowls of fresh herb-topped noodles, crusty bread, and ceramic coffee cups"
 featured: false
@@ -45,7 +47,7 @@ In Bangkok, Sarajevo, Lisbon, Mexico City, and Hanoi alike, specialists beat gen
 
 A stall that only makes **one soup**, **two kinds of tacos**, or **three baked pies** has zero leftover ingredients sitting in a freezer. Everything goes from market to pot to your bowl in hours. That makes it both **fresher** and **far safer** than a half-empty tourist restaurant reheating a 60-item menu.
 
-> **Fun fact:** The Michelin Guide officially proved that white tablecloths have nothing to do with great cooking when it awarded Michelin stars to humble hawker stalls in Singapore and Bangkok, including **Jay Fai's open-flame street wok** and **Hill Street Tai Hwa Pork Noodle**, where an unforgettable bowl still costs under €6. Plastic stools really do hold culinary royalty.
+> **Fun fact:** The [Michelin Guide](https://guide.michelin.com) officially proved that white tablecloths have nothing to do with great cooking when it awarded Michelin stars to humble street spots in Bangkok and Singapore, including **Jay Fai's open-flame street wok** (famous for splurge crab omelettes) and Singapore's **Hill Street Tai Hwa Pork Noodle**, where a Michelin-starred bowl still starts at SGD 8 (about €5.50, or up to €10 for larger bowls). Plastic stools really do hold culinary royalty.
 
 <figure class="inline-postcard">
   <img src="/images/inline/street-market.webp" alt="Evening street food market stalls glowing under canopies with locals gathering around plastic stools" width="720" height="480" loading="lazy" decoding="async" />

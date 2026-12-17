@@ -1,13 +1,15 @@
 ---
 title: "Palermo & Western Sicily on €45/Day: Arab Domes, €2.50 Arancine & Spring Seas"
+seoTitle: "Palermo & West Sicily on €45/Day in Spring"
 subtitle: "Why visiting Palermo, Cefalù, and Erice in April or May gives you vibrant street markets, warm beaches, and half the summer hotel bill."
-description: "An honest €45/day spring budget travel guide to Palermo and western Sicily with real street food prices, quiet neighborhood stays, and regional train tips."
+description: "An honest €45/day spring budget travel guide to Palermo and western Sicily with estimated street food prices, quiet neighborhood stays, and regional train tips."
 category: "destination-guides"
 region: "Sicily · Italy"
 budgetBadge: "€45 / DAY"
 dailyBudgetNum: 45
 readTime: "4 min read"
 pubDate: 2026-04-16
+updatedDate: 2026-12-17
 heroImage: "/images/palermo.webp"
 heroAlt: "Golden-hour sunlit lane in Palermo, Sicily looking toward red Arab-Norman domes with blood oranges and weathered honey-stone balconies"
 featured: true
@@ -43,14 +45,14 @@ faq:
   - q: "Is Palermo good to visit in spring compared to August?"
     a: "Spring is dramatically better. In April, May, and early June, daytime highs sit comfortably around 22 to 26°C, orange blossoms perfume the courtyards, and private rooms cost 35 to 45% less than July and August."
   - q: "Do I need a rental car for western Sicily?"
-    a: "Not for a classic base in Palermo. Regional Trenitalia trains reach Cefalù in 50 minutes for about €6.50, and frequent buses connect Palermo to Trapani, Erice, and Monreale for €3 to €10."
+    a: "Not for a classic base in Palermo. Regional Trenitalia trains reach Cefalù in 50 minutes for €7.10 to €9.00, and frequent buses connect Palermo to Trapani, Erice, and Monreale for €3 to €11."
   - q: "What is the best quiet neighborhood to stay in Palermo?"
     a: "Kalsa (near the seafront and botanical garden) or Politeama just north of the historic center. Both give you easy walking access to the markets without late-night bar noise under your window."
 ---
 
 If mainland Italy's spring hotel prices made you wonder whether Rome now charges rent by the hour, look south to **Palermo**.
 
-Sicily's capital feels like nowhere else in Europe. Red Arab domes sit above Norman mosaics, baroque balconies spill over with jasmine, and you might easily step around someone selling fresh prickly pears from the trunk of a 1998 Fiat while an opera singer practices scales three floors above your head. Instead of handing you another dry checklist, let us walk through **48 real hours in western Sicily** at a spring pace.
+Sicily's capital feels like nowhere else in Europe. Red Arab domes sit above Norman mosaics, baroque balconies spill over with jasmine, and you might easily step around someone selling fresh prickly pears from the trunk of a 1998 Fiat while an opera singer practices scales three floors above your head. Instead of handing you another dry checklist, let us walk through **48 unhurried hours in western Sicily** at a spring pace.
 
 ## Day 1: Markets, Arab Domes & €11 Worth of Feasting
 
@@ -60,7 +62,7 @@ Start like a local: drink your espresso standing at a neighborhood bar counter (
 From there, dive straight into **Mercato di Ballarò**. Vendors have been shouting, haggling, and frying snacks on these exact cobblestones for more than **1,000 years**, ever since the city's Arab period. Grab a golden crispy *arancina* and a lemon-spritzed *pane e panelle* (chickpea fritter sandwich) for **€4.50 total**.
 
 ### 11:30 AM · The Cathedral With Four Careers
-Walk ten minutes west to **Palermo Cathedral**. Over two millennia, this single building served as a Roman temple, a Byzantine church, a grand mosque, and finally a Norman cathedral. Look closely at the first column on the left side of the southern porch and you can still spot a verse from the Quran carved straight into the stone.
+Walk ten minutes west to **[Palermo Cathedral](https://whc.unesco.org/en/list/1487)**. Over two millennia, this single building served as a Roman temple, a Byzantine church, a grand mosque, and finally a Norman cathedral. Look closely at the first column on the left side of the southern porch and you can still spot a verse from the Quran carved straight into the stone.
 
 <figure class="inline-postcard">
   <img src="/images/inline/palermo-cathedral.webp" alt="Arab-Norman honey-stone facade and domes of Palermo Cathedral under blue Sicilian sky" width="720" height="480" loading="lazy" decoding="async" />
@@ -70,20 +72,20 @@ Walk ten minutes west to **Palermo Cathedral**. Over two millennia, this single 
 ### 07:30 PM · Quiet Dinner in Kalsa
 Skip the crowded bars right behind Vucciria and wander down to **Kalsa** near the seafront. Order *pasta alla Norma* or grilled swordfish with a quarter-liter of local Nero d'Avola at a family trattoria for **€11 to €14**, then finish with a freshly piped ricotta *cannolo* (**€2.50**).
 
-## Day 2: A €6.50 Coastal Train to Cefalù (or Monreale Hills)
+## Day 2: A €7.50 Coastal Train to Cefalù (or Monreale Hills)
 
-Board the morning regional Trenitalia train at Palermo Centrale. Fifty minutes later (**€6.50**), you step out onto **Cefalù's** sandy cove beneath a towering limestone cliff. In April and May the water is refreshing, beach towels have elbow room, and you avoid the €180/night July hotel rates.
+Board the morning [regional Trenitalia train](https://www.trenitalia.com) at Palermo Centrale. Fifty minutes later (**€7.10 to €9.00**), you step out onto **Cefalù's** sandy cove beneath a towering limestone cliff. In April and May the water is refreshing, beach towels have elbow room, and you avoid the €180/night July hotel rates.
 
 <figure class="inline-postcard">
   <img src="/images/inline/cefalu-coast.webp" alt="Terracotta rooftops of Cefalù hugging a turquoise Sicilian bay beneath a rocky headland" width="720" height="480" loading="lazy" decoding="async" />
   <figcaption>Cefalù sits 50 minutes east of Palermo by regional train, ideal for a calm spring swim.</figcaption>
 </figure>
 
-If you prefer golden mosaics over beaches, swap the train for the public **AMAT 389 bus** up to **Monreale** (**€1.60** bought at a corner *tabaccheria* instead of €35 on a tour bus).
+If you prefer golden mosaics over beaches, swap the train for the public **[AMAT 389 bus](https://www.amat.pa.it)** up to **Monreale** (**€1.60** bought at a corner *tabaccheria* instead of €35 on a tour bus).
 
-## Where to Sleep & Real Transit Costs
+## Where to Sleep & Estimated Transit Costs
 
-| Move or Base | Smart Budget Option | Real Spring Price |
+| Move or Base | Smart Budget Option | Estimated Spring Price |
 | :--- | :--- | :--- |
 | **Airport to City** | Trinacria Express train (50 min) | €6.80 (taxi is €45+) |
 | **Quiet Private Room** | Family B&B in Kalsa or Politeama | €26 to €38 / person |

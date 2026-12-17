@@ -1,5 +1,6 @@
 ---
-title: "Kako sam prestao da plaćam 740 € za letove od 310 € (bez mitova o utorku u 3 ujutru)"
+title: "Kako prestati da plaćaš 740 € za letove od 310 € (bez mitova o utorku u 3 ujutru)"
+seoTitle: "Kako da ne preplaćuješ letove (bez mitova)"
 subtitle: "Zaboravi brisanje kolačića u pregledaču. Evo 5 dosadnih, ponovljivih trikova sa rutama koji stvarno prepolove cenu karte."
 description: "Praktični trikovi za jeftine letove koji zaista rade: open-jaw karte, pozicioni aerodromi, fleksibilni kalendari i matematika ručnog prtljaga."
 category: "flight-hacks"
@@ -8,6 +9,7 @@ budgetBadge: "JEFTINI LETOVI"
 dailyBudgetNum: 23
 readTime: "5 min čitanja"
 pubDate: 2026-04-06
+updatedDate: 2026-12-17
 heroImage: "/images/flights.webp"
 heroAlt: "Topli zalazak sunca kroz prozor aviona iznad zlatnih oblaka i obale uz putnu svesku i šolju kafe"
 featured: false
@@ -41,7 +43,7 @@ Sačuvaj san. Avio kompanije koriste automatizovane sisteme tarifnih kvota i tvo
 
 Većina ljudi prvo izabere tačan grad, a onda bespomoćno prihvati bilo koju cenu koja iskoči. Obrni redosled.
 
-Otvori **Google Flights Explore** (ili Skyscanner *Everywhere*), unesi svoj aerodrom, izaberi **„1 nedelja u maju“** umesto fiksnih datuma i pogledaj mapu. Redovno ćeš videti povratni let od 285 € za Milano, Lisabon ili Atinu odmah pored leta od 725 € za Amsterdam u potpuno istoj nedelji.
+Otvori **[Google Flights Explore](https://www.google.com/travel/explore)** (ili Skyscanner *Everywhere*), unesi svoj aerodrom, izaberi **„1 nedelja u maju“** umesto fiksnih datuma i pogledaj mapu. Redovno ćeš videti povratni let od 285 € za Milano, Lisabon ili Atinu odmah pored leta od 725 € za Amsterdam u potpuno istoj nedelji.
 
 > **Tajna:** Kad jednom jeftino sletiš u Evropu ili Jugoistočnu Aziju, regionalni vozovi i kratki letovi koštaju 15 do 40 €. Neka najjeftiniji ulazni aerodrom izabere tvoj prvi grad.
 
@@ -71,7 +73,7 @@ Niskobudžetne kompanije ne zarađuju na tvom sedištu od 29 €. Zarađuju na k
 
 ## 5. Uradi proveru „ukupne cene do centra grada“
 
-| Tip kompanije | Reklamirana karta | Prtljag + sedište | Prevoz sa aerodroma | Realna cena |
+| Tip kompanije | Reklamirana karta | Prtljag + sedište | Prevoz sa aerodroma | Ukupna cena na naplati |
 | :--- | :--- | :--- | :--- | :--- |
 | **Ultra jeftina (daleki aerodrom)** | 39 € | +58 € | +24 € bus (90 min) | **121 €** |
 | **Klasična kompanija (glavni aerodrom)** | 98 € | Uključeno | +6 € metro (20 min) | **104 €** |
