@@ -22,7 +22,7 @@ const calcHref = localizePath("/calculator", lang);
 
 <section
   id="travel-playbox"
-  class="relative overflow-hidden border-y border-teal-deep/40 bg-gradient-to-br from-[#1b342e] via-[#24453d] to-[#172c27] py-12 sm:py-16 scroll-mt-20"
+  class="relative overflow-hidden border-y border-teal-deep/25 bg-gradient-to-br from-[#3e6b5c] via-[#4c7c6b] to-[#3e6b5c] py-12 sm:py-16 scroll-mt-20"
   aria-labelledby="wc-playbox-heading"
 >
   <div
@@ -314,19 +314,52 @@ const calcHref = localizePath("/calculator", lang);
             </button>
           </div>
 
-          <!-- Compass Result Card -->
+          <!-- Compass Result Card (with AI Assistant Kompas Avatar & Spin Dial) -->
           <div class="flex flex-col justify-between rounded-3xl border border-sand-200 bg-paper p-5 sm:p-6 lg:col-span-6">
             <div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-terra">
-                  {isSr ? "✦ Predlog kompasa" : "✦ Compass Match"}
-                </span>
+              <!-- Kompas AI Assistant header with animated spinning dial -->
+              <div class="flex items-center justify-between gap-3 border-b border-sand-200/80 pb-4">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="relative flex h-16 w-16 shrink-0 items-center justify-center">
+                    <svg
+                      id="wc-comp-dial"
+                      viewBox="0 0 80 80"
+                      class="wc-comp-dial pointer-events-none absolute inset-0 h-full w-full"
+                      aria-hidden="true"
+                    >
+                      <circle cx="40" cy="40" r="37" fill="none" stroke="#c4893b" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7" />
+                      <polygon points="40,1 44,9 36,9" fill="#945d18" />
+                      <polygon points="40,79 44,71 36,71" fill="#3e6b5c" opacity="0.65" />
+                      <polygon points="79,40 71,44 71,36" fill="#3e6b5c" opacity="0.65" />
+                      <polygon points="1,40 9,44 9,36" fill="#3e6b5c" opacity="0.65" />
+                    </svg>
+                    <span
+                      id="wc-comp-avatar"
+                      class="wc-comp-avatar flex h-12 w-12 items-center justify-center rounded-full border-2 border-honey/60 bg-cream text-2xl shadow-xs select-none"
+                      aria-hidden="true"
+                    >
+                      🧭
+                    </span>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-serif text-sm font-bold text-ink">Kompas</span>
+                      <span class="rounded-full border border-teal/25 bg-teal-soft px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-teal-deep">
+                        {isSr ? "AI asistent" : "AI Assistant"}
+                      </span>
+                    </div>
+                    <p id="wc-comp-status" class="mt-0.5 truncate font-mono text-[11px] text-terra">
+                      {isSr ? "✦ Moj predlog za tvoj budžet" : "✦ My pick for your budget"}
+                    </p>
+                  </div>
+                </div>
                 <span
                   id="wc-comp-cost"
-                  class="rounded-full border border-teal/25 bg-white px-3 py-1 font-mono text-xs font-bold text-teal-deep"
+                  class="shrink-0 rounded-full border border-teal/25 bg-white px-3 py-1 font-mono text-xs font-bold text-teal-deep"
                 ></span>
               </div>
-              <h3 id="wc-comp-city" class="mt-2.5 font-serif text-2xl font-semibold text-ink sm:text-3xl"></h3>
+
+              <h3 id="wc-comp-city" class="mt-3.5 font-serif text-2xl font-semibold text-ink sm:text-3xl"></h3>
               <p id="wc-comp-country" class="font-mono text-xs text-muted"></p>
               <p id="wc-comp-fact" class="mt-3 text-sm leading-relaxed text-ink/90"></p>
             </div>
@@ -415,7 +448,14 @@ const calcHref = localizePath("/calculator", lang);
           <!-- Left: Framed authentic photo -->
           <div class="flex flex-col justify-between lg:col-span-5">
             <div class="rounded-3xl border border-sand-200 bg-paper p-3 shadow-xs">
-              <div class="relative overflow-hidden rounded-2xl bg-cream">
+              <div
+                id="wc-pic-zoom-wrap"
+                role="button"
+                tabindex="0"
+                aria-label={isSr ? "Klikni da uvećaš sliku" : "Click to zoom photo"}
+                title={isSr ? "Klikni za uvećanje slike" : "Click to zoom"}
+                class="wc-cursor-zoom-in group relative overflow-hidden rounded-2xl bg-cream"
+              >
                 <img
                   id="wc-pic-img"
                   src={initialPicture.image}
@@ -424,9 +464,9 @@ const calcHref = localizePath("/calculator", lang);
                   height="480"
                   loading="lazy"
                   decoding="async"
-                  class="aspect-[4/3] w-full object-cover"
+                  class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                 />
-                <div class="absolute left-3 top-3 flex items-center gap-2">
+                <div class="pointer-events-none absolute left-3 top-3 flex items-center gap-2">
                   <span
                     id="wc-pic-counter"
                     class="rounded-full border border-white/60 bg-paper/92 px-3 py-1 font-mono text-[11px] font-bold text-teal-deep shadow-xs backdrop-blur-sm"
@@ -434,13 +474,16 @@ const calcHref = localizePath("/calculator", lang);
                     01 / {String(pictureItems.length).padStart(2, "0")}
                   </span>
                 </div>
-                <div class="absolute right-3 top-3">
+                <div class="pointer-events-none absolute right-3 top-3">
                   <span
                     id="wc-pic-streak"
                     class="rounded-full border border-white/60 bg-paper/92 px-3 py-1 font-mono text-[11px] font-bold text-terra shadow-xs backdrop-blur-sm"
                   >
                     {isSr ? "Poeni: 0 · Niz: 0" : "Score: 0 · Streak: 0"}
                   </span>
+                </div>
+                <div class="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-ink/60 px-2.5 py-1 font-mono text-[10px] font-semibold text-white opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100">
+                  🔍 {isSr ? "Uvećaj" : "Zoom"}
                 </div>
               </div>
 
@@ -595,9 +638,48 @@ const calcHref = localizePath("/calculator", lang);
   .wc-flip-back {
     transform: rotateY(180deg);
   }
+  @keyframes wc-kompas-spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    70% {
+      transform: rotate(620deg);
+    }
+    88% {
+      transform: rotate(745deg);
+    }
+    100% {
+      transform: rotate(720deg);
+    }
+  }
+  @keyframes wc-kompas-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.07);
+    }
+  }
+  .wc-comp-dial.is-spinning {
+    animation: wc-kompas-spin 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .wc-comp-avatar.is-spinning {
+    animation: wc-kompas-pulse 0.45s ease-in-out 2;
+  }
+  .wc-cursor-zoom-in {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='13' cy='13' r='9.5' fill='%23faf7f2' fill-opacity='0.94' stroke='%232f5548' stroke-width='2.2'/%3E%3Cpath d='M20.2 20.2 L28 28' stroke='%23945d18' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M13 9 V17 M9 13 H17' stroke='%232f5548' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 13 13, zoom-in;
+  }
+  :global(.wc-cursor-zoom-out) {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='13' cy='13' r='9.5' fill='%23faf7f2' fill-opacity='0.94' stroke='%23945d18' stroke-width='2.2'/%3E%3Cpath d='M20.2 20.2 L28 28' stroke='%232f5548' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M9 13 H17' stroke='%23945d18' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 13 13, zoom-out;
+  }
   @media (prefers-reduced-motion: reduce) {
     .wc-flip-card {
       transition: none;
+    }
+    .wc-comp-dial.is-spinning,
+    .wc-comp-avatar.is-spinning {
+      animation: none;
     }
   }
 </style>
@@ -730,6 +812,10 @@ const calcHref = localizePath("/calculator", lang);
     const compDayBtns = box.querySelectorAll("[data-comp-days]");
     const compVibeBtns = box.querySelectorAll("[data-comp-vibe]");
     const compSpinBtn = document.getElementById("wc-comp-spin");
+    const compIconEl = document.getElementById("wc-comp-icon");
+    const compDialEl = document.getElementById("wc-comp-dial");
+    const compAvatarEl = document.getElementById("wc-comp-avatar");
+    const compStatusEl = document.getElementById("wc-comp-status");
     const compCityEl = document.getElementById("wc-comp-city");
     const compCountryEl = document.getElementById("wc-comp-country");
     const compCostEl = document.getElementById("wc-comp-cost");
@@ -785,17 +871,49 @@ const calcHref = localizePath("/calculator", lang);
       }
 
       spinning = true;
+      if (compDialEl) {
+        compDialEl.classList.remove("is-spinning");
+        void compDialEl.offsetWidth;
+        compDialEl.classList.add("is-spinning");
+      }
+      if (compAvatarEl) {
+        compAvatarEl.classList.remove("is-spinning");
+        void compAvatarEl.offsetWidth;
+        compAvatarEl.classList.add("is-spinning");
+      }
+      if (compIconEl) {
+        compIconEl.style.display = "inline-block";
+        compIconEl.style.transition = "transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)";
+        compIconEl.style.transform = "rotate(720deg)";
+      }
+      if (compStatusEl) {
+        compStatusEl.textContent = isSr
+          ? "✦ Kompas traži idealan grad..."
+          : "✦ Kompas is scouting your next city...";
+      }
+
       let ticks = 0;
       const iv = setInterval(() => {
         const preview = compassData[Math.floor(Math.random() * compassData.length)];
         renderCompassCity(preview);
         ticks++;
-        if (ticks >= 7) {
+        if (ticks >= 10) {
           clearInterval(iv);
           renderCompassCity(chosen);
+          if (compStatusEl) {
+            compStatusEl.textContent = isSr
+              ? "✦ Kompas predlaže ovu destinaciju"
+              : "✦ Kompas recommends this match";
+          }
+          if (compIconEl) {
+            compIconEl.style.transition = "none";
+            compIconEl.style.transform = "rotate(0deg)";
+          }
+          compDialEl?.classList.remove("is-spinning");
+          compAvatarEl?.classList.remove("is-spinning");
           spinning = false;
         }
-      }, 75);
+      }, 90);
     };
 
     compBudgetBtns.forEach((btn) => {
@@ -1453,6 +1571,96 @@ const calcHref = localizePath("/calculator", lang);
           ? "Poeni i niz su resetovani. Možeš odmah da započneš novu seriju!"
           : "Score and streak reset. Ready for a fresh run!"
       );
+    });
+
+    // --- Click-to-Zoom (~1.9x in-place, clean without overlays) ---
+    const picZoomWrap = document.getElementById("wc-pic-zoom-wrap");
+    let activeZoom = null;
+
+    const closePicZoom = () => {
+      if (!activeZoom) return;
+      const { backdrop, clone, onKey } = activeZoom;
+      activeZoom = null;
+      window.removeEventListener("keydown", onKey);
+      const backRect = picImg?.getBoundingClientRect();
+      backdrop.style.opacity = "0";
+      if (backRect) {
+        clone.style.left = `${backRect.left}px`;
+        clone.style.top = `${backRect.top}px`;
+        clone.style.width = `${backRect.width}px`;
+        clone.style.height = `${backRect.height}px`;
+        clone.style.borderRadius = "1rem";
+        clone.style.boxShadow = "none";
+      }
+      setTimeout(() => {
+        if (picImg) picImg.style.opacity = "";
+        backdrop.remove();
+        clone.remove();
+      }, 280);
+    };
+
+    const openPicZoom = () => {
+      if (!picImg || activeZoom) return;
+      const rect = picImg.getBoundingClientRect();
+      const pad = 16;
+      const maxW = Math.max(240, window.innerWidth - pad * 2);
+      const maxH = Math.max(180, window.innerHeight - pad * 2);
+      const scale = Math.min(1.9, maxW / rect.width, maxH / rect.height);
+      const targetW = rect.width * scale;
+      const targetH = rect.height * scale;
+
+      // Keep same center relative to original image, clamping only if it would clip off-screen
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      let targetLeft = cx - targetW / 2;
+      let targetTop = cy - targetH / 2;
+      targetLeft = Math.max(pad, Math.min(window.innerWidth - pad - targetW, targetLeft));
+      targetTop = Math.max(pad, Math.min(window.innerHeight - pad - targetH, targetTop));
+
+      const backdrop = document.createElement("div");
+      backdrop.className = "wc-cursor-zoom-out";
+      backdrop.style.cssText =
+        "position:fixed;inset:0;z-index:9998;background:rgba(20,32,29,0.45);backdrop-filter:blur(2px);opacity:0;transition:opacity 280ms ease;";
+
+      const clone = document.createElement("img");
+      clone.src = picImg.currentSrc || picImg.src;
+      clone.alt = picImg.alt || "";
+      clone.className = "wc-cursor-zoom-out";
+      clone.style.cssText = `position:fixed;z-index:9999;object-fit:cover;left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px;border-radius:1rem;transition:all 300ms cubic-bezier(0.22,1,0.36,1);box-shadow:0 32px 80px -16px rgba(0,0,0,0.55);`;
+
+      const onKey = (e) => {
+        if (e.key === "Escape") closePicZoom();
+      };
+
+      backdrop.addEventListener("click", closePicZoom);
+      clone.addEventListener("click", closePicZoom);
+      window.addEventListener("keydown", onKey);
+
+      document.body.appendChild(backdrop);
+      document.body.appendChild(clone);
+      picImg.style.opacity = "0";
+      activeZoom = { backdrop, clone, onKey };
+
+      requestAnimationFrame(() => {
+        backdrop.style.opacity = "1";
+        clone.style.left = `${targetLeft}px`;
+        clone.style.top = `${targetTop}px`;
+        clone.style.width = `${targetW}px`;
+        clone.style.height = `${targetH}px`;
+        clone.style.borderRadius = "1.25rem";
+      });
+    };
+
+    picZoomWrap?.addEventListener("click", () => {
+      if (activeZoom) closePicZoom();
+      else openPicZoom();
+    });
+    picZoomWrap?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (activeZoom) closePicZoom();
+        else openPicZoom();
+      }
     });
 
     if (pictureItems.length > 0) {
