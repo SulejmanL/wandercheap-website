@@ -26,13 +26,14 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
   body {
     background-color: var(--color-paper);
     color: var(--color-ink);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::selection {

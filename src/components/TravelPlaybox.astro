@@ -120,7 +120,7 @@ const calcHref = localizePath("/calculator", lang);
         <div class="wc-flip-scene">
           <div id="wc-flip-card" class="wc-flip-card">
             <!-- FRONT SIDE -->
-            <div class="wc-flip-face wc-flip-front rounded-[1.75rem] border border-sand-200 bg-white p-6 sm:p-8 shadow-[0_18px_44px_-28px_rgba(31,42,40,0.22)]">
+            <div class="wc-flip-face wc-flip-front min-w-0 rounded-[1.5rem] sm:rounded-[1.75rem] border border-sand-200 bg-white p-4 sm:p-8 shadow-[0_18px_44px_-28px_rgba(31,42,40,0.22)]">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-2">
                   <span
@@ -177,7 +177,7 @@ const calcHref = localizePath("/calculator", lang);
             </div>
 
             <!-- BACK SIDE -->
-            <div class="wc-flip-face wc-flip-back rounded-[1.75rem] border border-teal/30 bg-[#FAF6EE] p-6 sm:p-8 shadow-[0_18px_44px_-28px_rgba(31,42,40,0.22)]">
+            <div class="wc-flip-face wc-flip-back min-w-0 rounded-[1.5rem] sm:rounded-[1.75rem] border border-teal/30 bg-[#FAF6EE] p-4 sm:p-8 shadow-[0_18px_44px_-28px_rgba(31,42,40,0.22)]">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span
                   id="wc-curio-back-place"
@@ -230,8 +230,8 @@ const calcHref = localizePath("/calculator", lang);
 
       <!-- PANEL 2: Spin the Budget Compass -->
       <div data-pb-panel="compass" class="mt-4 sm:mt-6 hidden">
-        <div class="grid gap-6 rounded-[1.75rem] border border-sand-200 bg-white p-6 sm:p-8 lg:grid-cols-12">
-          <div class="space-y-4 lg:col-span-6">
+        <div class="grid gap-5 sm:gap-6 rounded-[1.5rem] sm:rounded-[1.75rem] border border-sand-200 bg-white p-4 sm:p-8 lg:grid-cols-12">
+          <div class="min-w-0 space-y-4 lg:col-span-6">
             <div>
               <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
                 {isSr ? "01 · Ukupan budžet (sa letom po osobi)" : "01 · Total budget (incl. flight per person)"}
@@ -313,12 +313,12 @@ const calcHref = localizePath("/calculator", lang);
           </div>
 
           <!-- Compass Result Card (with AI Assistant Kompas Avatar & Spin Dial) -->
-          <div class="flex flex-col justify-between rounded-3xl border border-sand-200 bg-paper p-5 sm:p-6 lg:col-span-6">
-            <div>
+          <div class="min-w-0 flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-sand-200 bg-paper p-4 sm:p-6 lg:col-span-6">
+            <div class="min-w-0">
               <!-- Kompas AI Assistant header with animated spinning dial -->
-              <div class="flex items-center justify-between gap-3 border-b border-sand-200/80 pb-4">
-                <div class="flex items-center gap-3.5 min-w-0">
-                  <div class="relative flex h-16 w-16 shrink-0 items-center justify-center">
+              <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-sand-200/80 pb-3.5 sm:pb-4">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="relative flex h-12 w-12 sm:h-16 sm:w-16 shrink-0 items-center justify-center">
                     <svg
                       id="wc-comp-dial"
                       viewBox="0 0 80 80"
@@ -333,7 +333,7 @@ const calcHref = localizePath("/calculator", lang);
                     </svg>
                     <span
                       id="wc-comp-avatar"
-                      class="wc-comp-avatar flex h-12 w-12 items-center justify-center rounded-full border-2 border-honey/60 bg-cream text-2xl shadow-xs select-none"
+                      class="wc-comp-avatar flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-full border-2 border-honey/60 bg-cream text-lg sm:text-2xl shadow-xs select-none"
                       aria-hidden="true"
                     >
                       🧭
@@ -346,14 +346,14 @@ const calcHref = localizePath("/calculator", lang);
                         {isSr ? "AI asistent" : "AI Assistant"}
                       </span>
                     </div>
-                    <p id="wc-comp-status" class="mt-0.5 truncate font-mono text-[11px] text-terra">
+                    <p id="wc-comp-status" class="mt-0.5 font-mono text-[11px] leading-snug text-terra break-words">
                       {isSr ? "✦ Moj predlog za tvoj budžet" : "✦ My pick for your budget"}
                     </p>
                   </div>
                 </div>
                 <span
                   id="wc-comp-cost"
-                  class="shrink-0 rounded-full border border-teal/25 bg-white px-3 py-1 font-mono text-xs font-bold text-teal-deep"
+                  class="shrink-0 rounded-full border border-teal/25 bg-white px-2.5 py-1 sm:px-3 font-mono text-[11px] sm:text-xs font-bold text-teal-deep"
                 ></span>
               </div>
 
@@ -384,7 +384,7 @@ const calcHref = localizePath("/calculator", lang);
 
       <!-- PANEL 3: Guess the Local Price Mini-Quiz -->
       <div data-pb-panel="quiz" class="mt-4 sm:mt-6 hidden">
-        <div class="rounded-[1.75rem] border border-sand-200 bg-white p-6 sm:p-8">
+        <div class="min-w-0 rounded-[1.5rem] sm:rounded-[1.75rem] border border-sand-200 bg-white p-4 sm:p-8">
           <div id="wc-quiz-active">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span
@@ -444,7 +444,7 @@ const calcHref = localizePath("/calculator", lang);
       <div data-pb-panel="picture" class="mt-4 sm:mt-6">
         <div class="grid gap-5 rounded-[1.5rem] sm:rounded-[1.75rem] border border-sand-200 bg-white p-4 sm:p-8 lg:grid-cols-12">
           <!-- Left: Framed authentic photo -->
-          <div class="flex flex-col justify-between lg:col-span-5">
+          <div class="min-w-0 flex flex-col justify-between lg:col-span-5">
             <div class="rounded-2xl sm:rounded-3xl border border-sand-200 bg-paper p-2.5 sm:p-3 shadow-xs">
               <div
                 id="wc-pic-zoom-wrap"
@@ -517,7 +517,7 @@ const calcHref = localizePath("/calculator", lang);
           </div>
 
           <!-- Right: Input, 5-attempt tracker, distance & associations -->
-          <div class="flex flex-col justify-between lg:col-span-7">
+          <div class="min-w-0 flex flex-col justify-between lg:col-span-7">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-terra">
