@@ -67,12 +67,30 @@ const MCP_TOOLS = [
   },
 ];
 
+const SECURITY_HEADERS = {
+  "X-Frame-Options": "DENY",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+  "Content-Security-Policy":
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://n8n.srv1528732.hstgr.cloud https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+};
+
+function applySecurityHeaders(headers) {
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+    if (!headers.has(k)) headers.set(k, v);
+  }
+}
+
 function mcpHeaders(extra = {}) {
   return {
     "Content-Type": "application/json; charset=utf-8",
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Accept, MCP-Protocol-Version, Mcp-Session-Id",
+    "X-Content-Type-Options": "nosniff",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
     ...extra,
   };
 }
@@ -113,9 +131,17 @@ async function handleMcpRequest(request, env) {
     return jsonRpcError(null, -32600, "Method not allowed. Use POST for MCP JSON-RPC.", 405);
   }
 
+  if (Number(request.headers.get("content-length") || 0) > 65536) {
+    return jsonRpcError(null, -32600, "Payload too large.", 413);
+  }
+
   let body;
   try {
-    body = await request.json();
+    const rawText = await request.text();
+    if (rawText.length > 65536) {
+      return jsonRpcError(null, -32600, "Payload too large.", 413);
+    }
+    body = JSON.parse(rawText);
   } catch {
     return jsonRpcError(null, -32700, "Parse error: invalid JSON body.", 400);
   }
@@ -242,10 +268,10 @@ function resolveMarkdownPath(pathname) {
   if (clean === "/") return "/md/index.md";
   if (clean === "/sr") return "/md/sr.md";
   if (clean === "/calculator" || clean === "/sr/calculator") return "/md/calculator.md";
-  if (clean.startsWith("/guides/") && clean.length > "/guides/".length) {
+  if (/^\/guides\/[a-z0-9-]+$/.test(clean)) {
     return `/md${clean}.md`;
   }
-  if (clean.startsWith("/sr/guides/") && clean.length > "/sr/guides/".length) {
+  if (/^\/sr\/guides\/[a-z0-9-]+$/.test(clean)) {
     return `/md${clean}.md`;
   }
   return clean.startsWith("/sr") ? "/md/sr.md" : "/llms.txt";
@@ -273,6 +299,7 @@ export default {
         headers.set("Vary", "Accept");
         headers.set("Link", '</llms.txt>; rel="llms-txt"');
         headers.set("Cache-Control", "public, max-age=3600");
+        applySecurityHeaders(headers);
         return new Response(request.method === "HEAD" ? null : mdRes.body, {
           status: 200,
           headers,
@@ -291,6 +318,7 @@ export default {
     if (!headers.has("Link")) {
       headers.set("Link", '</llms.txt>; rel="llms-txt"');
     }
+    applySecurityHeaders(headers);
 
     return new Response(assetRes.body, {
       status: assetRes.status,

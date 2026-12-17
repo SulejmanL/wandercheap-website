@@ -194,7 +194,7 @@ const navCats = CATEGORIES.filter((c) =>
     </noscript>
 
     {schemas.map((schema) => (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
     ))}
 
     {lang === "sr" && (

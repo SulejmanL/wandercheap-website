@@ -47,6 +47,14 @@ const webMcpFormAttrs: Record<string, string> = {
         data-error={t.nlError}
         class="flex flex-col gap-2.5 sm:flex-row"
       >
+        <input
+          type="text"
+          name="website"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          class="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
+        />
         <label class="sr-only" for={`wc-email-${lang}`}>Email</label>
         <input
           id={`wc-email-${lang}`}
@@ -85,8 +93,14 @@ const webMcpFormAttrs: Record<string, string> = {
       const errorMsg = form.getAttribute("data-error") || "Please try again.";
 
       if (!input || !status) return;
+      const hp = form.querySelector('input[name="website"]');
+      if (hp && hp.value.trim()) {
+        status.textContent = successMsg;
+        input.value = "";
+        return;
+      }
       const email = input.value.trim();
-      if (!email) return;
+      if (!email || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/i.test(email)) return;
 
       if (btn) {
         btn.disabled = true;

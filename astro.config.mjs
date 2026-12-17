@@ -26,7 +26,7 @@ function externalLinks() {
     const href = node.properties?.href;
     if (node.type === "element" && node.tagName === "a" && typeof href === "string" && /^https?:\/\//.test(href) && !href.startsWith("https://wandercheap.com")) {
       node.properties.target = "_blank";
-      node.properties.rel = ["noopener"];
+      node.properties.rel = ["noopener", "noreferrer"];
     }
     (node.children ?? []).forEach(walk);
   };

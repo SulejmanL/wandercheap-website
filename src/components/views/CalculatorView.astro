@@ -642,22 +642,25 @@ const allGuidesHref = localizePath("/guides", lang);
           return;
         }
 
+        const escHtml = (s) =>
+          String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
         resultsBox.innerHTML = matches
           .map((d) => {
             const cozy = d.tiers[1];
             const cozyDaily = cozy.stay + cozy.food + cozy.transport + cozy.fun;
             const isSelected = d.id === dest.id;
             const dailyTxt = lang === "sr" ? `~${cozyDaily} €/dan` : `~€${cozyDaily}/d`;
-            return `<button type="button" data-pick-id="${d.id}" class="flex min-w-0 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition ${
+            return `<button type="button" data-pick-id="${escHtml(d.id)}" class="flex min-w-0 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition ${
               isSelected
                 ? "border-teal bg-teal-soft text-teal-deep"
                 : "border-sand-200 bg-white text-ink hover:border-teal/60"
             }">
               <span class="min-w-0">
-                <span class="block truncate text-xs font-bold">${d.name}</span>
-                <span class="block truncate text-[10px] text-muted">${d.country}${d.slug ? (lang === "sr" ? " · Vodič" : " · Guide") : ""}</span>
+                <span class="block truncate text-xs font-bold">${escHtml(d.name)}</span>
+                <span class="block truncate text-[10px] text-muted">${escHtml(d.country)}${d.slug ? (lang === "sr" ? " · Vodič" : " · Guide") : ""}</span>
               </span>
-              <span class="shrink-0 font-mono text-[11px] font-semibold text-terra">${dailyTxt}</span>
+              <span class="shrink-0 font-mono text-[11px] font-semibold text-terra">${escHtml(dailyTxt)}</span>
             </button>`;
           })
           .join("");
