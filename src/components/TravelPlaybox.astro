@@ -22,7 +22,7 @@ const calcHref = localizePath("/calculator", lang);
 
 <section
   id="travel-playbox"
-  class="relative overflow-hidden border-y border-teal-deep/25 bg-gradient-to-br from-[#3e6b5c] via-[#4c7c6b] to-[#3e6b5c] py-12 sm:py-16 scroll-mt-20"
+  class="relative overflow-hidden border-y border-teal-deep/25 bg-gradient-to-br from-[#3e6b5c] via-[#4c7c6b] to-[#3e6b5c] py-8 sm:py-14 scroll-mt-20"
   aria-labelledby="wc-playbox-heading"
 >
   <div
@@ -51,27 +51,22 @@ const calcHref = localizePath("/calculator", lang);
       data-compass={JSON.stringify(compassCities)}
       data-pictures={JSON.stringify(pictureItems)}
       data-geo={JSON.stringify(GEO_PLACES)}
-      class="rounded-[2.25rem] border border-sand-200 bg-cream journal-dots p-5 sm:p-8 lg:p-10 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.45)]"
+      class="rounded-[2rem] sm:rounded-[2.25rem] border border-sand-200 bg-cream journal-dots p-4 sm:p-8 lg:p-10 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.45)]"
     >
       <!-- Top Header & 4 Mode Switcher Pills -->
-      <div class="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-        <div class="max-w-xl">
-          <div class="inline-flex flex-wrap items-center gap-2">
-            <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
-              {isSr ? "Interaktivna sveska · Istražene beleške" : "Interactive Journal · Curated Field Notes"}
-            </p>
-            <span class="rounded-full border border-terra/30 bg-terra-soft px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-terra-deep">
-              {isSr ? "✦ 4 mini-iskustva · Novo" : "✦ 4 Mini-Games · New"}
-            </span>
-          </div>
-          <h2 id="wc-playbox-heading" class="mt-2 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            {isSr ? "Razglednica, kompas i putne igre" : "Postcard, Compass & Travel Games"}
+      <div class="flex flex-col gap-3 sm:gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-terra">
+            {isSr ? "Interaktivna sveska" : "Interactive Journal"}
+          </p>
+          <h2 id="wc-playbox-heading" class="mt-1 font-serif text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
+            {isSr ? "Putne igre" : "Travel Games"}
           </h2>
         </div>
 
-        <!-- Mini mode switcher pills -->
+        <!-- 2x2 grid on mobile, inline pill bar on desktop -->
         <div
-          class="inline-flex shrink-0 flex-wrap gap-1.5 rounded-2xl border border-sand-200 bg-white/95 p-1.5 shadow-xs"
+          class="grid w-full grid-cols-2 gap-1.5 rounded-2xl border border-sand-200 bg-white/95 p-1.5 shadow-xs lg:inline-flex lg:w-auto"
           role="tablist"
           aria-label={isSr ? "Interaktivni režimi" : "Interactive modes"}
         >
@@ -80,10 +75,11 @@ const calcHref = localizePath("/calculator", lang);
             role="tab"
             aria-selected="true"
             data-pb-tab="picture"
-            class="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl bg-teal px-3 py-2 text-xs font-bold text-white shadow-xs transition"
+            class="inline-flex w-full lg:w-auto justify-center cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl bg-teal px-2.5 py-2 sm:px-3 text-[11px] sm:text-xs font-bold text-white shadow-xs transition"
           >
-            <span>🖼️ {isSr ? "Pogodi šta je na slici" : "Guess the Picture"}</span>
-            <span class="rounded-md bg-terra-soft px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-terra-deep">
+            <span class="sm:hidden">🖼️ {isSr ? "Pogodi sliku" : "Guess Picture"}</span>
+            <span class="hidden sm:inline">🖼️ {isSr ? "Pogodi šta je na slici" : "Guess the Picture"}</span>
+            <span class="hidden sm:inline-block rounded-md bg-terra-soft px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-terra-deep">
               {isSr ? "Novo" : "New"}
             </span>
           </button>
@@ -92,33 +88,35 @@ const calcHref = localizePath("/calculator", lang);
             role="tab"
             aria-selected="false"
             data-pb-tab="compass"
-            class="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal"
+            class="inline-flex w-full lg:w-auto justify-center cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2 sm:px-3 text-[11px] sm:text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal"
           >
-            🧭 {isSr ? "Zavrti kompas" : "Spin the Compass"}
+            <span class="sm:hidden">🧭 {isSr ? "Kompas" : "Compass"}</span>
+            <span class="hidden sm:inline">🧭 {isSr ? "Zavrti kompas" : "Spin the Compass"}</span>
           </button>
           <button
             type="button"
             role="tab"
             aria-selected="false"
             data-pb-tab="quiz"
-            class="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal"
+            class="inline-flex w-full lg:w-auto justify-center cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2 sm:px-3 text-[11px] sm:text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal"
           >
-            🎯 {isSr ? "Pogodi cenu" : "Guess the Price"}
+            <span>🎯 {isSr ? "Pogodi cenu" : "Guess the Price"}</span>
           </button>
           <button
             type="button"
             role="tab"
             aria-selected="false"
             data-pb-tab="curio"
-            class="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal"
+            class="inline-flex w-full lg:w-auto justify-center cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2 sm:px-3 text-[11px] sm:text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal"
           >
-            ✦ {isSr ? "Razglednica dana" : "Postcard of the Day"}
+            <span class="sm:hidden">✦ {isSr ? "Razglednica" : "Postcard"}</span>
+            <span class="hidden sm:inline">✦ {isSr ? "Razglednica dana" : "Postcard of the Day"}</span>
           </button>
         </div>
       </div>
 
       <!-- PANEL 1: 3D Flip Postcard of the Day -->
-      <div data-pb-panel="curio" class="mt-6 hidden">
+      <div data-pb-panel="curio" class="mt-4 sm:mt-6 hidden">
         <div class="wc-flip-scene">
           <div id="wc-flip-card" class="wc-flip-card">
             <!-- FRONT SIDE -->
@@ -231,7 +229,7 @@ const calcHref = localizePath("/calculator", lang);
       </div>
 
       <!-- PANEL 2: Spin the Budget Compass -->
-      <div data-pb-panel="compass" class="mt-6 hidden">
+      <div data-pb-panel="compass" class="mt-4 sm:mt-6 hidden">
         <div class="grid gap-6 rounded-[1.75rem] border border-sand-200 bg-white p-6 sm:p-8 lg:grid-cols-12">
           <div class="space-y-4 lg:col-span-6">
             <div>
@@ -385,7 +383,7 @@ const calcHref = localizePath("/calculator", lang);
       </div>
 
       <!-- PANEL 3: Guess the Local Price Mini-Quiz -->
-      <div data-pb-panel="quiz" class="mt-6 hidden">
+      <div data-pb-panel="quiz" class="mt-4 sm:mt-6 hidden">
         <div class="rounded-[1.75rem] border border-sand-200 bg-white p-6 sm:p-8">
           <div id="wc-quiz-active">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -443,43 +441,41 @@ const calcHref = localizePath("/calculator", lang);
       </div>
 
       <!-- PANEL 4: Guess What's in the Picture (5 Attempts + Distance + Associations) -->
-      <div data-pb-panel="picture" class="mt-6">
-        <div class="grid gap-6 rounded-[1.75rem] border border-sand-200 bg-white p-5 sm:p-8 lg:grid-cols-12">
+      <div data-pb-panel="picture" class="mt-4 sm:mt-6">
+        <div class="grid gap-5 rounded-[1.5rem] sm:rounded-[1.75rem] border border-sand-200 bg-white p-4 sm:p-8 lg:grid-cols-12">
           <!-- Left: Framed authentic photo -->
           <div class="flex flex-col justify-between lg:col-span-5">
-            <div class="rounded-3xl border border-sand-200 bg-paper p-3 shadow-xs">
+            <div class="rounded-2xl sm:rounded-3xl border border-sand-200 bg-paper p-2.5 sm:p-3 shadow-xs">
               <div
                 id="wc-pic-zoom-wrap"
                 role="button"
                 tabindex="0"
                 aria-label={isSr ? "Klikni da uvećaš sliku" : "Click to zoom photo"}
                 title={isSr ? "Klikni za uvećanje slike" : "Click to zoom"}
-                class="wc-cursor-zoom-in group relative overflow-hidden rounded-2xl bg-cream"
+                class="wc-cursor-zoom-in group relative overflow-hidden rounded-xl sm:rounded-2xl bg-cream"
               >
                 <img
                   id="wc-pic-img"
                   src={initialPicture.image}
                   alt={isSr ? "Zagonetna putna destinacija — pogodi šta je na slici" : "Mystery travel landmark — guess what's in the picture"}
-                  width="640"
-                  height="480"
+                  width="960"
+                  height="720"
                   loading="lazy"
                   decoding="async"
                   class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                 />
-                <div class="pointer-events-none absolute left-3 top-3 flex items-center gap-2">
+                <div class="pointer-events-none absolute inset-x-2.5 top-2.5 flex flex-wrap items-center justify-between gap-2">
                   <span
                     id="wc-pic-counter"
-                    class="rounded-full border border-white/60 bg-paper/92 px-3 py-1 font-mono text-[11px] font-bold text-teal-deep shadow-xs backdrop-blur-sm"
+                    class="rounded-full border border-white/60 bg-paper/92 px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[10px] sm:text-[11px] font-bold text-teal-deep shadow-xs backdrop-blur-sm"
                   >
                     01 / {String(pictureItems.length).padStart(2, "0")}
                   </span>
-                </div>
-                <div class="pointer-events-none absolute right-3 top-3">
                   <span
                     id="wc-pic-streak"
-                    class="rounded-full border border-white/60 bg-paper/92 px-3 py-1 font-mono text-[11px] font-bold text-terra shadow-xs backdrop-blur-sm"
+                    class="rounded-full border border-white/60 bg-paper/92 px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[10px] sm:text-[11px] font-bold text-terra shadow-xs backdrop-blur-sm"
                   >
-                    {isSr ? "Poeni: 0 · Niz: 0" : "Score: 0 · Streak: 0"}
+                    {isSr ? "0 bod · 🔥0" : "0 pts · 🔥0"}
                   </span>
                 </div>
                 <div class="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-ink/60 px-2.5 py-1 font-mono text-[10px] font-semibold text-white opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100">
@@ -708,8 +704,8 @@ const calcHref = localizePath("/calculator", lang);
         const active = t.getAttribute("data-pb-tab") === target;
         t.setAttribute("aria-selected", String(active));
         t.className = active
-          ? "inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl bg-teal px-3 py-2 text-xs font-bold text-white shadow-xs transition"
-          : "inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal";
+          ? "inline-flex w-full lg:w-auto justify-center cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl bg-teal px-2.5 py-2 sm:px-3 text-[11px] sm:text-xs font-bold text-white shadow-xs transition"
+          : "inline-flex w-full lg:w-auto justify-center cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2 sm:px-3 text-[11px] sm:text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal";
       });
       panels.forEach((p) => {
         p.classList.toggle("hidden", p.getAttribute("data-pb-panel") !== target);
@@ -1227,8 +1223,8 @@ const calcHref = localizePath("/calculator", lang);
     const updatePicScoreUI = () => {
       if (picStreakEl) {
         picStreakEl.textContent = isSr
-          ? `Poeni: ${picScore} · Niz: ${picStreak}`
-          : `Score: ${picScore} · Streak: ${picStreak}`;
+          ? `${picScore} bod · 🔥${picStreak}`
+          : `${picScore} pts · 🔥${picStreak}`;
       }
       if (picEndBtn) {
         picEndBtn.classList.toggle("hidden", picScore === 0 && picStreak === 0);

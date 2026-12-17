@@ -819,7 +819,7 @@ interface RawPictureGuess {
 const RAW_PICTURE_GUESS: RawPictureGuess[] = [
   {
     id: "pic-kotor",
-    image: "/images/balkans.webp",
+    image: "/images/guess/kotor.webp",
     lat: 42.4247,
     lon: 18.7712,
     slug: "balkans-budget-guide",
@@ -856,7 +856,7 @@ const RAW_PICTURE_GUESS: RawPictureGuess[] = [
   },
   {
     id: "pic-plovdiv",
-    image: "/images/plovdiv.webp",
+    image: "/images/guess/plovdiv.webp",
     lat: 42.1467,
     lon: 24.7506,
     slug: "plovdiv-bulgaria-budget-guide",
@@ -893,7 +893,7 @@ const RAW_PICTURE_GUESS: RawPictureGuess[] = [
   },
   {
     id: "pic-palermo",
-    image: "/images/palermo.webp",
+    image: "/images/guess/palermo.webp",
     lat: 38.1157,
     lon: 13.3615,
     slug: "palermo-sicily-budget-guide",
@@ -930,7 +930,7 @@ const RAW_PICTURE_GUESS: RawPictureGuess[] = [
   },
   {
     id: "pic-malta",
-    image: "/images/malta.webp",
+    image: "/images/guess/malta.webp",
     lat: 35.8989,
     lon: 14.5146,
     slug: "malta-valletta-gozo-guide",
@@ -967,7 +967,7 @@ const RAW_PICTURE_GUESS: RawPictureGuess[] = [
   },
   {
     id: "pic-tbilisi",
-    image: "/images/tbilisi.webp",
+    image: "/images/guess/tbilisi.webp",
     lat: 41.6938,
     lon: 44.8015,
     slug: "tbilisi-georgia-budget-guide",
@@ -1004,7 +1004,7 @@ const RAW_PICTURE_GUESS: RawPictureGuess[] = [
   },
   {
     id: "pic-andalusia",
-    image: "/images/andalusia.webp",
+    image: "/images/guess/andalusia.webp",
     lat: 37.1773,
     lon: -3.5986,
     slug: "andalusia-spring-budget-guide",
@@ -1041,7 +1041,7 @@ const RAW_PICTURE_GUESS: RawPictureGuess[] = [
   },
   {
     id: "pic-madeira",
-    image: "/images/madeira.webp",
+    image: "/images/guess/madeira.webp",
     lat: 32.6669,
     lon: -16.9241,
     slug: "madeira-budget-guide",
@@ -1078,7 +1078,7 @@ const RAW_PICTURE_GUESS: RawPictureGuess[] = [
   },
   {
     id: "pic-portugal",
-    image: "/images/portugal.webp",
+    image: "/images/guess/portugal.webp",
     lat: 38.7139,
     lon: -9.1334,
     slug: "shoulder-season-portugal",
