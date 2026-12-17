@@ -152,6 +152,36 @@ const homeSchemas = [
             <span>{t.trust2}</span>
             <span>{t.trust3}</span>
           </div>
+
+          <!-- Quick Spotlight Banner to Interactive Notebook -->
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-terra/25 bg-terra-soft/65 px-4 py-3 shadow-xs">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-terra text-sm text-white" aria-hidden="true">🖼️</span>
+              <div class="min-w-0">
+                <p class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-terra-deep">
+                  {lang === "sr" ? "Interaktivna sveska · Novo" : "Interactive Journal · New"}
+                </p>
+                <p class="truncate text-xs font-semibold text-ink">
+                  {lang === "sr" ? "Pogodi šta je na slici, kompas & kviz" : "Guess the Picture, Compass & Price Quiz"}
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="wc-hero-play-picture"
+                class="cursor-pointer rounded-full bg-teal px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-terra"
+              >
+                {lang === "sr" ? "Igraj odmah ↓" : "Play now ↓"}
+              </button>
+              <a
+                href="#travel-playbox"
+                class="rounded-full border border-sand-300 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+              >
+                {lang === "sr" ? "Sve igre" : "All games"}
+              </a>
+            </div>
+          </div>
         </div>
 
         <!-- Right: Cozy layered travel postcard showcase -->
@@ -273,14 +303,29 @@ const homeSchemas = [
     </div>
   </section>
 
-  <!-- Cozy Browse by Pillar Strip -->
-  <section class="bg-cream/65 py-16 border-y border-sand-200">
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+  <!-- Cozy Browse by Pillar Strip (Emerald Atlas Band) -->
+  <section class="relative overflow-hidden border-y border-teal-deep/40 bg-gradient-to-br from-[#1b342e] via-[#24453d] to-[#172c27] py-16 sm:py-20">
+    <!-- Subtle thematic explorer-atlas grid & warm ambient glow -->
+    <div
+      class="pointer-events-none absolute inset-0 opacity-25"
+      style="background-image: linear-gradient(to right, rgba(243,236,225,0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(243,236,225,0.11) 1px, transparent 1px); background-size: 48px 48px;"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-honey/20 blur-3xl"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-teal/35 blur-3xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto max-w-6xl px-5 sm:px-8">
       <div class="max-w-xl">
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-teal">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#e7be82]">
           {t.pillarsKicker}
         </p>
-        <h2 class="mt-1.5 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+        <h2 class="mt-1.5 font-serif text-3xl font-semibold text-paper sm:text-4xl">
           {t.pillarsTitle}
         </h2>
       </div>
@@ -291,10 +336,10 @@ const homeSchemas = [
           return (
             <a
               href={localizePath(`/category/${cat.slug}`, lang)}
-              class="group flex flex-col justify-between rounded-3xl border border-sand-200 bg-paper p-5 transition duration-300 hover:-translate-y-1 hover:border-teal/40 hover:bg-white hover:shadow-md"
+              class="group flex flex-col justify-between rounded-3xl border border-white/20 bg-paper/95 p-5 shadow-[0_18px_38px_-22px_rgba(0,0,0,0.45)] transition duration-300 hover:-translate-y-1.5 hover:border-honey/60 hover:bg-white hover:shadow-[0_24px_46px_-18px_rgba(0,0,0,0.55)]"
             >
               <div>
-                <span class="font-mono text-[11px] font-semibold text-terra">0{idx + 1}</span>
+                <span class="font-mono text-[11px] font-bold text-terra">0{idx + 1}</span>
                 <h3 class="mt-2 font-serif text-lg font-semibold text-ink group-hover:text-teal">
                   {cLabel.label}
                 </h3>
@@ -403,5 +448,9 @@ const homeSchemas = [
         });
       });
     }
+
+    document.getElementById("wc-hero-play-picture")?.addEventListener("click", () => {
+      window.dispatchEvent(new CustomEvent("wc:open-playbox", { detail: { mode: "picture" } }));
+    });
   </script>
 </BaseLayout>

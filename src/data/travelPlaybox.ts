@@ -32,6 +32,29 @@ export interface CompassCity {
   slug?: string;
 }
 
+export interface PictureGuessItem {
+  id: string;
+  image: string;
+  lat: number;
+  lon: number;
+  slug?: string;
+  title: string;
+  city: string;
+  country: string;
+  continent: string;
+  acceptedAnswers: string[];
+  thematicTags: string[];
+  clues: string[];
+  funFact: string;
+}
+
+export interface GeoPlace {
+  lat: number;
+  lon: number;
+  kind: "continent" | "country" | "city";
+  names: string[];
+}
+
 interface RawCurio {
   id: string;
   destId: string;
@@ -764,5 +787,417 @@ export function getCompassCities(lang: Lang): CompassCity[] {
     flightEur: c.flightEur,
     slug: c.slug,
     ...(lang === "sr" ? c.sr : c.en),
+  }));
+}
+
+interface RawPictureGuess {
+  id: string;
+  image: string;
+  lat: number;
+  lon: number;
+  slug?: string;
+  acceptedAnswers: string[];
+  thematicTags: string[];
+  en: {
+    title: string;
+    city: string;
+    country: string;
+    continent: string;
+    clues: string[];
+    funFact: string;
+  };
+  sr: {
+    title: string;
+    city: string;
+    country: string;
+    continent: string;
+    clues: string[];
+    funFact: string;
+  };
+}
+
+const RAW_PICTURE_GUESS: RawPictureGuess[] = [
+  {
+    id: "pic-kotor",
+    image: "/images/balkans.webp",
+    lat: 42.4247,
+    lon: 18.7712,
+    slug: "balkans-budget-guide",
+    acceptedAnswers: ["kotor", "boka kotorska", "kotor bay", "bokokotorski zaliv", "perast"],
+    thematicTags: ["more", "sea", "zaliv", "bay", "tvrdjava", "fortress", "planina", "mountain", "jadran", "adriatic", "camac", "boat", "krovovi", "rooftops"],
+    en: {
+      title: "Kotor Bay & Old Town",
+      city: "Kotor",
+      country: "Montenegro",
+      continent: "Europe",
+      clues: [
+        "Continent & sea: Southern Europe, tucked inside a fjord-like Adriatic bay.",
+        "Architecture: Terracotta rooftops enclosed by medieval Venetian stone ramparts.",
+        "Culture & price: Morning espresso on a stone terrace costs around €1.80.",
+        "Geography: Steep limestone cliffs rise straight behind the old walled town.",
+        "Final hint: Famous Montenegrin bay linked by bus to Sarajevo and Berat.",
+      ],
+      funFact: "Kotor's medieval walls climb 260 meters up St. John's hill, with 1,350 stone steps leading to the fortress above the bay.",
+    },
+    sr: {
+      title: "Bokokotorski zaliv i Stari grad",
+      city: "Kotor",
+      country: "Crna Gora",
+      continent: "Evropa",
+      clues: [
+        "Kontinent i more: Južna Evropa, duboko uvučeni jadranski zaliv nalik fjordu.",
+        "Arhitektura: Krovovi od terakote opasani srednjovekovnim mletačkim bedemima.",
+        "Kultura i cena: Jutarnji espreso na kamenoj terasi ovde košta oko 1,80 €.",
+        "Geografija: Strme krečnjačke litice uzdižu se odmah iza starog grada.",
+        "Poslednji trag: Čuveni crnogorski zaliv na Jadranskom moru.",
+      ],
+      funFact: "Kotorski bedemi penju se 260 metara uz brdo Sveti Ivan, a do tvrđave iznad zaliva vodi tačno 1.350 kamenih stepenika.",
+    },
+  },
+  {
+    id: "pic-plovdiv",
+    image: "/images/plovdiv.webp",
+    lat: 42.1467,
+    lon: 24.7506,
+    slug: "plovdiv-bulgaria-budget-guide",
+    acceptedAnswers: ["plovdiv", "rimski teatar", "roman theatre", "kapana", "filipopolj", "philippopolis"],
+    thematicTags: ["teatar", "theatre", "amfiteatar", "amphitheatre", "rimski", "roman", "kaldrima", "cobblestone", "brdo", "hill", "reka", "river", "balkan"],
+    en: {
+      title: "Old Town & Roman Theatre of Plovdiv",
+      city: "Plovdiv",
+      country: "Bulgaria",
+      continent: "Europe",
+      clues: [
+        "Continent & region: Southeastern Europe, on the Balkans along the Maritsa River.",
+        "History: One of the oldest continuously inhabited cities in Europe (6,000+ years).",
+        "Landmark: Features a 2nd-century marble Roman theatre and revivalist wooden houses.",
+        "Local vibe: Creative Kapana arts district and €0 entry to an underground stadium under H&M.",
+        "Final hint: Bulgaria's second-largest city, built across seven hills.",
+      ],
+      funFact: "Plovdiv was European Capital of Culture in 2019, and its 2nd-century Roman Theatre still hosts live concerts every summer.",
+    },
+    sr: {
+      title: "Stari grad i Rimski teatar u Plovdivu",
+      city: "Plovdiv",
+      country: "Bugarska",
+      continent: "Evropa",
+      clues: [
+        "Kontinent i region: Jugoistočna Evropa, Balkan, na obali reke Marice.",
+        "Istorija: Jedan od najstarijih neprekidno naseljenih gradova u Evropi.",
+        "Znamenitost: Mermerni rimski teatar iz 2. veka i šarene kuće iz doba bugarskog preporoda.",
+        "Lokalni vajb: Umetnički kvart Kapana i rimski stadion sakriven ispod prodavnice u centru.",
+        "Poslednji trag: Drugi najveći grad u Bugarskoj, podignut na sedam brežuljaka.",
+      ],
+      funFact: "Plovdiv je bio Evropska prestonica kulture 2019. godine, a u njegovom rimskom teatru iz 2. veka i danas se održavaju koncerti.",
+    },
+  },
+  {
+    id: "pic-palermo",
+    image: "/images/palermo.webp",
+    lat: 38.1157,
+    lon: 13.3615,
+    slug: "palermo-sicily-budget-guide",
+    acceptedAnswers: ["palermo", "katedrala u palermu", "palermo cathedral", "sicilija", "sicily"],
+    thematicTags: ["katedrala", "cathedral", "crkva", "church", "palme", "palms", "pijaca", "market", "more", "sea", "mediteran", "mediterranean", "ostrvo", "island"],
+    en: {
+      title: "Palermo Historic Center",
+      city: "Palermo",
+      country: "Italy",
+      continent: "Europe",
+      clues: [
+        "Continent & sea: Southern Europe, on the largest island in the Mediterranean.",
+        "Culture blend: Arab-Norman domes, Baroque balconies, and bustling street markets.",
+        "Food clue: Home to €2.50 crispy arancini and €1.20 standing espresso.",
+        "Landmark detail: Its cathedral porch column still bears a carved Quranic verse.",
+        "Final hint: Capital city of Sicily.",
+      ],
+      funFact: "Palermo's Ballarò and Vucciria markets have operated for over a thousand years, blending Arabic, Norman, and Italian street food traditions.",
+    },
+    sr: {
+      title: "Istorijsko jezgro Palerma",
+      city: "Palermo",
+      country: "Italija",
+      continent: "Evropa",
+      clues: [
+        "Kontinent i more: Južna Evropa, na najvećem ostrvu Sredozemnog mora.",
+        "Spoj kultura: Arapsko-normanske kupole, barokni balkoni i bučne ulične pijace.",
+        "Ukus i cena: Dom hrskave arancine od 2,50 € i espresa za šankom od 1,20 €.",
+        "Detalj znamenitosti: Na ulaznom stubu katedrale i dalje stoji uklesan arapski natpis.",
+        "Poslednji trag: Glavni grad Sicilije.",
+      ],
+      funFact: "Pijace Ballarò i Vucciria u Palermu rade više od hiljadu godina i spajaju arapske, normanske i italijanske ukuse ulične hrane.",
+    },
+  },
+  {
+    id: "pic-malta",
+    image: "/images/malta.webp",
+    lat: 35.8989,
+    lon: 14.5146,
+    slug: "malta-valletta-gozo-guide",
+    acceptedAnswers: ["valeta", "valletta", "malta", "grand harbour", "mdina", "gozo"],
+    thematicTags: ["luka", "harbour", "more", "sea", "kamen", "limestone", "bastion", "tvrdjava", "fortress", "ostrvo", "island", "camac", "boat"],
+    en: {
+      title: "Valletta & Grand Harbour",
+      city: "Valletta",
+      country: "Malta",
+      continent: "Europe",
+      clues: [
+        "Continent & sea: Southern Europe, a sun-drenched archipelago south of Sicily.",
+        "Material: Honey-colored limestone bastions rising straight out of deep blue water.",
+        "Transport: Traditional painted wooden dghajsa boats cross the harbor for €2.",
+        "History: Built by the Knights of St. John in the 16th century.",
+        "Final hint: Europe's smallest capital city by area.",
+      ],
+      funFact: "Valletta is only 0.8 square kilometers, making it the smallest national capital in the European Union—and a UNESCO World Heritage site.",
+    },
+    sr: {
+      title: "Valeta i Velika luka",
+      city: "Valeta",
+      country: "Malta",
+      continent: "Evropa",
+      clues: [
+        "Kontinent i more: Južna Evropa, sunčani arhipelag južno od Sicilije.",
+        "Materijal: Masivni bastioni od zlatno-žutog krečnjaka iznad dubokog plavog mora.",
+        "Prevoz: Tradicionalni šareni drveni čamci (dghajsa) prevoze preko luke za 2 €.",
+        "Istorija: Grad su u 16. veku podigli vitezovi Malteškog reda.",
+        "Poslednji trag: Najmanji glavni grad u Evropskoj uniji.",
+      ],
+      funFact: "Valeta zauzima svega 0,8 kvadratnih kilometara, što je čini najmanjom prestonicom u EU, a ceo grad je pod zaštitom UNESCO-a.",
+    },
+  },
+  {
+    id: "pic-tbilisi",
+    image: "/images/tbilisi.webp",
+    lat: 41.6938,
+    lon: 44.8015,
+    slug: "tbilisi-georgia-budget-guide",
+    acceptedAnswers: ["tbilisi", "narikala", "gruzija", "georgia", "stari tbilisi", "old tbilisi"],
+    thematicTags: ["reka", "river", "tvrdjava", "fortress", "balkoni", "balconies", "planina", "mountain", "kavkaz", "caucasus", "kupatila", "baths", "vino", "wine"],
+    en: {
+      title: "Old Tbilisi & Narikala Ridge",
+      city: "Tbilisi",
+      country: "Georgia",
+      continent: "Asia",
+      clues: [
+        "Region: Crossroads of Eastern Europe and Western Asia, in the Caucasus.",
+        "Architecture: Carved wooden balconies clinging to cliffs above the Mtkvari River.",
+        "Culture: Ancient wine-making capital (8,000-year qvevri tradition) and sulfur baths.",
+        "Price clue: City metro rides cost around €0.35 and warm khachapuri is €2.",
+        "Final hint: Capital of Georgia.",
+      ],
+      funFact: "Tbilisi literally means 'Warm Place' in Georgian, named after the natural hot sulfur springs that still feed the historic Abanotubani bathhouses.",
+    },
+    sr: {
+      title: "Stari Tbilisi i tvrđava Narikala",
+      city: "Tbilisi",
+      country: "Gruzija",
+      continent: "Azija",
+      clues: [
+        "Region: Raskršće Evrope i Azije, u podnožju Kavkaza.",
+        "Arhitektura: Drveni rezbareni balkoni na litici iznad reke Mtkvari.",
+        "Kultura: Dom tradicije vina iz glinenih amfora (qvevri) stare 8.000 godina i sumpornih kupatila.",
+        "Cena: Vožnja metroom košta oko 0,35 €, a vruć hačapuri oko 2 €.",
+        "Poslednji trag: Glavni grad Gruzije.",
+      ],
+      funFact: "Ime Tbilisi na gruzijskom znači 'Toplo mesto', po prirodnim izvorima sumporne vode koji i danas greju stara kupatila u četvrti Abanotubani.",
+    },
+  },
+  {
+    id: "pic-andalusia",
+    image: "/images/andalusia.webp",
+    lat: 37.1773,
+    lon: -3.5986,
+    slug: "andalusia-spring-budget-guide",
+    acceptedAnswers: ["granada", "alhambra", "albaicin", "andaluzija", "andalusia", "sevilja", "seville"],
+    thematicTags: ["palata", "palace", "lukovi", "arches", "narandze", "oranges", "planina", "mountain", "dvoriste", "courtyard", "mavarski", "moorish", "tapas"],
+    en: {
+      title: "Granada & Albaicín Quarter",
+      city: "Granada",
+      country: "Spain",
+      continent: "Europe",
+      clues: [
+        "Continent & region: Southwestern Europe, in sunny Andalusia.",
+        "Architecture: Whitewashed hillside alleys facing a red-stone Moorish palace.",
+        "Local custom: Ordering a €2.80 drink still brings a free hot plate of tapas.",
+        "Backdrop: Snow-capped Sierra Nevada peaks rise behind the city.",
+        "Final hint: Spanish city famous for the Alhambra.",
+      ],
+      funFact: "From the Mirador de San Nicolás in Granada's Albaicín, you can watch sunset turn the Alhambra palace walls glowing terracotta against the Sierra Nevada.",
+    },
+    sr: {
+      title: "Granada i četvrt Albaicín",
+      city: "Granada",
+      country: "Španija",
+      continent: "Evropa",
+      clues: [
+        "Kontinent i region: Jugozapadna Evropa, u sunčanoj Andaluziji.",
+        "Arhitektura: Bele kaldrmisane uličice sa pogledom na crvenkastu mavarsku palatu.",
+        "Lokalni običaj: Uz svako piće od ~2,80 € dobijaš besplatan topao tapas.",
+        "Pozadina: Iza grada se uzdižu snežni vrhovi planine Sijera Nevada.",
+        "Poslednji trag: Španski grad čuven po palati Alhambra.",
+      ],
+      funFact: "Sa vidikovca Mirador de San Nicolás u četvrti Albaicín zalazak sunca boji zidine Alhambre u toplu terakotu dok se iza nje vide vrhovi Sijera Nevade.",
+    },
+  },
+  {
+    id: "pic-madeira",
+    image: "/images/madeira.webp",
+    lat: 32.6669,
+    lon: -16.9241,
+    slug: "madeira-budget-guide",
+    acceptedAnswers: ["madeira", "funsal", "funchal", "monte"],
+    thematicTags: ["ostrvo", "island", "okean", "ocean", "atlantik", "atlantic", "zeleno", "green", "litice", "cliffs", "planina", "mountain", "terasa", "terrace"],
+    en: {
+      title: "Funchal & Madeira Terraces",
+      city: "Funchal",
+      country: "Portugal",
+      continent: "Europe",
+      clues: [
+        "Ocean & region: Subtropical Atlantic island closer to Morocco than mainland Europe.",
+        "Landscape: Lush emerald volcanic cliffs, banana terraces, and levada water channels.",
+        "Unique ride: Wicker basket toboggans steered by straw-hatted runners down steep streets.",
+        "Price clue: Flat €2.60 island bus fares link coastal towns and mountain trails.",
+        "Final hint: Portuguese 'Island of Eternal Spring'.",
+      ],
+      funFact: "Madeira's levadas form over 2,000 kilometers of 16th-century stone irrigation channels—and today serve as the island's most scenic hiking trails.",
+    },
+    sr: {
+      title: "Funšal i terase Madeire",
+      city: "Funšal",
+      country: "Portugal",
+      continent: "Evropa",
+      clues: [
+        "Okean i region: Suptropsko ostrvo u Atlantskom okeanu, bliže Maroku nego kopnu Evrope.",
+        "Pejzaž: Zelene vulkanske litice, terase banana i planinski kanali za navodnjavanje (levade).",
+        "Jedinstvena atrakcija: Spust niz strme ulice u pletenim korpama (toboggan).",
+        "Cena: Regionalni autobusi spajaju obalu i planine po ceni od 2,60 €.",
+        "Poslednji trag: Portugalsko 'Ostrvo večnog proleća'.",
+      ],
+      funFact: "Mreža kanala 'levada' na Madeiri duga je preko 2.000 kilometara i danas služi kao najlepša mreža pešačkih staza kroz lovorove šume.",
+    },
+  },
+  {
+    id: "pic-portugal",
+    image: "/images/portugal.webp",
+    lat: 38.7139,
+    lon: -9.1334,
+    slug: "shoulder-season-portugal",
+    acceptedAnswers: ["lisabon", "lisbon", "alfama", "porto", "portugal", "tejo", "tagus"],
+    thematicTags: ["tramvaj", "tram", "plocice", "tiles", "azulejos", "okean", "ocean", "reka", "river", "brdo", "hill", "krovovi", "rooftops"],
+    en: {
+      title: "Lisbon's Tile-Clad Hills",
+      city: "Lisbon",
+      country: "Portugal",
+      continent: "Europe",
+      clues: [
+        "Continent & coast: Westernmost edge of mainland Europe, overlooking the Atlantic.",
+        "Visual signature: Pastel facades, azulejo ceramic tiles, and steep cobbled hills.",
+        "Local treat: Warm custard tart (pastel de nata) and espresso for under €2.50.",
+        "Transport: Vintage yellow trams rattle up narrow Alfama lanes.",
+        "Final hint: Capital of Portugal.",
+      ],
+      funFact: "Lisbon's iconic hand-painted azulejo tiles aren't just decorative—they were originally used to insulate stone homes against Atlantic humidity.",
+    },
+    sr: {
+      title: "Lisabonska brda i azuležo fasade",
+      city: "Lisabon",
+      country: "Portugal",
+      continent: "Evropa",
+      clues: [
+        "Kontinent i obala: Najzapadnija tačka kontinentalne Evrope, nadomak Atlantika.",
+        "Vizuelni potpis: Pastelne fasade, keramičke pločice (azulejos) i strme kaldrmisane ulice.",
+        "Lokalni zalogaj: Topli pastel de nata i espreso zajedno koštaju ispod 2,50 €.",
+        "Prevoz: Žuti starinski tramvaji penju se uz uske uličice četvrti Alfama.",
+        "Poslednji trag: Glavni grad Portugala.",
+      ],
+      funFact: "Čuvene lisabonske keramičke pločice (azulejos) nisu samo ukras—vekovima su štitile kamene kuće od vlage i slanog atlantskog vetra.",
+    },
+  },
+];
+
+export const GEO_PLACES: GeoPlace[] = [
+  // Continents
+  { lat: 48.5, lon: 14.0, kind: "continent", names: ["evropa", "europe"] },
+  { lat: 34.0, lon: 100.0, kind: "continent", names: ["azija", "asia"] },
+  { lat: 8.0, lon: 20.0, kind: "continent", names: ["afrika", "africa"] },
+  { lat: 40.0, lon: -100.0, kind: "continent", names: ["severna amerika", "north america", "amerika", "america"] },
+  { lat: -15.0, lon: -60.0, kind: "continent", names: ["juzna amerika", "south america"] },
+  { lat: -25.0, lon: 133.0, kind: "continent", names: ["australija", "australia", "okeanija", "oceania"] },
+
+  // Countries
+  { lat: 42.7, lon: 19.3, kind: "country", names: ["crna gora", "montenegro"] },
+  { lat: 42.7, lon: 25.5, kind: "country", names: ["bugarska", "bulgaria"] },
+  { lat: 41.9, lon: 12.5, kind: "country", names: ["italija", "italy"] },
+  { lat: 35.9, lon: 14.4, kind: "country", names: ["malta"] },
+  { lat: 42.0, lon: 43.5, kind: "country", names: ["gruzija", "georgia"] },
+  { lat: 40.4, lon: -3.7, kind: "country", names: ["spanija", "spain"] },
+  { lat: 39.5, lon: -8.0, kind: "country", names: ["portugal", "portugalija"] },
+  { lat: 44.0, lon: 21.0, kind: "country", names: ["srbija", "serbia"] },
+  { lat: 43.9, lon: 17.7, kind: "country", names: ["bosna", "bih", "bosnia", "bosna i hercegovina", "bosnia and herzegovina"] },
+  { lat: 45.1, lon: 15.2, kind: "country", names: ["hrvatska", "croatia"] },
+  { lat: 39.0, lon: 22.0, kind: "country", names: ["grcka", "greece"] },
+  { lat: 39.0, lon: 35.2, kind: "country", names: ["turska", "turkey", "turkiye"] },
+  { lat: 46.6, lon: 2.2, kind: "country", names: ["francuska", "france"] },
+  { lat: 51.1, lon: 10.4, kind: "country", names: ["nemacka", "germany"] },
+  { lat: 52.3, lon: 19.1, kind: "country", names: ["poljska", "poland"] },
+  { lat: 47.1, lon: 19.5, kind: "country", names: ["madjarska", "hungary"] },
+  { lat: 45.9, lon: 24.9, kind: "country", names: ["rumunija", "romania"] },
+  { lat: 41.1, lon: 20.1, kind: "country", names: ["albanija", "albania"] },
+  { lat: 26.8, lon: 30.8, kind: "country", names: ["egipat", "egypt"] },
+  { lat: 31.8, lon: -7.1, kind: "country", names: ["maroko", "morocco"] },
+  { lat: 15.8, lon: 101.0, kind: "country", names: ["tajland", "thailand"] },
+  { lat: 36.2, lon: 138.2, kind: "country", names: ["japan"] },
+  { lat: 54.0, lon: -2.0, kind: "country", names: ["velika britanija", "uk", "united kingdom", "engleska", "england"] },
+  { lat: 47.5, lon: 14.5, kind: "country", names: ["austrija", "austria"] },
+  { lat: 46.8, lon: 8.2, kind: "country", names: ["svajcarska", "switzerland"] },
+  { lat: 49.8, lon: 15.5, kind: "country", names: ["ceska", "czechia", "czech republic"] },
+
+  // Cities & regions
+  { lat: 42.42, lon: 18.77, kind: "city", names: ["kotor", "boka", "boka kotorska"] },
+  { lat: 42.14, lon: 24.75, kind: "city", names: ["plovdiv"] },
+  { lat: 38.11, lon: 13.36, kind: "city", names: ["palermo", "sicilija", "sicily"] },
+  { lat: 35.89, lon: 14.51, kind: "city", names: ["valeta", "valletta"] },
+  { lat: 41.69, lon: 44.80, kind: "city", names: ["tbilisi"] },
+  { lat: 37.17, lon: -3.59, kind: "city", names: ["granada", "andaluzija", "andalusia"] },
+  { lat: 32.66, lon: -16.92, kind: "city", names: ["funsal", "funchal", "madeira"] },
+  { lat: 38.71, lon: -9.13, kind: "city", names: ["lisabon", "lisbon"] },
+  { lat: 41.15, lon: -8.62, kind: "city", names: ["porto"] },
+  { lat: 44.78, lon: 20.44, kind: "city", names: ["beograd", "belgrade"] },
+  { lat: 43.85, lon: 18.41, kind: "city", names: ["sarajevo"] },
+  { lat: 43.34, lon: 17.80, kind: "city", names: ["mostar"] },
+  { lat: 42.65, lon: 18.09, kind: "city", names: ["dubrovnik"] },
+  { lat: 43.50, lon: 16.44, kind: "city", names: ["split"] },
+  { lat: 40.64, lon: 22.94, kind: "city", names: ["solun", "thessaloniki"] },
+  { lat: 37.98, lon: 23.72, kind: "city", names: ["atina", "athens"] },
+  { lat: 41.00, lon: 28.97, kind: "city", names: ["istanbul", "carigrad"] },
+  { lat: 41.90, lon: 12.49, kind: "city", names: ["rim", "rome"] },
+  { lat: 40.85, lon: 14.26, kind: "city", names: ["napulj", "naples"] },
+  { lat: 45.44, lon: 12.31, kind: "city", names: ["venecija", "venice"] },
+  { lat: 48.85, lon: 2.35, kind: "city", names: ["pariz", "paris"] },
+  { lat: 51.50, lon: -0.12, kind: "city", names: ["london"] },
+  { lat: 41.38, lon: 2.17, kind: "city", names: ["barselona", "barcelona"] },
+  { lat: 40.41, lon: -3.70, kind: "city", names: ["madrid"] },
+  { lat: 37.38, lon: -5.98, kind: "city", names: ["sevilja", "seville"] },
+  { lat: 47.49, lon: 19.04, kind: "city", names: ["budimpesta", "budapest"] },
+  { lat: 48.20, lon: 16.37, kind: "city", names: ["bec", "vienna"] },
+  { lat: 50.07, lon: 14.43, kind: "city", names: ["prag", "prague"] },
+  { lat: 50.06, lon: 19.94, kind: "city", names: ["krakov", "krakow"] },
+  { lat: 42.69, lon: 23.32, kind: "city", names: ["sofija", "sofia"] },
+  { lat: 30.04, lon: 31.23, kind: "city", names: ["kairo", "cairo"] },
+  { lat: 31.62, lon: -7.98, kind: "city", names: ["marakes", "marrakech"] },
+  { lat: 18.78, lon: 98.98, kind: "city", names: ["cijang maj", "chiang mai"] },
+  { lat: 13.75, lon: 100.50, kind: "city", names: ["bangkok"] },
+];
+
+export function getPictureGuessItems(lang: Lang): PictureGuessItem[] {
+  return RAW_PICTURE_GUESS.map((p) => ({
+    id: p.id,
+    image: p.image,
+    lat: p.lat,
+    lon: p.lon,
+    slug: p.slug,
+    acceptedAnswers: p.acceptedAnswers,
+    thematicTags: p.thematicTags,
+    ...(lang === "sr" ? p.sr : p.en),
   }));
 }

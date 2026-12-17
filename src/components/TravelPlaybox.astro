@@ -1,6 +1,6 @@
 ---
 import { localizePath, type Lang } from "../data/i18n";
-import { getCompassCities, getPriceQuiz, getTravelCurios } from "../data/travelPlaybox";
+import { GEO_PLACES, getCompassCities, getPictureGuessItems, getPriceQuiz, getTravelCurios } from "../data/travelPlaybox";
 
 interface Props {
   lang?: Lang;
@@ -12,14 +12,34 @@ const isSr = lang === "sr";
 const curios = getTravelCurios(lang);
 const quiz = getPriceQuiz(lang);
 const compassCities = getCompassCities(lang);
+const pictureItems = getPictureGuessItems(lang);
 const initialCurio = curios[0];
+const initialPicture = pictureItems[0];
 
 const guidePrefix = localizePath("/guides/", lang);
 const calcHref = localizePath("/calculator", lang);
 ---
 
-<section id="travel-playbox" class="py-10 sm:py-14" aria-labelledby="wc-playbox-heading">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+<section
+  id="travel-playbox"
+  class="relative overflow-hidden border-y border-teal-deep/40 bg-gradient-to-br from-[#1b342e] via-[#24453d] to-[#172c27] py-12 sm:py-16 scroll-mt-20"
+  aria-labelledby="wc-playbox-heading"
+>
+  <div
+    class="pointer-events-none absolute inset-0 opacity-25"
+    style="background-image: linear-gradient(to right, rgba(243,236,225,0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(243,236,225,0.11) 1px, transparent 1px); background-size: 48px 48px;"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-honey/20 blur-3xl"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-teal/35 blur-3xl"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative mx-auto max-w-6xl px-5 sm:px-8">
     <div
       id="wc-playbox"
       data-lang={lang}
@@ -29,22 +49,29 @@ const calcHref = localizePath("/calculator", lang);
       data-curios={JSON.stringify(curios)}
       data-quiz={JSON.stringify(quiz)}
       data-compass={JSON.stringify(compassCities)}
-      class="rounded-[2.25rem] border border-sand-200 bg-cream/75 journal-dots p-5 sm:p-8 lg:p-10 shadow-[0_24px_60px_-34px_rgba(31,42,40,0.24)]"
+      data-pictures={JSON.stringify(pictureItems)}
+      data-geo={JSON.stringify(GEO_PLACES)}
+      class="rounded-[2.25rem] border border-sand-200 bg-cream journal-dots p-5 sm:p-8 lg:p-10 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.45)]"
     >
-      <!-- Top Header & 3 Mode Switcher Pills -->
-      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div class="max-w-lg">
-          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
-            {isSr ? "Interaktivna sveska · Istražene beleške" : "Interactive Journal · Curated Field Notes"}
-          </p>
-          <h2 id="wc-playbox-heading" class="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            {isSr ? "Razglednica dana, kompas i kviz cena" : "Postcard of the Day, Compass & Price Quiz"}
+      <!-- Top Header & 4 Mode Switcher Pills -->
+      <div class="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
+        <div class="max-w-xl">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
+              {isSr ? "Interaktivna sveska · Istražene beleške" : "Interactive Journal · Curated Field Notes"}
+            </p>
+            <span class="rounded-full border border-terra/30 bg-terra-soft px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-terra-deep">
+              {isSr ? "✦ 4 mini-iskustva · Novo" : "✦ 4 Mini-Games · New"}
+            </span>
+          </div>
+          <h2 id="wc-playbox-heading" class="mt-2 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            {isSr ? "Razglednica, kompas i putne igre" : "Postcard, Compass & Travel Games"}
           </h2>
         </div>
 
         <!-- Mini mode switcher pills -->
         <div
-          class="inline-flex shrink-0 flex-wrap lg:flex-nowrap gap-1.5 rounded-2xl border border-sand-200 bg-white/90 p-1.5 shadow-xs"
+          class="inline-flex shrink-0 flex-wrap gap-1.5 rounded-2xl border border-sand-200 bg-white/95 p-1.5 shadow-xs"
           role="tablist"
           aria-label={isSr ? "Interaktivni režimi" : "Interactive modes"}
         >
@@ -52,17 +79,20 @@ const calcHref = localizePath("/calculator", lang);
             type="button"
             role="tab"
             aria-selected="true"
-            data-pb-tab="curio"
-            class="cursor-pointer whitespace-nowrap rounded-xl bg-teal px-3 py-2 text-xs font-bold text-white shadow-xs transition"
+            data-pb-tab="picture"
+            class="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl bg-teal px-3 py-2 text-xs font-bold text-white shadow-xs transition"
           >
-            ✦ {isSr ? "Razglednica dana" : "Postcard of the Day"}
+            <span>🖼️ {isSr ? "Pogodi šta je na slici" : "Guess the Picture"}</span>
+            <span class="rounded-md bg-terra-soft px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-terra-deep">
+              {isSr ? "Novo" : "New"}
+            </span>
           </button>
           <button
             type="button"
             role="tab"
             aria-selected="false"
             data-pb-tab="compass"
-            class="cursor-pointer whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal"
+            class="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal"
           >
             🧭 {isSr ? "Zavrti kompas" : "Spin the Compass"}
           </button>
@@ -71,15 +101,24 @@ const calcHref = localizePath("/calculator", lang);
             role="tab"
             aria-selected="false"
             data-pb-tab="quiz"
-            class="cursor-pointer whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal"
+            class="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal"
           >
             🎯 {isSr ? "Pogodi cenu" : "Guess the Price"}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-pb-tab="curio"
+            class="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal"
+          >
+            ✦ {isSr ? "Razglednica dana" : "Postcard of the Day"}
           </button>
         </div>
       </div>
 
       <!-- PANEL 1: 3D Flip Postcard of the Day -->
-      <div data-pb-panel="curio" class="mt-6">
+      <div data-pb-panel="curio" class="mt-6 hidden">
         <div class="wc-flip-scene">
           <div id="wc-flip-card" class="wc-flip-card">
             <!-- FRONT SIDE -->
@@ -369,6 +408,168 @@ const calcHref = localizePath("/calculator", lang);
           </div>
         </div>
       </div>
+
+      <!-- PANEL 4: Guess What's in the Picture (5 Attempts + Distance + Associations) -->
+      <div data-pb-panel="picture" class="mt-6">
+        <div class="grid gap-6 rounded-[1.75rem] border border-sand-200 bg-white p-5 sm:p-8 lg:grid-cols-12">
+          <!-- Left: Framed authentic photo -->
+          <div class="flex flex-col justify-between lg:col-span-5">
+            <div class="rounded-3xl border border-sand-200 bg-paper p-3 shadow-xs">
+              <div class="relative overflow-hidden rounded-2xl bg-cream">
+                <img
+                  id="wc-pic-img"
+                  src={initialPicture.image}
+                  alt={isSr ? "Zagonetna putna destinacija — pogodi šta je na slici" : "Mystery travel landmark — guess what's in the picture"}
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[4/3] w-full object-cover"
+                />
+                <div class="absolute left-3 top-3 flex items-center gap-2">
+                  <span
+                    id="wc-pic-counter"
+                    class="rounded-full border border-white/60 bg-paper/92 px-3 py-1 font-mono text-[11px] font-bold text-teal-deep shadow-xs backdrop-blur-sm"
+                  >
+                    01 / {String(pictureItems.length).padStart(2, "0")}
+                  </span>
+                </div>
+                <div class="absolute right-3 top-3">
+                  <span
+                    id="wc-pic-streak"
+                    class="rounded-full border border-white/60 bg-paper/92 px-3 py-1 font-mono text-[11px] font-bold text-terra shadow-xs backdrop-blur-sm"
+                  >
+                    {isSr ? "Poeni: 0 · Niz: 0" : "Score: 0 · Streak: 0"}
+                  </span>
+                </div>
+              </div>
+
+              <div class="mt-3 flex items-center justify-between gap-2 px-1">
+                <p id="wc-pic-caption" class="font-serif text-base font-semibold text-ink">
+                  {isSr ? "Zagonetna lokacija" : "Mystery Location"}
+                </p>
+                <span id="wc-pic-geo-badge" class="font-mono text-[11px] font-semibold text-muted">
+                  {isSr ? "5 pokušaja" : "5 attempts"}
+                </span>
+              </div>
+            </div>
+
+            <!-- Revealed Fun Fact + Guide Link (shown when round ends) -->
+            <div id="wc-pic-reveal" class="mt-4 hidden rounded-2xl border border-teal/30 bg-teal-soft/45 p-4">
+              <p id="wc-pic-reveal-title" class="font-serif text-lg font-semibold text-teal-deep"></p>
+              <p id="wc-pic-reveal-fact" class="mt-1.5 text-xs leading-relaxed text-ink/90"></p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <a
+                  id="wc-pic-guide-link"
+                  href={guidePrefix}
+                  class="inline-flex items-center rounded-full bg-terra px-4 py-2 text-xs font-bold text-white transition hover:bg-teal"
+                >
+                  {isSr ? "Pročitaj vodič →" : "Read guide →"}
+                </a>
+                <button
+                  type="button"
+                  id="wc-pic-next-reveal"
+                  class="cursor-pointer rounded-full border border-sand-300 bg-white px-4 py-2 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+                >
+                  {isSr ? "Sledeća slika →" : "Next picture →"}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Input, 5-attempt tracker, distance & associations -->
+          <div class="flex flex-col justify-between lg:col-span-7">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-terra">
+                  {isSr ? "✦ Pogodi mesto, grad ili znamenitost" : "✦ Guess the place, city, or landmark"}
+                </span>
+                <div class="flex items-center gap-2">
+                  <span id="wc-pic-attempts-label" class="font-mono text-xs font-bold text-teal-deep">
+                    {isSr ? "Pokušaj 0 / 5" : "Attempt 0 / 5"}
+                  </span>
+                  <div id="wc-pic-dots" class="flex items-center gap-1" aria-hidden="true">
+                    <span class="h-2.5 w-2.5 rounded-full bg-sand-300"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-sand-300"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-sand-300"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-sand-300"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-sand-300"></span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="mt-2 text-sm text-muted">
+                {isSr
+                  ? "Nisi siguran šta je na slici? Kreni od kontinenta, države ili grada — svaki pokušaj otkriva koliko si daleko i daje novu asocijaciju."
+                  : "Not sure yet? Start with a continent, country, or city — every guess tells you how far away it is and unlocks a new association."}
+              </p>
+
+              <!-- Guess input form -->
+              <form id="wc-pic-form" class="mt-4 flex flex-col gap-2.5 sm:flex-row">
+                <input
+                  id="wc-pic-input"
+                  type="text"
+                  autocomplete="off"
+                  placeholder={isSr ? "npr. Evropa, Italija, Palermo, more..." : "e.g. Europe, Italy, Palermo, sea..."}
+                  class="flex-1 rounded-2xl border border-sand-300 bg-paper px-4 py-3 text-sm font-medium text-ink placeholder:text-muted/70 focus:border-teal focus:bg-white focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  id="wc-pic-submit"
+                  class="cursor-pointer rounded-2xl bg-teal px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition hover:bg-terra disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {isSr ? "Proveri" : "Guess"}
+                </button>
+              </form>
+
+              <!-- Quick starter chips -->
+              <div id="wc-pic-starters" class="mt-2.5 flex flex-wrap items-center gap-1.5">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-muted">
+                  {isSr ? "Brzi početak:" : "Quick start:"}
+                </span>
+                {(isSr ? ["Evropa", "Azija", "More", "Planina"] : ["Europe", "Asia", "Sea", "Mountain"]).map((chip) => (
+                  <button
+                    type="button"
+                    data-pic-chip={chip}
+                    class="cursor-pointer rounded-full border border-sand-300 bg-paper px-2.5 py-1 font-mono text-[11px] font-semibold text-ink/80 transition hover:border-teal hover:text-teal"
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
+
+              <!-- Attempts & Associations Log -->
+              <div id="wc-pic-history" class="mt-4 space-y-2.5"></div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-sand-200 pt-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  id="wc-pic-hint-btn"
+                  class="cursor-pointer rounded-full border border-sand-300 bg-paper px-4 py-2 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+                >
+                  💡 {isSr ? "Iskoristi pokušaj za asocijaciju" : "Use 1 attempt for a clue"}
+                </button>
+                <button
+                  type="button"
+                  id="wc-pic-end-btn"
+                  class="hidden cursor-pointer rounded-full border border-terra/35 bg-terra-soft/70 px-3.5 py-2 text-xs font-semibold text-terra-deep transition hover:bg-terra hover:text-white"
+                >
+                  {isSr ? "Završi igru" : "End game"}
+                </button>
+              </div>
+              <button
+                type="button"
+                id="wc-pic-next-btn"
+                class="cursor-pointer rounded-full border border-sand-300 bg-white px-4 py-2 text-xs font-semibold text-teal-deep transition hover:border-teal"
+              >
+                {isSr ? "Preskoči / Sledeća slika →" : "Skip / Next picture →"}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -412,26 +613,41 @@ const calcHref = localizePath("/calculator", lang);
     const curios = JSON.parse(box.getAttribute("data-curios") || "[]");
     let allQuiz = JSON.parse(box.getAttribute("data-quiz") || "[]");
     const compassData = JSON.parse(box.getAttribute("data-compass") || "[]");
+    const pictureItems = JSON.parse(box.getAttribute("data-pictures") || "[]");
+    const geoPlaces = JSON.parse(box.getAttribute("data-geo") || "[]");
 
     const fmtEur = (n) => (isSr ? `${Math.round(n)} €` : `€${Math.round(n)}`);
 
     // --- Tab switching ---
     const tabs = box.querySelectorAll("[data-pb-tab]");
     const panels = box.querySelectorAll("[data-pb-panel]");
+    const activateTab = (target) => {
+      tabs.forEach((t) => {
+        const active = t.getAttribute("data-pb-tab") === target;
+        t.setAttribute("aria-selected", String(active));
+        t.className = active
+          ? "inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl bg-teal px-3 py-2 text-xs font-bold text-white shadow-xs transition"
+          : "inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal";
+      });
+      panels.forEach((p) => {
+        p.classList.toggle("hidden", p.getAttribute("data-pb-panel") !== target);
+      });
+      if (target === "quiz" && !quizInitialized) {
+        quizInitialized = true;
+        startQuiz();
+      }
+    };
+
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        const target = tab.getAttribute("data-pb-tab");
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.setAttribute("aria-selected", String(active));
-          t.className = active
-            ? "cursor-pointer whitespace-nowrap rounded-xl bg-teal px-3 py-2 text-xs font-bold text-white shadow-xs transition"
-            : "cursor-pointer whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-ink/80 transition hover:bg-paper hover:text-teal";
-        });
-        panels.forEach((p) => {
-          p.classList.toggle("hidden", p.getAttribute("data-pb-panel") !== target);
-        });
+        activateTab(tab.getAttribute("data-pb-tab"));
       });
+    });
+
+    window.addEventListener("wc:open-playbox", (e) => {
+      const mode = e?.detail?.mode;
+      if (mode) activateTab(mode);
+      document.getElementById("travel-playbox")?.scrollIntoView({ behavior: "smooth" });
     });
 
     // --- Mode 1: Postcard of the Day ---
@@ -844,15 +1060,403 @@ const calcHref = localizePath("/calculator", lang);
 
     // Load full 100-question bank lazily when user opens the Quiz tab (zero impact on initial page load)
     let quizInitialized = false;
-    tabs.forEach((tab) => {
-      if (tab.getAttribute("data-pb-tab") === "quiz") {
-        tab.addEventListener("click", () => {
-          if (!quizInitialized) {
-            quizInitialized = true;
-            startQuiz();
-          }
-        });
+
+    // --- Mode 4: Guess What's in the Picture (5 Attempts + Distance + Associations) ---
+    const MAX_PIC_ATTEMPTS = 5;
+    const picImg = document.getElementById("wc-pic-img");
+    const picCounter = document.getElementById("wc-pic-counter");
+    const picStreakEl = document.getElementById("wc-pic-streak");
+    const picCaption = document.getElementById("wc-pic-caption");
+    const picGeoBadge = document.getElementById("wc-pic-geo-badge");
+    const picReveal = document.getElementById("wc-pic-reveal");
+    const picRevealTitle = document.getElementById("wc-pic-reveal-title");
+    const picRevealFact = document.getElementById("wc-pic-reveal-fact");
+    const picGuideLink = document.getElementById("wc-pic-guide-link");
+    const picAttemptsLabel = document.getElementById("wc-pic-attempts-label");
+    const picDots = document.getElementById("wc-pic-dots");
+    const picForm = document.getElementById("wc-pic-form");
+    const picInput = document.getElementById("wc-pic-input");
+    const picSubmit = document.getElementById("wc-pic-submit");
+    const picHistory = document.getElementById("wc-pic-history");
+    const picHintBtn = document.getElementById("wc-pic-hint-btn");
+    const picEndBtn = document.getElementById("wc-pic-end-btn");
+    const picNextBtn = document.getElementById("wc-pic-next-btn");
+    const picNextRevealBtn = document.getElementById("wc-pic-next-reveal");
+    const picChips = box.querySelectorAll("[data-pic-chip]");
+
+    const PIC_SESSION_KEY = `wc_pic_session_${lang}`;
+    let picIdx = 0;
+    let picAttempts = 0;
+    let picScore = 0;
+    let picStreak = 0;
+    let picFinished = false;
+    let picDotStates = [];
+
+    try {
+      const savedPic = JSON.parse(sessionStorage.getItem(PIC_SESSION_KEY) || "null");
+      if (savedPic && typeof savedPic.score === "number" && typeof savedPic.streak === "number") {
+        picScore = savedPic.score;
+        picStreak = savedPic.streak;
       }
+    } catch {}
+
+    const savePicSession = () => {
+      try {
+        sessionStorage.setItem(PIC_SESSION_KEY, JSON.stringify({ score: picScore, streak: picStreak }));
+      } catch {}
+    };
+
+    const updatePicScoreUI = () => {
+      if (picStreakEl) {
+        picStreakEl.textContent = isSr
+          ? `Poeni: ${picScore} · Niz: ${picStreak}`
+          : `Score: ${picScore} · Streak: ${picStreak}`;
+      }
+      if (picEndBtn) {
+        picEndBtn.classList.toggle("hidden", picScore === 0 && picStreak === 0);
+      }
+    };
+
+    const normText = (s) =>
+      String(s || "")
+        .toLowerCase()
+        .replace(/đ/g, "dj")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const haversineKm = (lat1, lon1, lat2, lon2) => {
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    };
+
+    const bearingLabel = (lat1, lon1, lat2, lon2) => {
+      const y = Math.sin(toRad(lon2 - lon1)) * Math.cos(toRad(lat2));
+      const x =
+        Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) -
+        Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lon2 - lon1));
+      const brng = ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+      const dirs = isSr
+        ? ["sever ↑", "severoistok ↗", "istok →", "jugoistok ↘", "jug ↓", "jugozapad ↙", "zapad ←", "severozapad ↖"]
+        : ["north ↑", "northeast ↗", "east →", "southeast ↘", "south ↓", "southwest ↙", "west ←", "northwest ↖"];
+      return dirs[Math.round(brng / 45) % 8];
+    };
+
+    const updatePicDots = () => {
+      if (picAttemptsLabel) {
+        picAttemptsLabel.textContent = isSr
+          ? `Pokušaj ${picAttempts} / ${MAX_PIC_ATTEMPTS}`
+          : `Attempt ${picAttempts} / ${MAX_PIC_ATTEMPTS}`;
+      }
+      if (!picDots) return;
+      Array.from(picDots.children).forEach((dot, i) => {
+        const st = picDotStates[i];
+        if (st === "win") dot.className = "h-2.5 w-2.5 rounded-full bg-teal";
+        else if (st === "warm") dot.className = "h-2.5 w-2.5 rounded-full bg-honey";
+        else if (st === "miss") dot.className = "h-2.5 w-2.5 rounded-full bg-terra";
+        else dot.className = "h-2.5 w-2.5 rounded-full bg-sand-300";
+      });
+    };
+
+    const appendPicEntry = (guessLabel, badgeText, badgeTone, clueText, clueTag = "") => {
+      if (!picHistory) return;
+      const toneClass =
+        badgeTone === "win"
+          ? "border-teal/40 bg-teal-soft/60 text-teal-deep"
+          : badgeTone === "warm"
+            ? "border-honey/40 bg-terra-soft/75 text-terra-deep"
+            : "border-sand-200 bg-paper text-ink";
+      const pillClass =
+        badgeTone === "win"
+          ? "bg-teal text-white"
+          : badgeTone === "warm"
+            ? "bg-honey text-white"
+            : "bg-terra/15 text-terra-deep";
+
+      const row = document.createElement("div");
+      row.className = `rounded-2xl border p-3 ${toneClass}`;
+
+      const top = document.createElement("div");
+      top.className = "flex flex-wrap items-center justify-between gap-2";
+
+      const left = document.createElement("span");
+      left.className = "font-mono text-xs font-bold";
+      left.textContent = guessLabel;
+
+      const right = document.createElement("span");
+      right.className = `rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold ${pillClass}`;
+      right.textContent = badgeText;
+
+      top.appendChild(left);
+      top.appendChild(right);
+      row.appendChild(top);
+
+      if (clueText) {
+        const clue = document.createElement("p");
+        clue.className = "mt-2 text-[13px] leading-relaxed font-medium text-ink";
+        if (clueTag) {
+          const tag = document.createElement("span");
+          tag.className =
+            "mr-2 inline-block rounded-md border border-teal/30 bg-teal-soft px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-teal-deep";
+          tag.textContent = clueTag;
+          clue.appendChild(tag);
+        }
+        clue.appendChild(document.createTextNode(clueText));
+        row.appendChild(clue);
+      }
+
+      picHistory.prepend(row);
+    };
+
+    const finishPictureRound = (won) => {
+      const item = pictureItems[picIdx];
+      if (!item) return;
+      picFinished = true;
+      if (picInput) picInput.disabled = true;
+      if (picSubmit) picSubmit.disabled = true;
+      if (picHintBtn) picHintBtn.disabled = true;
+
+      let earned = 0;
+      if (won) {
+        earned = Math.max(20, 120 - picAttempts * 20);
+        picScore += earned;
+        picStreak++;
+      } else {
+        picStreak = 0;
+      }
+      savePicSession();
+      updatePicScoreUI();
+
+      if (picCaption) picCaption.textContent = `${item.city} · ${item.country}`;
+      if (picGeoBadge) {
+        picGeoBadge.textContent = won
+          ? isSr
+            ? `✓ +${earned} poena!`
+            : `✓ +${earned} pts!`
+          : isSr
+            ? "Otkriveno"
+            : "Revealed";
+      }
+      if (picRevealTitle) picRevealTitle.textContent = `${item.title} (${item.city}, ${item.country})`;
+      if (picRevealFact) picRevealFact.textContent = item.funFact;
+      if (picGuideLink) {
+        if (item.slug) {
+          picGuideLink.setAttribute("href", `${guidePrefix}${item.slug}`);
+          picGuideLink.classList.remove("hidden");
+        } else {
+          picGuideLink.classList.add("hidden");
+        }
+      }
+      picReveal?.classList.remove("hidden");
+    };
+
+    const loadPictureRound = (idx) => {
+      const item = pictureItems[idx];
+      if (!item) return;
+      picIdx = idx;
+      picAttempts = 0;
+      picFinished = false;
+      picDotStates = [];
+      if (picImg) picImg.setAttribute("src", item.image);
+      if (picCounter) {
+        picCounter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(pictureItems.length).padStart(2, "0")}`;
+      }
+      if (picCaption) picCaption.textContent = isSr ? "Zagonetna lokacija" : "Mystery Location";
+      if (picGeoBadge) picGeoBadge.textContent = isSr ? "5 pokušaja" : "5 attempts";
+      if (picHistory) picHistory.innerHTML = "";
+      if (picInput) {
+        picInput.value = "";
+        picInput.disabled = false;
+      }
+      if (picSubmit) picSubmit.disabled = false;
+      if (picHintBtn) picHintBtn.disabled = false;
+      picReveal?.classList.add("hidden");
+      updatePicDots();
+      updatePicScoreUI();
+    };
+
+    const handlePictureGuess = (rawInput, isManualHint = false) => {
+      if (picFinished) return;
+      const item = pictureItems[picIdx];
+      if (!item) return;
+
+      const trimmed = String(rawInput || "").trim();
+      if (!trimmed && !isManualHint) return;
+
+      const clueIdx = Math.min(picAttempts, item.clues.length - 1);
+      const clueTag = `💡 ${isSr ? "Asocijacija" : "Association"} #${picAttempts + 1}`;
+      const nextClue = item.clues[clueIdx];
+      picAttempts++;
+
+      if (isManualHint) {
+        picDotStates.push("warm");
+        updatePicDots();
+        appendPicEntry(
+          isSr ? "Tražena asocijacija" : "Clue requested",
+          isSr ? "Trag otkriven" : "Clue unlocked",
+          "warm",
+          nextClue,
+          clueTag
+        );
+        if (picAttempts >= MAX_PIC_ATTEMPTS) finishPictureRound(false);
+        return;
+      }
+
+      const norm = normText(trimmed);
+      const cityNorm = normText(item.city);
+      const titleNorm = normText(item.title);
+      const countryNorm = normText(item.country);
+      const continentNorm = normText(item.continent);
+
+      const isExactWin =
+        norm === cityNorm ||
+        norm === titleNorm ||
+        item.acceptedAnswers.some((a) => norm === normText(a) || (norm.length >= 4 && normText(a).includes(norm)));
+
+      if (isExactWin) {
+        const earned = Math.max(20, 120 - picAttempts * 20);
+        picDotStates.push("win");
+        updatePicDots();
+        appendPicEntry(
+          trimmed,
+          isSr ? `🎯 Tačno! +${earned} poena` : `🎯 Spot on! +${earned} pts`,
+          "win",
+          `${item.title} — ${item.city}, ${item.country}`
+        );
+        finishPictureRound(true);
+        return;
+      }
+
+      if (norm === countryNorm) {
+        picDotStates.push("win");
+        updatePicDots();
+        appendPicEntry(
+          trimmed,
+          isSr ? "✓ Tačna država! (0 km)" : "✓ Right country! (0 km)",
+          "win",
+          nextClue,
+          clueTag
+        );
+        if (picAttempts >= MAX_PIC_ATTEMPTS) finishPictureRound(false);
+        return;
+      }
+
+      if (norm === continentNorm) {
+        picDotStates.push("warm");
+        updatePicDots();
+        appendPicEntry(
+          trimmed,
+          isSr ? "✓ Tačan kontinent!" : "✓ Right continent!",
+          "warm",
+          nextClue,
+          clueTag
+        );
+        if (picAttempts >= MAX_PIC_ATTEMPTS) finishPictureRound(false);
+        return;
+      }
+
+      const geoMatch = geoPlaces.find((g) => g.names.some((n) => normText(n) === norm));
+      if (geoMatch) {
+        const km = haversineKm(geoMatch.lat, geoMatch.lon, item.lat, item.lon);
+        const dir = bearingLabel(geoMatch.lat, geoMatch.lon, item.lat, item.lon);
+        const isWarm = km < 1000;
+        const tempEmoji = km < 350 ? "🔥" : km < 1000 ? "🌤️" : km < 2500 ? "🧭" : "❄️";
+        picDotStates.push(isWarm ? "warm" : "miss");
+        updatePicDots();
+        appendPicEntry(
+          trimmed,
+          isSr
+            ? `${tempEmoji} Nije · ~${km.toLocaleString("sr-RS")} km (${dir})`
+            : `${tempEmoji} Not quite · ~${km.toLocaleString("en-US")} km (${dir})`,
+          isWarm ? "warm" : "miss",
+          nextClue,
+          clueTag
+        );
+        if (picAttempts >= MAX_PIC_ATTEMPTS) finishPictureRound(false);
+        return;
+      }
+
+      const isTagMatch = item.thematicTags.some((t) => normText(t) === norm || (norm.length >= 4 && normText(t).includes(norm)));
+      if (isTagMatch) {
+        picDotStates.push("warm");
+        updatePicDots();
+        appendPicEntry(
+          trimmed,
+          isSr ? "✓ Dobra asocijacija!" : "✓ Warm association!",
+          "warm",
+          nextClue,
+          clueTag
+        );
+        if (picAttempts >= MAX_PIC_ATTEMPTS) finishPictureRound(false);
+        return;
+      }
+
+      picDotStates.push("miss");
+      updatePicDots();
+      appendPicEntry(
+        trimmed,
+        isSr ? "✕ Nije to · probaj kontinent/državu" : "✕ Not that · try a continent/country",
+        "miss",
+        nextClue,
+        clueTag
+      );
+      if (picAttempts >= MAX_PIC_ATTEMPTS) finishPictureRound(false);
+    };
+
+    picForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!picInput) return;
+      const val = picInput.value;
+      if (!val.trim()) return;
+      picInput.value = "";
+      handlePictureGuess(val, false);
     });
+
+    picChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const val = chip.getAttribute("data-pic-chip");
+        if (val) handlePictureGuess(val, false);
+      });
+    });
+
+    picHintBtn?.addEventListener("click", () => handlePictureGuess("", true));
+    const goNextPicture = () => {
+      if (!picFinished && picAttempts > 0) {
+        picStreak = 0;
+        savePicSession();
+      }
+      loadPictureRound((picIdx + 1) % pictureItems.length);
+    };
+    picNextBtn?.addEventListener("click", goNextPicture);
+    picNextRevealBtn?.addEventListener("click", goNextPicture);
+
+    picEndBtn?.addEventListener("click", () => {
+      const finalScore = picScore;
+      const finalStreak = picStreak;
+      picScore = 0;
+      picStreak = 0;
+      savePicSession();
+      updatePicScoreUI();
+      appendPicEntry(
+        isSr ? "Igra završena" : "Game ended",
+        isSr ? `Ukupno: ${finalScore} poena (niz: ${finalStreak})` : `Total: ${finalScore} pts (streak: ${finalStreak})`,
+        "win",
+        isSr
+          ? "Poeni i niz su resetovani. Možeš odmah da započneš novu seriju!"
+          : "Score and streak reset. Ready for a fresh run!"
+      );
+    });
+
+    if (pictureItems.length > 0) {
+      loadPictureRound(0);
+    }
   }
 </script>
