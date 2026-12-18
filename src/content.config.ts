@@ -13,7 +13,7 @@ const budgetTierSchema = z.object({
 
 const guideSchema = z.object({
   title: z.string(),
-  seoTitle: z.string().max(46).optional(),
+  seoTitle: z.string().max(52).optional(),
   subtitle: z.string(),
   description: z.string(),
   category: z.enum([

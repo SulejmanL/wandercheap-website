@@ -46,10 +46,10 @@ export function getCategoryLabel(slug: CategorySlug, lang: Lang): { label: strin
 
 export const UI = {
   en: {
-    siteTitle: "WanderCheap | See the world. Keep your rent money.",
+    siteTitle: "WanderCheap | Budget Travel Guides, Daily Costs & Flight Hacks",
     siteTagline: "See the world. Keep your rent money.",
     siteDesc:
-      "Cozy, honest budget travel guides, flight hacks that actually work, local food maps, and realistic daily budgets for curious travelers.",
+      "Practical 2027 budget travel guides for Europe and Asia, real EUR daily travel costs, underseat flight hacks, cozy stays under €25, and a free trip budget calculator.",
     skip: "Skip to content",
     startHere: "Start Here",
     calculator: "Trip Calculator",
@@ -78,11 +78,11 @@ export const UI = {
     shareCopy: "Copy link",
     shareCopied: "Link copied",
     // Home
-    heroKicker: "Field notes for estimated budgets",
+    heroKicker: "2027 Budget Travel Guides & Real EUR Daily Costs",
     heroLine1: "See the world.",
     heroLine2: "Keep your rent money.",
     heroSub:
-      "Cozy €30/day travel guides, plastic-stool dinners that beat €40 tourist traps, and flight tricks that actually work. Researched prices, honest math, and zero luxury-hotel guilt.",
+      "Honest €27–€50/day Europe and Asia travel guides, local street-food rules that beat €40 tourist traps, and underseat flight hacks that actually work—with researched 2027 prices and zero party-dorm burnout.",
     vibePrompt: "What's your vibe today? Filter the field notes ↓",
     filterAll: "All Guides",
     filterUnder40: "Under €35/day",
@@ -188,10 +188,10 @@ export const UI = {
     latestEntries: "Latest entries in this feed",
   },
   sr: {
-    siteTitle: "Putuj lagano: Jeftina putovanja | WanderCheap",
+    siteTitle: "Putuj lagano | Vodiči za jeftina putovanja, dnevni budžeti i letovi | WanderCheap",
     siteTagline: "Obiđi svet. Sačuvaj kiriju.",
     siteDesc:
-      "Putuj lagano: jeftina putovanja sa realnim dnevnim budžetima u evrima, trikovi za jeftine letove, lokalna hrana i miran smeštaj bez turističkih zamki.",
+      "Praktični vodiči za jeftina putovanja kroz Evropu i Aziju za 2027, realni dnevni troškovi u evrima, trikovi za jeftine letove, smeštaj ispod 25 € i besplatan kalkulator budžeta.",
     skip: "Preskoči na sadržaj",
     startHere: "Odakle početi",
     calculator: "Kalkulator putovanja",
@@ -220,11 +220,11 @@ export const UI = {
     shareCopy: "Kopiraj link",
     shareCopied: "Link kopiran",
     // Home
-    heroKicker: "Putuj lagano · Jeftina putovanja",
+    heroKicker: "Vodiči za jeftina putovanja 2027 · Realni troškovi u EUR",
     heroLine1: "Obiđi svet.",
     heroLine2: "Sačuvaj kiriju.",
     heroSub:
-      "Topli vodiči za 30 €/dan, večere na plastičnim stolicama koje su bolje od turističkih zamki od 40 € i trikovi za letove koji stvarno rade. Istražene cene, poštena računica i bez griže savesti.",
+      "Iskreni vodiči za Evropu i Aziju od 27 do 50 €/dan, lokalna ulična hrana bolja od turističkih zamki od 40 € i trikovi za letove sa ručnim prtljagom koji stvarno rade — uz istražene cene za 2027.",
     vibePrompt: "Kakav ti je plan danas? Filtriraj vodiče ↓",
     filterAll: "Svi vodiči",
     filterUnder40: "Ispod 35 €/dan",

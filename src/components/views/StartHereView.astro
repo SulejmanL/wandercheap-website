@@ -25,6 +25,7 @@ const steps = isSr
         body: "Većina putovanja propadne pre poletanja jer karta pojede pola budžeta. Nauči pravilo pretrage po regionu, pozicione aerodrome i open-jaw karte u 6 minuta čitanja.",
         links: [
           { label: "Kako plaćati 310 € umesto 740 € za letove →", href: localizePath("/guides/flight-hacks-that-actually-work", lang) },
+          { label: "Pakovanje u 40×30×20 ranac ispod sedišta →", href: localizePath("/guides/underseat-backpack-packing-guide", lang) },
         ],
       },
       {
@@ -35,6 +36,7 @@ const steps = isSr
         links: [
           { label: "Spavaj kao čovek za 17 € za noć →", href: localizePath("/guides/budget-stays-under-25", lang) },
           { label: "Pravilo ulične hrane od 10 € →", href: localizePath("/guides/street-food-budget-rule", lang) },
+          { label: "Kako jesti za 12 €/dan u skupim gradovima →", href: localizePath("/guides/eat-cheap-expensive-europe-cities", lang) },
         ],
       },
       {
@@ -43,10 +45,11 @@ const steps = isSr
         title: "Izaberi jednu od proverenih destinacija i izračunaj budžet",
         body: "Otvori naš interaktivni kalkulator putovanja, ubaci broj dana i odmah vidi koliko ti treba za Balkan, Severni Tajland ili Portugal van špica sezone.",
         links: [
+          { label: "Najjeftinije destinacije u Evropi (2027) →", href: localizePath("/guides/cheapest-places-to-travel-europe", lang) },
           { label: "Otvori kalkulator putnog budžeta →", href: localizePath("/calculator", lang) },
           { label: "Balkan za 35 €/dan →", href: localizePath("/guides/balkans-budget-guide", lang) },
-          { label: "Severni Tajland za 27 €/dan →", href: localizePath("/guides/northern-thailand-budget-guide", lang) },
-          { label: "Portugal van sezone za 48 €/dan →", href: localizePath("/guides/shoulder-season-portugal", lang) },
+          { label: "Istanbul za 36 €/dan →", href: localizePath("/guides/istanbul-budget-guide", lang) },
+          { label: "Atina i ostrva za 45 €/dan →", href: localizePath("/guides/athens-greek-islands-budget-guide", lang) },
         ],
       },
     ]
@@ -58,6 +61,7 @@ const steps = isSr
         body: "Most trips stall before takeoff because flights swallow half the budget. Learn region-first search, positioning hubs, and open-jaw routing in a 6-minute read.",
         links: [
           { label: "How to stop paying €740 for €310 flights →", href: localizePath("/guides/flight-hacks-that-actually-work", lang) },
+          { label: "40×30×20 Underseat Packing List →", href: localizePath("/guides/underseat-backpack-packing-guide", lang) },
         ],
       },
       {
@@ -68,6 +72,7 @@ const steps = isSr
         links: [
           { label: "Sleep well for €17 a night →", href: localizePath("/guides/budget-stays-under-25", lang) },
           { label: "The €10 street food rule →", href: localizePath("/guides/street-food-budget-rule", lang) },
+          { label: "Eat on €12/day in expensive European cities →", href: localizePath("/guides/eat-cheap-expensive-europe-cities", lang) },
         ],
       },
       {
@@ -76,10 +81,11 @@ const steps = isSr
         title: "Choose a tested destination and calculate your exact trip cost",
         body: "Plug your days and travelers into our interactive trip calculator, then open the full day-by-day receipt guide for the Balkans, Northern Thailand, or shoulder-season Portugal.",
         links: [
+          { label: "Cheapest Places to Travel in Europe (2027) →", href: localizePath("/guides/cheapest-places-to-travel-europe", lang) },
           { label: "Open Interactive Trip Calculator →", href: localizePath("/calculator", lang) },
           { label: "The Balkans on €35/day →", href: localizePath("/guides/balkans-budget-guide", lang) },
-          { label: "Northern Thailand on €27/day →", href: localizePath("/guides/northern-thailand-budget-guide", lang) },
-          { label: "Shoulder-Season Portugal on €48/day →", href: localizePath("/guides/shoulder-season-portugal", lang) },
+          { label: "Istanbul on €36/day →", href: localizePath("/guides/istanbul-budget-guide", lang) },
+          { label: "Athens & Greek Islands on €45/day →", href: localizePath("/guides/athens-greek-islands-budget-guide", lang) },
         ],
       },
     ];
@@ -149,12 +155,20 @@ const steps = isSr
             {isSr ? "Planiraš da ostaneš mesec dana ili duže?" : "Thinking about staying a month or longer?"}
           </h3>
         </div>
-        <a
-          href={localizePath("/guides/digital-nomad-monthly-budget", lang)}
-          class="shrink-0 inline-flex items-center justify-center rounded-full border border-teal/30 bg-white px-5 py-2.5 text-xs font-bold text-teal transition hover:bg-teal hover:text-white"
-        >
-          {isSr ? "Nomad vodič (1.050 €/mes) →" : "Nomad Blueprint (€1,050/mo) →"}
-        </a>
+        <div class="flex flex-wrap gap-2.5">
+          <a
+            href={localizePath("/guides/cheap-digital-nomad-cities-europe", lang)}
+            class="shrink-0 inline-flex items-center justify-center rounded-full bg-teal px-5 py-2.5 text-xs font-bold text-white transition hover:bg-terra"
+          >
+            {isSr ? "7 najpovoljnijih nomad gradova u Evropi →" : "7 Cheapest Nomad Cities in Europe →"}
+          </a>
+          <a
+            href={localizePath("/guides/digital-nomad-monthly-budget", lang)}
+            class="shrink-0 inline-flex items-center justify-center rounded-full border border-teal/30 bg-white px-5 py-2.5 text-xs font-bold text-teal transition hover:bg-teal hover:text-white"
+          >
+            {isSr ? "Nomad vodič (1.050 €/mes) →" : "Nomad Blueprint (€1,050/mo) →"}
+          </a>
+        </div>
       </div>
 
       <div class="mt-14">

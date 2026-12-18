@@ -17,26 +17,108 @@ const featuredDestinations = allDestinations.filter((d) => d.featured);
 const customTemplates = getCustomTemplates(lang);
 
 const pageTitle = isSr
-  ? `Interaktivni kalkulator putnog budžeta | ${SITE.name}`
-  : `Interactive Trip Budget Calculator | ${SITE.name}`;
+  ? `Kalkulator putnog budžeta (2027): Troškovi za 50+ destinacija | ${SITE.name}`
+  : `Trip Budget Calculator (2027): Europe & Asia Daily Travel Costs | ${SITE.name}`;
 const pageDesc = isSr
-  ? "Izračunaj procenjeni trošak celog putovanja u evrima za 50+ destinacija ili bilo koji grad: smeštaj, hrana, prevoz i letovi."
-  : "Estimate your total trip cost in euros for 50+ destinations or any custom city: stays, food, transit, and flights.";
+  ? "Besplatan interaktivni kalkulator putnog budžeta za 2027: izračunaj realan dnevni i ukupni trošak putovanja u evrima za 50+ gradova (smeštaj, hrana, prevoz i letovi)."
+  : "Free 2027 trip budget calculator: estimate daily and total travel costs in euros across 50+ European and global cities—covering stays, local food, public transit, and flights.";
 
-const appSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: isSr ? "WanderCheap Kalkulator putnog budžeta" : "WanderCheap Trip Budget Calculator",
-  url: new URL(localizePath("/calculator", lang), SITE.url).toString(),
-  applicationCategory: "TravelApplication",
-  operatingSystem: "Any",
-  inLanguage: lang,
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "EUR",
+const calcFaqs = isSr
+  ? [
+      {
+        q: "Koliko novca dnevno je realno potrebno za putovanje po Evropi u 2027?",
+        a: "Za povoljnije delove Evrope (Balkan, Bugarska, Rumunija, Poljska, Gruzija) prijatan budžet sa privatnom sobom iznosi 30 do 42 € dnevno po osobi. U južnoj i srednjoj Evropi (Portugal, Andaluzija, Sicilija, Grčka, Malta, Budimpešta) realan prosek je 44 do 58 € dnevno, dok u najskupljim prestonicama Zapadne i Severne Evrope (Pariz, London, Amsterdam, Cirih) treba računati 85 do 135 € dnevno.",
+      },
+      {
+        q: "Da li prikazani dnevni budžet u kalkulatoru uključuje avionske karte?",
+        a: "Dnevni iznos po osobi pokriva četiri troška na destinaciji: smeštaj, hranu i kafu, lokalni prevoz i ulaznice/aktivnosti. Povratni let se dodaje kao posebna stavka u kalkulatoru kako bi ukupna cena putovanja bila tačna bez obzira da li ostaješ 4 ili 14 dana.",
+      },
+      {
+        q: "Koliko parovi ili dvoje prijatelja uštede po osobi u odnosu na solo putnike?",
+        a: "Kada dvoje putnika deli privatnu dvokrevetnu sobu ili apartman, trošak smeštaja po osobi pada u proseku za 25% do 35% u poređenju sa solo putnikom koji sam plaća privatnu sobu. Kalkulator automatski uračunava ovu uštedu kada uključiš opciju deljenja sobe.",
+      },
+      {
+        q: "Koje su najjeftinije destinacije u Evropi i Aziji prema dnevnom budžetu?",
+        a: "U Evropi najviše vrednosti za uloženi novac nude Plovdiv i Bansko (oko 30 €/dan), Tbilisi i Gruzija (32 €/dan), Albanija, BiH i Severna Makedonija (30–35 €/dan), Istanbul (36 €/dan) i Solun (38 €/dan). Van Evrope, Severni Tajland i Vijetnam omogućavaju veoma udoban boravak za 26 do 31 € dnevno.",
+      },
+      {
+        q: "Koliko putovanje van špica sezone (proleće i jesen) smanjuje ukupnu cenu?",
+        a: "Putovanje u aprilu–maju ili krajem septembra i u oktobru spušta cene privatnog smeštaja i letova na Mediteranu za 30% do 45% u odnosu na jul i avgust, dok cene hrane i gradskog prevoza ostaju iste tokom cele godine.",
+      },
+    ]
+  : [
+      {
+        q: "How much money do I realistically need per day to travel in Europe in 2027?",
+        a: "In budget-friendly European regions (the Balkans, Bulgaria, Romania, Poland, and Georgia), a comfortable Cozy Budget with a private guesthouse room averages €30 to €42 per person per day. Across Southern and Central Europe (Portugal, Andalusia, Sicily, Greece, Malta, Budapest), expect €44 to €58/day. In high-cost Western and Northern capitals (London, Paris, Amsterdam, Zurich), budget €85 to €135/day.",
+      },
+      {
+        q: "Does the daily travel budget include round-trip flights?",
+        a: "Daily per-person estimates cover on-the-ground expenses: accommodation, food and coffee, local public transit, and sights. Round-trip airfare is calculated as a separate adjustable line item so your grand total stays accurate whether you travel for 4 days or 3 weeks.",
+      },
+      {
+        q: "How much cheaper is traveling as a couple vs. solo budget travel?",
+        a: "Sharing a private double room or studio apartment typically lowers per-person accommodation costs by 25% to 35% compared to booking a private room solo. Toggle 'Share rooms' in the calculator to apply realistic room-sharing math automatically.",
+      },
+      {
+        q: "What are the cheapest destinations in Europe and Asia right now?",
+        a: "In Europe, the lowest daily costs without sacrificing comfort are found in Plovdiv, Bulgaria (~€30/day), Tbilisi, Georgia (~€32/day), Albania, Bosnia & Montenegro (~€35/day), Istanbul (~€36/day), and Thessaloniki (~€38/day). In Southeast Asia, Northern Thailand and Vietnam deliver private AC rooms and incredible street food for €26 to €31/day.",
+      },
+      {
+        q: "How much money does shoulder-season travel actually save?",
+        a: "Visiting Mediterranean destinations in April–May or late September–October typically cuts nightly accommodation rates and airfare by 30% to 45% compared to July and August peak season, while museum tickets, trains, and local restaurants cost the same year-round.",
+      },
+    ];
+
+const appSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: isSr ? "WanderCheap Kalkulator putnog budžeta" : "WanderCheap Trip Budget Calculator",
+    url: new URL(localizePath("/calculator", lang), SITE.url).toString(),
+    applicationCategory: "TravelApplication",
+    operatingSystem: "Any",
+    inLanguage: lang,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "EUR",
+    },
   },
-};
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: calcFaqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  },
+];
+
+const benchmarkIds = [
+  "plovdiv",
+  "tbilisi",
+  "balkans",
+  "istanbul",
+  "thessaloniki",
+  "budapest",
+  "andalusia",
+  "palermo",
+  "malta",
+  "athens",
+  "portugal",
+  "madeira",
+  "rome",
+  "paris",
+  "thailand",
+  "hanoi",
+];
+const benchmarkRows = benchmarkIds
+  .map((id) => allDestinations.find((d) => d.id === id))
+  .filter((d): d is NonNullable<typeof d> => Boolean(d));
 
 const guidePrefix = localizePath("/guides/", lang);
 const allGuidesHref = localizePath("/guides", lang);
@@ -487,6 +569,86 @@ const allGuidesHref = localizePath("/guides", lang);
           </div>
         </div>
       </div>
+
+      <!-- Crawlable SEO Daily Travel Cost Benchmark Table -->
+      <section class="mt-16 rounded-[2rem] border border-sand-200 bg-white p-6 sm:p-8 shadow-[0_18px_46px_-30px_rgba(31,42,40,0.18)]">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-terra">
+          {isSr ? "Referentna tabela cena · 2027" : "2027 Daily Cost Benchmarks · EUR"}
+        </p>
+        <h2 class="mt-1 font-serif text-2xl font-semibold text-ink sm:text-3xl">
+          {isSr
+            ? "Prosečan dnevni budžet po destinaciji (bez avionske karte)"
+            : "Average Daily Travel Cost by Destination (Excluding Flights)"}
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
+          {isSr
+            ? "Uporedi istražene dnevne troškove po osobi u evrima za najtraženije evropske i azijske destinacije kroz tri stila putovanja: Skromno (hostel i pekare), Prijatan budžet (privatni pansion i lokalni restorani) i Lagani komfor (butik apartman i izleti)."
+            : "Compare researched 2027 per-person daily travel costs in euros across popular European and Asian destinations for three travel styles: Shoestring (quiet hostels & bakeries), Cozy Budget (private guesthouses & local eateries), and Slow Comfort (boutique apartments & guided sights)."}
+        </p>
+
+        <div class="mt-6 overflow-x-auto">
+          <table class="w-full min-w-[580px] border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-sand-200 font-mono text-[11px] uppercase tracking-wider text-muted">
+                <th class="py-3 pr-4">{isSr ? "Destinacija" : "Destination"}</th>
+                <th class="py-3 px-3">{isSr ? "Skromno" : "Shoestring"}</th>
+                <th class="py-3 px-3 text-teal-deep">{isSr ? "Prijatan budžet" : "Cozy Budget"}</th>
+                <th class="py-3 px-3">{isSr ? "Lagani komfor" : "Slow Comfort"}</th>
+                <th class="py-3 pl-3">{isSr ? "Vodič" : "Field Guide"}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-sand-200/70">
+              {benchmarkRows.map((d) => {
+                const t0 = d.tiers[0].stay + d.tiers[0].food + d.tiers[0].transport + d.tiers[0].fun;
+                const t1 = d.tiers[1].stay + d.tiers[1].food + d.tiers[1].transport + d.tiers[1].fun;
+                const t2 = d.tiers[2].stay + d.tiers[2].food + d.tiers[2].transport + d.tiers[2].fun;
+                return (
+                  <tr class="hover:bg-paper/70">
+                    <td class="py-3 pr-4 font-semibold text-ink">
+                      {d.name} <span class="font-normal text-xs text-muted">· {d.country}</span>
+                    </td>
+                    <td class="py-3 px-3 font-mono text-xs text-muted">{isSr ? `${t0} €/dan` : `€${t0}/day`}</td>
+                    <td class="py-3 px-3 font-mono text-xs font-bold text-teal-deep">{isSr ? `${t1} €/dan` : `€${t1}/day`}</td>
+                    <td class="py-3 px-3 font-mono text-xs text-muted">{isSr ? `${t2} €/dan` : `€${t2}/day`}</td>
+                    <td class="py-3 pl-3 text-xs font-semibold">
+                      {d.slug ? (
+                        <a href={`${guidePrefix}${d.slug}`} class="text-teal hover:text-terra hover:underline underline-offset-4">
+                          {isSr ? "Otvori vodič →" : "Read guide →"}
+                        </a>
+                      ) : (
+                        <a href={localizePath("/guides/cheapest-places-to-travel-europe", lang)} class="text-muted hover:text-teal">
+                          {isSr ? "Uporedi u Evropi →" : "Europe index →"}
+                        </a>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Calculator SEO FAQ Section -->
+      <section class="mt-12 rounded-3xl border border-sand-200 bg-cream/70 p-6 sm:p-8">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-terra">
+          {isSr ? "Česta pitanja o troškovima putovanja" : "Trip Budgeting FAQ"}
+        </p>
+        <h2 class="mt-1 font-serif text-2xl font-semibold text-ink">
+          {isSr ? "Kako realno isplanirati budžet za putovanje" : "How to Plan a Realistic Travel Budget"}
+        </h2>
+        <div class="mt-5 space-y-3">
+          {calcFaqs.map((item) => (
+            <details class="group rounded-2xl border border-sand-200 bg-white px-5 py-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink">
+                <span>{item.q}</span>
+                <span class="font-mono text-lg text-terra transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-muted">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
 
       <div class="mt-16">
         <NewsletterBox compact lang={lang} />
