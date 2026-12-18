@@ -9,6 +9,7 @@
     "preview": "astro preview --port 4321 --host localhost",
     "pins": "node scripts/generate-pins.mjs",
     "pins:csv": "node scripts/generate-pinterest-csv.mjs",
+    "pins:extras": "node scripts/generate-extra-pins.mjs",
     "astro": "astro"
   },
   "dependencies": {
