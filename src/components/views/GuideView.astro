@@ -23,6 +23,8 @@ const cat = getCategory(data.category);
 const cLabel = getCategoryLabel(data.category, lang);
 const tocHeadings = headings.filter((h) => h.depth === 2);
 const heroSmall = data.heroImage.replace(/\.webp$/, "-sm.webp");
+const heroSizes = "(max-width: 640px) calc(100vw - 62px), 820px";
+const heroSrcset = `${heroSmall} 680w, ${data.heroImage} 960w`;
 
 const homeHref = localizePath("/", lang);
 const guidesHref = localizePath("/guides", lang);
@@ -148,7 +150,9 @@ const showFirstHand = data.visited === true && Boolean(data.firstHandNotes?.trim
   title={`${data.seoTitle ?? data.title} | ${SITE.name}`}
   description={data.description}
   image={data.heroImage}
-  preloadImage={data.heroImage}
+  preloadImage={heroSmall}
+  preloadImageSrcset={heroSrcset}
+  preloadImageSizes={heroSizes}
   type="article"
   jsonLd={schemas}
 >
@@ -224,8 +228,8 @@ const showFirstHand = data.visited === true && Boolean(data.firstHandNotes?.trim
       <figure class="mt-8 rounded-[2rem] border border-sand-200 bg-white p-2.5 sm:p-3.5 shadow-[0_24px_56px_-30px_rgba(15,76,92,0.28)]">
         <img
           src={data.heroImage}
-          srcset={`${heroSmall} 640w, ${data.heroImage} 960w`}
-          sizes="(max-width: 640px) 92vw, 820px"
+          srcset={heroSrcset}
+          sizes={heroSizes}
           alt={data.heroAlt}
           width="960"
           height="720"

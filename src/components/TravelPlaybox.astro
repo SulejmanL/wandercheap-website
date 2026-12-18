@@ -15,6 +15,7 @@ const compassCities = getCompassCities(lang);
 const pictureItems = getPictureGuessItems(lang);
 const initialCurio = curios[0];
 const initialPicture = pictureItems[0];
+const initialPictureSmall = initialPicture.image.replace(/\.webp$/, "-sm.webp");
 
 const guidePrefix = localizePath("/guides/", lang);
 const calcHref = localizePath("/calculator", lang);
@@ -456,10 +457,13 @@ const calcHref = localizePath("/calculator", lang);
               >
                 <img
                   id="wc-pic-img"
-                  src={initialPicture.image}
+                  src={initialPictureSmall}
+                  srcset={`${initialPictureSmall} 520w, ${initialPicture.image} 960w`}
+                  sizes="(max-width: 640px) calc(100vw - 130px), (max-width: 1024px) 520px, 420px"
+                  data-full-src={initialPicture.image}
                   alt={isSr ? "Zagonetna putna destinacija — pogodi šta je na slici" : "Mystery travel landmark — guess what's in the picture"}
-                  width="960"
-                  height="720"
+                  width="520"
+                  height="390"
                   loading="lazy"
                   decoding="async"
                   class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
@@ -680,7 +684,7 @@ const calcHref = localizePath("/calculator", lang);
   }
 </style>
 
-<script is:inline>
+<script>
   const box = document.getElementById("wc-playbox");
   if (box) {
     const lang = box.getAttribute("data-lang") || "en";
@@ -688,18 +692,18 @@ const calcHref = localizePath("/calculator", lang);
     const guidePrefix = box.getAttribute("data-guide-prefix") || "/guides/";
     const calcHref = box.getAttribute("data-calc-href") || "/calculator";
     const quizUrl = box.getAttribute("data-quiz-url") || "/quiz-en.json";
-    const curios = JSON.parse(box.getAttribute("data-curios") || "[]");
-    let allQuiz = JSON.parse(box.getAttribute("data-quiz") || "[]");
-    const compassData = JSON.parse(box.getAttribute("data-compass") || "[]");
-    const pictureItems = JSON.parse(box.getAttribute("data-pictures") || "[]");
-    const geoPlaces = JSON.parse(box.getAttribute("data-geo") || "[]");
+    const curios: any[] = JSON.parse(box.getAttribute("data-curios") || "[]");
+    let allQuiz: any[] = JSON.parse(box.getAttribute("data-quiz") || "[]");
+    const compassData: any[] = JSON.parse(box.getAttribute("data-compass") || "[]");
+    const pictureItems: any[] = JSON.parse(box.getAttribute("data-pictures") || "[]");
+    const geoPlaces: any[] = JSON.parse(box.getAttribute("data-geo") || "[]");
 
-    const fmtEur = (n) => (isSr ? `${Math.round(n)} €` : `€${Math.round(n)}`);
+    const fmtEur = (n: number) => (isSr ? `${Math.round(n)} €` : `€${Math.round(n)}`);
 
     // --- Tab switching ---
     const tabs = box.querySelectorAll("[data-pb-tab]");
     const panels = box.querySelectorAll("[data-pb-panel]");
-    const activateTab = (target) => {
+    const activateTab = (target: string | null) => {
       tabs.forEach((t) => {
         const active = t.getAttribute("data-pb-tab") === target;
         t.setAttribute("aria-selected", String(active));
@@ -722,8 +726,8 @@ const calcHref = localizePath("/calculator", lang);
       });
     });
 
-    window.addEventListener("wc:open-playbox", (e) => {
-      const mode = e?.detail?.mode;
+    window.addEventListener("wc:open-playbox", (e: Event) => {
+      const mode = (e as CustomEvent<{ mode?: string }>)?.detail?.mode;
       if (mode) activateTab(mode);
       document.getElementById("travel-playbox")?.scrollIntoView({ behavior: "smooth" });
     });
@@ -745,7 +749,7 @@ const calcHref = localizePath("/calculator", lang);
     const todayIdx = curios.length ? dayOfYear % curios.length : 0;
     let curioIdx = todayIdx;
 
-    const renderCurio = (idx, flipped) => {
+    const renderCurio = (idx: number, flipped: boolean) => {
       const c = curios[idx];
       if (!c) return;
       if (flipCard) flipCard.classList.toggle("is-flipped", Boolean(flipped));
@@ -827,7 +831,7 @@ const calcHref = localizePath("/calculator", lang);
       return [...byVibe].sort((a, b) => a.cozyDailyEur * compDays + a.flightEur - (b.cozyDailyEur * compDays + b.flightEur)).slice(0, 3);
     };
 
-    const renderCompassCity = (city) => {
+    const renderCompassCity = (city: any) => {
       if (!city) return;
       const total = city.cozyDailyEur * compDays + city.flightEur;
       if (compCityEl) compCityEl.textContent = city.name;
@@ -853,7 +857,7 @@ const calcHref = localizePath("/calculator", lang);
       }
     };
 
-    const spinCompass = (animate) => {
+    const spinCompass = (animate: boolean) => {
       if (spinning) return;
       const pool = getMatchingCities();
       if (!pool.length) return;
@@ -973,10 +977,10 @@ const calcHref = localizePath("/calculator", lang);
     const ROUND_SIZE = 5;
     const SEEN_KEY = `wc_quiz_seen_v2_${lang}`;
     let fullBankLoaded = false;
-    let loadingBank = null;
-    let seenIds = new Set();
-    let lastRoundIds = [];
-    let quizDeck = [];
+    let loadingBank: Promise<void> | null = null;
+    let seenIds = new Set<string>();
+    let lastRoundIds: string[] = [];
+    let quizDeck: any[] = [];
     let qIdx = 0;
     let score = 0;
     let answered = false;
@@ -992,7 +996,7 @@ const calcHref = localizePath("/calculator", lang);
       } catch {}
     };
 
-    const shuffle = (arr) => {
+    const shuffle = <T,>(arr: T[]): T[] => {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -1129,7 +1133,7 @@ const calcHref = localizePath("/calculator", lang);
       });
     };
 
-    const getRank = (s) => {
+    const getRank = (s: number) => {
       if (s >= 5) return isSr ? "🏆 Majstor malog budžeta" : "🏆 Budget Travel Grandmaster";
       if (s >= 3) return isSr ? "🎒 Pametni lokalni putnik" : "🎒 Savvy Local Explorer";
       return isSr ? "🕶️ Turista u potrazi za kafom" : "🕶️ Airport-Water Survivor";
@@ -1177,7 +1181,7 @@ const calcHref = localizePath("/calculator", lang);
 
     // --- Mode 4: Guess What's in the Picture (5 Attempts + Distance + Associations) ---
     const MAX_PIC_ATTEMPTS = 5;
-    const picImg = document.getElementById("wc-pic-img");
+    const picImg = document.getElementById("wc-pic-img") as HTMLImageElement | null;
     const picCounter = document.getElementById("wc-pic-counter");
     const picStreakEl = document.getElementById("wc-pic-streak");
     const picCaption = document.getElementById("wc-pic-caption");
@@ -1188,11 +1192,11 @@ const calcHref = localizePath("/calculator", lang);
     const picGuideLink = document.getElementById("wc-pic-guide-link");
     const picAttemptsLabel = document.getElementById("wc-pic-attempts-label");
     const picDots = document.getElementById("wc-pic-dots");
-    const picForm = document.getElementById("wc-pic-form");
-    const picInput = document.getElementById("wc-pic-input");
-    const picSubmit = document.getElementById("wc-pic-submit");
+    const picForm = document.getElementById("wc-pic-form") as HTMLFormElement | null;
+    const picInput = document.getElementById("wc-pic-input") as HTMLInputElement | null;
+    const picSubmit = document.getElementById("wc-pic-submit") as HTMLButtonElement | null;
     const picHistory = document.getElementById("wc-pic-history");
-    const picHintBtn = document.getElementById("wc-pic-hint-btn");
+    const picHintBtn = document.getElementById("wc-pic-hint-btn") as HTMLButtonElement | null;
     const picEndBtn = document.getElementById("wc-pic-end-btn");
     const picNextBtn = document.getElementById("wc-pic-next-btn");
     const picNextRevealBtn = document.getElementById("wc-pic-next-reveal");
@@ -1204,7 +1208,7 @@ const calcHref = localizePath("/calculator", lang);
     let picScore = 0;
     let picStreak = 0;
     let picFinished = false;
-    let picDotStates = [];
+    let picDotStates: string[] = [];
 
     try {
       const savedPic = JSON.parse(sessionStorage.getItem(PIC_SESSION_KEY) || "null");
@@ -1231,7 +1235,7 @@ const calcHref = localizePath("/calculator", lang);
       }
     };
 
-    const normText = (s) =>
+    const normText = (s: unknown) =>
       String(s || "")
         .toLowerCase()
         .replace(/đ/g, "dj")
@@ -1241,8 +1245,8 @@ const calcHref = localizePath("/calculator", lang);
         .replace(/\s+/g, " ")
         .trim();
 
-    const toRad = (deg) => (deg * Math.PI) / 180;
-    const haversineKm = (lat1, lon1, lat2, lon2) => {
+    const toRad = (deg: number) => (deg * Math.PI) / 180;
+    const haversineKm = (lat1: number, lon1: number, lat2: number, lon2: number) => {
       const R = 6371;
       const dLat = toRad(lat2 - lat1);
       const dLon = toRad(lon2 - lon1);
@@ -1252,7 +1256,7 @@ const calcHref = localizePath("/calculator", lang);
       return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
     };
 
-    const bearingLabel = (lat1, lon1, lat2, lon2) => {
+    const bearingLabel = (lat1: number, lon1: number, lat2: number, lon2: number) => {
       const y = Math.sin(toRad(lon2 - lon1)) * Math.cos(toRad(lat2));
       const x =
         Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) -
@@ -1280,7 +1284,7 @@ const calcHref = localizePath("/calculator", lang);
       });
     };
 
-    const appendPicEntry = (guessLabel, badgeText, badgeTone, clueText, clueTag = "") => {
+    const appendPicEntry = (guessLabel: string, badgeText: string, badgeTone: string, clueText: string, clueTag = "") => {
       if (!picHistory) return;
       const toneClass =
         badgeTone === "win"
@@ -1330,7 +1334,7 @@ const calcHref = localizePath("/calculator", lang);
       picHistory.prepend(row);
     };
 
-    const finishPictureRound = (won) => {
+    const finishPictureRound = (won: boolean) => {
       const item = pictureItems[picIdx];
       if (!item) return;
       picFinished = true;
@@ -1372,14 +1376,19 @@ const calcHref = localizePath("/calculator", lang);
       picReveal?.classList.remove("hidden");
     };
 
-    const loadPictureRound = (idx) => {
+    const loadPictureRound = (idx: number, isInitial = false) => {
       const item = pictureItems[idx];
       if (!item) return;
       picIdx = idx;
       picAttempts = 0;
       picFinished = false;
       picDotStates = [];
-      if (picImg) picImg.setAttribute("src", item.image);
+      if (picImg && !isInitial) {
+        const smSrc = item.image.replace(/\.webp$/, "-sm.webp");
+        picImg.setAttribute("src", smSrc);
+        picImg.setAttribute("srcset", `${smSrc} 520w, ${item.image} 960w`);
+        picImg.setAttribute("data-full-src", item.image);
+      }
       if (picCounter) {
         picCounter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(pictureItems.length).padStart(2, "0")}`;
       }
@@ -1396,17 +1405,20 @@ const calcHref = localizePath("/calculator", lang);
       updatePicDots();
       updatePicScoreUI();
 
-      // Pre-decode current & next image so zoom and next-round transitions never hitch
-      const nextItem = pictureItems[(idx + 1) % pictureItems.length];
-      [item, nextItem].forEach((it) => {
-        if (!it?.image) return;
-        const pre = new Image();
-        pre.src = it.image;
-        if (pre.decode) pre.decode().catch(() => {});
-      });
+      // Pre-decode next image only after user starts playing (keeps initial mobile load lazy)
+      if (!isInitial) {
+        const nextItem = pictureItems[(idx + 1) % pictureItems.length];
+        if (nextItem?.image) {
+          const pre = new Image();
+          pre.src = window.innerWidth <= 640
+            ? nextItem.image.replace(/\.webp$/, "-sm.webp")
+            : nextItem.image;
+          if (pre.decode) pre.decode().catch(() => {});
+        }
+      }
     };
 
-    const handlePictureGuess = (rawInput, isManualHint = false) => {
+    const handlePictureGuess = (rawInput: unknown, isManualHint = false) => {
       if (picFinished) return;
       const item = pictureItems[picIdx];
       if (!item) return;
@@ -1442,7 +1454,7 @@ const calcHref = localizePath("/calculator", lang);
       const isExactWin =
         norm === cityNorm ||
         norm === titleNorm ||
-        item.acceptedAnswers.some((a) => norm === normText(a) || (norm.length >= 4 && normText(a).includes(norm)));
+        item.acceptedAnswers.some((a: string) => norm === normText(a) || (norm.length >= 4 && normText(a).includes(norm)));
 
       if (isExactWin) {
         const earned = Math.max(20, 120 - picAttempts * 20);
@@ -1486,7 +1498,7 @@ const calcHref = localizePath("/calculator", lang);
         return;
       }
 
-      const geoMatch = geoPlaces.find((g) => g.names.some((n) => normText(n) === norm));
+      const geoMatch = geoPlaces.find((g: any) => g.names.some((n: string) => normText(n) === norm));
       if (geoMatch) {
         const km = haversineKm(geoMatch.lat, geoMatch.lon, item.lat, item.lon);
         const dir = bearingLabel(geoMatch.lat, geoMatch.lon, item.lat, item.lon);
@@ -1507,7 +1519,7 @@ const calcHref = localizePath("/calculator", lang);
         return;
       }
 
-      const isTagMatch = item.thematicTags.some((t) => normText(t) === norm || (norm.length >= 4 && normText(t).includes(norm)));
+      const isTagMatch = item.thematicTags.some((t: string) => normText(t) === norm || (norm.length >= 4 && normText(t).includes(norm)));
       if (isTagMatch) {
         picDotStates.push("warm");
         updatePicDots();
@@ -1580,7 +1592,16 @@ const calcHref = localizePath("/calculator", lang);
 
     // --- Click-to-Zoom (~1.9x pure GPU FLIP transform, zero layout/blur stutter) ---
     const picZoomWrap = document.getElementById("wc-pic-zoom-wrap");
-    let activeZoom = null;
+    let activeZoom: {
+      backdrop: HTMLDivElement;
+      clone: HTMLImageElement;
+      onKey: (e: KeyboardEvent) => void;
+      targetLeft: number;
+      targetTop: number;
+      targetW: number;
+      targetH: number;
+      closing: boolean;
+    } | null = null;
     let zoomBusy = false;
 
     const closePicZoom = () => {
@@ -1622,7 +1643,7 @@ const calcHref = localizePath("/calculator", lang);
 
       try {
         const clone = document.createElement("img");
-        clone.src = picImg.currentSrc || picImg.src;
+        clone.src = picImg.getAttribute("data-full-src") || picImg.currentSrc || picImg.src;
         clone.alt = picImg.alt || "";
         clone.decoding = "sync";
         clone.className = "wc-cursor-zoom-out";
@@ -1664,7 +1685,7 @@ const calcHref = localizePath("/calculator", lang);
 
         clone.style.cssText = `position:fixed;z-index:9999;object-fit:cover;left:${targetLeft}px;top:${targetTop}px;width:${targetW}px;height:${targetH}px;border-radius:1.25rem;transform-origin:0 0;will-change:transform;backface-visibility:hidden;transform:translate3d(${dx}px,${dy}px,0) scale(${sx},${sy});box-shadow:0 8px 24px -12px rgba(0,0,0,0.2);`;
 
-        const onKey = (e) => {
+        const onKey = (e: KeyboardEvent) => {
           if (e.key === "Escape") closePicZoom();
         };
 
@@ -1720,7 +1741,7 @@ const calcHref = localizePath("/calculator", lang);
     });
 
     if (pictureItems.length > 0) {
-      loadPictureRound(0);
+      loadPictureRound(0, true);
     }
   }
 </script>
