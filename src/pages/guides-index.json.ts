@@ -25,6 +25,7 @@ export const GET: APIRoute = async () => {
     readTime: g.data.readTime,
     url: `${SITE.url}${lang === "sr" ? "/sr" : ""}/guides/${g.id}`,
     markdownUrl: `${SITE.url}/md${lang === "sr" ? "/sr" : ""}/guides/${g.id}.md`,
+    pinImage: `${SITE.url}/pinterest/${g.id}.jpg`,
   });
 
   const payload = {
