@@ -10,10 +10,10 @@ import { getCategory, SITE } from "../../data/site";
 import { getCategoryLabel, localizePath, UI, type Lang } from "../../data/i18n";
 import {
   AFFILIATE_REL,
+  buildAviasalesUrl,
   buildBookingUrl,
   buildEskyUrl,
   buildKiwiUrl,
-  buildSkyscannerUrl,
 } from "../../data/affiliates";
 
 interface Props {
@@ -155,9 +155,9 @@ const showToolsStrip =
   (!data.budgetTiers || data.budgetTiers.length === 0) &&
   (data.category === "flight-hacks" || data.category === "budget-stays");
 const genericOrigin = lang === "sr" ? "BEG" : "LON";
-const genericSkyHref = buildSkyscannerUrl({ originIata: genericOrigin, adults: 1 });
+const genericAviasalesHref = buildAviasalesUrl({ originIata: genericOrigin, adults: 1 });
 const genericKiwiHref = buildKiwiUrl({ originIata: genericOrigin, adults: 1 });
-const genericEskyHref = buildEskyUrl(lang);
+const genericEskyHref = buildEskyUrl({ lang });
 const genericBookingHref = buildBookingUrl({ query: "Europe", adults: 2, rooms: 1, lang });
 ---
 
@@ -313,14 +313,14 @@ const genericBookingHref = buildBookingUrl({ query: "Europe", adults: 2, rooms: 
             {data.category === "flight-hacks" ? (
               <>
                 <a
-                  href={genericSkyHref}
+                  href={genericAviasalesHref}
                   target="_blank"
                   rel={AFFILIATE_REL}
-                  data-aff-partner="skyscanner"
+                  data-aff-partner="aviasales"
                   data-aff-dest={guide.id}
                   class="inline-flex items-center gap-1.5 rounded-full border border-teal/35 bg-teal-soft/60 px-4 py-2 text-xs font-bold text-teal-deep transition hover:border-teal hover:bg-teal hover:text-white"
                 >
-                  <span>{lang === "sr" ? "Skyscanner pretraga letova" : "Search flights on Skyscanner"}</span>
+                  <span>{lang === "sr" ? "Aviasales pretraga letova" : "Search flights on Aviasales"}</span>
                   <span aria-hidden="true" class="font-mono">↗</span>
                 </a>
                 <a

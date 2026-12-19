@@ -5,16 +5,19 @@ import { SITE } from "../../data/site";
 import { localizePath, type Lang } from "../../data/i18n";
 import { getCalculatorDestinations, getCustomTemplates } from "../../data/calculatorDestinations";
 import {
+  COUNTRY_TO_PROFILE,
+  WORLD_COST_PROFILES,
+  getLocalizedPopularAirports,
+} from "../../data/worldCostIndex";
+import {
   AFFILIATE_CONFIG,
   AFFILIATE_REL,
   SEASON_PROFILES,
+  buildAviasalesUrl,
   buildBookingUrl,
   buildEskyUrl,
   buildKiwiUrl,
-  buildSkyscannerUrl,
-  getOriginHubs,
   getSampleTripDates,
-  getTravelMonths,
 } from "../../data/affiliates";
 
 interface Props {
@@ -27,40 +30,72 @@ const isSr = lang === "sr";
 const allDestinations = getCalculatorDestinations(lang);
 const featuredDestinations = allDestinations.filter((d) => d.featured);
 const customTemplates = getCustomTemplates(lang);
-const originHubs = getOriginHubs(lang);
-const travelMonths = getTravelMonths(lang);
+const popularAirports = getLocalizedPopularAirports(lang);
+const tierLabels = isSr
+  ? ["Skromno", "Prijatan budžet", "Lagani komfor"]
+  : ["Shoestring", "Cozy Budget", "Slow Comfort"];
+
 const defaultDates = getSampleTripDates(7, null);
-const initialOrigin = originHubs[0];
+const initialDepAirport = popularAirports[0];
+const initialDest = featuredDestinations.find((d) => d.id === "malta") ?? featuredDestinations[0];
+const initialArrCode = initialDest.iata ?? "MLA";
+const initialArrAirport =
+  popularAirports.find((a) => a.iata === initialArrCode) ?? {
+    iata: initialArrCode,
+    city: initialDest.name,
+    airportName: `${initialArrCode} Airport`,
+    countryCode: "MT",
+    country: initialDest.country,
+    lat: 35.8575,
+    lon: 14.4775,
+    popularRank: 99,
+    searchKey: initialArrCode.toLowerCase(),
+  };
+
 const initialBookingHref = buildBookingUrl({
-  query: featuredDestinations[0].bookingQuery,
+  query: initialDest.bookingQuery,
   checkin: defaultDates.checkin,
   checkout: defaultDates.checkout,
   adults: 2,
   rooms: 1,
   lang,
 });
-const initialSkyHref = buildSkyscannerUrl({
-  originIata: initialOrigin.iata,
-  destIata: featuredDestinations[0].iata,
-  skyIn: defaultDates.skyIn,
-  skyOut: defaultDates.skyOut,
-  adults: 2,
-});
-const initialKiwiHref = buildKiwiUrl({
-  originIata: initialOrigin.iata,
-  destIata: featuredDestinations[0].iata,
+const initialAviasalesHref = buildAviasalesUrl({
+  originIata: initialDepAirport.iata,
+  destIata: initialArrAirport.iata,
   checkin: defaultDates.checkin,
   checkout: defaultDates.checkout,
   adults: 2,
 });
-const initialEskyHref = buildEskyUrl(lang);
+const initialKiwiHref = buildKiwiUrl({
+  originIata: initialDepAirport.iata,
+  destIata: initialArrAirport.iata,
+  checkin: defaultDates.checkin,
+  checkout: defaultDates.checkout,
+  adults: 2,
+});
+const initialEskyHref = buildEskyUrl({
+  originIata: initialDepAirport.iata,
+  destIata: initialArrAirport.iata,
+  checkin: defaultDates.checkin,
+  checkout: defaultDates.checkout,
+  adults: 2,
+  lang,
+});
+
+const eskyActive = Boolean(AFFILIATE_CONFIG.eskyPartnerId);
+const initialPrimaryFlightHref = eskyActive ? initialEskyHref : initialAviasalesHref;
+const initialPrimaryPartner = eskyActive ? "esky" : "aviasales";
+const initialSecondaryAltHref = eskyActive ? initialAviasalesHref : initialEskyHref;
+const initialSecondaryAltPartner = eskyActive ? "aviasales" : "esky";
+const initialSecondaryAltName = eskyActive ? "Aviasales" : "eSky";
 
 const pageTitle = isSr
-  ? `Kalkulator troškova putovanja (2027): Izračun budžeta za 50+ gradova | ${SITE.name}`
-  : `Travel Budget & Trip Cost Calculator (2027): 50+ Destinations | ${SITE.name}`;
+  ? `Kalkulator troškova putovanja (2027): Izračun budžeta za ceo svet | ${SITE.name}`
+  : `Travel Budget & Trip Cost Calculator (2027): Worldwide Routes | ${SITE.name}`;
 const pageDesc = isSr
-  ? "Besplatan kalkulator troškova putovanja za 2027: brz izračun troška putovanja u evrima po mesecu i polaznom aerodromu (smeštaj, hrana, prevoz i najjeftiniji letovi)."
-  : "Free 2027 travel budget and trip cost calculator: estimate realistic daily expenses, seasonal hotel rates, and cheap flights across 50+ European and global cities.";
+  ? "Besplatan kalkulator troškova putovanja za 2027: izaberi odakle polaziš i kuda putuješ (svi gradovi i aerodromi sveta), broj dana i putnika, uz direktne linkove za letove i smeštaj."
+  : "Free 2027 travel budget and trip cost calculator: pick your starting city and destination anywhere in the world, set dates and travelers, and compare matched flights and stays.";
 
 const calcFaqs = isSr
   ? [
@@ -70,11 +105,11 @@ const calcFaqs = isSr
       },
       {
         q: "Da li prikazani dnevni budžet u kalkulatoru uključuje avionske karte?",
-        a: "Dnevni iznos po osobi pokriva četiri troška na destinaciji: smeštaj, hranu i kafu, lokalni prevoz i ulaznice/aktivnosti. Povratni let se dodaje kao posebna stavka u kalkulatoru kako bi ukupna cena putovanja bila tačna bez obzira da li ostaješ 4 ili 14 dana.",
+        a: "Dnevni iznos po osobi pokriva četiri troška na destinaciji: smeštaj, hranu i kafu, lokalni prevoz i ulaznice/aktivnosti. Povratni let između tvog polaznog i dolaznog aerodroma računa se kao posebna stavka na vrhu i u ukupnom zbiru, uz direktan link ka najpovoljnijem letu za izabrane datume.",
       },
       {
         q: "Koliko parovi ili dvoje prijatelja uštede po osobi u odnosu na solo putnike?",
-        a: "Kada dvoje putnika deli privatnu dvokrevetnu sobu ili apartman, trošak smeštaja po osobi pada u proseku za 25% do 35% u poređenju sa solo putnikom koji sam plaća privatnu sobu. Kalkulator automatski uračunava ovu uštedu kada uključiš opciju deljenja sobe.",
+        a: "Kada dvoje putnika deli privatnu dvokrevetnu sobu ili apartman, trošak smeštaja po osobi pada u proseku za 25% do 35% u poređenju sa solo putnikom koji sam plaća privatnu sobu. Kalkulator automatski uračunava ovu uštedu kada putuje dve ili više osoba.",
       },
       {
         q: "Koje su najjeftinije destinacije u Evropi i Aziji prema dnevnom budžetu?",
@@ -92,11 +127,11 @@ const calcFaqs = isSr
       },
       {
         q: "Does the daily travel budget include round-trip flights?",
-        a: "Daily per-person estimates cover on-the-ground expenses: accommodation, food and coffee, local public transit, and sights. Round-trip airfare is calculated as a separate adjustable line item so your grand total stays accurate whether you travel for 4 days or 3 weeks.",
+        a: "Daily per-person estimates cover on-the-ground expenses: accommodation, food and coffee, local public transit, and sights. Round-trip airfare between your chosen departure and arrival airports is calculated separately and linked directly to matched flight offers for your exact dates.",
       },
       {
         q: "How much cheaper is traveling as a couple vs. solo budget travel?",
-        a: "Sharing a private double room or studio apartment typically lowers per-person accommodation costs by 25% to 35% compared to booking a private room solo. Toggle 'Share rooms' in the calculator to apply realistic room-sharing math automatically.",
+        a: "Sharing a private double room or studio apartment typically lowers per-person accommodation costs by 25% to 35% compared to booking a private room solo. Toggle 'Sharing rooms' when traveling with 2+ people to apply realistic room-sharing math automatically.",
       },
       {
         q: "What are the cheapest destinations in Europe and Asia right now?",
@@ -169,15 +204,15 @@ const allGuidesHref = localizePath("/guides", lang);
     <div class="mx-auto max-w-6xl px-5 sm:px-8">
       <div class="max-w-2xl">
         <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
-          {isSr ? "Interaktivni alat · Besplatno" : "Interactive Tool · Free"}
+          {isSr ? "Planer putovanja i budžeta · Besplatno" : "Trip Route & Budget Planner · Free"}
         </p>
         <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl">
           {isSr ? "Koliko stvarno košta tvoje putovanje?" : "How much does your trip actually cost?"}
         </h1>
         <p class="mt-3 text-base leading-relaxed text-muted sm:text-lg">
           {isSr
-            ? "Izaberi neki od naših vodiča, pretraži preko 50 gradova ili upiši bilo koju destinaciju po želji. Svaku dnevnu cenu možeš ručno da prilagodiš."
-            : "Pick one of our field guides, search 50+ cities worldwide, or type any custom destination. Every daily price can be adjusted manually."}
+            ? "Izaberi odakle polaziš i kuda putuješ, podesi datume i broj putnika i odmah pogledaj realan budžet, letove i smeštaj."
+            : "Pick where you are flying from and where you are going, set your dates and travelers, and see your real trip budget, flights, and stays."}
         </p>
       </div>
 
@@ -186,169 +221,407 @@ const allGuidesHref = localizePath("/guides", lang);
         data-lang={lang}
         data-guide-prefix={guidePrefix}
         data-all-guides-href={allGuidesHref}
-        data-guide-cta={isSr ? "Otvori kompletan vodič →" : "Read the full guide →"}
-        data-browse-cta={isSr ? "Prelistaj sve vodiče →" : "Browse all field guides →"}
+        data-guide-cta={isSr ? "Pročitaj vodič za destinaciju →" : "Read destination guide →"}
+        data-browse-cta={isSr ? "Svi vodiči →" : "Browse all guides →"}
         data-custom-tag={isSr ? "Prilagođena destinacija" : "Custom destination"}
+        data-default-dest-id={initialDest.id}
+        data-default-checkin={defaultDates.checkin}
         data-presets={JSON.stringify(allDestinations)}
         data-templates={JSON.stringify(customTemplates)}
-        data-origins={JSON.stringify(originHubs)}
-        data-months={JSON.stringify(travelMonths)}
+        data-airports={JSON.stringify(popularAirports)}
+        data-cost-profiles={JSON.stringify(WORLD_COST_PROFILES)}
+        data-country-profiles={JSON.stringify(COUNTRY_TO_PROFILE)}
+        data-tier-labels={JSON.stringify(tierLabels)}
         data-seasons={JSON.stringify(SEASON_PROFILES)}
         data-aff={JSON.stringify(AFFILIATE_CONFIG)}
-        class="mt-10 grid gap-8 lg:grid-cols-12"
+        class="mt-9 grid gap-8 lg:grid-cols-12"
       >
-        <!-- Left Controls -->
-        <div class="min-w-0 space-y-6 rounded-[2rem] border border-sand-200 bg-white p-5 sm:p-8 shadow-[0_18px_46px_-30px_rgba(31,42,40,0.22)] lg:col-span-7">
-          <!-- 1. Destination -->
+        <!-- Left Clean Planner Panel (No nested Matryoshka boxes!) -->
+        <div class="min-w-0 space-y-7 rounded-[2rem] border border-sand-200 bg-white p-5 sm:p-8 shadow-[0_18px_46px_-30px_rgba(31,42,40,0.20)] lg:col-span-7">
+          <!-- 1. CLEAN FLIGHT BAR: FROM ⇄ TO -->
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                {isSr ? "01 · Izaberi destinaciju" : "01 · Choose Destination"}
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                {isSr ? "Ruta putovanja" : "Your Route"}
               </p>
-              <span class="font-mono text-[11px] text-muted">
-                {isSr ? `${allDestinations.length}+ gradova + unos po želji` : `${allDestinations.length}+ cities + custom`}
-              </span>
-            </div>
-
-            <!-- Active non-featured destination banner -->
-            <div
-              id="wc-active-extra"
-              class="mt-3 hidden items-center justify-between gap-3 rounded-2xl border border-teal bg-teal-soft px-4 py-3"
-            >
-              <div class="min-w-0">
-                <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-teal-deep">
-                  {isSr ? "✦ Aktivna destinacija" : "✦ Selected destination"}
-                </p>
-                <p id="wc-active-extra-name" class="truncate text-sm font-bold text-ink"></p>
-              </div>
               <button
                 type="button"
-                id="wc-active-extra-change"
-                class="shrink-0 cursor-pointer rounded-full border border-teal/30 bg-white px-3 py-1 font-mono text-[11px] font-semibold text-teal-deep hover:border-teal transition"
+                id="wc-no-flight-btn"
+                aria-pressed="false"
+                class="cursor-pointer rounded-full border border-sand-200 bg-paper px-3 py-1 font-mono text-[11px] font-semibold text-muted transition hover:border-terra hover:text-terra"
               >
-                {isSr ? "Promeni" : "Change"}
+                {isSr ? "Bez leta (0 €)" : "No flight (€0)"}
               </button>
             </div>
 
-            <!-- Quick-pick featured destinations -->
-            <div class="mt-3 grid gap-2 sm:grid-cols-2" id="wc-calc-dests">
-              {featuredDestinations.map((d, i) => (
+            <!-- Side-by-Side Clean Route Inputs with Centered Swap Button -->
+            <div class="relative mt-2.5 grid gap-2.5 sm:grid-cols-2 sm:gap-3">
+              <!-- FROM (Origin City / Airport) -->
+              <button
+                type="button"
+                id="wc-open-origin"
+                aria-expanded="false"
+                class="group w-full cursor-pointer rounded-2xl border border-sand-200 bg-paper/70 px-4 py-3.5 text-left transition hover:border-teal hover:bg-white sm:pr-7"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
+                    {isSr ? "Odakle" : "From"}
+                  </span>
+                  <span
+                    id="wc-dep-iata"
+                    class="rounded-md bg-teal-soft px-2 py-0.5 font-mono text-[11px] font-bold text-teal-deep"
+                  >
+                    {initialDepAirport.iata}
+                  </span>
+                </div>
+                <div class="mt-1.5 flex items-center gap-2">
+                  <span id="wc-dep-flag-wrap" class="inline-flex shrink-0 items-center">
+                    <img
+                      src={`https://flagcdn.com/w40/${initialDepAirport.countryCode.toLowerCase()}.png`}
+                      width="18"
+                      height="18"
+                      alt=""
+                      class="h-[18px] w-[18px] shrink-0 rounded-full object-cover ring-1 ring-black/15"
+                    />
+                  </span>
+                  <p id="wc-dep-city" class="truncate font-serif text-xl font-semibold text-ink group-hover:text-teal-deep">
+                    {initialDepAirport.city.split("(")[0].trim()}
+                  </p>
+                </div>
+                <p id="wc-dep-sub" class="mt-0.5 truncate text-xs text-muted">
+                  {initialDepAirport.airportName}
+                </p>
+              </button>
+
+              <!-- CENTER SWAP BUTTON (⇄) -->
+              <button
+                type="button"
+                id="wc-swap-airports"
+                title={isSr ? "Zameni polazište i odredište" : "Swap origin and destination"}
+                aria-label={isSr ? "Zameni polazište i odredište" : "Swap origin and destination"}
+                class="mx-auto -my-1.5 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-sand-300 bg-white font-mono text-sm font-bold text-ink shadow-xs transition hover:border-teal hover:bg-teal-soft hover:text-teal-deep sm:absolute sm:left-1/2 sm:top-1/2 sm:my-0 sm:-translate-x-1/2 sm:-translate-y-1/2"
+              >
+                ⇄
+              </button>
+
+              <!-- TO (Destination City / Arrival Airport) -->
+              <div
+                id="wc-dest-card"
+                class="group relative rounded-2xl border border-sand-200 bg-paper/70 px-4 py-3.5 transition hover:border-teal hover:bg-white sm:pl-7"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-terra">
+                    {isSr ? "Kuda" : "To"}
+                  </span>
+                  <button
+                    type="button"
+                    id="wc-open-arr-airport"
+                    title={isSr ? "Promeni dolazni aerodrom" : "Change arrival airport"}
+                    class="relative z-10 cursor-pointer rounded-md border border-sand-200 bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-terra transition hover:border-terra hover:bg-cream"
+                  >
+                    <span id="wc-arr-iata">{initialArrAirport.iata}</span> ✎
+                  </button>
+                </div>
                 <button
                   type="button"
-                  data-dest={d.id}
-                  class={`cursor-pointer rounded-2xl border px-3.5 py-2.5 text-left text-sm font-semibold transition ${
-                    i === 0
-                      ? "border-teal bg-teal-soft text-teal-deep shadow-xs"
-                      : "border-sand-200 bg-paper text-ink hover:border-teal/50"
-                  }`}
+                  id="wc-open-dest"
+                  aria-expanded="false"
+                  class="mt-1.5 block w-full cursor-pointer text-left"
                 >
-                  {d.name}
+                  <div class="flex items-center gap-2">
+                    <span id="wc-dest-flag-wrap" class="inline-flex shrink-0 items-center">
+                      <img
+                        src={`https://flagcdn.com/w40/${(initialDest.countryCode ?? initialArrAirport.countryCode).toLowerCase()}.png`}
+                        width="18"
+                        height="18"
+                        alt=""
+                        class="h-[18px] w-[18px] shrink-0 rounded-full object-cover ring-1 ring-black/15"
+                      />
+                    </span>
+                    <p id="wc-dest-city" class="truncate font-serif text-xl font-semibold text-ink group-hover:text-teal-deep">
+                      {initialDest.name.split("(")[0].trim()}
+                    </p>
+                  </div>
+                  <p id="wc-dest-sub" class="mt-0.5 truncate text-xs text-muted">
+                    {initialDest.country} · {initialArrAirport.airportName}
+                  </p>
                 </button>
-              ))}
+              </div>
             </div>
 
-            <!-- Universal "Choose another destination" trigger -->
-            <button
-              type="button"
-              id="wc-toggle-picker"
-              aria-expanded="false"
-              class="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-sand-300 bg-cream/60 px-4 py-3 text-sm font-bold text-teal-deep transition hover:border-teal hover:bg-teal-soft/50"
-            >
-              <span id="wc-picker-icon" aria-hidden="true" class="text-base leading-none">+</span>
-              <span id="wc-picker-label">
-                {isSr
-                  ? "Izaberi drugu destinaciju (50+ gradova ili po želji)"
-                  : "Choose another destination (50+ cities or custom)"}
-              </span>
-            </button>
-
-            <!-- Expandable Universal Destination Picker Drawer -->
+            <!-- Unified Search Dropdown (Opens only when user clicks From, To, or Airport badge) -->
             <div
-              id="wc-picker-drawer"
-              class="mt-3 hidden rounded-2xl border border-sand-200 bg-paper p-4 sm:p-5"
+              id="wc-route-drawer"
+              class="mt-3 hidden rounded-2xl border border-teal/50 bg-white p-4 shadow-lg"
             >
-              <div class="relative">
-                <label for="wc-dest-search" class="sr-only">
-                  {isSr ? "Pretraži grad, državu ili upiši svoju destinaciju" : "Search city, country, or type your own destination"}
-                </label>
+              <div class="flex items-center justify-between gap-2">
+                <p id="wc-drawer-title" class="font-mono text-xs font-bold uppercase tracking-wider text-teal-deep">
+                  {isSr ? "Pretraži gradove i aerodrome" : "Search cities & airports"}
+                </p>
+                <button
+                  type="button"
+                  id="wc-drawer-close"
+                  aria-label={isSr ? "Zatvori pretragu" : "Close search"}
+                  class="cursor-pointer rounded-full border border-sand-200 px-2.5 py-0.5 font-mono text-xs font-bold text-muted hover:border-ink hover:text-ink"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div class="relative mt-2.5">
                 <input
-                  id="wc-dest-search"
+                  id="wc-route-search"
                   type="search"
                   autocomplete="off"
                   placeholder={isSr
-                    ? "Upiši grad ili državu (npr. Rim, Bali, Pariz, Kefalonija...)"
-                    : "Type any city or country (e.g. Rome, Bali, Paris, Tokyo...)"}
-                  class="w-full rounded-xl border border-sand-300 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-teal focus:outline-none"
+                    ? "Upiši bilo koji grad, ostrvo ili aerodrom (npr. Barselona, Tuzla, Njujork, BCN...)"
+                    : "Type any city, island, or airport worldwide (e.g. Barcelona, Tuzla, Tokyo, BCN...)"}
+                  class="w-full rounded-xl border border-sand-300 bg-paper px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-teal focus:bg-white focus:outline-none"
                 />
+                <span
+                  id="wc-route-loading"
+                  class="pointer-events-none absolute right-3.5 top-1/2 hidden -translate-y-1/2 font-mono text-[10px] font-semibold text-teal"
+                >
+                  {isSr ? "Tražim..." : "Searching..."}
+                </span>
               </div>
 
-              <!-- Scrollable matching cities list -->
+              <!-- Quick-Pick Guide Suggestions (Shown ONLY inside Destination search drawer, zero clutter on main UI!) -->
+              <div id="wc-drawer-guides" class="mt-3 hidden">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted">
+                  {isSr ? "Popularni vodiči:" : "Popular field guides:"}
+                </p>
+                <div class="mt-1.5 flex flex-wrap gap-1.5">
+                  {featuredDestinations.map((d) => (
+                    <button
+                      type="button"
+                      data-dest={d.id}
+                      class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-sand-200 bg-paper px-2.5 py-1 text-[11px] font-semibold text-ink transition hover:border-teal hover:bg-teal-soft hover:text-teal-deep"
+                    >
+                      {d.countryCode && (
+                        <img
+                          src={`https://flagcdn.com/w40/${d.countryCode.toLowerCase()}.png`}
+                          width="13"
+                          height="13"
+                          alt=""
+                          loading="lazy"
+                          class="h-3.5 w-3.5 shrink-0 rounded-full object-cover ring-1 ring-black/15"
+                        />
+                      )}
+                      <span>{d.name.split("(")[0].trim()}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <div
-                id="wc-dest-results"
-                class="mt-3 grid max-h-60 gap-1.5 overflow-x-hidden overflow-y-auto pr-1 sm:grid-cols-2"
+                id="wc-route-results"
+                class="mt-3 grid max-h-56 gap-1.5 overflow-x-hidden overflow-y-auto pr-1 sm:grid-cols-2"
               ></div>
 
-              <!-- Custom destination creator (always ready when typing or toggled) -->
+              <!-- Small-place manual fallback (only inside Destination search) -->
               <div
                 id="wc-custom-box"
-                class="mt-3 rounded-xl border border-sand-200 bg-white p-3.5"
+                class="mt-3 hidden rounded-xl border border-sand-200 bg-paper/70 p-2.5"
               >
-                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-terra">
-                  {isSr ? "Nema tvog mesta na listi? Dodaj bilo koje:" : "Destination not listed? Add any place:"}
-                </p>
-                <div class="mt-2 flex flex-col gap-2 sm:flex-row">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
                   <input
                     id="wc-custom-name"
                     type="text"
                     maxlength="60"
-                    placeholder={isSr ? "Naziv mesta (npr. Kefalonija, Zanzibar...)" : "Place name (e.g. Kefalonia, Zanzibar...)"}
-                    class="flex-1 rounded-xl border border-sand-300 bg-paper px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-teal focus:outline-none"
+                    placeholder={isSr ? "Ili upiši malo mesto bez aerodroma..." : "Or enter a small town without an airport..."}
+                    class="flex-1 rounded-lg border border-sand-300 bg-white px-3 py-1.5 text-xs text-ink focus:border-teal focus:outline-none"
                   />
                   <select
                     id="wc-custom-level"
                     aria-label={isSr ? "Cenovni rang" : "Price tier"}
-                    class="rounded-xl border border-sand-300 bg-paper px-3 py-2 text-xs font-semibold text-ink focus:border-teal focus:outline-none"
+                    class="rounded-lg border border-sand-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-ink focus:border-teal focus:outline-none"
                   >
                     {customTemplates.map((tpl, idx) => (
                       <option value={tpl.id} selected={idx === 1}>{tpl.label}</option>
                     ))}
                   </select>
-                </div>
-                <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-                  <p class="text-[11px] text-muted">
-                    {isSr
-                      ? "Nakon potvrde možeš ručno doterati svaku dnevnu cenu."
-                      : "You can fine-tune every daily price right after applying."}
-                  </p>
                   <button
                     type="button"
                     id="wc-custom-apply"
-                    class="cursor-pointer rounded-full bg-teal px-4 py-2 text-xs font-bold text-white transition hover:bg-terra"
+                    class="cursor-pointer rounded-lg bg-teal px-3 py-1.5 text-xs font-bold text-white transition hover:bg-terra"
                   >
-                    {isSr ? "Primeni destinaciju →" : "Use this destination →"}
+                    {isSr ? "Primeni" : "Apply"}
                   </button>
                 </div>
               </div>
             </div>
+
+            <!-- CLEAN FLIGHT OFFER BAR (Price on left, clean brand pills Aviasales / Kiwi / eSky on right!) -->
+            <div
+              id="wc-top-flight-banner"
+              class="mt-3 flex flex-col justify-between gap-3 rounded-2xl border border-terra/25 bg-cream/75 px-4 py-3 sm:flex-row sm:items-center"
+            >
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-bold text-ink" id="wc-top-price-text">
+                    {isSr ? "✈ Povratni let: ~130 € / os." : "✈ Return flight: ~€130 / person"}
+                  </span>
+                  <span
+                    id="wc-live-fare-badge"
+                    class="hidden rounded-full bg-teal-soft px-2 py-0.5 font-mono text-[10px] font-bold text-teal-deep"
+                  >
+                    {isSr ? "✓ Aktuelna cena" : "✓ Live price"}
+                  </span>
+                </div>
+                <p id="wc-top-dates-text" class="mt-0.5 text-xs text-muted">
+                  {initialDepAirport.iata} ⇄ {initialArrAirport.iata}
+                </p>
+              </div>
+
+              <div class="flex shrink-0 flex-col sm:items-end">
+                <a
+                  id="wc-top-flight-btn"
+                  href={initialPrimaryFlightHref}
+                  target="_blank"
+                  rel={AFFILIATE_REL}
+                  data-aff-partner={initialPrimaryPartner}
+                  data-aff-dest={`${initialDepAirport.iata}-${initialArrAirport.iata}`}
+                  class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-terra px-4 py-2.5 text-xs font-bold text-white shadow-2xs transition hover:bg-teal"
+                >
+                  <span id="wc-top-flight-btn-label">
+                    {eskyActive
+                      ? isSr
+                        ? "Pogledaj let · eSky"
+                        : "View flight · eSky"
+                      : isSr
+                        ? "Pogledaj let · Aviasales"
+                        : "View flight · Aviasales"}
+                  </span>
+                  <span aria-hidden="true" class="font-mono">↗</span>
+                </a>
+                <p class="mt-1.5 text-[11px] text-muted">
+                  {isSr ? "Istraži druge opcije:" : "Explore other options:"}{" "}
+                  <a
+                    id="wc-top-kiwi-btn"
+                    href={initialKiwiHref}
+                    target="_blank"
+                    rel={AFFILIATE_REL}
+                    data-aff-partner="kiwi"
+                    data-aff-dest={`${initialDepAirport.iata}-${initialArrAirport.iata}`}
+                    class="font-semibold text-ink underline decoration-sand-300 underline-offset-2 hover:text-terra"
+                  >
+                    Kiwi.com ↗
+                  </a>
+                  {" · "}
+                  <a
+                    id="wc-top-alt-flight-btn"
+                    href={initialSecondaryAltHref}
+                    target="_blank"
+                    rel={AFFILIATE_REL}
+                    data-aff-partner={initialSecondaryAltPartner}
+                    data-aff-dest={`${initialDepAirport.iata}-${initialArrAirport.iata}`}
+                    class="font-semibold text-ink underline decoration-sand-300 underline-offset-2 hover:text-terra"
+                  >
+                    <span id="wc-top-alt-flight-label">{initialSecondaryAltName}</span> ↗
+                  </a>
+                </p>
+              </div>
+            </div>
           </div>
 
-          <!-- 2. Style Tier + Optional Manual Price Override -->
-          <div>
+          <!-- 2. CLEAN DATES & TRAVELERS (No duplicate chip rows, no solo room-share clutter!) -->
+          <div class="grid gap-4 border-t border-sand-200/80 pt-6 sm:grid-cols-2">
+            <!-- Dates & Duration -->
+            <div class="rounded-2xl bg-paper/70 p-4">
+              <div class="flex items-center justify-between gap-2">
+                <label for="wc-calc-date" class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                  {isSr ? "Polazak i trajanje" : "Dates & Duration"}
+                </label>
+                <span
+                  id="wc-season-badge"
+                  class="rounded-full bg-teal-soft px-2 py-0.5 font-mono text-[10px] font-bold text-teal-deep"
+                >
+                  1.00×
+                </span>
+              </div>
+
+              <div class="mt-2.5 flex items-center gap-2">
+                <input
+                  id="wc-calc-date"
+                  type="date"
+                  value={defaultDates.checkin}
+                  class="min-w-0 flex-1 rounded-xl border border-sand-200 bg-white px-3 py-2 font-mono text-xs font-bold text-ink focus:border-teal focus:outline-none"
+                />
+                <span id="wc-calc-days-val" class="shrink-0 rounded-xl border border-sand-200 bg-white px-3 py-2 font-mono text-xs font-bold text-teal-deep">
+                  {isSr ? "7 dana" : "7 days"}
+                </span>
+              </div>
+
+              <input
+                id="wc-calc-days"
+                type="range"
+                min="2"
+                max="30"
+                value="7"
+                aria-label={isSr ? "Broj dana putovanja" : "Trip length in days"}
+                class="mt-3.5 h-1.5 w-full cursor-pointer accent-teal"
+              />
+              <div class="mt-1.5 flex items-center justify-between text-[11px] text-muted">
+                <span>2d</span>
+                <span id="wc-return-label" class="font-medium text-ink/80"></span>
+                <span>30d</span>
+              </div>
+            </div>
+
+            <!-- Travelers & Smart Room-Share -->
+            <div class="rounded-2xl bg-paper/70 p-4">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                {isSr ? "Putnici" : "Travelers"}
+              </p>
+              <div class="mt-2.5 grid grid-cols-4 gap-2" id="wc-calc-people">
+                {[1, 2, 3, 4].map((n) => (
+                  <button
+                    type="button"
+                    data-people={n}
+                    class={`cursor-pointer rounded-xl py-2 font-mono text-sm font-bold transition ${
+                      n === 2
+                        ? "bg-teal text-white shadow-2xs"
+                        : "border border-sand-200 bg-white text-ink hover:border-teal"
+                    }`}
+                  >
+                    {n}
+                  </button>
+                ))}
+              </div>
+
+              <!-- Shown ONLY when 2+ travelers are selected -->
+              <label id="wc-share-wrap" class="mt-3.5 flex cursor-pointer items-center gap-2 text-xs text-ink/85">
+                <input id="wc-calc-share" type="checkbox" checked class="h-4 w-4 rounded accent-teal" />
+                <span>
+                  {isSr ? "Delite sobu (-25% na smeštaj)" : "Sharing rooms (-25% on stays)"}
+                </span>
+              </label>
+
+              <!-- Shown ONLY when 1 solo traveler is selected -->
+              <p id="wc-solo-note" class="mt-3.5 hidden text-xs text-muted">
+                {isSr ? "Solo putnik · obračun za 1 osobu" : "Solo traveler · single occupancy rates"}
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. CLEAN TRAVEL STYLE -->
+          <div class="border-t border-sand-200/80 pt-6">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                {isSr ? "02 · Tempo putovanja" : "02 · Travel Style"}
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                {isSr ? "Stil boravka" : "Travel Style"}
               </p>
               <button
                 type="button"
                 id="wc-toggle-prices"
                 aria-expanded="false"
-                class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-sand-300 bg-paper px-3 py-1 font-mono text-[11px] font-semibold text-teal-deep transition hover:border-teal hover:bg-teal-soft/50"
+                class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-teal transition hover:text-terra"
               >
                 <span aria-hidden="true">✎</span>
-                <span>{isSr ? "Podesi dnevne cene ručno" : "Customize daily prices"}</span>
+                <span>{isSr ? "Prilagodi pojedinačne cene" : "Customize individual prices"}</span>
                 <span
                   id="wc-edited-badge"
-                  class="hidden rounded-full bg-terra px-1.5 py-0.5 text-[9px] font-bold uppercase text-white"
+                  class="hidden rounded-full bg-terra px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-white"
                 >
                   {isSr ? "Izmenjeno" : "Edited"}
                 </span>
@@ -362,24 +635,24 @@ const allGuidesHref = localizePath("/guides", lang);
                   data-tier-idx={idx}
                   class={`cursor-pointer rounded-2xl border px-3.5 py-3 text-center text-xs font-bold transition ${
                     idx === 1
-                      ? "border-teal bg-teal text-white shadow-sm"
-                      : "border-sand-200 bg-paper text-ink hover:border-teal/50"
+                      ? "border-teal bg-teal text-white shadow-2xs"
+                      : "border-sand-200 bg-paper/70 text-ink hover:border-teal/50 hover:bg-white"
                   }`}
                 >
-                  <span data-tier-name>{featuredDestinations[0].tiers[idx].label}</span>
+                  <span data-tier-name>{initialDest.tiers[idx].label}</span>
                   <span data-tier-price class="mt-0.5 block font-mono text-[11px] opacity-90"></span>
                 </button>
               ))}
             </div>
 
-            <!-- Expandable Manual Daily Price Overrides -->
+            <!-- Expandable Manual Overrides -->
             <div
               id="wc-price-editor"
-              class="mt-3 hidden rounded-2xl border border-sand-200 bg-paper p-4"
+              class="mt-3 hidden rounded-2xl border border-sand-200 bg-paper/80 p-4"
             >
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
-                  {isSr ? "Dnevne cene po osobi (EUR)" : "Daily prices per person (EUR)"}
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
+                  {isSr ? "Ručne cene po osobi (EUR)" : "Custom per-person rates (EUR)"}
                 </p>
                 <button
                   type="button"
@@ -389,11 +662,9 @@ const allGuidesHref = localizePath("/guides", lang);
                   {isSr ? "Vrati podrazumevano" : "Reset defaults"}
                 </button>
               </div>
-              <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
                 <label class="block">
-                  <span class="block text-[11px] font-semibold text-muted">
-                    {isSr ? "Smeštaj (€)" : "Stay (€)"}
-                  </span>
+                  <span class="block text-[11px] font-semibold text-muted">{isSr ? "Smeštaj/dan" : "Stay/day"}</span>
                   <input
                     id="wc-edit-stay"
                     type="number"
@@ -401,13 +672,11 @@ const allGuidesHref = localizePath("/guides", lang);
                     min="0"
                     max="2000"
                     step="1"
-                    class="mt-1 w-full rounded-xl border border-sand-300 bg-white px-3 py-2 font-mono text-sm font-bold text-ink focus:border-teal focus:outline-none"
+                    class="mt-1 w-full rounded-xl border border-sand-300 bg-white px-2.5 py-2 font-mono text-sm font-bold text-ink focus:border-teal focus:outline-none"
                   />
                 </label>
                 <label class="block">
-                  <span class="block text-[11px] font-semibold text-muted">
-                    {isSr ? "Hrana (€)" : "Food (€)"}
-                  </span>
+                  <span class="block text-[11px] font-semibold text-muted">{isSr ? "Hrana/dan" : "Food/day"}</span>
                   <input
                     id="wc-edit-food"
                     type="number"
@@ -415,13 +684,11 @@ const allGuidesHref = localizePath("/guides", lang);
                     min="0"
                     max="1000"
                     step="1"
-                    class="mt-1 w-full rounded-xl border border-sand-300 bg-white px-3 py-2 font-mono text-sm font-bold text-ink focus:border-teal focus:outline-none"
+                    class="mt-1 w-full rounded-xl border border-sand-300 bg-white px-2.5 py-2 font-mono text-sm font-bold text-ink focus:border-teal focus:outline-none"
                   />
                 </label>
                 <label class="block">
-                  <span class="block text-[11px] font-semibold text-muted">
-                    {isSr ? "Prevoz (€)" : "Transit (€)"}
-                  </span>
+                  <span class="block text-[11px] font-semibold text-muted">{isSr ? "Prevoz/dan" : "Transit/day"}</span>
                   <input
                     id="wc-edit-transport"
                     type="number"
@@ -429,13 +696,11 @@ const allGuidesHref = localizePath("/guides", lang);
                     min="0"
                     max="1000"
                     step="1"
-                    class="mt-1 w-full rounded-xl border border-sand-300 bg-white px-3 py-2 font-mono text-sm font-bold text-ink focus:border-teal focus:outline-none"
+                    class="mt-1 w-full rounded-xl border border-sand-300 bg-white px-2.5 py-2 font-mono text-sm font-bold text-ink focus:border-teal focus:outline-none"
                   />
                 </label>
                 <label class="block">
-                  <span class="block text-[11px] font-semibold text-muted">
-                    {isSr ? "Obilasci (€)" : "Extras (€)"}
-                  </span>
+                  <span class="block text-[11px] font-semibold text-muted">{isSr ? "Izleti/dan" : "Extras/day"}</span>
                   <input
                     id="wc-edit-fun"
                     type="number"
@@ -443,219 +708,136 @@ const allGuidesHref = localizePath("/guides", lang);
                     min="0"
                     max="1000"
                     step="1"
-                    class="mt-1 w-full rounded-xl border border-sand-300 bg-white px-3 py-2 font-mono text-sm font-bold text-ink focus:border-teal focus:outline-none"
+                    class="mt-1 w-full rounded-xl border border-sand-300 bg-white px-2.5 py-2 font-mono text-sm font-bold text-ink focus:border-teal focus:outline-none"
+                  />
+                </label>
+                <label class="col-span-2 block sm:col-span-1">
+                  <span class="block text-[11px] font-semibold text-terra">{isSr ? "Povratni let" : "Return flight"}</span>
+                  <input
+                    id="wc-calc-flight"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="3000"
+                    step="5"
+                    value="130"
+                    class="mt-1 w-full rounded-xl border border-terra/40 bg-white px-2.5 py-2 font-mono text-sm font-bold text-terra focus:border-terra focus:outline-none"
                   />
                 </label>
               </div>
             </div>
           </div>
-
-          <!-- 3. Days & Travelers -->
-          <div class="grid gap-5 sm:grid-cols-2">
-            <div class="rounded-2xl border border-sand-200 bg-paper p-4">
-              <div class="flex items-center justify-between text-xs">
-                <label for="wc-calc-days" class="font-mono font-semibold uppercase tracking-wider text-muted">
-                  {isSr ? "03 · Broj dana" : "03 · Trip Length"}
-                </label>
-                <span id="wc-calc-days-val" class="font-mono font-bold text-teal-deep">
-                  {isSr ? "7 dana" : "7 days"}
-                </span>
-              </div>
-              <input
-                id="wc-calc-days"
-                type="range"
-                min="2"
-                max="30"
-                value="7"
-                class="mt-3 h-2 w-full cursor-pointer accent-teal"
-              />
-              <div class="mt-2.5 flex flex-wrap gap-1.5" id="wc-calc-day-chips">
-                {[3, 7, 10, 14, 30].map((d) => (
-                  <button
-                    type="button"
-                    data-day-chip={d}
-                    class="cursor-pointer rounded-full border border-sand-300 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-muted hover:border-teal hover:text-teal"
-                  >
-                    {d}d
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div class="rounded-2xl border border-sand-200 bg-paper p-4">
-              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-muted">
-                {isSr ? "04 · Broj osoba" : "04 · Travelers"}
-              </p>
-              <div class="mt-3 flex gap-2" id="wc-calc-people">
-                {[1, 2, 3, 4].map((n) => (
-                  <button
-                    type="button"
-                    data-people={n}
-                    class={`flex-1 cursor-pointer rounded-xl py-2 font-mono text-sm font-bold transition ${
-                      n === 2
-                        ? "bg-teal text-white shadow-xs"
-                        : "border border-sand-300 bg-white text-ink hover:border-teal"
-                    }`}
-                  >
-                    {n}
-                  </button>
-                ))}
-              </div>
-              <label class="mt-3 flex cursor-pointer items-center gap-2 text-xs text-muted">
-                <input id="wc-calc-share" type="checkbox" checked class="h-4 w-4 rounded accent-teal" />
-                <span>
-                  {isSr ? "Delite sobu? (štedi ~25% na smeštaju)" : "Sharing rooms? (saves ~25% on sleep)"}
-                </span>
-              </label>
-            </div>
-          </div>
-
-          <!-- 5. Departure Hub & Travel Season -->
-          <div class="grid gap-5 sm:grid-cols-2">
-            <div class="rounded-2xl border border-sand-200 bg-paper p-4">
-              <label for="wc-calc-origin" class="block font-mono text-xs font-semibold uppercase tracking-wider text-muted">
-                {isSr ? "05 · Polazni aerodrom / hab" : "05 · Departure Hub"}
-              </label>
-              <select
-                id="wc-calc-origin"
-                class="mt-2.5 w-full rounded-xl border border-sand-300 bg-white px-3 py-2.5 text-xs font-semibold text-ink focus:border-teal focus:outline-none"
-              >
-                {originHubs.map((hub, idx) => (
-                  <option value={hub.id} selected={idx === 0}>{hub.label}</option>
-                ))}
-              </select>
-              <p class="mt-1.5 text-[11px] text-muted">
-                {isSr
-                  ? "Prilagođava procenu karte i direktne linkove za letove."
-                  : "Adjusts airfare estimates & pre-fills flight search links."}
-              </p>
-            </div>
-
-            <div class="rounded-2xl border border-sand-200 bg-paper p-4">
-              <div class="flex flex-wrap items-center justify-between gap-1">
-                <label for="wc-calc-month" class="font-mono text-xs font-semibold uppercase tracking-wider text-muted">
-                  {isSr ? "06 · Mesec putovanja" : "06 · Travel Month"}
-                </label>
-                <span
-                  id="wc-season-badge"
-                  class="rounded-full bg-teal-soft px-2 py-0.5 font-mono text-[10px] font-bold text-teal-deep"
-                >
-                  1.00×
-                </span>
-              </div>
-              <select
-                id="wc-calc-month"
-                class="mt-2.5 w-full rounded-xl border border-sand-300 bg-white px-3 py-2.5 text-xs font-semibold text-ink focus:border-teal focus:outline-none"
-              >
-                {travelMonths.map((m, idx) => (
-                  <option value={m.id} selected={idx === 0}>{m.label}</option>
-                ))}
-              </select>
-              <p id="wc-season-hint" class="mt-1.5 text-[11px] text-muted">
-                {travelMonths[0].seasonHint}
-              </p>
-            </div>
-          </div>
-
-          <!-- 6. Flights Estimate -->
-          <div class="rounded-2xl border border-sand-200 bg-paper p-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div class="flex flex-wrap items-center gap-2">
-                <label for="wc-calc-flight" class="font-mono font-semibold uppercase tracking-wider text-muted">
-                  {isSr ? "07 · Povratni let po osobi" : "07 · Round-trip flight per person"}
-                </label>
-                <span
-                  id="wc-live-fare-badge"
-                  class="hidden rounded-full border border-teal/30 bg-teal-soft px-2 py-0.5 font-mono text-[10px] font-bold text-teal-deep"
-                >
-                  {isSr ? "✓ Aktuelna najniža cena" : "✓ Live cached fare"}
-                </span>
-              </div>
-              <span id="wc-calc-flight-val" class="font-mono font-bold text-terra">140 €</span>
-            </div>
-            <input
-              id="wc-calc-flight"
-              type="range"
-              min="0"
-              max="1600"
-              step="10"
-              value="140"
-              class="mt-3 h-2 w-full cursor-pointer accent-terra"
-            />
-            <p class="mt-1.5 text-[11px] text-muted">
-              {isSr
-                ? "Automatski se preračunava po aerodromu i sezoni (ili podesi ručno na slajderu)."
-                : "Auto-scales by departure hub and travel season—or drag anytime to override."}
-            </p>
-          </div>
         </div>
 
-        <!-- Right Receipt Summary -->
+        <!-- Right Sticky Trip Receipt Summary (Focused & Calm) -->
         <div class="min-w-0 lg:col-span-5">
-          <div class="sticky top-24 rounded-[2rem] border border-sand-200 bg-cream journal-dots p-6 sm:p-8 shadow-[0_24px_56px_-32px_rgba(31,42,40,0.28)]">
+          <div class="sticky top-24 rounded-[2rem] border border-sand-200 bg-cream journal-dots p-6 sm:p-7 shadow-[0_24px_56px_-32px_rgba(31,42,40,0.25)]">
             <div class="flex items-center justify-between gap-2">
               <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-terra">
-                {isSr ? "✦ Tvoj putni račun" : "✦ Your Trip Receipt"}
+                {isSr ? "✦ Putni račun" : "✦ Trip Receipt"}
               </p>
-              <span id="wc-rec-badge" class="rounded-full bg-white px-3 py-1 font-mono text-[11px] font-bold text-teal-deep border border-sand-200">
-                7d · 2×
-              </span>
+              <button
+                type="button"
+                id="wc-rec-copy"
+                data-label={isSr ? "Kopiraj" : "Copy"}
+                data-copied={isSr ? "Kopirano!" : "Copied!"}
+                class="cursor-pointer rounded-full border border-sand-200 bg-white px-3 py-0.5 font-mono text-[11px] font-semibold text-muted transition hover:border-teal hover:text-teal"
+              >
+                {isSr ? "Kopiraj" : "Copy"}
+              </button>
             </div>
 
-            <h2 id="wc-rec-title" class="mt-3 font-serif text-2xl font-semibold text-ink">
-              {featuredDestinations[0].name}
+            <h2 id="wc-rec-title" class="mt-2.5 flex flex-wrap items-center gap-2 font-serif text-2xl font-semibold text-ink">
+              <span>{initialDepAirport.city.split("(")[0].trim()} → {initialDest.name.split("(")[0].trim()}</span>
             </h2>
-            <p id="wc-rec-subtitle" class="mt-0.5 font-mono text-[11px] text-muted"></p>
+            <p id="wc-rec-subtitle" class="mt-0.5 text-xs text-muted"></p>
 
             <div class="mt-4 rounded-2xl border border-sand-200 bg-white p-5">
-              <p class="font-mono text-[11px] uppercase tracking-wider text-muted">
-                {isSr ? "Procenjeni ukupni budžet" : "Estimated Grand Total"}
+              <p class="font-mono text-[10.5px] uppercase tracking-wider text-muted">
+                {isSr ? "Ukupan budžet putovanja" : "Estimated Trip Total"}
               </p>
               <p id="wc-rec-grand" class="mt-1 font-serif text-4xl font-bold text-teal-deep sm:text-5xl">
                 €0
               </p>
-              <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1 border-t border-sand-200 pt-3 font-mono text-xs text-muted">
+              <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1 border-t border-sand-200/80 pt-3 text-xs text-muted">
                 <span>
-                  {isSr ? "Po osobi:" : "Per person:"} <strong id="wc-rec-per-person" class="text-ink">€0</strong>
+                  {isSr ? "Po osobi:" : "Per person:"} <strong id="wc-rec-per-person" class="font-mono text-ink">€0</strong>
                 </span>
                 <span>
-                  {isSr ? "Dnevno (bez leta):" : "Daily (excl. flight):"} <strong id="wc-rec-daily" class="text-terra">€0</strong>
+                  {isSr ? "Dnevno (bez leta):" : "Daily (excl. flight):"} <strong id="wc-rec-daily" class="font-mono text-terra">€0</strong>
                 </span>
               </div>
             </div>
 
-            <dl class="mt-5 space-y-2.5 text-sm">
-              <div class="flex items-center justify-between rounded-xl bg-white/80 px-4 py-2.5">
+            <dl class="mt-4 space-y-1.5 text-sm">
+              <div class="flex items-center justify-between rounded-xl bg-white/85 px-4 py-2">
+                <dt class="text-muted">{isSr ? "Povratni let" : "Round-trip Flights"}</dt>
+                <dd id="wc-rec-flights" class="font-mono font-bold text-terra">€0</dd>
+              </div>
+              <div class="flex items-center justify-between rounded-xl bg-white/85 px-4 py-2">
                 <dt class="text-muted">{isSr ? "Smeštaj" : "Accommodation"}</dt>
                 <dd id="wc-rec-stay" class="font-mono font-bold text-ink">€0</dd>
               </div>
-              <div class="flex items-center justify-between rounded-xl bg-white/80 px-4 py-2.5">
-                <dt class="text-muted">{isSr ? "Hrana i jutarnja kafa" : "Food & Morning Coffee"}</dt>
+              <div class="flex items-center justify-between rounded-xl bg-white/85 px-4 py-2">
+                <dt class="text-muted">{isSr ? "Hrana i kafa" : "Food & Coffee"}</dt>
                 <dd id="wc-rec-food" class="font-mono font-bold text-ink">€0</dd>
               </div>
-              <div class="flex items-center justify-between rounded-xl bg-white/80 px-4 py-2.5">
+              <div class="flex items-center justify-between rounded-xl bg-white/85 px-4 py-2">
                 <dt class="text-muted">{isSr ? "Lokalni prevoz" : "Local Transport"}</dt>
                 <dd id="wc-rec-transport" class="font-mono font-bold text-ink">€0</dd>
               </div>
-              <div class="flex items-center justify-between rounded-xl bg-white/80 px-4 py-2.5">
-                <dt class="text-muted">{isSr ? "Obilasci i sitnice" : "Sights & Extras"}</dt>
+              <div class="flex items-center justify-between rounded-xl bg-white/85 px-4 py-2">
+                <dt class="text-muted">{isSr ? "Izleti i ulaznice" : "Sights & Extras"}</dt>
                 <dd id="wc-rec-fun" class="font-mono font-bold text-ink">€0</dd>
-              </div>
-              <div class="flex items-center justify-between rounded-xl bg-white/80 px-4 py-2.5">
-                <dt class="text-muted">{isSr ? "Avionske karte" : "Round-trip Flights"}</dt>
-                <dd id="wc-rec-flights" class="font-mono font-bold text-terra">€0</dd>
               </div>
             </dl>
 
-            <!-- Smart Live-Price & Pre-Filtered Affiliate Booking Actions -->
-            <div class="mt-5 rounded-2xl border border-sand-200 bg-white/95 p-4">
-              <div class="flex items-center justify-between gap-2">
-                <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-teal-deep">
-                  {isSr ? "Proveri aktuelne cene za ove parametre" : "Check live prices for this trip"}
+            <!-- Focused 2-CTA Booking Block (1 Primary Flight + 1 Primary Stay, subtle compare links below) -->
+            <div class="mt-5 space-y-2.5 border-t border-sand-200 pt-4">
+              <div id="wc-aff-flights-wrap">
+                <a
+                  id="wc-aff-primary-flight"
+                  href={initialPrimaryFlightHref}
+                  target="_blank"
+                  rel={AFFILIATE_REL}
+                  data-aff-partner={initialPrimaryPartner}
+                  data-aff-dest={`${initialDepAirport.iata}-${initialArrAirport.iata}`}
+                  class="flex w-full items-center justify-between gap-2 rounded-xl bg-terra px-4 py-3 text-xs font-bold text-white shadow-2xs transition hover:bg-teal"
+                >
+                  <span id="wc-aff-flight-label" class="truncate">
+                    {isSr
+                      ? `✈ Pogledaj letove (${initialDepAirport.iata} ⇄ ${initialArrAirport.iata})`
+                      : `✈ Check flights (${initialDepAirport.iata} ⇄ ${initialArrAirport.iata})`}
+                  </span>
+                  <span aria-hidden="true" class="shrink-0 font-mono">↗</span>
+                </a>
+
+                <p class="mt-1.5 px-1 text-[11px] text-muted">
+                  {isSr ? "Istraži druge opcije:" : "Explore other options:"}{" "}
+                  <a
+                    id="wc-aff-kiwi"
+                    href={initialKiwiHref}
+                    target="_blank"
+                    rel={AFFILIATE_REL}
+                    data-aff-partner="kiwi"
+                    data-aff-dest={`${initialDepAirport.iata}-${initialArrAirport.iata}`}
+                    class="font-semibold text-ink underline decoration-sand-300 underline-offset-2 hover:text-terra"
+                  >
+                    Kiwi.com ↗
+                  </a>
+                  {" · "}
+                  <a
+                    id="wc-aff-alt-flight"
+                    href={initialSecondaryAltHref}
+                    target="_blank"
+                    rel={AFFILIATE_REL}
+                    data-aff-partner={initialSecondaryAltPartner}
+                    data-aff-dest={`${initialDepAirport.iata}-${initialArrAirport.iata}`}
+                    class="font-semibold text-ink underline decoration-sand-300 underline-offset-2 hover:text-terra"
+                  >
+                    <span id="wc-aff-alt-name">{initialSecondaryAltName}</span> ↗
+                  </a>
                 </p>
-                <span id="wc-book-route" class="font-mono text-[10px] font-semibold text-muted">
-                  {initialOrigin.iata} → {featuredDestinations[0].iata}
-                </span>
               </div>
 
               <a
@@ -664,80 +846,33 @@ const allGuidesHref = localizePath("/guides", lang);
                 target="_blank"
                 rel={AFFILIATE_REL}
                 data-aff-partner="booking"
-                data-aff-dest={featuredDestinations[0].id}
-                class="mt-2.5 flex w-full items-center justify-between gap-2 rounded-xl border border-teal/30 bg-teal-soft/55 px-3.5 py-2.5 text-xs font-bold text-teal-deep transition hover:border-teal hover:bg-teal hover:text-white"
+                data-aff-dest={initialDest.id}
+                class="flex w-full items-center justify-between gap-2 rounded-xl border border-teal/35 bg-teal-soft/35 px-4 py-3 text-xs font-bold text-teal-deep transition hover:border-teal hover:bg-teal hover:text-white"
               >
-                <span id="wc-aff-booking-label">
-                  {isSr ? "Booking.com · Smeštaj po budžetu" : "Booking.com · Top-rated budget stays"}
+                <span class="inline-flex min-w-0 items-center gap-2">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 4v16" />
+                    <path d="M2 8h18a2 2 0 0 1 2 2v10" />
+                    <path d="M2 17h20" />
+                    <path d="M6 8v9" />
+                  </svg>
+                  <span id="wc-aff-booking-label" class="truncate">
+                    {isSr ? "Smeštaj · Booking.com" : "Stays · Booking.com"}
+                  </span>
                 </span>
-                <span aria-hidden="true" class="font-mono">↗</span>
+                <span aria-hidden="true" class="shrink-0 font-mono">↗</span>
               </a>
 
-              <div id="wc-aff-flights-wrap" class="mt-2">
-                <p class="font-mono text-[10px] uppercase tracking-wider text-muted">
-                  {isSr ? "Najjeftiniji letovi:" : "Compare cheapest flights:"}
-                </p>
-                <div class="mt-1.5 grid grid-cols-3 gap-1.5">
-                  <a
-                    id="wc-aff-skyscanner"
-                    href={initialSkyHref}
-                    target="_blank"
-                    rel={AFFILIATE_REL}
-                    data-aff-partner="skyscanner"
-                    data-aff-dest={featuredDestinations[0].id}
-                    class="inline-flex items-center justify-center rounded-xl border border-sand-300 bg-paper px-2 py-2 text-center font-mono text-[11px] font-bold text-ink transition hover:border-terra hover:text-terra"
-                  >
-                    Skyscanner ↗
-                  </a>
-                  <a
-                    id="wc-aff-kiwi"
-                    href={initialKiwiHref}
-                    target="_blank"
-                    rel={AFFILIATE_REL}
-                    data-aff-partner="kiwi"
-                    data-aff-dest={featuredDestinations[0].id}
-                    class="inline-flex items-center justify-center rounded-xl border border-sand-300 bg-paper px-2 py-2 text-center font-mono text-[11px] font-bold text-ink transition hover:border-terra hover:text-terra"
-                  >
-                    Kiwi ↗
-                  </a>
-                  <a
-                    id="wc-aff-esky"
-                    href={initialEskyHref}
-                    target="_blank"
-                    rel={AFFILIATE_REL}
-                    data-aff-partner="esky"
-                    data-aff-dest={featuredDestinations[0].id}
-                    class="inline-flex items-center justify-center rounded-xl border border-sand-300 bg-paper px-2 py-2 text-center font-mono text-[11px] font-bold text-ink transition hover:border-terra hover:text-terra"
-                  >
-                    eSky ↗
-                  </a>
-                </div>
+              <div class="flex items-center justify-between gap-2 pt-1 text-[11px] text-muted">
+                <span>{isSr ? "Partnerski linkovi · 0 € doplate" : "Partner links · €0 extra"}</span>
+                <a
+                  id="wc-rec-guide-link"
+                  href={`${guidePrefix}${initialDest.slug}`}
+                  class="font-semibold text-teal hover:text-terra"
+                >
+                  {isSr ? "Pročitaj vodič →" : "Read guide →"}
+                </a>
               </div>
-
-              <p class="mt-2 text-[10px] leading-snug text-muted">
-                {isSr
-                  ? "Partnerski linkovi (0 € dodatnog troška) · datumi i broj putnika se prosleđuju automatski."
-                  : "Partner links (€0 extra cost) · pre-filled with your traveler count & sample dates."}
-              </p>
-            </div>
-
-            <div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
-              <a
-                id="wc-rec-guide-link"
-                href={`${guidePrefix}${featuredDestinations[0].slug}`}
-                class="flex-1 inline-flex items-center justify-center rounded-full bg-teal px-5 py-3 text-xs font-bold text-white transition hover:bg-terra"
-              >
-                {isSr ? "Otvori kompletan vodič →" : "Read the full guide →"}
-              </a>
-              <button
-                type="button"
-                id="wc-rec-copy"
-                data-label={isSr ? "Kopiraj račun" : "Copy summary"}
-                data-copied={isSr ? "Kopirano!" : "Copied!"}
-                class="cursor-pointer rounded-full border border-sand-300 bg-white px-4 py-3 font-mono text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
-              >
-                {isSr ? "Kopiraj račun" : "Copy summary"}
-              </button>
             </div>
           </div>
         </div>
@@ -835,48 +970,124 @@ const allGuidesHref = localizePath("/guides", lang);
       const lang = root.getAttribute("data-lang") || "en";
       const guidePrefix = root.getAttribute("data-guide-prefix") || "/guides/";
       const allGuidesHref = root.getAttribute("data-all-guides-href") || "/guides";
-      const guideCta = root.getAttribute("data-guide-cta") || "Read the full guide →";
-      const browseCta = root.getAttribute("data-browse-cta") || "Browse all field guides →";
+      const guideCta = root.getAttribute("data-guide-cta") || "Read destination guide →";
+      const browseCta = root.getAttribute("data-browse-cta") || "Browse all guides →";
       const customTag = root.getAttribute("data-custom-tag") || "Custom destination";
+      const defaultDestId = root.getAttribute("data-default-dest-id") || "malta";
+      const defaultCheckin = root.getAttribute("data-default-checkin") || "";
 
       const allDests = JSON.parse(root.getAttribute("data-presets") || "[]");
       const customTemplates = JSON.parse(root.getAttribute("data-templates") || "[]");
-      const originHubs = JSON.parse(root.getAttribute("data-origins") || "[]");
-      const travelMonths = JSON.parse(root.getAttribute("data-months") || "[]");
+      const popularAirports = JSON.parse(root.getAttribute("data-airports") || "[]");
+      const costProfiles = JSON.parse(root.getAttribute("data-cost-profiles") || "{}");
+      const countryProfiles = JSON.parse(root.getAttribute("data-country-profiles") || "{}");
+      const tierLabels = JSON.parse(root.getAttribute("data-tier-labels") || '["Shoestring","Cozy Budget","Slow Comfort"]');
       const seasonProfiles = JSON.parse(root.getAttribute("data-seasons") || "{}");
       const affConfig = JSON.parse(root.getAttribute("data-aff") || "{}");
-      const featuredIds = new Set(allDests.filter((d) => d.featured).map((d) => d.id));
+      const eskyActive = Boolean(affConfig.eskyPartnerId);
+
+      const findKnownAirport = (code, fallbackCity, fallbackCountry) => {
+        if (!code) return null;
+        const up = String(code).toUpperCase();
+        const hit = popularAirports.find((a) => a.iata === up);
+        if (hit) return { ...hit, cityCode: hit.iata };
+        return {
+          iata: up,
+          cityCode: up,
+          city: (fallbackCity || up).split("(")[0].trim(),
+          airportName: `${up} Airport`,
+          countryCode: "",
+          country: fallbackCountry || "",
+          lat: 0,
+          lon: 0,
+        };
+      };
 
       const params = new URLSearchParams(window.location.search);
       const paramDest = params.get("dest");
       const paramDays = Number(params.get("days") || "0");
       const initialDest =
-        (paramDest && allDests.find((d) => d.id === paramDest || d.slug === paramDest)) || allDests[0];
+        (paramDest && allDests.find((d) => d.id === paramDest || d.slug === paramDest)) ||
+        allDests.find((d) => d.id === defaultDestId) ||
+        allDests[0];
 
       let dest = initialDest;
       let tierIdx = 1;
       let days = paramDays >= 2 && paramDays <= 30 ? paramDays : 7;
+      let checkinDate = defaultCheckin;
+      let userPickedCustomDate = false;
+      let userPickedDest = Boolean(paramDest);
       let people = 2;
       let shareRoom = true;
-      let originHub = originHubs[0] || { id: "lon", iata: "LON", routeMultipliers: { eu: 1 } };
-      let activeMonth = travelMonths[0] || { id: "shoulder", monthIndex: null, seasonHint: "" };
-      let liveFareCache = {}; // { [originIata]: { [destIata]: number } }
+      let noFlightMode = false;
+      let manualFlightOverride = false;
+
+      let depAirport = popularAirports[0]
+        ? { ...popularAirports[0], cityCode: popularAirports[0].iata }
+        : { iata: lang === "sr" ? "BEG" : "LON", cityCode: lang === "sr" ? "BEG" : "LON", city: lang === "sr" ? "Beograd" : "London", airportName: "Airport", country: "", lat: 44.8184, lon: 20.3091 };
+      let arrAirport =
+        findKnownAirport(dest.iata || "MLA", dest.name, dest.country) ||
+        { iata: "MLA", cityCode: "MLA", city: "Malta", airportName: "Malta International", country: "Malta", lat: 35.8575, lon: 14.4775 };
+
+      let drawerMode = null; // "origin" | "dest" | "arr-airport" | null
+      let liveFareCache = {};
+      let routeOfferCache = {};
+      let placesCache = {};
       let usingLiveFare = false;
       let flightPerPerson = dest.flightDefault;
-      let manualPrices = null; // { stay, food, transport, fun } when customized
+      let manualPrices = null;
 
-      const destBtns = root.querySelectorAll("[data-dest]");
-      const activeExtra = document.getElementById("wc-active-extra");
-      const activeExtraName = document.getElementById("wc-active-extra-name");
-      const activeExtraChange = document.getElementById("wc-active-extra-change");
-      const togglePickerBtn = document.getElementById("wc-toggle-picker");
-      const pickerIcon = document.getElementById("wc-picker-icon");
-      const pickerDrawer = document.getElementById("wc-picker-drawer");
-      const searchInput = document.getElementById("wc-dest-search");
-      const resultsBox = document.getElementById("wc-dest-results");
+      // DOM Elements
+      const openOriginBtn = document.getElementById("wc-open-origin");
+      const destCard = document.getElementById("wc-dest-card");
+      const openDestBtn = document.getElementById("wc-open-dest");
+      const openArrAirportBtn = document.getElementById("wc-open-arr-airport");
+
+      const depIataEl = document.getElementById("wc-dep-iata");
+      const depFlagWrap = document.getElementById("wc-dep-flag-wrap");
+      const depCityEl = document.getElementById("wc-dep-city");
+      const depSubEl = document.getElementById("wc-dep-sub");
+      const arrIataEl = document.getElementById("wc-arr-iata");
+      const destFlagWrap = document.getElementById("wc-dest-flag-wrap");
+      const destCityEl = document.getElementById("wc-dest-city");
+      const destSubEl = document.getElementById("wc-dest-sub");
+
+      const swapAirportsBtn = document.getElementById("wc-swap-airports");
+      const noFlightBtn = document.getElementById("wc-no-flight-btn");
+
+      const routeDrawer = document.getElementById("wc-route-drawer");
+      const drawerTitle = document.getElementById("wc-drawer-title");
+      const drawerCloseBtn = document.getElementById("wc-drawer-close");
+      const routeSearchInput = document.getElementById("wc-route-search");
+      const routeLoadingEl = document.getElementById("wc-route-loading");
+      const drawerGuidesBox = document.getElementById("wc-drawer-guides");
+      const routeResultsBox = document.getElementById("wc-route-results");
+      const customBox = document.getElementById("wc-custom-box");
       const customNameInput = document.getElementById("wc-custom-name");
       const customLevelSelect = document.getElementById("wc-custom-level");
       const customApplyBtn = document.getElementById("wc-custom-apply");
+
+      const destBtns = root.querySelectorAll("[data-dest]");
+      const topFlightBanner = document.getElementById("wc-top-flight-banner");
+      const topPriceText = document.getElementById("wc-top-price-text");
+      const topDatesText = document.getElementById("wc-top-dates-text");
+      const topFlightBtn = document.getElementById("wc-top-flight-btn");
+      const topFlightBtnLabel = document.getElementById("wc-top-flight-btn-label");
+      const topKiwiBtn = document.getElementById("wc-top-kiwi-btn");
+      const topAltFlightBtn = document.getElementById("wc-top-alt-flight-btn");
+      const topAltFlightLabel = document.getElementById("wc-top-alt-flight-label");
+      const liveFareBadge = document.getElementById("wc-live-fare-badge");
+
+      const dateInput = document.getElementById("wc-calc-date");
+      const returnLabel = document.getElementById("wc-return-label");
+      const daysInput = document.getElementById("wc-calc-days");
+      const daysVal = document.getElementById("wc-calc-days-val");
+      const seasonBadge = document.getElementById("wc-season-badge");
+
+      const peopleBtns = root.querySelectorAll("[data-people]");
+      const shareWrap = document.getElementById("wc-share-wrap");
+      const soloNote = document.getElementById("wc-solo-note");
+      const shareCheck = document.getElementById("wc-calc-share");
 
       const tierBtns = root.querySelectorAll("[data-tier-idx]");
       const togglePricesBtn = document.getElementById("wc-toggle-prices");
@@ -887,21 +1098,8 @@ const allGuidesHref = localizePath("/guides", lang);
       const editFood = document.getElementById("wc-edit-food");
       const editTransport = document.getElementById("wc-edit-transport");
       const editFun = document.getElementById("wc-edit-fun");
-
-      const daysInput = document.getElementById("wc-calc-days");
-      const daysVal = document.getElementById("wc-calc-days-val");
-      const dayChips = root.querySelectorAll("[data-day-chip]");
-      const peopleBtns = root.querySelectorAll("[data-people]");
-      const shareCheck = document.getElementById("wc-calc-share");
-      const originSelect = document.getElementById("wc-calc-origin");
-      const monthSelect = document.getElementById("wc-calc-month");
-      const seasonBadge = document.getElementById("wc-season-badge");
-      const seasonHint = document.getElementById("wc-season-hint");
-      const liveFareBadge = document.getElementById("wc-live-fare-badge");
       const flightInput = document.getElementById("wc-calc-flight");
-      const flightVal = document.getElementById("wc-calc-flight-val");
 
-      const recBadge = document.getElementById("wc-rec-badge");
       const recTitle = document.getElementById("wc-rec-title");
       const recSubtitle = document.getElementById("wc-rec-subtitle");
       const recGrand = document.getElementById("wc-rec-grand");
@@ -915,13 +1113,47 @@ const allGuidesHref = localizePath("/guides", lang);
       const recGuideLink = document.getElementById("wc-rec-guide-link");
       const copyBtn = document.getElementById("wc-rec-copy");
 
-      const bookRouteEl = document.getElementById("wc-book-route");
       const affBookingEl = document.getElementById("wc-aff-booking");
       const affBookingLabel = document.getElementById("wc-aff-booking-label");
       const affFlightsWrap = document.getElementById("wc-aff-flights-wrap");
-      const affSkyEl = document.getElementById("wc-aff-skyscanner");
+      const affPrimaryFlightEl = document.getElementById("wc-aff-primary-flight");
+      const affFlightLabel = document.getElementById("wc-aff-flight-label");
       const affKiwiEl = document.getElementById("wc-aff-kiwi");
-      const affEskyEl = document.getElementById("wc-aff-esky");
+      const affAltFlightEl = document.getElementById("wc-aff-alt-flight");
+      const affAltNameEl = document.getElementById("wc-aff-alt-name");
+
+      const SR_MONTHS = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "avg", "sep", "okt", "nov", "dec"];
+      const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      const fmtHumanDate = (iso) => {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
+        const m = Number(iso.slice(5, 7)) - 1;
+        const d = Number(iso.slice(8, 10));
+        return lang === "sr" ? `${d}. ${SR_MONTHS[m] || ""}` : `${EN_MONTHS[m] || ""} ${d}`;
+      };
+
+      const fmtTravelers = (n) => {
+        if (lang === "sr") {
+          return n === 1 ? "1 putnik" : `${n} putnika`;
+        }
+        return n === 1 ? "1 traveler" : `${n} travelers`;
+      };
+
+      const fmtDays = (n) => {
+        if (lang === "sr") return `${n} dana`;
+        return `${n} days`;
+      };
+
+      const escHtml = (s) =>
+        String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+      const flagHtml = (cc, sizeClass = "h-[18px] w-[18px]") => {
+        const clean = String(cc || "").trim().toLowerCase();
+        if (/^[a-z]{2}$/.test(clean)) {
+          return `<img src="https://flagcdn.com/w40/${clean}.png" alt="" loading="lazy" class="${sizeClass} shrink-0 rounded-full object-cover ring-1 ring-black/15" />`;
+        }
+        return `<svg class="${sizeClass} shrink-0 rounded-full bg-teal-soft text-teal-deep p-0.5 ring-1 ring-black/10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`;
+      };
 
       const norm = (str) =>
         (str || "")
@@ -935,92 +1167,273 @@ const allGuidesHref = localizePath("/guides", lang);
         return lang === "sr" ? `${rounded} €` : `€${rounded}`;
       };
 
-      const setPickerOpen = (open) => {
-        if (!pickerDrawer || !togglePickerBtn) return;
-        pickerDrawer.classList.toggle("hidden", !open);
-        togglePickerBtn.setAttribute("aria-expanded", String(open));
-        if (pickerIcon) pickerIcon.textContent = open ? "×" : "+";
-        if (open && searchInput) {
-          renderSearchResults(searchInput.value);
-          searchInput.focus();
-        }
+      const shortName = (s) => String(s || "").split("(")[0].split("·")[0].split(",")[0].split(" & ")[0].trim();
+
+      const haversineKm = (lat1, lon1, lat2, lon2) => {
+        if ((!lat1 && !lon1) || (!lat2 && !lon2)) return 0;
+        const toRad = (deg) => (deg * Math.PI) / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a =
+          Math.sin(dLat / 2) ** 2 +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+        return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       };
 
-      const setPriceEditorOpen = (open) => {
-        if (!priceEditor || !togglePricesBtn) return;
-        priceEditor.classList.toggle("hidden", !open);
-        togglePricesBtn.setAttribute("aria-expanded", String(open));
+      const computeTripDates = () => {
+        let start = checkinDate ? new Date(`${checkinDate}T00:00:00Z`) : null;
+        if (!start || Number.isNaN(start.getTime())) {
+          start = new Date(Date.now() + 42 * 86400000);
+        }
+        const end = new Date(start.getTime() + Math.max(1, days) * 86400000);
+        const iso = (d) => d.toISOString().slice(0, 10);
+        const ddmm = (d) => {
+          const s = iso(d);
+          return `${s.slice(8, 10)}${s.slice(5, 7)}`;
+        };
+        return {
+          checkin: iso(start),
+          checkout: iso(end),
+          ddmmIn: ddmm(start),
+          ddmmOut: ddmm(end),
+          monthIdx: start.getUTCMonth(),
+        };
       };
 
       const getSeasonMultipliers = (targetDest) => {
-        if (activeMonth.monthIndex === null || activeMonth.monthIndex === undefined) {
-          return { stayMult: 1, flightMult: 1 };
-        }
+        const { monthIdx } = computeTripDates();
         const profileKey = targetDest.seasonProfile || "city-europe";
         const prof = seasonProfiles[profileKey] || seasonProfiles["city-europe"];
         if (!prof) return { stayMult: 1, flightMult: 1 };
         return {
-          stayMult: prof.stay?.[activeMonth.monthIndex] ?? 1,
-          flightMult: prof.flight?.[activeMonth.monthIndex] ?? 1,
+          stayMult: prof.stay?.[monthIdx] ?? 1,
+          flightMult: prof.flight?.[monthIdx] ?? 1,
         };
       };
 
-      const computeSuggestedFlight = (targetDest) => {
-        if (!originHub || originHub.iata === "NONE") {
-          usingLiveFare = false;
-          return 0;
-        }
-        if (targetDest.iata && originHub.iata === targetDest.iata) {
-          usingLiveFare = false;
-          return 0;
-        }
-        const { flightMult } = getSeasonMultipliers(targetDest);
-        const cachedForOrigin = liveFareCache[originHub.iata];
-        if (cachedForOrigin && targetDest.iata && typeof cachedForOrigin[targetDest.iata] === "number") {
-          usingLiveFare = true;
-          return Math.round((cachedForOrigin[targetDest.iata] * flightMult) / 10) * 10;
-        }
-        usingLiveFare = false;
-        const macro = targetDest.macroRegion || "eu";
-        const routeMult = originHub.routeMultipliers?.[macro] ?? 1;
-        const raw = (targetDest.flightDefault || 140) * routeMult * flightMult;
-        return Math.min(1600, Math.max(0, Math.round(raw / 10) * 10));
+      const buildDestFromWorldPlace = (place) => {
+        const cc = String(place.countryCode || "").toUpperCase();
+        const profId = countryProfiles[cc] || "med_europe";
+        const prof = costProfiles[profId] || costProfiles.med_europe;
+        const cityDisplay = place.cityName || place.name || place.iata;
+        const countryDisplay = place.countryName || cc || customTag;
+        return {
+          id: `world-${place.iata.toLowerCase()}-${norm(cityDisplay).replace(/[^a-z0-9]+/g, "-")}`,
+          name: cityDisplay,
+          country: countryDisplay,
+          countryCode: cc,
+          keywords: `${cityDisplay} ${countryDisplay} ${place.iata}`,
+          iata: place.iata,
+          bookingQuery: `${cityDisplay}, ${countryDisplay}`,
+          macroRegion: prof.macroRegion || "eu",
+          seasonProfile: prof.seasonProfile || "city-europe",
+          flightDefault: prof.flightDefault || 140,
+          lat: place.lat || 0,
+          lon: place.lon || 0,
+          tiers: [0, 1, 2].map((idx) => ({
+            label: tierLabels[idx] || "Budget",
+            stay: prof.tiers[idx][0],
+            food: prof.tiers[idx][1],
+            transport: prof.tiers[idx][2],
+            fun: prof.tiers[idx][3],
+          })),
+        };
       };
 
-      const fetchLiveFaresForOrigin = async (iata) => {
-        if (!iata || iata === "NONE" || liveFareCache[iata]) return;
+      const queryWorldwidePlaces = async (rawQuery) => {
+        const trimmed = String(rawQuery || "").trim();
+        if (trimmed.length < 2) return [];
+        const key = norm(trimmed);
+        if (placesCache[key]) return placesCache[key];
+
         try {
-          const res = await fetch(`/api/flight-estimates?origin=${encodeURIComponent(iata)}`);
-          if (!res.ok) return;
-          const payload = await res.json();
-          if (payload && payload.live && payload.fares && typeof payload.fares === "object") {
-            liveFareCache[iata] = payload.fares;
-            if (originHub.iata === iata) {
-              flightPerPerson = computeSuggestedFlight(dest);
-              if (flightInput) flightInput.value = String(flightPerPerson);
-              render();
+          const res = await fetch(`/api/places?q=${encodeURIComponent(trimmed)}`);
+          if (res.ok && (res.headers.get("content-type") || "").includes("application/json")) {
+            const data = await res.json();
+            if (Array.isArray(data?.places)) {
+              placesCache[key] = data.places;
+              return data.places;
             }
           }
         } catch {
-          // Silent fallback to researched seasonal route model
+          // Local dev fallback below
+        }
+
+        try {
+          const directRes = await fetch(
+            `https://autocomplete.travelpayouts.com/places2?term=${encodeURIComponent(trimmed)}&locale=en&types[]=city&types[]=airport`,
+          );
+          if (directRes.ok) {
+            const rawItems = await directRes.json();
+            const parsed = [];
+            for (const item of Array.isArray(rawItems) ? rawItems : []) {
+              const code = String(item?.code || "").toUpperCase();
+              if (!/^[A-Z]{3}$/.test(code)) continue;
+              const isAirport = item?.type === "airport";
+              const cityCode = String(item?.city_code || code).toUpperCase();
+              const cityName = String(item?.city_name || item?.name || "").trim();
+              parsed.push({
+                type: isAirport ? "airport" : "city",
+                iata: code,
+                cityCode: /^[A-Z]{3}$/.test(cityCode) ? cityCode : code,
+                name: String(item?.name || cityName).trim(),
+                cityName: cityName || code,
+                airportName: isAirport
+                  ? String(item?.name || `${cityName} Airport`).trim()
+                  : String(item?.main_airport_name || `${cityName} Airport`).trim(),
+                countryCode: String(item?.country_code || "").toUpperCase().slice(0, 2),
+                countryName: String(item?.country_name || "").trim(),
+                lat: Number(item?.coordinates?.lat) || 0,
+                lon: Number(item?.coordinates?.lon) || 0,
+              });
+              if (parsed.length >= 18) break;
+            }
+            placesCache[key] = parsed;
+            return parsed;
+          }
+        } catch {
+          // Offline fallback uses popularAirports
+        }
+        return [];
+      };
+
+      const computeSuggestedFlight = (targetDest) => {
+        if (noFlightMode || !depAirport || !arrAirport) {
+          usingLiveFare = false;
+          return 0;
+        }
+        if (
+          depAirport.iata === arrAirport.iata ||
+          (depAirport.cityCode && arrAirport.cityCode && depAirport.cityCode === arrAirport.cityCode)
+        ) {
+          usingLiveFare = false;
+          return 0;
+        }
+
+        const dates = computeTripDates();
+        const ym = dates.checkin.slice(0, 7);
+        const offerKey = `${depAirport.iata}-${arrAirport.iata}-${ym}`;
+        const exactOffer = routeOfferCache[offerKey];
+        if (exactOffer && typeof exactOffer.price === "number") {
+          usingLiveFare = true;
+          return exactOffer.price;
+        }
+
+        const { flightMult } = getSeasonMultipliers(targetDest);
+        const cachedOrigins = [depAirport.iata, depAirport.cityCode].filter(Boolean);
+        const targetCodes = [arrAirport.iata, arrAirport.cityCode, targetDest.iata].filter(Boolean);
+
+        for (const oCode of cachedOrigins) {
+          const fareMap = liveFareCache[oCode];
+          if (!fareMap) continue;
+          for (const dCode of targetCodes) {
+            if (typeof fareMap[dCode] === "number") {
+              usingLiveFare = true;
+              return Math.min(2500, Math.max(20, Math.round((fareMap[dCode] * flightMult) / 5) * 5));
+            }
+          }
+        }
+
+        usingLiveFare = false;
+        const km = haversineKm(depAirport.lat, depAirport.lon, arrAirport.lat, arrAirport.lon);
+        if (km > 30) {
+          let baseEur;
+          if (km < 600) baseEur = 75;
+          else if (km < 1900) baseEur = 68 + km * 0.042;
+          else if (km < 4000) baseEur = 105 + km * 0.045;
+          else baseEur = 230 + km * 0.052;
+          return Math.min(2500, Math.max(30, Math.round((baseEur * flightMult) / 5) * 5));
+        }
+
+        const raw = (targetDest.flightDefault || 130) * flightMult;
+        return Math.min(2500, Math.max(30, Math.round(raw / 5) * 5));
+      };
+
+      const fetchExactRouteOffer = async () => {
+        if (noFlightMode || !depAirport || !arrAirport || depAirport.iata === arrAirport.iata) return;
+        const orig = depAirport.iata;
+        const dst = arrAirport.iata;
+        const ym = computeTripDates().checkin.slice(0, 7);
+        const key = `${orig}-${dst}-${ym}`;
+        if (routeOfferCache[key]) return;
+
+        const endpoints = [
+          `/api/flight-estimates?origin=${encodeURIComponent(orig)}&dest=${encodeURIComponent(dst)}&month=${encodeURIComponent(ym)}`,
+        ];
+        if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+          endpoints.push(
+            `https://wandercheap.com/api/flight-estimates?origin=${encodeURIComponent(orig)}&dest=${encodeURIComponent(dst)}&month=${encodeURIComponent(ym)}`,
+          );
+        }
+
+        for (const ep of endpoints) {
+          try {
+            const res = await fetch(ep);
+            if (!res.ok || !(res.headers.get("content-type") || "").includes("application/json")) continue;
+            const data = await res.json();
+            if (data?.live && data?.offer && typeof data.offer.price === "number") {
+              routeOfferCache[key] = data.offer;
+              if (!userPickedCustomDate && data.offer.departureDate) {
+                checkinDate = data.offer.departureDate;
+                if (dateInput) dateInput.value = checkinDate;
+                if (data.offer.returnDate) {
+                  const diffDays = Math.round(
+                    (new Date(`${data.offer.returnDate}T00:00:00Z`).getTime() -
+                      new Date(`${data.offer.departureDate}T00:00:00Z`).getTime()) /
+                      86400000,
+                  );
+                  if (diffDays >= 2 && diffDays <= 30) {
+                    days = diffDays;
+                    if (daysInput) daysInput.value = String(days);
+                  }
+                }
+              }
+              if (!manualFlightOverride && depAirport.iata === orig && arrAirport.iata === dst) {
+                flightPerPerson = data.offer.price;
+                if (flightInput) flightInput.value = String(flightPerPerson);
+                render();
+              }
+              return;
+            }
+            if (data?.live && data?.fares && typeof data.fares === "object") {
+              liveFareCache[orig] = data.fares;
+              if (!manualFlightOverride && depAirport.iata === orig) {
+                flightPerPerson = computeSuggestedFlight(dest);
+                if (flightInput) flightInput.value = String(flightPerPerson);
+                render();
+              }
+              return;
+            }
+          } catch {
+            // Fallback silently
+          }
         }
       };
 
-      const computeTripDates = () => {
-        const now = new Date();
-        let start;
-        if (typeof activeMonth.monthIndex === "number") {
-          let year = now.getFullYear();
-          const candidate = new Date(Date.UTC(year, activeMonth.monthIndex, 10));
-          if (candidate.getTime() < now.getTime() + 7 * 86400000) year += 1;
-          start = new Date(Date.UTC(year, activeMonth.monthIndex, 10));
-        } else {
-          start = new Date(now.getTime() + 42 * 86400000);
+      const fetchBroadOriginFares = async (iata) => {
+        if (!iata || liveFareCache[iata]) return;
+        const endpoints = [`/api/flight-estimates?origin=${encodeURIComponent(iata)}`];
+        if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+          endpoints.push(`https://wandercheap.com/api/flight-estimates?origin=${encodeURIComponent(iata)}`);
         }
-        const end = new Date(start.getTime() + Math.max(1, days) * 86400000);
-        const iso = (d) => d.toISOString().slice(0, 10);
-        const sky = (d) => iso(d).slice(2).replace(/-/g, "");
-        return { checkin: iso(start), checkout: iso(end), skyIn: sky(start), skyOut: sky(end) };
+        for (const ep of endpoints) {
+          try {
+            const res = await fetch(ep);
+            if (!res.ok || !(res.headers.get("content-type") || "").includes("application/json")) continue;
+            const payload = await res.json();
+            if (payload?.live && payload?.fares && typeof payload.fares === "object") {
+              liveFareCache[iata] = payload.fares;
+              if (!manualFlightOverride && depAirport.iata === iata) {
+                flightPerPerson = computeSuggestedFlight(dest);
+                if (flightInput) flightInput.value = String(flightPerPerson);
+                render();
+              }
+              return;
+            }
+          } catch {
+            // Fallback silently
+          }
+        }
       };
 
       const getActivePrices = () => {
@@ -1043,73 +1456,343 @@ const allGuidesHref = localizePath("/guides", lang);
         if (editFood) editFood.value = String(p.food);
         if (editTransport) editTransport.value = String(p.transport);
         if (editFun) editFun.value = String(p.fun);
+        if (flightInput) flightInput.value = String(flightPerPerson);
       };
 
-      const selectDestination = (nextDest, openEditor) => {
+      const setPriceEditorOpen = (open) => {
+        if (!priceEditor || !togglePricesBtn) return;
+        priceEditor.classList.toggle("hidden", !open);
+        togglePricesBtn.setAttribute("aria-expanded", String(open));
+      };
+
+      const setDrawerMode = (mode) => {
+        drawerMode = mode;
+        const isOpen = Boolean(mode);
+        if (routeDrawer) routeDrawer.classList.toggle("hidden", !isOpen);
+        if (openOriginBtn) {
+          openOriginBtn.setAttribute("aria-expanded", String(mode === "origin"));
+          openOriginBtn.classList.toggle("border-teal", mode === "origin");
+          openOriginBtn.classList.toggle("border-sand-200", mode !== "origin");
+          openOriginBtn.classList.toggle("bg-white", mode === "origin");
+          openOriginBtn.classList.toggle("ring-2", mode === "origin");
+          openOriginBtn.classList.toggle("ring-teal/15", mode === "origin");
+        }
+        if (openDestBtn) openDestBtn.setAttribute("aria-expanded", String(mode === "dest"));
+        if (destCard) {
+          const activeDest = mode === "dest" || mode === "arr-airport";
+          destCard.classList.toggle("border-teal", activeDest);
+          destCard.classList.toggle("border-sand-200", !activeDest);
+          destCard.classList.toggle("bg-white", activeDest);
+          destCard.classList.toggle("ring-2", activeDest);
+          destCard.classList.toggle("ring-teal/15", activeDest);
+        }
+        if (customBox) {
+          customBox.classList.toggle("hidden", mode !== "dest");
+        }
+        if (drawerGuidesBox) {
+          drawerGuidesBox.classList.toggle("hidden", mode !== "dest");
+        }
+        if (!isOpen) return;
+
+        if (drawerTitle) {
+          if (mode === "origin") {
+            drawerTitle.textContent =
+              lang === "sr" ? "Odakle polaziš?" : "Where are you flying from?";
+          } else if (mode === "dest") {
+            drawerTitle.textContent =
+              lang === "sr" ? "Kuda putuješ?" : "Where are you going?";
+          } else {
+            drawerTitle.textContent =
+              lang === "sr" ? "Izaberi dolazni aerodrom" : "Select arrival airport";
+          }
+        }
+        if (routeSearchInput) {
+          routeSearchInput.value = "";
+          renderDrawerResults("");
+          routeSearchInput.focus();
+        }
+      };
+
+      const selectDestination = (nextDest, openEditor, explicitAirport) => {
         dest = nextDest;
+        userPickedDest = true;
         manualPrices = null;
+        manualFlightOverride = false;
+        if (explicitAirport) {
+          arrAirport = explicitAirport;
+        } else if (nextDest.iata) {
+          const synced = findKnownAirport(nextDest.iata, nextDest.name, nextDest.country);
+          if (synced) {
+            if (nextDest.lat && !synced.lat) synced.lat = nextDest.lat;
+            if (nextDest.lon && !synced.lon) synced.lon = nextDest.lon;
+            arrAirport = synced;
+          }
+        }
         flightPerPerson = computeSuggestedFlight(nextDest);
-        if (flightInput) flightInput.value = String(flightPerPerson);
-        setPickerOpen(false);
+        setDrawerMode(null);
         if (openEditor) setPriceEditorOpen(true);
         syncPriceInputs();
         render();
+        fetchExactRouteOffer();
       };
 
-      const renderSearchResults = (query) => {
-        if (!resultsBox) return;
-        const q = norm(query).trim();
-        const matches = q
-          ? allDests.filter((d) => norm(`${d.name} ${d.country} ${d.keywords}`).includes(q))
-          : allDests;
+      let searchSeq = 0;
+      let searchTimer = null;
 
-        if (customNameInput && q.length >= 2 && document.activeElement === searchInput) {
-          customNameInput.value = query.trim();
-        }
-
-        if (matches.length === 0) {
-          resultsBox.innerHTML = `<p class="col-span-full rounded-xl bg-white px-3.5 py-3 text-xs text-muted">${
+      const drawAirportChoices = (items) => {
+        if (!routeResultsBox) return;
+        const activeCode = drawerMode === "origin" ? depAirport?.iata : arrAirport?.iata;
+        if (items.length === 0) {
+          routeResultsBox.innerHTML = `<p class="col-span-full rounded-xl bg-paper px-3.5 py-3 text-xs text-muted">${
             lang === "sr"
-              ? "Nema tačnog poklapanja na listi. Klikni dugme ispod da odmah dodaš svoju destinaciju!"
-              : "No exact match on the list. Use the box below to add your custom destination right away!"
+              ? "Nema rezultata. Upiši naziv grada ili IATA kod od 3 slova."
+              : "No airport found yet. Type a city name or 3-letter IATA airport code."
           }</p>`;
           return;
         }
-
-        const escHtml = (s) =>
-          String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-
-        resultsBox.innerHTML = matches
-          .map((d) => {
-            const cozy = d.tiers[1];
-            const cozyDaily = cozy.stay + cozy.food + cozy.transport + cozy.fun;
-            const isSelected = d.id === dest.id;
-            const dailyTxt = lang === "sr" ? `~${cozyDaily} €/dan` : `~€${cozyDaily}/d`;
-            return `<button type="button" data-pick-id="${escHtml(d.id)}" class="flex min-w-0 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition ${
-              isSelected
+        routeResultsBox.innerHTML = items
+          .map((a, idx) => {
+            const selected = a.iata === activeCode;
+            return `<button type="button" data-pick-air="${idx}" class="flex min-w-0 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition ${
+              selected
                 ? "border-teal bg-teal-soft text-teal-deep"
-                : "border-sand-200 bg-white text-ink hover:border-teal/60"
+                : "border-sand-200 bg-paper/70 text-ink hover:border-teal/60 hover:bg-white"
             }">
-              <span class="min-w-0">
-                <span class="block truncate text-xs font-bold">${escHtml(d.name)}</span>
-                <span class="block truncate text-[10px] text-muted">${escHtml(d.country)}${d.slug ? (lang === "sr" ? " · Vodič" : " · Guide") : ""}</span>
+              <span class="flex min-w-0 items-center gap-2">
+                ${flagHtml(a.countryCode, "h-4 w-4")}
+                <span class="min-w-0">
+                  <span class="block truncate text-xs font-bold">${escHtml(a.city)}</span>
+                  <span class="block truncate text-[10px] text-muted">${escHtml(a.airportName)}${a.country ? ` · ${escHtml(a.country)}` : ""}</span>
+                </span>
               </span>
-              <span class="shrink-0 font-mono text-[11px] font-semibold text-terra">${escHtml(dailyTxt)}</span>
+              <span class="shrink-0 rounded-md bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-terra border border-sand-200">${escHtml(a.iata)}</span>
             </button>`;
           })
           .join("");
 
-        resultsBox.querySelectorAll("[data-pick-id]").forEach((btn) => {
+        routeResultsBox.querySelectorAll("[data-pick-air]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            const found = allDests.find((item) => item.id === btn.getAttribute("data-pick-id"));
+            const picked = items[Number(btn.getAttribute("data-pick-air"))];
+            if (!picked) return;
+            noFlightMode = false;
+            manualFlightOverride = false;
+            const wasOrigin = drawerMode === "origin";
+            if (wasOrigin) {
+              depAirport = picked;
+              fetchBroadOriginFares(depAirport.iata);
+            } else {
+              arrAirport = picked;
+            }
+            flightPerPerson = computeSuggestedFlight(dest);
+            syncPriceInputs();
+            render();
+            fetchExactRouteOffer();
+            if (wasOrigin && !userPickedDest) {
+              setDrawerMode("dest");
+            } else {
+              setDrawerMode(null);
+            }
+          });
+        });
+      };
+
+      const drawDestinationChoices = (localMatches, worldMatches) => {
+        if (!routeResultsBox) return;
+        const localBtns = localMatches.map((d) => {
+          const cozy = d.tiers[1];
+          const cozyDaily = cozy.stay + cozy.food + cozy.transport + cozy.fun;
+          const isSelected = d.id === dest.id;
+          const dailyTxt = lang === "sr" ? `~${cozyDaily} €/dan` : `~€${cozyDaily}/d`;
+          const iataBadge = d.iata ? ` · ${d.iata}` : "";
+          const guideTag = d.slug ? (lang === "sr" ? " · Vodič" : " · Guide") : "";
+          return `<button type="button" data-pick-dest="${escHtml(d.id)}" class="flex min-w-0 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition ${
+            isSelected
+              ? "border-teal bg-teal-soft text-teal-deep"
+              : "border-sand-200 bg-paper/70 text-ink hover:border-teal/60 hover:bg-white"
+          }">
+            <span class="flex min-w-0 items-center gap-2">
+              ${flagHtml(d.countryCode, "h-4 w-4")}
+              <span class="min-w-0">
+                <span class="block truncate text-xs font-bold">${escHtml(d.name)}</span>
+                <span class="block truncate text-[10px] text-muted">${escHtml(d.country)}${escHtml(iataBadge)}${escHtml(guideTag)}</span>
+              </span>
+            </span>
+            <span class="shrink-0 font-mono text-[11px] font-semibold text-terra">${escHtml(dailyTxt)}</span>
+          </button>`;
+        });
+
+        const worldBtns = worldMatches.map((w, idx) => {
+          const tempDest = buildDestFromWorldPlace(w);
+          const cozy = tempDest.tiers[1];
+          const cozyDaily = cozy.stay + cozy.food + cozy.transport + cozy.fun;
+          const dailyTxt = lang === "sr" ? `~${cozyDaily} €/dan` : `~€${cozyDaily}/d`;
+          return `<button type="button" data-pick-world="${idx}" class="flex min-w-0 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-sand-200 bg-paper/70 px-3 py-2 text-left text-ink transition hover:border-teal/60 hover:bg-white">
+            <span class="flex min-w-0 items-center gap-2">
+              ${flagHtml(w.countryCode, "h-4 w-4")}
+              <span class="min-w-0">
+                <span class="block truncate text-xs font-bold">${escHtml(tempDest.name)}</span>
+                <span class="block truncate text-[10px] text-muted">${escHtml(tempDest.country)} · ${escHtml(w.iata)}</span>
+              </span>
+            </span>
+            <span class="shrink-0 font-mono text-[11px] font-semibold text-teal-deep">${escHtml(dailyTxt)}</span>
+          </button>`;
+        });
+
+        const allBtns = [...localBtns, ...worldBtns];
+        if (allBtns.length === 0) {
+          routeResultsBox.innerHTML = `<p class="col-span-full rounded-xl bg-paper px-3.5 py-3 text-xs text-muted">${
+            lang === "sr"
+              ? "Nema poklapanja. Nastavi da kucaš naziv grada ili ga dodaj u polju ispod!"
+              : "No match yet. Keep typing the city name or add a custom place below!"
+          }</p>`;
+          return;
+        }
+
+        routeResultsBox.innerHTML = allBtns.join("");
+
+        routeResultsBox.querySelectorAll("[data-pick-dest]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const found = allDests.find((item) => item.id === btn.getAttribute("data-pick-dest"));
             if (found) selectDestination(found, false);
           });
         });
+
+        routeResultsBox.querySelectorAll("[data-pick-world]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const w = worldMatches[Number(btn.getAttribute("data-pick-world"))];
+            if (!w) return;
+            const built = buildDestFromWorldPlace(w);
+            const syncedAirport = {
+              iata: w.iata,
+              cityCode: w.cityCode || w.iata,
+              city: w.cityName || w.name,
+              airportName: w.airportName || `${w.iata} Airport`,
+              countryCode: w.countryCode || "",
+              country: w.countryName || "",
+              lat: w.lat || 0,
+              lon: w.lon || 0,
+            };
+            selectDestination(built, false, syncedAirport);
+          });
+        });
+      };
+
+      const renderDrawerResults = (query) => {
+        if (!routeResultsBox || !drawerMode) return;
+        const q = norm(query).trim();
+
+        if (drawerGuidesBox) {
+          drawerGuidesBox.classList.toggle("hidden", !(drawerMode === "dest" && q.length === 0));
+        }
+
+        if (drawerMode === "origin" || drawerMode === "arr-airport") {
+          const localHits = (q
+            ? popularAirports.filter((a) => norm(a.searchKey).includes(q))
+            : popularAirports.slice(0, 16)
+          ).map((a) => ({
+            iata: a.iata,
+            cityCode: a.iata,
+            city: a.city,
+            airportName: a.airportName,
+            countryCode: a.countryCode,
+            country: a.country,
+            lat: a.lat,
+            lon: a.lon,
+          }));
+
+          drawAirportChoices(localHits);
+
+          if (searchTimer) clearTimeout(searchTimer);
+          if (q.length < 2) {
+            if (routeLoadingEl) routeLoadingEl.classList.add("hidden");
+            return;
+          }
+          const seq = ++searchSeq;
+          if (routeLoadingEl) routeLoadingEl.classList.remove("hidden");
+          searchTimer = setTimeout(async () => {
+            const remote = await queryWorldwidePlaces(query);
+            if (seq !== searchSeq) return;
+            if (routeLoadingEl) routeLoadingEl.classList.add("hidden");
+            const seen = new Set(localHits.map((a) => a.iata));
+            const merged = [...localHits];
+            for (const r of remote) {
+              if (seen.has(r.iata)) continue;
+              seen.add(r.iata);
+              merged.push({
+                iata: r.iata,
+                cityCode: r.cityCode || r.iata,
+                city: r.cityName || r.name,
+                airportName: r.airportName || `${r.iata} Airport`,
+                countryCode: r.countryCode || "",
+                country: r.countryName || "",
+                lat: r.lat || 0,
+                lon: r.lon || 0,
+              });
+            }
+            drawAirportChoices(merged.slice(0, 22));
+          }, 170);
+          return;
+        }
+
+        // Destination mode ("dest")
+        const localMatches = q
+          ? allDests.filter((d) => norm(`${d.name} ${d.country} ${d.keywords} ${d.iata || ""}`).includes(q))
+          : allDests;
+        const seenIatas = new Set(localMatches.map((d) => d.iata).filter(Boolean));
+        const seenCities = new Set(localMatches.map((d) => norm(d.name)));
+        const instantWorld = [];
+        if (q.length >= 2) {
+          for (const a of popularAirports) {
+            if (norm(a.searchKey).includes(q) && !seenIatas.has(a.iata) && !seenCities.has(norm(a.city))) {
+              seenIatas.add(a.iata);
+              seenCities.add(norm(a.city));
+              instantWorld.push({
+                type: "city",
+                iata: a.iata,
+                cityCode: a.iata,
+                name: a.city,
+                cityName: a.city,
+                airportName: a.airportName,
+                countryCode: a.countryCode,
+                countryName: a.country,
+                lat: a.lat,
+                lon: a.lon,
+              });
+            }
+          }
+        }
+        if (customNameInput && q.length >= 2 && document.activeElement === routeSearchInput) {
+          customNameInput.value = query.trim();
+        }
+        drawDestinationChoices(localMatches, instantWorld);
+
+        if (searchTimer) clearTimeout(searchTimer);
+        if (q.length < 2) {
+          if (routeLoadingEl) routeLoadingEl.classList.add("hidden");
+          return;
+        }
+        const seq = ++searchSeq;
+        if (routeLoadingEl) routeLoadingEl.classList.remove("hidden");
+        searchTimer = setTimeout(async () => {
+          const remote = await queryWorldwidePlaces(query);
+          if (seq !== searchSeq) return;
+          if (routeLoadingEl) routeLoadingEl.classList.add("hidden");
+          const mergedWorld = [...instantWorld];
+          for (const item of remote) {
+            const cNorm = norm(item.cityName || item.name);
+            if (seenIatas.has(item.iata) || seenCities.has(cNorm)) continue;
+            seenIatas.add(item.iata);
+            seenCities.add(cNorm);
+            mergedWorld.push(item);
+          }
+          drawDestinationChoices(localMatches, mergedWorld.slice(0, 20));
+        }, 170);
       };
 
       let lastSummary = "";
 
       const render = () => {
+        const dates = computeTripDates();
         const prices = getActivePrices();
         const tier = dest.tiers[tierIdx];
         const stayMultiplier = people > 1 && shareRoom ? people * 0.75 : people;
@@ -1117,29 +1800,192 @@ const allGuidesHref = localizePath("/guides", lang);
         const foodTotal = prices.food * days * people;
         const transportTotal = prices.transport * days * people;
         const funTotal = prices.fun * days * people;
-        const flightsTotal = flightPerPerson * people;
+        const effectiveFlightPp = noFlightMode ? 0 : flightPerPerson;
+        const flightsTotal = effectiveFlightPp * people;
         const groundTotal = stayTotal + foodTotal + transportTotal + funTotal;
         const grandTotal = groundTotal + flightsTotal;
         const perPerson = grandTotal / people;
         const dailyPerPerson = groundTotal / days / people;
 
-        // Show banner when active destination isn't one of the 8 quick-pick cards
-        const isExtra = !featuredIds.has(dest.id);
-        if (activeExtra) {
-          activeExtra.classList.toggle("hidden", !isExtra);
-          activeExtra.classList.toggle("flex", isExtra);
+        const origCode = depAirport?.iata || (lang === "sr" ? "BEG" : "LON");
+        const destCode = arrAirport?.iata || dest.iata || "";
+        const sameAirport = origCode === destCode;
+        const origCityShort = shortName(depAirport?.city || origCode);
+        const destCityShort = shortName(dest.name);
+        const humanRange = `${fmtHumanDate(dates.checkin)} – ${fmtHumanDate(dates.checkout)}`;
+
+        // 1. Clean Route Fields (From / To) + Circular Country Flag Icons
+        const depCc = noFlightMode ? "" : depAirport?.countryCode || "";
+        const destCc = dest.countryCode || arrAirport?.countryCode || "";
+        if (depFlagWrap) depFlagWrap.innerHTML = flagHtml(depCc, "h-[18px] w-[18px]");
+        if (destFlagWrap) destFlagWrap.innerHTML = flagHtml(destCc, "h-[18px] w-[18px]");
+        if (depIataEl) depIataEl.textContent = noFlightMode ? "—" : origCode;
+        if (depCityEl) {
+          depCityEl.textContent = noFlightMode
+            ? lang === "sr"
+              ? "Sopstveni prevoz"
+              : "Overland / No flight"
+            : origCityShort;
         }
-        if (activeExtraName && isExtra) {
-          activeExtraName.textContent = `${dest.name} (${dest.country})`;
+        if (depSubEl) {
+          depSubEl.textContent = noFlightMode
+            ? lang === "sr"
+              ? "Bez avionske karte"
+              : "No airfare included"
+            : depAirport.country
+              ? `${depAirport.airportName} · ${depAirport.country}`
+              : depAirport.airportName;
+        }
+
+        if (arrIataEl) arrIataEl.textContent = destCode || "—";
+        if (destCityEl) destCityEl.textContent = destCityShort;
+        if (destSubEl) {
+          destSubEl.textContent = arrAirport?.airportName
+            ? `${dest.country} · ${arrAirport.airportName}`
+            : dest.country;
+        }
+
+        if (noFlightBtn) {
+          noFlightBtn.setAttribute("aria-pressed", String(noFlightMode));
+          noFlightBtn.className = noFlightMode
+            ? "cursor-pointer rounded-full border border-terra bg-terra px-3 py-1 font-mono text-[11px] font-bold text-white transition"
+            : "cursor-pointer rounded-full border border-sand-200 bg-paper px-3 py-1 font-mono text-[11px] font-semibold text-muted transition hover:border-terra hover:text-terra";
+        }
+
+        // Build exact date-matched Aviasales, eSky, Kiwi & Booking URLs
+        const aviasalesQp = new URLSearchParams({ currency: "eur" });
+        if (affConfig.travelpayoutsMarker) aviasalesQp.set("marker", affConfig.travelpayoutsMarker);
+        const aviasalesHref =
+          /^[A-Z]{3}$/.test(origCode) && /^[A-Z]{3}$/.test(destCode) && !sameAirport
+            ? `https://www.aviasales.com/search/${origCode}${dates.ddmmIn}${destCode}${dates.ddmmOut}${Math.max(1, Math.min(9, people))}?${aviasalesQp.toString()}`
+            : `https://www.aviasales.com/?${aviasalesQp.toString()}`;
+
+        let eskyHref;
+        if (/^[A-Z]{3}$/.test(origCode) && /^[A-Z]{3}$/.test(destCode) && !sameAirport) {
+          const eskySelectBase =
+            lang === "sr" ? "https://www2.esky.rs/flights/select" : "https://www2.esky.com/flights/select";
+          const eskyParams = new URLSearchParams({
+            ot: "RoundTrip",
+            "tr[0][d]": origCode,
+            "tr[0][a]": destCode,
+            "tr[0][dd]": dates.checkin,
+            "tr[1][d]": destCode,
+            "tr[1][a]": origCode,
+            "tr[1][dd]": dates.checkout,
+            pa: String(Math.max(1, Math.min(9, people))),
+            py: "0",
+            pc: "0",
+            pi: "0",
+            sc: "economy",
+          });
+          if (affConfig.eskyPartnerId) eskyParams.set("partner_id", affConfig.eskyPartnerId);
+          eskyHref = `${eskySelectBase}?${eskyParams.toString()}`;
+        } else {
+          const fallback = lang === "sr" ? "https://www.esky.rs/avionske-karte" : "https://www.esky.com/";
+          eskyHref = affConfig.eskyPartnerId
+            ? `${fallback}?partner_id=${encodeURIComponent(affConfig.eskyPartnerId)}`
+            : fallback;
+        }
+
+        const kiwiParams = new URLSearchParams({
+          from: origCode,
+          to: destCode && destCode.length === 3 && !sameAirport ? destCode : "anywhere",
+          departure: dates.checkin,
+          return: dates.checkout,
+          adults: String(people),
+          currency: "eur",
+        });
+        if (affConfig.kiwiAffilId) kiwiParams.set("affilid", affConfig.kiwiAffilId);
+        const kiwiHref = `https://www.kiwi.com/deep?${kiwiParams.toString()}`;
+
+        const primaryFlightHref = eskyActive ? eskyHref : aviasalesHref;
+        const primaryPartner = eskyActive ? "esky" : "aviasales";
+        const altFlightHref = eskyActive ? aviasalesHref : eskyHref;
+        const altFlightPartner = eskyActive ? "aviasales" : "esky";
+        const altFlightName = eskyActive ? "Aviasales" : "eSky";
+
+        // 2. Clean Flight Offer Strip right below From ⇄ To
+        if (topFlightBanner) {
+          topFlightBanner.classList.toggle("hidden", Boolean(noFlightMode || sameAirport));
+          topFlightBanner.classList.toggle("flex", !(noFlightMode || sameAirport));
+        }
+        if (topPriceText) {
+          topPriceText.textContent =
+            lang === "sr"
+              ? `✈ Povratni let: ~${fmt(effectiveFlightPp)} po osobi`
+              : `✈ Return flight: ~${fmt(effectiveFlightPp)} / person`;
+        }
+        if (topDatesText) {
+          const totalHint =
+            people > 1
+              ? lang === "sr"
+                ? ` (${fmt(flightsTotal)} ukupno)`
+                : ` (${fmt(flightsTotal)} total)`
+              : "";
+          topDatesText.textContent = `${origCode} ⇄ ${destCode} · ${humanRange} · ${fmtTravelers(people)}${totalHint}`;
+        }
+        if (topFlightBtn) {
+          topFlightBtn.setAttribute("href", primaryFlightHref);
+          topFlightBtn.setAttribute("data-aff-partner", primaryPartner);
+          topFlightBtn.setAttribute("data-aff-dest", `${origCode}-${destCode}`);
+        }
+        if (topFlightBtnLabel) {
+          topFlightBtnLabel.textContent = eskyActive
+            ? lang === "sr"
+              ? "Pogledaj let · eSky"
+              : "View flight · eSky"
+            : lang === "sr"
+              ? "Pogledaj let · Aviasales"
+              : "View flight · Aviasales";
+        }
+        if (topKiwiBtn) {
+          topKiwiBtn.setAttribute("href", kiwiHref);
+          topKiwiBtn.setAttribute("data-aff-dest", `${origCode}-${destCode}`);
+        }
+        if (topAltFlightBtn) {
+          topAltFlightBtn.setAttribute("href", altFlightHref);
+          topAltFlightBtn.setAttribute("data-aff-partner", altFlightPartner);
+          topAltFlightBtn.setAttribute("data-aff-dest", `${origCode}-${destCode}`);
+        }
+        if (topAltFlightLabel) {
+          topAltFlightLabel.textContent = altFlightName;
+        }
+        if (liveFareBadge) {
+          liveFareBadge.classList.toggle("hidden", !usingLiveFare || noFlightMode);
+        }
+
+        // 3. Dates, Travelers & Smart Room-Share Visibility
+        if (returnLabel) {
+          returnLabel.textContent =
+            lang === "sr"
+              ? `Povratak: ${fmtHumanDate(dates.checkout)}`
+              : `Return: ${fmtHumanDate(dates.checkout)}`;
+        }
+        if (daysVal) daysVal.textContent = fmtDays(days);
+
+        // Hide "Share rooms?" when solo (1 traveler)!
+        if (shareWrap) shareWrap.classList.toggle("hidden", people < 2);
+        if (soloNote) soloNote.classList.toggle("hidden", people >= 2);
+
+        const { stayMult } = getSeasonMultipliers(dest);
+        if (seasonBadge) {
+          const diffPct = Math.round((stayMult - 1) * 100);
+          seasonBadge.textContent =
+            diffPct === 0
+              ? lang === "sr"
+                ? "Predsezona"
+                : "Shoulder"
+              : diffPct > 0
+                ? `${lang === "sr" ? "Sezona" : "Peak"} +${diffPct}%`
+                : `${lang === "sr" ? "Van sezone" : "Off-peak"} ${diffPct}%`;
         }
 
         if (editedBadge) {
-          editedBadge.classList.toggle("hidden", !manualPrices);
+          editedBadge.classList.toggle("hidden", !(manualPrices || manualFlightOverride));
         }
 
         tierBtns.forEach((btn, idx) => {
           const tData = dest.tiers[idx];
-          const { stayMult } = getSeasonMultipliers(dest);
           const scaledStay = Math.max(5, Math.round(tData.stay * stayMult));
           const daily =
             idx === tierIdx && manualPrices
@@ -1151,35 +1997,37 @@ const allGuidesHref = localizePath("/guides", lang);
           if (priceEl) priceEl.textContent = lang === "sr" ? `${daily} €/dan` : `€${daily}/day`;
           btn.className =
             idx === tierIdx
-              ? "cursor-pointer rounded-2xl border border-teal bg-teal px-3.5 py-3 text-center text-xs font-bold text-white shadow-sm transition"
-              : "cursor-pointer rounded-2xl border border-sand-200 bg-paper px-3.5 py-3 text-center text-xs font-bold text-ink hover:border-teal/50 transition";
+              ? "cursor-pointer rounded-2xl border border-teal bg-teal px-3.5 py-3 text-center text-xs font-bold text-white shadow-2xs transition"
+              : "cursor-pointer rounded-2xl border border-sand-200 bg-paper/70 px-3.5 py-3 text-center text-xs font-bold text-ink hover:border-teal/50 hover:bg-white transition";
         });
 
         destBtns.forEach((btn) => {
           const active = btn.getAttribute("data-dest") === dest.id;
           btn.className = active
-            ? "cursor-pointer rounded-2xl border border-teal bg-teal-soft px-3.5 py-2.5 text-left text-sm font-semibold text-teal-deep shadow-xs transition"
-            : "cursor-pointer rounded-2xl border border-sand-200 bg-paper px-3.5 py-2.5 text-left text-sm font-semibold text-ink hover:border-teal/50 transition";
+            ? "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-teal bg-teal px-2.5 py-1 text-[11px] font-semibold text-white transition"
+            : "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-sand-200 bg-paper px-2.5 py-1 text-[11px] font-semibold text-ink hover:border-teal hover:bg-teal-soft hover:text-teal-deep transition";
         });
 
         peopleBtns.forEach((btn) => {
           const active = Number(btn.getAttribute("data-people")) === people;
           btn.className = active
-            ? "flex-1 cursor-pointer rounded-xl bg-teal py-2 font-mono text-sm font-bold text-white shadow-xs transition"
-            : "flex-1 cursor-pointer rounded-xl border border-sand-300 bg-white py-2 font-mono text-sm font-bold text-ink hover:border-teal transition";
+            ? "cursor-pointer rounded-xl bg-teal py-2 font-mono text-sm font-bold text-white shadow-2xs transition"
+            : "cursor-pointer rounded-xl border border-sand-200 bg-white py-2 font-mono text-sm font-bold text-ink hover:border-teal transition";
         });
 
-        if (daysVal) daysVal.textContent = lang === "sr" ? `${days} dana` : `${days} days`;
-        if (flightVal) flightVal.textContent = fmt(flightPerPerson);
-        if (recBadge) recBadge.textContent = `${days}d · ${people}×`;
-        if (recTitle) recTitle.textContent = dest.name;
+        // 4. Right Receipt Summary
+        if (recTitle) {
+          recTitle.innerHTML = noFlightMode
+            ? `<span class="inline-flex items-center gap-1.5">${flagHtml(destCc, "h-5 w-5")}<span>${escHtml(destCityShort)}</span></span>`
+            : `<span class="inline-flex items-center gap-1.5">${flagHtml(depCc, "h-5 w-5")}<span>${escHtml(origCityShort)}</span></span><span class="inline-flex items-center gap-1.5"><span class="text-muted">→</span>${flagHtml(destCc, "h-5 w-5")}<span>${escHtml(destCityShort)}</span></span>`;
+        }
         if (recSubtitle) {
           const modeTxt = manualPrices
             ? lang === "sr"
-              ? "Ručno podešene cene"
-              : "Custom daily prices"
+              ? "Prilagođeno"
+              : "Custom"
             : tier.label;
-          recSubtitle.textContent = `${dest.country} · ${modeTxt}`;
+          recSubtitle.textContent = `${humanRange} · ${fmtDays(days)} · ${fmtTravelers(people)} · ${modeTxt}`;
         }
         if (recGrand) recGrand.textContent = fmt(grandTotal);
         if (recPerPerson) recPerPerson.textContent = fmt(perPerson);
@@ -1200,22 +2048,7 @@ const allGuidesHref = localizePath("/guides", lang);
           }
         }
 
-        // Seasonal & live-fare badges
-        const { stayMult } = getSeasonMultipliers(dest);
-        if (seasonBadge) {
-          const diffPct = Math.round((stayMult - 1) * 100);
-          seasonBadge.textContent =
-            diffPct === 0 ? "1.00×" : diffPct > 0 ? `+${diffPct}%` : `${diffPct}%`;
-        }
-        if (seasonHint) {
-          seasonHint.textContent = activeMonth.seasonHint || "";
-        }
-        if (liveFareBadge) {
-          liveFareBadge.classList.toggle("hidden", !usingLiveFare);
-        }
-
-        // Update Smart Deep-Link Booking URLs
-        const dates = computeTripDates();
+        // Focused 2-CTA Booking Section
         const rooms = shareRoom && people > 1 ? Math.ceil(people / 2) : people;
         const nightlyRoomTarget = Math.max(12, Math.round(stayTotal / days / rooms));
         const bookingQuery = dest.bookingQuery || `${dest.name}, ${dest.country}`;
@@ -1239,55 +2072,71 @@ const allGuidesHref = localizePath("/guides", lang);
         if (affBookingLabel) {
           affBookingLabel.textContent =
             lang === "sr"
-              ? `Booking.com · Smeštaj ~${nightlyRoomTarget} €/noć`
-              : `Booking.com · Stays ~€${nightlyRoomTarget}/night`;
+              ? `Smeštaj · Booking.com (~${nightlyRoomTarget} €/noć)`
+              : `Stays · Booking.com (~€${nightlyRoomTarget}/night)`;
         }
 
-        const origCode = originHub && originHub.iata !== "NONE" ? originHub.iata : lang === "sr" ? "BEG" : "LON";
-        const destCode = dest.iata || "";
-        if (bookRouteEl) {
-          bookRouteEl.textContent =
-            originHub && originHub.iata === "NONE"
-              ? dates.checkin.slice(0, 7)
-              : destCode
-                ? `${origCode} → ${destCode}`
-                : origCode;
-        }
         if (affFlightsWrap) {
-          affFlightsWrap.classList.toggle("opacity-60", Boolean(originHub && originHub.iata === "NONE"));
+          affFlightsWrap.classList.toggle("hidden", Boolean(noFlightMode || sameAirport));
         }
-        if (affSkyEl) {
-          const skyHref =
-            destCode && destCode.length === 3
-              ? `https://www.skyscanner.net/transport/flights/${origCode.toLowerCase()}/${destCode.toLowerCase()}/${dates.skyIn}/${dates.skyOut}/?adults=${people}&currency=EUR`
-              : "https://www.skyscanner.net/flights";
-          affSkyEl.setAttribute("href", skyHref);
-          affSkyEl.setAttribute("data-aff-dest", dest.id);
+        if (affPrimaryFlightEl) {
+          affPrimaryFlightEl.setAttribute("href", primaryFlightHref);
+          affPrimaryFlightEl.setAttribute("data-aff-partner", primaryPartner);
+          affPrimaryFlightEl.setAttribute("data-aff-dest", `${origCode}-${destCode}`);
+        }
+        if (affFlightLabel) {
+          affFlightLabel.textContent = eskyActive
+            ? lang === "sr"
+              ? `✈ eSky let · ${origCode} ⇄ ${destCode} (~${fmt(effectiveFlightPp)}/os)`
+              : `✈ eSky flight · ${origCode} ⇄ ${destCode} (~${fmt(effectiveFlightPp)}/pp)`
+            : lang === "sr"
+              ? `✈ Aviasales let · ${origCode} ⇄ ${destCode} (~${fmt(effectiveFlightPp)}/os)`
+              : `✈ Aviasales flight · ${origCode} ⇄ ${destCode} (~${fmt(effectiveFlightPp)}/pp)`;
         }
         if (affKiwiEl) {
-          const kiwiParams = new URLSearchParams({
-            from: origCode,
-            to: destCode && destCode.length === 3 ? destCode : "anywhere",
-            departure: dates.checkin,
-            return: dates.checkout,
-            adults: String(people),
-            currency: "eur",
-          });
-          if (affConfig.kiwiAffilId) kiwiParams.set("affilid", affConfig.kiwiAffilId);
-          affKiwiEl.setAttribute("href", `https://www.kiwi.com/deep?${kiwiParams.toString()}`);
-          affKiwiEl.setAttribute("data-aff-dest", dest.id);
+          affKiwiEl.setAttribute("href", kiwiHref);
+          affKiwiEl.setAttribute("data-aff-dest", `${origCode}-${destCode}`);
         }
-        if (affEskyEl) {
-          const eskyBase = lang === "sr" ? "https://www.esky.rs/avionske-karte" : "https://www.esky.com/";
-          const eskyHref = affConfig.eskyPartnerId
-            ? `${eskyBase}?partner_id=${encodeURIComponent(affConfig.eskyPartnerId)}`
-            : eskyBase;
-          affEskyEl.setAttribute("href", eskyHref);
-          affEskyEl.setAttribute("data-aff-dest", dest.id);
+        if (affAltFlightEl) {
+          affAltFlightEl.setAttribute("href", altFlightHref);
+          affAltFlightEl.setAttribute("data-aff-partner", altFlightPartner);
+          affAltFlightEl.setAttribute("data-aff-dest", `${origCode}-${destCode}`);
+        }
+        if (affAltNameEl) {
+          affAltNameEl.textContent = altFlightName;
         }
 
-        lastSummary = `${dest.name} (${tier.label}, ${days}d, ${people}x): ${fmt(grandTotal)} (${fmt(perPerson)}/pp) via wandercheap.com`;
+        lastSummary = `${origCityShort} -> ${destCityShort} (${humanRange}, ${fmtDays(days)}, ${fmtTravelers(people)}): ${fmt(grandTotal)} (${fmt(perPerson)}/pp) via wandercheap.com`;
       };
+
+      // Event Listeners
+      if (openOriginBtn) {
+        openOriginBtn.addEventListener("click", () => {
+          setDrawerMode(drawerMode === "origin" ? null : "origin");
+        });
+      }
+
+      if (destCard) {
+        destCard.addEventListener("click", (e) => {
+          if (e.target instanceof Element && e.target.closest("#wc-open-arr-airport")) return;
+          setDrawerMode(drawerMode === "dest" ? null : "dest");
+        });
+      }
+
+      if (openArrAirportBtn) {
+        openArrAirportBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setDrawerMode(drawerMode === "arr-airport" ? null : "arr-airport");
+        });
+      }
+
+      if (drawerCloseBtn) {
+        drawerCloseBtn.addEventListener("click", () => setDrawerMode(null));
+      }
+
+      if (routeSearchInput) {
+        routeSearchInput.addEventListener("input", () => renderDrawerResults(routeSearchInput.value));
+      }
 
       destBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1296,39 +2145,137 @@ const allGuidesHref = localizePath("/guides", lang);
         });
       });
 
-      if (togglePickerBtn) {
-        togglePickerBtn.addEventListener("click", () => {
-          const isOpen = pickerDrawer && !pickerDrawer.classList.contains("hidden");
-          setPickerOpen(!isOpen);
-        });
-      }
-
-      if (activeExtraChange) {
-        activeExtraChange.addEventListener("click", () => setPickerOpen(true));
-      }
-
-      if (searchInput) {
-        searchInput.addEventListener("input", () => renderSearchResults(searchInput.value));
-      }
-
       if (customApplyBtn) {
-        customApplyBtn.addEventListener("click", () => {
-          const rawName = (customNameInput?.value || searchInput?.value || "").trim();
+        customApplyBtn.addEventListener("click", async () => {
+          const rawName = (customNameInput?.value || routeSearchInput?.value || "").trim();
           const finalName = rawName || (lang === "sr" ? "Moja destinacija" : "My Custom Trip");
           const tplId = customLevelSelect?.value || "mid";
           const tpl = customTemplates.find((t) => t.id === tplId) || customTemplates[1];
+
+          let matchedAirport = null;
+          const qNorm = norm(finalName);
+          const localAir = popularAirports.find((a) => norm(a.searchKey).includes(qNorm));
+          if (localAir) {
+            matchedAirport = {
+              iata: localAir.iata,
+              cityCode: localAir.iata,
+              city: localAir.city,
+              airportName: localAir.airportName,
+              countryCode: localAir.countryCode,
+              country: localAir.country,
+              lat: localAir.lat,
+              lon: localAir.lon,
+            };
+          } else if (finalName.length >= 2) {
+            const remote = await queryWorldwidePlaces(finalName);
+            if (remote.length > 0) {
+              const r = remote[0];
+              matchedAirport = {
+                iata: r.iata,
+                cityCode: r.cityCode || r.iata,
+                city: r.cityName || r.name,
+                airportName: r.airportName || `${r.iata} Airport`,
+                countryCode: r.countryCode || "",
+                country: r.countryName || "",
+                lat: r.lat || 0,
+                lon: r.lon || 0,
+              };
+            }
+          }
+
           const customDest = {
             id: `custom-${Date.now()}`,
             name: finalName,
-            country: customTag,
+            country: matchedAirport?.country || customTag,
+            countryCode: matchedAirport?.countryCode || "",
             keywords: finalName,
-            bookingQuery: finalName,
+            iata: matchedAirport?.iata,
+            bookingQuery: matchedAirport?.country ? `${finalName}, ${matchedAirport.country}` : finalName,
             macroRegion: "eu",
             seasonProfile: "city-europe",
             flightDefault: tpl.flightDefault,
             tiers: tpl.tiers,
           };
-          selectDestination(customDest, true);
+          selectDestination(customDest, true, matchedAirport);
+        });
+      }
+
+      if (swapAirportsBtn) {
+        swapAirportsBtn.addEventListener("click", () => {
+          const prevDep = depAirport;
+          const prevArr = arrAirport;
+          depAirport = prevArr;
+          arrAirport = prevDep;
+          noFlightMode = false;
+          manualFlightOverride = false;
+
+          const matchingPreset = allDests.find((d) => d.iata === arrAirport.iata);
+          if (matchingPreset) {
+            dest = matchingPreset;
+          } else {
+            dest = buildDestFromWorldPlace({
+              iata: arrAirport.iata,
+              cityName: arrAirport.city,
+              name: arrAirport.city,
+              countryCode: arrAirport.countryCode,
+              countryName: arrAirport.country,
+              lat: arrAirport.lat,
+              lon: arrAirport.lon,
+            });
+          }
+          manualPrices = null;
+          flightPerPerson = computeSuggestedFlight(dest);
+          syncPriceInputs();
+          render();
+          fetchBroadOriginFares(depAirport.iata);
+          fetchExactRouteOffer();
+        });
+      }
+
+      if (noFlightBtn) {
+        noFlightBtn.addEventListener("click", () => {
+          noFlightMode = !noFlightMode;
+          if (!noFlightMode && !manualFlightOverride) {
+            flightPerPerson = computeSuggestedFlight(dest);
+          }
+          syncPriceInputs();
+          render();
+        });
+      }
+
+      if (dateInput) {
+        dateInput.addEventListener("change", () => {
+          if (dateInput.value) {
+            checkinDate = dateInput.value;
+            userPickedCustomDate = true;
+            if (!manualFlightOverride) {
+              flightPerPerson = computeSuggestedFlight(dest);
+            }
+            if (!manualPrices) syncPriceInputs();
+            render();
+            fetchExactRouteOffer();
+          }
+        });
+      }
+
+      if (daysInput) {
+        daysInput.addEventListener("input", () => {
+          days = Number(daysInput.value || "7");
+          render();
+        });
+      }
+
+      peopleBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          people = Number(btn.getAttribute("data-people") || "2");
+          render();
+        });
+      });
+
+      if (shareCheck) {
+        shareCheck.addEventListener("change", () => {
+          shareRoom = shareCheck.checked;
+          render();
         });
       }
 
@@ -1364,80 +2311,32 @@ const allGuidesHref = localizePath("/guides", lang);
         if (inputEl) inputEl.addEventListener("input", handleManualEdit);
       });
 
-      if (priceResetBtn) {
-        priceResetBtn.addEventListener("click", () => {
-          manualPrices = null;
-          syncPriceInputs();
-          render();
-        });
-      }
-
-      if (daysInput) {
-        daysInput.addEventListener("input", () => {
-          days = Number(daysInput.value || "7");
-          render();
-        });
-      }
-
-      dayChips.forEach((chip) => {
-        chip.addEventListener("click", () => {
-          days = Number(chip.getAttribute("data-day-chip") || "7");
-          if (daysInput) daysInput.value = String(days);
-          render();
-        });
-      });
-
-      peopleBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          people = Number(btn.getAttribute("data-people") || "2");
-          render();
-        });
-      });
-
-      if (shareCheck) {
-        shareCheck.addEventListener("change", () => {
-          shareRoom = shareCheck.checked;
-          render();
-        });
-      }
-
-      if (originSelect) {
-        originSelect.addEventListener("change", () => {
-          const found = originHubs.find((h) => h.id === originSelect.value);
-          if (found) {
-            originHub = found;
-            flightPerPerson = computeSuggestedFlight(dest);
-            if (flightInput) flightInput.value = String(flightPerPerson);
-            render();
-            fetchLiveFaresForOrigin(originHub.iata);
-          }
-        });
-      }
-
-      if (monthSelect) {
-        monthSelect.addEventListener("change", () => {
-          const found = travelMonths.find((m) => m.id === monthSelect.value);
-          if (found) {
-            activeMonth = found;
-            flightPerPerson = computeSuggestedFlight(dest);
-            if (flightInput) flightInput.value = String(flightPerPerson);
-            if (!manualPrices) syncPriceInputs();
-            render();
-          }
-        });
-      }
-
       if (flightInput) {
         flightInput.addEventListener("input", () => {
           usingLiveFare = false;
-          flightPerPerson = Number(flightInput.value || "0");
+          manualFlightOverride = true;
+          const val = Math.max(0, Math.min(3000, Number(flightInput.value || "0") || 0));
+          flightPerPerson = val;
+          noFlightMode = val === 0;
           render();
+        });
+      }
+
+      if (priceResetBtn) {
+        priceResetBtn.addEventListener("click", () => {
+          manualPrices = null;
+          manualFlightOverride = false;
+          noFlightMode = false;
+          flightPerPerson = computeSuggestedFlight(dest);
+          syncPriceInputs();
+          render();
+          fetchExactRouteOffer();
         });
       }
 
       if (copyBtn) {
         copyBtn.addEventListener("click", async () => {
-          const label = copyBtn.getAttribute("data-label") || "Copy summary";
+          const label = copyBtn.getAttribute("data-label") || "Copy";
           const copied = copyBtn.getAttribute("data-copied") || "Copied!";
           try {
             await navigator.clipboard.writeText(lastSummary);
@@ -1453,10 +2352,10 @@ const allGuidesHref = localizePath("/guides", lang);
 
       flightPerPerson = computeSuggestedFlight(dest);
       if (daysInput) daysInput.value = String(days);
-      if (flightInput) flightInput.value = String(flightPerPerson);
       syncPriceInputs();
       render();
-      fetchLiveFaresForOrigin(originHub.iata);
+      fetchBroadOriginFares(depAirport.iata);
+      fetchExactRouteOffer();
     }
   </script>
 

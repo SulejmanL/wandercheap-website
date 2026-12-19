@@ -4,10 +4,10 @@ import {
   AFFILIATE_CONFIG,
   AFFILIATE_REL,
   GUIDE_BOOKING_META,
+  buildAviasalesUrl,
   buildBookingUrl,
   buildEskyUrl,
   buildKiwiUrl,
-  buildSkyscannerUrl,
   getSampleTripDates,
 } from "../data/affiliates";
 
@@ -50,15 +50,15 @@ const initialBookingUrl = bookingMeta
       lang,
     })
   : "";
-const initialSkyUrl = bookingMeta
-  ? buildSkyscannerUrl({
+const initialAviasalesUrl = bookingMeta
+  ? buildAviasalesUrl({
       originIata: defaultOrigin,
       destIata: bookingMeta.iata,
-      skyIn: sampleDates.skyIn,
-      skyOut: sampleDates.skyOut,
+      checkin: sampleDates.checkin,
+      checkout: sampleDates.checkout,
       adults: 1,
     })
-  : "";
+  : buildAviasalesUrl({ originIata: defaultOrigin, adults: 1 });
 const initialKiwiUrl = bookingMeta
   ? buildKiwiUrl({
       originIata: defaultOrigin,
@@ -68,7 +68,16 @@ const initialKiwiUrl = bookingMeta
       adults: 1,
     })
   : "";
-const initialEskyUrl = buildEskyUrl(lang);
+const initialEskyUrl = bookingMeta
+  ? buildEskyUrl({
+      originIata: defaultOrigin,
+      destIata: bookingMeta.iata,
+      checkin: sampleDates.checkin,
+      checkout: sampleDates.checkout,
+      adults: 1,
+      lang,
+    })
+  : buildEskyUrl({ lang });
 ---
 
 {tiers.length > 0 && (
@@ -231,15 +240,15 @@ const initialEskyUrl = buildEskyUrl(lang);
               <span aria-hidden="true" class="font-mono">↗</span>
             </a>
             <a
-              href={initialSkyUrl}
+              href={initialAviasalesUrl}
               target="_blank"
               rel={AFFILIATE_REL}
-              data-guide-sky
-              data-aff-partner="skyscanner"
+              data-guide-aviasales
+              data-aff-partner="aviasales"
               data-aff-dest={guideSlug}
               class="inline-flex items-center gap-1 rounded-full border border-sand-300 bg-paper px-3.5 py-2 font-mono text-xs font-bold text-ink transition hover:border-terra hover:text-terra"
             >
-              <span>Skyscanner {isSr ? "letovi" : "flights"}</span>
+              <span>Aviasales {isSr ? "letovi" : "flights"}</span>
               <span aria-hidden="true">↗</span>
             </a>
             <a
@@ -258,11 +267,12 @@ const initialEskyUrl = buildEskyUrl(lang);
               href={initialEskyUrl}
               target="_blank"
               rel={AFFILIATE_REL}
+              data-guide-esky
               data-aff-partner="esky"
               data-aff-dest={guideSlug}
               class="inline-flex items-center gap-1 rounded-full border border-sand-300 bg-paper px-3.5 py-2 font-mono text-xs font-bold text-ink transition hover:border-terra hover:text-terra"
             >
-              <span>eSky</span>
+              <span>eSky {isSr ? "letovi" : "flights"}</span>
               <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -286,8 +296,9 @@ const initialEskyUrl = buildEskyUrl(lang);
     const totalEl = widget.querySelector("[data-trip-total]");
     const calcLink = widget.querySelector("[data-calc-link]");
     const guideBooking = widget.querySelector("[data-guide-booking]");
-    const guideSky = widget.querySelector("[data-guide-sky]");
+    const guideAviasales = widget.querySelector("[data-guide-aviasales]");
     const guideKiwi = widget.querySelector("[data-guide-kiwi]");
+    const guideEsky = widget.querySelector("[data-guide-esky]");
     const calcBase = widget.getAttribute("data-calc-base") || "/calculator";
     const guideSlug = widget.getAttribute("data-guide-slug") || "";
     const bookingQuery = widget.getAttribute("data-booking-query") || "";
@@ -324,8 +335,8 @@ const initialEskyUrl = buildEskyUrl(lang);
         const end = new Date(start.getTime() + Math.max(1, days) * 86400000);
         const checkin = start.toISOString().slice(0, 10);
         const checkout = end.toISOString().slice(0, 10);
-        const skyIn = checkin.slice(2).replace(/-/g, "");
-        const skyOut = checkout.slice(2).replace(/-/g, "");
+        const ddmmIn = `${checkin.slice(8, 10)}${checkin.slice(5, 7)}`;
+        const ddmmOut = `${checkout.slice(8, 10)}${checkout.slice(5, 7)}`;
 
         if (guideBooking) {
           const bp = new URLSearchParams({
@@ -342,10 +353,12 @@ const initialEskyUrl = buildEskyUrl(lang);
           if (affConfig.bookingAid) bp.set("aid", affConfig.bookingAid);
           guideBooking.setAttribute("href", `https://www.booking.com/searchresults.html?${bp.toString()}`);
         }
-        if (guideSky && destIata.length === 3) {
-          guideSky.setAttribute(
+        if (guideAviasales && destIata.length === 3 && originIata !== destIata) {
+          const ap = new URLSearchParams({ currency: "eur" });
+          if (affConfig.travelpayoutsMarker) ap.set("marker", affConfig.travelpayoutsMarker);
+          guideAviasales.setAttribute(
             "href",
-            `https://www.skyscanner.net/transport/flights/${originIata.toLowerCase()}/${destIata.toLowerCase()}/${skyIn}/${skyOut}/?adults=${people}&currency=EUR`,
+            `https://www.aviasales.com/search/${originIata}${ddmmIn}${destIata}${ddmmOut}${people}?${ap.toString()}`,
           );
         }
         if (guideKiwi && destIata.length === 3) {
@@ -359,6 +372,26 @@ const initialEskyUrl = buildEskyUrl(lang);
           });
           if (affConfig.kiwiAffilId) kp.set("affilid", affConfig.kiwiAffilId);
           guideKiwi.setAttribute("href", `https://www.kiwi.com/deep?${kp.toString()}`);
+        }
+        if (guideEsky && destIata.length === 3 && originIata !== destIata) {
+          const eskyBase =
+            lang === "sr" ? "https://www2.esky.rs/flights/select" : "https://www2.esky.com/flights/select";
+          const ep = new URLSearchParams({
+            ot: "RoundTrip",
+            "tr[0][d]": originIata,
+            "tr[0][a]": destIata,
+            "tr[0][dd]": checkin,
+            "tr[1][d]": destIata,
+            "tr[1][a]": originIata,
+            "tr[1][dd]": checkout,
+            pa: String(people),
+            py: "0",
+            pc: "0",
+            pi: "0",
+            sc: "economy",
+          });
+          if (affConfig.eskyPartnerId) ep.set("partner_id", affConfig.eskyPartnerId);
+          guideEsky.setAttribute("href", `${eskyBase}?${ep.toString()}`);
         }
       }
     };

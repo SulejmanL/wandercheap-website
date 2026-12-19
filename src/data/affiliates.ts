@@ -14,6 +14,7 @@ export const AFFILIATE_CONFIG = {
   travelpayoutsMarker: "825659",
   travelpayoutsTrs: "620640",
   bookingAid: "",
+  stay22Aid: "",
   skyscannerAssociateId: "",
   kiwiAffilId: "",
   eskyPartnerId: "",
@@ -568,10 +569,78 @@ export function buildKiwiUrl(opts: {
   return raw;
 }
 
-export function buildEskyUrl(lang: Lang = "en"): string {
-  const base = lang === "sr" ? "https://www.esky.rs/avionske-karte" : "https://www.esky.com/";
-  if (AFFILIATE_CONFIG.eskyPartnerId) {
-    return `${base}?partner_id=${encodeURIComponent(AFFILIATE_CONFIG.eskyPartnerId)}`;
+export function buildAviasalesUrl(
+  opts: {
+    originIata?: string;
+    destIata?: string;
+    checkin?: string;
+    checkout?: string;
+    adults?: number;
+  } = {},
+): string {
+  const orig = (opts.originIata && opts.originIata !== "NONE" ? opts.originIata : "LON").toUpperCase();
+  const dest = (opts.destIata || "").toUpperCase();
+  const adults = Math.max(1, Math.min(9, opts.adults ?? 2));
+  const toDdMm = (iso?: string) => {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
+    return `${iso.slice(8, 10)}${iso.slice(5, 7)}`;
+  };
+  const depDdMm = toDdMm(opts.checkin);
+  const retDdMm = toDdMm(opts.checkout);
+  const qp = new URLSearchParams({ currency: "eur" });
+  if (AFFILIATE_CONFIG.travelpayoutsMarker) {
+    qp.set("marker", AFFILIATE_CONFIG.travelpayoutsMarker);
   }
-  return base;
+  if (/^[A-Z]{3}$/.test(orig) && /^[A-Z]{3}$/.test(dest) && orig !== dest && depDdMm) {
+    const searchCode = `${orig}${depDdMm}${dest}${retDdMm}${adults}`;
+    return `https://www.aviasales.com/search/${searchCode}?${qp.toString()}`;
+  }
+  return `https://www.aviasales.com/?${qp.toString()}`;
+}
+
+export function buildEskyUrl(
+  opts: {
+    originIata?: string;
+    destIata?: string;
+    checkin?: string;
+    checkout?: string;
+    adults?: number;
+    lang?: Lang;
+  } = {},
+): string {
+  const isSr = opts.lang === "sr";
+  const orig = (opts.originIata && opts.originIata !== "NONE" ? opts.originIata : isSr ? "BEG" : "LON").toUpperCase();
+  const dest = (opts.destIata || "").toUpperCase();
+
+  if (/^[A-Z]{3}$/.test(orig) && /^[A-Z]{3}$/.test(dest) && orig !== dest) {
+    const dates =
+      opts.checkin && opts.checkout
+        ? { checkin: opts.checkin, checkout: opts.checkout }
+        : getSampleTripDates(7, null);
+    const selectBase = isSr ? "https://www2.esky.rs/flights/select" : "https://www2.esky.com/flights/select";
+    const params = new URLSearchParams({
+      ot: "RoundTrip",
+      "tr[0][d]": orig,
+      "tr[0][a]": dest,
+      "tr[0][dd]": dates.checkin,
+      "tr[1][d]": dest,
+      "tr[1][a]": orig,
+      "tr[1][dd]": dates.checkout,
+      pa: String(Math.max(1, Math.min(9, opts.adults ?? 2))),
+      py: "0",
+      pc: "0",
+      pi: "0",
+      sc: "economy",
+    });
+    if (AFFILIATE_CONFIG.eskyPartnerId) {
+      params.set("partner_id", AFFILIATE_CONFIG.eskyPartnerId);
+    }
+    return `${selectBase}?${params.toString()}`;
+  }
+
+  const fallbackBase = isSr ? "https://www.esky.rs/avionske-karte" : "https://www.esky.com/";
+  if (AFFILIATE_CONFIG.eskyPartnerId) {
+    return `${fallbackBase}?partner_id=${encodeURIComponent(AFFILIATE_CONFIG.eskyPartnerId)}`;
+  }
+  return fallbackBase;
 }

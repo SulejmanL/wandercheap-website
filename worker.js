@@ -74,7 +74,7 @@ const SECURITY_HEADERS = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
   "Content-Security-Policy":
-    "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://emrldtp.com https://*.emrldtp.com https://*.travelpayouts.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://n8n.srv1528732.hstgr.cloud https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://emrldtp.com https://*.emrldtp.com https://*.travelpayouts.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://emrldtp.com https://*.emrldtp.com https://*.travelpayouts.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://n8n.srv1528732.hstgr.cloud https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://emrldtp.com https://*.emrldtp.com https://*.travelpayouts.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
 };
 
 function applySecurityHeaders(headers) {
@@ -286,13 +286,19 @@ async function handleFlightEstimates(request, env, ctx) {
 
   const url = new URL(request.url);
   const origin = (url.searchParams.get("origin") || "LON").toUpperCase();
+  const dest = (url.searchParams.get("dest") || "").toUpperCase();
+  const rawMonth = (url.searchParams.get("month") || "").trim();
+  const month = /^\d{4}-\d{2}(-\d{2})?$/.test(rawMonth) ? rawMonth : "";
+
+  const baseCorsHeaders = {
+    "Content-Type": "application/json; charset=utf-8",
+    "Access-Control-Allow-Origin": "*",
+  };
+
   if (!/^[A-Z]{3}$/.test(origin) || origin === "NON") {
-    const headers = new Headers({
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "public, max-age=3600",
-    });
+    const headers = new Headers({ ...baseCorsHeaders, "Cache-Control": "public, max-age=3600" });
     applySecurityHeaders(headers);
-    return new Response(JSON.stringify({ live: false, origin: "NONE", currency: "EUR", fares: {} }), {
+    return new Response(JSON.stringify({ live: false, origin: "NONE", currency: "EUR", fares: {}, offer: null }), {
       status: 200,
       headers,
     });
@@ -300,18 +306,100 @@ async function handleFlightEstimates(request, env, ctx) {
 
   const token = env?.TRAVELPAYOUTS_API_TOKEN;
   if (!token) {
-    const headers = new Headers({
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "public, max-age=3600",
-    });
+    const headers = new Headers({ ...baseCorsHeaders, "Cache-Control": "public, max-age=300" });
     applySecurityHeaders(headers);
-    return new Response(JSON.stringify({ live: false, origin, currency: "EUR", fares: {} }), {
+    return new Response(JSON.stringify({ live: false, origin, currency: "EUR", fares: {}, offer: null }), {
       status: 200,
       headers,
     });
   }
 
   const cache = typeof caches !== "undefined" ? caches.default : null;
+
+  // Route-specific v3 lookup: returns exact price + exact departure & return dates so eSky link dates match!
+  if (/^[A-Z]{3}$/.test(dest) && dest !== origin) {
+    const routeCacheUrl = `${url.origin}/api/flight-estimates?origin=${origin}&dest=${dest}&month=${encodeURIComponent(month.slice(0, 7))}`;
+    const routeCacheKey = new Request(routeCacheUrl, { method: "GET" });
+    if (cache) {
+      const hit = await cache.match(routeCacheKey);
+      if (hit) return hit;
+    }
+
+    let bestOffer = null;
+    const fetchV3 = async (depParam) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3500);
+      const q = new URLSearchParams({
+        origin,
+        destination: dest,
+        one_way: "false",
+        sorting: "price",
+        limit: "10",
+        currency: "eur",
+        token,
+      });
+      if (depParam) q.set("departure_at", depParam);
+      const res = await fetch(`https://api.travelpayouts.com/aviasales/v3/prices_for_dates?${q.toString()}`, {
+        signal: controller.signal,
+        headers: { Accept: "application/json" },
+      });
+      clearTimeout(timer);
+      if (!res.ok) return null;
+      const data = await res.json();
+      const rows = Array.isArray(data?.data) ? data.data : [];
+      for (const row of rows) {
+        const p = Number(row?.price);
+        const depDate = String(row?.departure_at || "").slice(0, 10);
+        const retDate = String(row?.return_at || "").slice(0, 10);
+        if (Number.isFinite(p) && p > 10 && /^\d{4}-\d{2}-\d{2}$/.test(depDate)) {
+          return {
+            price: Math.round(p),
+            originAirport: String(row?.origin_airport || origin).toUpperCase(),
+            destAirport: String(row?.destination_airport || dest).toUpperCase(),
+            departureDate: depDate,
+            returnDate: /^\d{4}-\d{2}-\d{2}$/.test(retDate) ? retDate : "",
+            airline: String(row?.airline || ""),
+            transfers: Number(row?.transfers ?? 0),
+          };
+        }
+      }
+      return null;
+    };
+
+    try {
+      if (month) {
+        bestOffer = await fetchV3(month.slice(0, 7));
+      }
+      if (!bestOffer) {
+        bestOffer = await fetchV3("");
+      }
+    } catch {
+      // Graceful fallback
+    }
+
+    const resHeaders = new Headers({
+      ...baseCorsHeaders,
+      "Cache-Control": bestOffer ? "public, max-age=21600" : "public, max-age=900",
+    });
+    applySecurityHeaders(resHeaders);
+    const response = new Response(
+      JSON.stringify({
+        live: Boolean(bestOffer),
+        origin,
+        dest,
+        currency: "EUR",
+        offer: bestOffer,
+        updatedAt: new Date().toISOString().slice(0, 10),
+      }),
+      { status: 200, headers: resHeaders },
+    );
+    if (cache && bestOffer && ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(cache.put(routeCacheKey, response.clone()));
+    }
+    return response;
+  }
+
+  // Broad origin map fallback (v1/prices/cheap)
   const cacheKey = new Request(`${url.origin}/api/flight-estimates?origin=${origin}`, { method: "GET" });
   if (cache) {
     const cached = await cache.match(cacheKey);
@@ -348,7 +436,7 @@ async function handleFlightEstimates(request, env, ctx) {
 
   const hasFares = Object.keys(fares).length > 0;
   const resHeaders = new Headers({
-    "Content-Type": "application/json; charset=utf-8",
+    ...baseCorsHeaders,
     "Cache-Control": hasFares ? "public, max-age=86400" : "public, max-age=900",
   });
   applySecurityHeaders(resHeaders);
@@ -371,6 +459,88 @@ async function handleFlightEstimates(request, env, ctx) {
   return response;
 }
 
+async function handlePlacesSearch(request, _env, ctx) {
+  if (request.method !== "GET") {
+    const headers = new Headers({ "Content-Type": "application/json; charset=utf-8" });
+    applySecurityHeaders(headers);
+    return new Response(JSON.stringify({ error: "Method not allowed" }), { status: 405, headers });
+  }
+
+  const url = new URL(request.url);
+  const rawQ = (url.searchParams.get("q") || "").trim().slice(0, 48);
+  if (rawQ.length < 2) {
+    const headers = new Headers({
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "public, max-age=86400",
+    });
+    applySecurityHeaders(headers);
+    return new Response(JSON.stringify({ places: [] }), { status: 200, headers });
+  }
+
+  const qNorm = rawQ.toLowerCase();
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const cacheKey = new Request(`${url.origin}/api/places?q=${encodeURIComponent(qNorm)}`, { method: "GET" });
+  if (cache) {
+    const cached = await cache.match(cacheKey);
+    if (cached) return cached;
+  }
+
+  const places = [];
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3200);
+    const apiUrl = `https://autocomplete.travelpayouts.com/places2?term=${encodeURIComponent(rawQ)}&locale=en&types[]=city&types[]=airport`;
+    const apiRes = await fetch(apiUrl, {
+      signal: controller.signal,
+      headers: { Accept: "application/json" },
+    });
+    clearTimeout(timer);
+
+    if (apiRes.ok) {
+      const items = await apiRes.json();
+      if (Array.isArray(items)) {
+        for (const item of items) {
+          const code = String(item?.code || "").toUpperCase();
+          if (!/^[A-Z]{3}$/.test(code)) continue;
+          const isAirport = item?.type === "airport";
+          const cityCode = String(item?.city_code || code).toUpperCase();
+          const cityName = String(item?.city_name || item?.name || "").trim();
+          const airportName = isAirport
+            ? String(item?.name || `${cityName} Airport`).trim()
+            : String(item?.main_airport_name || `${cityName} Airport`).trim();
+          places.push({
+            type: isAirport ? "airport" : "city",
+            iata: code,
+            cityCode: /^[A-Z]{3}$/.test(cityCode) ? cityCode : code,
+            name: String(item?.name || cityName).trim(),
+            cityName: cityName || code,
+            airportName,
+            countryCode: String(item?.country_code || "").toUpperCase().slice(0, 2),
+            countryName: String(item?.country_name || "").trim(),
+            lat: Number(item?.coordinates?.lat) || 0,
+            lon: Number(item?.coordinates?.lon) || 0,
+          });
+          if (places.length >= 16) break;
+        }
+      }
+    }
+  } catch {
+    // Graceful fallback when upstream autocomplete is unreachable
+  }
+
+  const resHeaders = new Headers({
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": places.length > 0 ? "public, max-age=604800" : "public, max-age=600",
+  });
+  applySecurityHeaders(resHeaders);
+
+  const response = new Response(JSON.stringify({ places }), { status: 200, headers: resHeaders });
+  if (cache && places.length > 0 && ctx && typeof ctx.waitUntil === "function") {
+    ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  }
+  return response;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -381,6 +551,10 @@ export default {
 
     if (url.pathname === "/api/flight-estimates") {
       return handleFlightEstimates(request, env, ctx);
+    }
+
+    if (url.pathname === "/api/places") {
+      return handlePlacesSearch(request, env, ctx);
     }
 
     if (wantsMarkdown(request)) {
