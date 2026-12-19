@@ -1,6 +1,6 @@
 ---
 title: "Athens & Cheap Greek Islands on €45 a Day: Slow Ferries, No Rental Car"
-seoTitle: "Athens & Cheap Greek Islands on €45/Day (No Car)"
+seoTitle: "Greece Travel Cost & Cheap Islands (€45/Day 2027)"
 subtitle: "Skip €250 Santorini cliff hotels and €85 catamarans: spend three soulful days in local Athens, then ride deck-class ferries to Aegina, Agistri, Naxos, and Syros."
 description: "How to travel Greece on a budget of €45/day without a car: quiet Athens neighborhoods, €9 airport metro, Blue Star deck ferries, and cheap Greek islands."
 category: "destination-guides"
@@ -10,7 +10,7 @@ budgetBadge: "€45 / DAY"
 dailyBudgetNum: 45
 readTime: "8 min read"
 pubDate: 2026-12-18
-updatedDate: 2026-12-18
+updatedDate: 2026-12-19
 heroImage: "/images/athens.webp"
 heroAlt: "Golden-hour sunlight over the Parthenon and terracotta rooftops of Athens framed by olive trees and distant Aegean water"
 featured: false

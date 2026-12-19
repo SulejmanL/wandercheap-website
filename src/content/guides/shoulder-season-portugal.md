@@ -1,6 +1,6 @@
 ---
 title: "Shoulder-Season Portugal: Coastal Trains & €1.20 Pastries (€48/Day)"
-seoTitle: "Portugal on €48/Day: 10-Day Train Budget Guide"
+seoTitle: "Portugal Travel Cost & Budget: €48/Day (2027)"
 subtitle: "Why visiting Porto, Coimbra, and Lagos in April or October cuts your hotel bill nearly in half while keeping the sunshine."
 description: "Travel Portugal on €48/day by train: CP 60-day Promo rail fares, a 10-day Porto to Lagos itinerary, €9 prato do dia lunches, and quiet local neighborhoods."
 category: "destination-guides"
@@ -10,7 +10,7 @@ budgetBadge: "€48 / DAY"
 dailyBudgetNum: 48
 readTime: "7 min read"
 pubDate: 2026-04-08
-updatedDate: 2026-12-18
+updatedDate: 2026-12-19
 heroImage: "/images/portugal.webp"
 heroAlt: "Morning sunlit cobblestone street in Portugal lined with pastel tiled facades and a vintage yellow tram"
 featured: true

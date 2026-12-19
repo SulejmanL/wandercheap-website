@@ -1,6 +1,6 @@
 ---
 title: "Portugal van špica sezone: Vozovi uz obalu i peciva za 1,20 € (48 €/dan)"
-seoTitle: "Portugal za 48 €/dan: 10 dana vozom (Vodič 2027)"
+seoTitle: "Portugal cene i budžet 2027: 10 dana za 48 €/dan"
 subtitle: "Zašto poseta Portu, Koimbri i Lagosu u aprilu ili oktobru skoro prepolovi cenu smeštaja, a zadrži isto zlatno sunce."
 description: "Putovanje u Portugal za 48 €/dan vozom: CP Promo karte 60 dana ranije, 10-dnevni plan od Porta do Lagosa, prato do dia ručak za 9 € i mirni kvartovi."
 category: "destination-guides"
@@ -10,7 +10,7 @@ budgetBadge: "48 € / DAN"
 dailyBudgetNum: 48
 readTime: "7 min čitanja"
 pubDate: 2026-04-08
-updatedDate: 2026-12-18
+updatedDate: 2026-12-19
 heroImage: "/images/portugal.webp"
 heroAlt: "Jutarnja sunčana kaldrmisana ulica u Portugalu sa fasadama od pastelnih pločica i starim žutim tramvajem"
 featured: true

@@ -1,6 +1,6 @@
 ---
 title: "Malta i Gozo za 48 €/dan: Zlatne tvrđave, trajekti za 2 € i prolećno kupanje"
-seoTitle: "Malta i Gozo za 48 €/dan: Vodič i cene za 2027."
+seoTitle: "Malta cene i putni budžet 2027: Vodič za 48 €/dan"
 subtitle: "Kako spojiti baroknu Valetu, tihe kamene ulice Mdine i divlje litice Goza bez plaćanja preskupih cena u Sent Džulijansu."
 description: "Kompletan vodič za Maltu i Gozo na budžetu bez auta u 2027. za 48 €/dan: Tallinja Explore protiv beskontaktnih karata, prevoz sa MLA aerodroma, baze i plan za 5 dana."
 category: "destination-guides"
@@ -10,7 +10,7 @@ budgetBadge: "48 € / DAN"
 dailyBudgetNum: 48
 readTime: "8 min čitanja"
 pubDate: 2026-04-20
-updatedDate: 2026-12-18
+updatedDate: 2026-12-19
 heroImage: "/images/malta.webp"
 heroAlt: "Zlatna kamena silueta i barokna kupola Valete na Malti iznad mirnog tirkiznog Mediterana"
 featured: false

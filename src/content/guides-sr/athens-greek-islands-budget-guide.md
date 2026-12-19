@@ -1,6 +1,6 @@
 ---
 title: "Atina i jeftina grčka ostrva za 45 € dnevno: spori trajekti, bez rent-a-kara"
-seoTitle: "Atina i jeftina grčka ostrva za 45 €/dan (2027)"
+seoTitle: "Cene u Grčkoj 2027: Atina i jeftina ostrva (45 €)"
 subtitle: "Preskoči hotele od 250 € na Santoriniju i katamarane od 85 €: provedi tri autentična dana u lokalnoj Atini, pa palubnim trajektom kreni na Eginu, Agistri, Naksos i Siros."
 description: "Kako proputovati Grčku na budžetu od 45 €/dan bez automobila: mirne četvrti Atine, metro od 9 €, Blue Star trajekti i najpovoljnija grčka ostrva."
 category: "destination-guides"
@@ -10,7 +10,7 @@ budgetBadge: "45 € / DAN"
 dailyBudgetNum: 45
 readTime: "8 min čitanja"
 pubDate: 2026-12-18
-updatedDate: 2026-12-18
+updatedDate: 2026-12-19
 heroImage: "/images/athens.webp"
 heroAlt: "Zlatni sat iznad Partenona i krovova od terakote u Atini uokviren stablima maslina i Egejskim morem u daljini"
 featured: false

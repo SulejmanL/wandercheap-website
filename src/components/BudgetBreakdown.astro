@@ -1,5 +1,15 @@
 ---
 import { localizePath, UI, type Lang } from "../data/i18n";
+import {
+  AFFILIATE_CONFIG,
+  AFFILIATE_REL,
+  GUIDE_BOOKING_META,
+  buildBookingUrl,
+  buildEskyUrl,
+  buildKiwiUrl,
+  buildSkyscannerUrl,
+  getSampleTripDates,
+} from "../data/affiliates";
 
 interface Tier {
   label: string;
@@ -15,13 +25,50 @@ interface Props {
   tiers: Tier[];
   lang?: Lang;
   heading?: string;
+  guideSlug?: string;
 }
 
-const { tiers, lang = "en", heading } = Astro.props;
+const { tiers, lang = "en", heading, guideSlug } = Astro.props;
+const isSr = lang === "sr";
 const t = UI[lang];
 const resolvedHeading = heading ?? t.budgetHeading;
 const initialTotal = tiers[0]?.total ?? 35;
-const calcHref = localizePath("/calculator", lang);
+const baseCalcHref = localizePath("/calculator", lang);
+const calcHref = guideSlug ? `${baseCalcHref}?dest=${encodeURIComponent(guideSlug)}` : baseCalcHref;
+
+const bookingMeta = guideSlug ? GUIDE_BOOKING_META[guideSlug] : undefined;
+const sampleDates = getSampleTripDates(7, null);
+const defaultOrigin = bookingMeta ? (isSr ? bookingMeta.defaultOriginSr : bookingMeta.defaultOriginEn) : isSr ? "BEG" : "LON";
+const cityLabel = bookingMeta ? (isSr ? bookingMeta.citySr : bookingMeta.cityEn) : "";
+const initialBookingUrl = bookingMeta
+  ? buildBookingUrl({
+      query: bookingMeta.bookingQuery,
+      checkin: sampleDates.checkin,
+      checkout: sampleDates.checkout,
+      adults: 1,
+      rooms: 1,
+      lang,
+    })
+  : "";
+const initialSkyUrl = bookingMeta
+  ? buildSkyscannerUrl({
+      originIata: defaultOrigin,
+      destIata: bookingMeta.iata,
+      skyIn: sampleDates.skyIn,
+      skyOut: sampleDates.skyOut,
+      adults: 1,
+    })
+  : "";
+const initialKiwiUrl = bookingMeta
+  ? buildKiwiUrl({
+      originIata: defaultOrigin,
+      destIata: bookingMeta.iata,
+      checkin: sampleDates.checkin,
+      checkout: sampleDates.checkout,
+      adults: 1,
+    })
+  : "";
+const initialEskyUrl = buildEskyUrl(lang);
 ---
 
 {tiers.length > 0 && (
@@ -31,6 +78,12 @@ const calcHref = localizePath("/calculator", lang);
     data-lang={lang}
     data-day-one={t.dayOne}
     data-days-many={t.daysLabel}
+    data-calc-base={baseCalcHref}
+    data-guide-slug={guideSlug ?? ""}
+    data-booking-query={bookingMeta?.bookingQuery ?? ""}
+    data-dest-iata={bookingMeta?.iata ?? ""}
+    data-origin-iata={defaultOrigin}
+    data-aff={JSON.stringify(AFFILIATE_CONFIG)}
     aria-label={resolvedHeading}
   >
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -146,11 +199,75 @@ const calcHref = localizePath("/calculator", lang);
           <p data-trip-total class="font-serif text-2xl font-bold text-terra">
             {lang === "sr" ? `${initialTotal * 7} €` : `€${initialTotal * 7}`}
           </p>
-          <a href={calcHref} class="font-mono text-[11px] font-semibold text-teal hover:text-terra">
+          <a href={calcHref} data-calc-link class="font-mono text-[11px] font-semibold text-teal hover:text-terra">
             {t.openFullCalc}
           </a>
         </div>
       </div>
+
+      {bookingMeta && (
+        <div class="mt-4 border-t border-sand-200 pt-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-deep">
+              {isSr
+                ? `Proveri aktuelne cene za ${cityLabel}:`
+                : `Check live prices for ${cityLabel}:`}
+            </p>
+            <span class="font-mono text-[10px] text-muted">
+              {isSr ? "Partnerski linkovi · 0 € doplate" : "Partner links · €0 extra cost"}
+            </span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap gap-2">
+            <a
+              href={initialBookingUrl}
+              target="_blank"
+              rel={AFFILIATE_REL}
+              data-guide-booking
+              data-aff-partner="booking"
+              data-aff-dest={guideSlug}
+              class="inline-flex items-center gap-1.5 rounded-full border border-teal/35 bg-teal-soft/60 px-3.5 py-2 text-xs font-bold text-teal-deep transition hover:border-teal hover:bg-teal hover:text-white"
+            >
+              <span>{isSr ? "Booking.com smeštaj (ocena 8+)" : "Booking.com stays (8.0+ rated)"}</span>
+              <span aria-hidden="true" class="font-mono">↗</span>
+            </a>
+            <a
+              href={initialSkyUrl}
+              target="_blank"
+              rel={AFFILIATE_REL}
+              data-guide-sky
+              data-aff-partner="skyscanner"
+              data-aff-dest={guideSlug}
+              class="inline-flex items-center gap-1 rounded-full border border-sand-300 bg-paper px-3.5 py-2 font-mono text-xs font-bold text-ink transition hover:border-terra hover:text-terra"
+            >
+              <span>Skyscanner {isSr ? "letovi" : "flights"}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={initialKiwiUrl}
+              target="_blank"
+              rel={AFFILIATE_REL}
+              data-guide-kiwi
+              data-aff-partner="kiwi"
+              data-aff-dest={guideSlug}
+              class="inline-flex items-center gap-1 rounded-full border border-sand-300 bg-paper px-3.5 py-2 font-mono text-xs font-bold text-ink transition hover:border-terra hover:text-terra"
+            >
+              <span>Kiwi low-cost</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={initialEskyUrl}
+              target="_blank"
+              rel={AFFILIATE_REL}
+              data-aff-partner="esky"
+              data-aff-dest={guideSlug}
+              class="inline-flex items-center gap-1 rounded-full border border-sand-300 bg-paper px-3.5 py-2 font-mono text-xs font-bold text-ink transition hover:border-terra hover:text-terra"
+            >
+              <span>eSky</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   </section>
 )}
@@ -167,6 +284,16 @@ const calcHref = localizePath("/calculator", lang);
     const presets = widget.querySelectorAll("[data-days-preset]");
     const peopleBtns = widget.querySelectorAll("[data-people-btn]");
     const totalEl = widget.querySelector("[data-trip-total]");
+    const calcLink = widget.querySelector("[data-calc-link]");
+    const guideBooking = widget.querySelector("[data-guide-booking]");
+    const guideSky = widget.querySelector("[data-guide-sky]");
+    const guideKiwi = widget.querySelector("[data-guide-kiwi]");
+    const calcBase = widget.getAttribute("data-calc-base") || "/calculator";
+    const guideSlug = widget.getAttribute("data-guide-slug") || "";
+    const bookingQuery = widget.getAttribute("data-booking-query") || "";
+    const destIata = widget.getAttribute("data-dest-iata") || "";
+    const originIata = widget.getAttribute("data-origin-iata") || "LON";
+    const affConfig = JSON.parse(widget.getAttribute("data-aff") || "{}");
 
     let activeDaily = Number(btns[0]?.getAttribute("data-tier-daily") || "35");
     let days = Number(slider?.value || "7");
@@ -187,6 +314,53 @@ const calcHref = localizePath("/calculator", lang);
           ? "cursor-pointer rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold transition bg-teal-soft text-teal-deep border border-teal/30"
           : "cursor-pointer rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold transition border border-sand-200 bg-paper text-muted hover:text-teal";
       });
+
+      if (calcLink && guideSlug) {
+        calcLink.setAttribute("href", `${calcBase}?dest=${encodeURIComponent(guideSlug)}&days=${days}`);
+      }
+
+      if (bookingQuery) {
+        const start = new Date(Date.now() + 42 * 86400000);
+        const end = new Date(start.getTime() + Math.max(1, days) * 86400000);
+        const checkin = start.toISOString().slice(0, 10);
+        const checkout = end.toISOString().slice(0, 10);
+        const skyIn = checkin.slice(2).replace(/-/g, "");
+        const skyOut = checkout.slice(2).replace(/-/g, "");
+
+        if (guideBooking) {
+          const bp = new URLSearchParams({
+            ss: bookingQuery,
+            checkin,
+            checkout,
+            group_adults: String(people),
+            no_rooms: "1",
+            selected_currency: "EUR",
+            lang: lang === "sr" ? "sr" : "en-us",
+            nflt: "review_score=80",
+            order: "review_score_and_price",
+          });
+          if (affConfig.bookingAid) bp.set("aid", affConfig.bookingAid);
+          guideBooking.setAttribute("href", `https://www.booking.com/searchresults.html?${bp.toString()}`);
+        }
+        if (guideSky && destIata.length === 3) {
+          guideSky.setAttribute(
+            "href",
+            `https://www.skyscanner.net/transport/flights/${originIata.toLowerCase()}/${destIata.toLowerCase()}/${skyIn}/${skyOut}/?adults=${people}&currency=EUR`,
+          );
+        }
+        if (guideKiwi && destIata.length === 3) {
+          const kp = new URLSearchParams({
+            from: originIata,
+            to: destIata,
+            departure: checkin,
+            return: checkout,
+            adults: String(people),
+            currency: "eur",
+          });
+          if (affConfig.kiwiAffilId) kp.set("affilid", affConfig.kiwiAffilId);
+          guideKiwi.setAttribute("href", `https://www.kiwi.com/deep?${kp.toString()}`);
+        }
+      }
     };
 
     btns.forEach((btn) => {

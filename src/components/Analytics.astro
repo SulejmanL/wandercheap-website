@@ -110,7 +110,13 @@ const privacyHref = localizePath("/privacy", lang);
       try { url = new URL(link.href, location.href); } catch (err) { return; }
       if (url.protocol.indexOf("http") !== 0 || url.hostname === location.hostname) return;
       var rel = (link.getAttribute("rel") || "").toLowerCase();
-      var payload = { link_url: url.href, link_domain: url.hostname, page_path: location.pathname };
+      var payload = {
+        link_url: url.href,
+        link_domain: url.hostname,
+        page_path: location.pathname,
+        partner: link.getAttribute("data-aff-partner") || undefined,
+        destination: link.getAttribute("data-aff-dest") || undefined
+      };
       window.wcTrack(rel.indexOf("sponsored") !== -1 ? "affiliate_click" : "outbound_click", payload);
     });
   })();

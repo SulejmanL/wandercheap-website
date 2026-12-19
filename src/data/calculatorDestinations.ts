@@ -1,4 +1,5 @@
 import type { Lang } from "./i18n";
+import type { DestMacroRegion, SeasonProfile } from "./affiliates";
 
 export interface CalcTier {
   label: string;
@@ -16,6 +17,10 @@ export interface CalcDestination {
   slug?: string;
   featured?: boolean;
   flightDefault: number;
+  iata?: string;
+  bookingQuery: string;
+  macroRegion: DestMacroRegion;
+  seasonProfile: SeasonProfile;
   tiers: [CalcTier, CalcTier, CalcTier];
 }
 
@@ -654,26 +659,95 @@ const RAW_DESTINATIONS: RawDest[] = [
   },
 ];
 
+const DEST_BOOKING_ROUTING: Record<string, [string, string, DestMacroRegion, SeasonProfile]> = {
+  balkans: ["TIV", "Kotor, Montenegro", "balkans", "mediterranean"],
+  malta: ["MLA", "Valletta, Malta", "med", "mediterranean"],
+  thessaloniki: ["SKG", "Thessaloniki, Greece", "med", "mediterranean"],
+  madeira: ["FNC", "Funchal, Madeira, Portugal", "med", "winter-sun"],
+  palermo: ["PMO", "Palermo, Sicily, Italy", "med", "mediterranean"],
+  andalusia: ["AGP", "Granada, Spain", "med", "mediterranean"],
+  plovdiv: ["SOF", "Plovdiv, Bulgaria", "balkans", "city-europe"],
+  portugal: ["OPO", "Porto, Portugal", "med", "mediterranean"],
+  tbilisi: ["TBS", "Tbilisi, Georgia", "mena", "city-europe"],
+  thailand: ["CNX", "Chiang Mai, Thailand", "asia", "tropical-asia"],
+  nomad: ["SOF", "Bansko, Bulgaria", "balkans", "city-europe"],
+  rome: ["FCO", "Rome, Italy", "med", "city-europe"],
+  milan: ["MIL", "Milan, Italy", "eu", "city-europe"],
+  naples: ["NAP", "Naples, Italy", "med", "mediterranean"],
+  venice: ["VCE", "Venice, Italy", "med", "city-europe"],
+  athens: ["ATH", "Athens, Greece", "med", "mediterranean"],
+  santorini: ["JTR", "Santorini, Greece", "med", "mediterranean"],
+  crete: ["CHQ", "Chania, Crete, Greece", "med", "mediterranean"],
+  corfu: ["CFU", "Corfu, Greece", "med", "mediterranean"],
+  cyprus: ["PFO", "Paphos, Cyprus", "med", "mediterranean"],
+  barcelona: ["BCN", "Barcelona, Spain", "med", "mediterranean"],
+  madrid: ["MAD", "Madrid, Spain", "med", "city-europe"],
+  valencia: ["VLC", "Valencia, Spain", "med", "mediterranean"],
+  seville: ["SVQ", "Seville, Spain", "med", "mediterranean"],
+  tenerife: ["TFS", "Tenerife, Spain", "med", "winter-sun"],
+  lisbon: ["LIS", "Lisbon, Portugal", "med", "mediterranean"],
+  azores: ["PDL", "Ponta Delgada, Azores, Portugal", "med", "mediterranean"],
+  budapest: ["BUD", "Budapest, Hungary", "eu", "city-europe"],
+  prague: ["PRG", "Prague, Czech Republic", "eu", "city-europe"],
+  vienna: ["VIE", "Vienna, Austria", "eu", "city-europe"],
+  krakow: ["KRK", "Krakow, Poland", "eu", "city-europe"],
+  warsaw: ["WAW", "Warsaw, Poland", "eu", "city-europe"],
+  berlin: ["BER", "Berlin, Germany", "eu", "city-europe"],
+  munich: ["MUC", "Munich, Germany", "eu", "alpine-north"],
+  paris: ["PAR", "Paris, France", "eu", "city-europe"],
+  amsterdam: ["AMS", "Amsterdam, Netherlands", "eu", "city-europe"],
+  london: ["LON", "London, United Kingdom", "eu", "city-europe"],
+  edinburgh: ["EDI", "Edinburgh, United Kingdom", "eu", "alpine-north"],
+  zurich: ["ZRH", "Zurich, Switzerland", "eu", "alpine-north"],
+  reykjavik: ["KEF", "Reykjavik, Iceland", "eu", "alpine-north"],
+  dubrovnik: ["DBV", "Dubrovnik, Croatia", "balkans", "mediterranean"],
+  split: ["SPU", "Split, Croatia", "balkans", "mediterranean"],
+  ljubljana: ["LJU", "Ljubljana, Slovenia", "eu", "city-europe"],
+  zagreb: ["ZAG", "Zagreb, Croatia", "balkans", "city-europe"],
+  belgrade: ["BEG", "Belgrade, Serbia", "balkans", "city-europe"],
+  sarajevo: ["SJJ", "Sarajevo, Bosnia and Herzegovina", "balkans", "city-europe"],
+  ohrid: ["OHD", "Ohrid, North Macedonia", "balkans", "mediterranean"],
+  sofia: ["SOF", "Sofia, Bulgaria", "balkans", "city-europe"],
+  bucharest: ["OTP", "Bucharest, Romania", "balkans", "city-europe"],
+  istanbul: ["IST", "Istanbul, Turkey", "mena", "city-europe"],
+  cappadocia: ["ASR", "Goreme, Cappadocia, Turkey", "mena", "city-europe"],
+  marrakech: ["RAK", "Marrakech, Morocco", "mena", "winter-sun"],
+  cairo: ["CAI", "Cairo, Egypt", "mena", "winter-sun"],
+  dubai: ["DXB", "Dubai, United Arab Emirates", "mena", "winter-sun"],
+  bali: ["DPS", "Ubud, Bali, Indonesia", "asia", "tropical-asia"],
+  tokyo: ["TYO", "Tokyo, Japan", "asia", "city-europe"],
+  hanoi: ["HAN", "Hanoi, Vietnam", "asia", "tropical-asia"],
+  "mexico-city": ["MEX", "Mexico City, Mexico", "americas", "winter-sun"],
+  "new-york": ["NYC", "New York, United States", "americas", "city-europe"],
+};
+
 export function getCalculatorDestinations(lang: Lang): CalcDestination[] {
   const isSr = lang === "sr";
   const tierLabels: [string, string, string] = isSr
     ? ["Skromno", "Prijatan budžet", "Lagani komfor"]
     : ["Shoestring", "Cozy Budget", "Slow Comfort"];
 
-  return RAW_DESTINATIONS.map((d) => ({
-    id: d.id,
-    name: isSr ? d.sr : d.en,
-    country: isSr ? d.countrySr : d.countryEn,
-    keywords: `${d.en} ${d.sr} ${d.countryEn} ${d.countrySr} ${d.aliases || ""}`,
-    slug: d.slug,
-    featured: Boolean(d.featured),
-    flightDefault: d.flight,
-    tiers: [
-      { label: tierLabels[0], stay: d.t[0][0], food: d.t[0][1], transport: d.t[0][2], fun: d.t[0][3] },
-      { label: tierLabels[1], stay: d.t[1][0], food: d.t[1][1], transport: d.t[1][2], fun: d.t[1][3] },
-      { label: tierLabels[2], stay: d.t[2][0], food: d.t[2][1], transport: d.t[2][2], fun: d.t[2][3] },
-    ],
-  }));
+  return RAW_DESTINATIONS.map((d) => {
+    const routing = DEST_BOOKING_ROUTING[d.id];
+    return {
+      id: d.id,
+      name: isSr ? d.sr : d.en,
+      country: isSr ? d.countrySr : d.countryEn,
+      keywords: `${d.en} ${d.sr} ${d.countryEn} ${d.countrySr} ${d.aliases || ""}`,
+      slug: d.slug,
+      featured: Boolean(d.featured),
+      flightDefault: d.flight,
+      iata: routing?.[0],
+      bookingQuery: routing?.[1] ?? `${d.en}, ${d.countryEn}`,
+      macroRegion: routing?.[2] ?? "eu",
+      seasonProfile: routing?.[3] ?? "city-europe",
+      tiers: [
+        { label: tierLabels[0], stay: d.t[0][0], food: d.t[0][1], transport: d.t[0][2], fun: d.t[0][3] },
+        { label: tierLabels[1], stay: d.t[1][0], food: d.t[1][1], transport: d.t[1][2], fun: d.t[1][3] },
+        { label: tierLabels[2], stay: d.t[2][0], food: d.t[2][1], transport: d.t[2][2], fun: d.t[2][3] },
+      ],
+    };
+  });
 }
 
 export function getCustomTemplates(lang: Lang) {

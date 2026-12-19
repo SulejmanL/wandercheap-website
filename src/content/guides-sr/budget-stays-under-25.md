@@ -1,6 +1,6 @@
 ---
 title: "Jeftin smeštaj u Evropi ispod 25 €: Mirne sobe bez bučnih žurka hostela"
-seoTitle: "Jeftin smeštaj u Evropi: Mirne sobe ispod 25 €"
+seoTitle: "Jeftin smeštaj u Evropi ispod 25 € (Vodič 2027)"
 subtitle: "Kako pronaći tihe porodične pansione, moderne kapsula hostele i lokalne kvartove koji prepolove najveći trošak putovanja."
 description: "Kako pronaći jeftin smeštaj u Evropi ispod 25 € za noć: pravilo dve stanice dalje, tihi kapsula hosteli, direktan kontakt sa pansionima i kuhinja."
 category: "budget-stays"
@@ -9,7 +9,7 @@ budgetBadge: "ISPOD 25 €/NOĆ"
 dailyBudgetNum: 20
 readTime: "7 min čitanja"
 pubDate: 2026-04-04
-updatedDate: 2026-12-18
+updatedDate: 2026-12-19
 heroImage: "/images/stays.webp"
 heroAlt: "Sunčana ušuškana spavaća soba u pansionu sa belom lanenom posteljinom, pletenom lampom i otvorenim kapcima prema krovovima od terakote"
 featured: false

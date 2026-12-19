@@ -4,6 +4,18 @@ import NewsletterBox from "../NewsletterBox.astro";
 import { SITE } from "../../data/site";
 import { localizePath, type Lang } from "../../data/i18n";
 import { getCalculatorDestinations, getCustomTemplates } from "../../data/calculatorDestinations";
+import {
+  AFFILIATE_CONFIG,
+  AFFILIATE_REL,
+  SEASON_PROFILES,
+  buildBookingUrl,
+  buildEskyUrl,
+  buildKiwiUrl,
+  buildSkyscannerUrl,
+  getOriginHubs,
+  getSampleTripDates,
+  getTravelMonths,
+} from "../../data/affiliates";
 
 interface Props {
   lang?: Lang;
@@ -15,13 +27,40 @@ const isSr = lang === "sr";
 const allDestinations = getCalculatorDestinations(lang);
 const featuredDestinations = allDestinations.filter((d) => d.featured);
 const customTemplates = getCustomTemplates(lang);
+const originHubs = getOriginHubs(lang);
+const travelMonths = getTravelMonths(lang);
+const defaultDates = getSampleTripDates(7, null);
+const initialOrigin = originHubs[0];
+const initialBookingHref = buildBookingUrl({
+  query: featuredDestinations[0].bookingQuery,
+  checkin: defaultDates.checkin,
+  checkout: defaultDates.checkout,
+  adults: 2,
+  rooms: 1,
+  lang,
+});
+const initialSkyHref = buildSkyscannerUrl({
+  originIata: initialOrigin.iata,
+  destIata: featuredDestinations[0].iata,
+  skyIn: defaultDates.skyIn,
+  skyOut: defaultDates.skyOut,
+  adults: 2,
+});
+const initialKiwiHref = buildKiwiUrl({
+  originIata: initialOrigin.iata,
+  destIata: featuredDestinations[0].iata,
+  checkin: defaultDates.checkin,
+  checkout: defaultDates.checkout,
+  adults: 2,
+});
+const initialEskyHref = buildEskyUrl(lang);
 
 const pageTitle = isSr
-  ? `Kalkulator putnog budžeta (2027): Troškovi za 50+ destinacija | ${SITE.name}`
-  : `Trip Budget Calculator (2027): Europe & Asia Daily Travel Costs | ${SITE.name}`;
+  ? `Kalkulator troškova putovanja (2027): Izračun budžeta za 50+ gradova | ${SITE.name}`
+  : `Travel Budget & Trip Cost Calculator (2027): 50+ Destinations | ${SITE.name}`;
 const pageDesc = isSr
-  ? "Besplatan interaktivni kalkulator putnog budžeta za 2027: izračunaj realan dnevni i ukupni trošak putovanja u evrima za 50+ gradova (smeštaj, hrana, prevoz i letovi)."
-  : "Free 2027 trip budget calculator: estimate daily and total travel costs in euros across 50+ European and global cities—covering stays, local food, public transit, and flights.";
+  ? "Besplatan kalkulator troškova putovanja za 2027: brz izračun troška putovanja u evrima po mesecu i polaznom aerodromu (smeštaj, hrana, prevoz i najjeftiniji letovi)."
+  : "Free 2027 travel budget and trip cost calculator: estimate realistic daily expenses, seasonal hotel rates, and cheap flights across 50+ European and global cities.";
 
 const calcFaqs = isSr
   ? [
@@ -151,6 +190,10 @@ const allGuidesHref = localizePath("/guides", lang);
         data-custom-tag={isSr ? "Prilagođena destinacija" : "Custom destination"}
         data-presets={JSON.stringify(allDestinations)}
         data-templates={JSON.stringify(customTemplates)}
+        data-origins={JSON.stringify(originHubs)}
+        data-months={JSON.stringify(travelMonths)}
+        data-seasons={JSON.stringify(SEASON_PROFILES)}
+        data-aff={JSON.stringify(AFFILIATE_CONFIG)}
         class="mt-10 grid gap-8 lg:grid-cols-12"
       >
         <!-- Left Controls -->
@@ -466,27 +509,82 @@ const allGuidesHref = localizePath("/guides", lang);
             </div>
           </div>
 
-          <!-- 4. Flights Estimate -->
+          <!-- 5. Departure Hub & Travel Season -->
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="rounded-2xl border border-sand-200 bg-paper p-4">
+              <label for="wc-calc-origin" class="block font-mono text-xs font-semibold uppercase tracking-wider text-muted">
+                {isSr ? "05 · Polazni aerodrom / hab" : "05 · Departure Hub"}
+              </label>
+              <select
+                id="wc-calc-origin"
+                class="mt-2.5 w-full rounded-xl border border-sand-300 bg-white px-3 py-2.5 text-xs font-semibold text-ink focus:border-teal focus:outline-none"
+              >
+                {originHubs.map((hub, idx) => (
+                  <option value={hub.id} selected={idx === 0}>{hub.label}</option>
+                ))}
+              </select>
+              <p class="mt-1.5 text-[11px] text-muted">
+                {isSr
+                  ? "Prilagođava procenu karte i direktne linkove za letove."
+                  : "Adjusts airfare estimates & pre-fills flight search links."}
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-sand-200 bg-paper p-4">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <label for="wc-calc-month" class="font-mono text-xs font-semibold uppercase tracking-wider text-muted">
+                  {isSr ? "06 · Mesec putovanja" : "06 · Travel Month"}
+                </label>
+                <span
+                  id="wc-season-badge"
+                  class="rounded-full bg-teal-soft px-2 py-0.5 font-mono text-[10px] font-bold text-teal-deep"
+                >
+                  1.00×
+                </span>
+              </div>
+              <select
+                id="wc-calc-month"
+                class="mt-2.5 w-full rounded-xl border border-sand-300 bg-white px-3 py-2.5 text-xs font-semibold text-ink focus:border-teal focus:outline-none"
+              >
+                {travelMonths.map((m, idx) => (
+                  <option value={m.id} selected={idx === 0}>{m.label}</option>
+                ))}
+              </select>
+              <p id="wc-season-hint" class="mt-1.5 text-[11px] text-muted">
+                {travelMonths[0].seasonHint}
+              </p>
+            </div>
+          </div>
+
+          <!-- 6. Flights Estimate -->
           <div class="rounded-2xl border border-sand-200 bg-paper p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <label for="wc-calc-flight" class="font-mono font-semibold uppercase tracking-wider text-muted">
-                {isSr ? "05 · Povratni let po osobi (opciono)" : "05 · Round-trip flight per person (optional)"}
-              </label>
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="wc-calc-flight" class="font-mono font-semibold uppercase tracking-wider text-muted">
+                  {isSr ? "07 · Povratni let po osobi" : "07 · Round-trip flight per person"}
+                </label>
+                <span
+                  id="wc-live-fare-badge"
+                  class="hidden rounded-full border border-teal/30 bg-teal-soft px-2 py-0.5 font-mono text-[10px] font-bold text-teal-deep"
+                >
+                  {isSr ? "✓ Aktuelna najniža cena" : "✓ Live cached fare"}
+                </span>
+              </div>
               <span id="wc-calc-flight-val" class="font-mono font-bold text-terra">140 €</span>
             </div>
             <input
               id="wc-calc-flight"
               type="range"
               min="0"
-              max="1200"
+              max="1600"
               step="10"
               value="140"
               class="mt-3 h-2 w-full cursor-pointer accent-terra"
             />
             <p class="mt-1.5 text-[11px] text-muted">
               {isSr
-                ? "Pomeri na 0 € ako već živiš u blizini ili putuješ kolima / autobusom."
-                : "Slide to €0 if you are traveling overland or already booked your flights."}
+                ? "Automatski se preračunava po aerodromu i sezoni (ili podesi ručno na slajderu)."
+                : "Auto-scales by departure hub and travel season—or drag anytime to override."}
             </p>
           </div>
         </div>
@@ -547,6 +645,80 @@ const allGuidesHref = localizePath("/guides", lang);
                 <dd id="wc-rec-flights" class="font-mono font-bold text-terra">€0</dd>
               </div>
             </dl>
+
+            <!-- Smart Live-Price & Pre-Filtered Affiliate Booking Actions -->
+            <div class="mt-5 rounded-2xl border border-sand-200 bg-white/95 p-4">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-teal-deep">
+                  {isSr ? "Proveri aktuelne cene za ove parametre" : "Check live prices for this trip"}
+                </p>
+                <span id="wc-book-route" class="font-mono text-[10px] font-semibold text-muted">
+                  {initialOrigin.iata} → {featuredDestinations[0].iata}
+                </span>
+              </div>
+
+              <a
+                id="wc-aff-booking"
+                href={initialBookingHref}
+                target="_blank"
+                rel={AFFILIATE_REL}
+                data-aff-partner="booking"
+                data-aff-dest={featuredDestinations[0].id}
+                class="mt-2.5 flex w-full items-center justify-between gap-2 rounded-xl border border-teal/30 bg-teal-soft/55 px-3.5 py-2.5 text-xs font-bold text-teal-deep transition hover:border-teal hover:bg-teal hover:text-white"
+              >
+                <span id="wc-aff-booking-label">
+                  {isSr ? "Booking.com · Smeštaj po budžetu" : "Booking.com · Top-rated budget stays"}
+                </span>
+                <span aria-hidden="true" class="font-mono">↗</span>
+              </a>
+
+              <div id="wc-aff-flights-wrap" class="mt-2">
+                <p class="font-mono text-[10px] uppercase tracking-wider text-muted">
+                  {isSr ? "Najjeftiniji letovi:" : "Compare cheapest flights:"}
+                </p>
+                <div class="mt-1.5 grid grid-cols-3 gap-1.5">
+                  <a
+                    id="wc-aff-skyscanner"
+                    href={initialSkyHref}
+                    target="_blank"
+                    rel={AFFILIATE_REL}
+                    data-aff-partner="skyscanner"
+                    data-aff-dest={featuredDestinations[0].id}
+                    class="inline-flex items-center justify-center rounded-xl border border-sand-300 bg-paper px-2 py-2 text-center font-mono text-[11px] font-bold text-ink transition hover:border-terra hover:text-terra"
+                  >
+                    Skyscanner ↗
+                  </a>
+                  <a
+                    id="wc-aff-kiwi"
+                    href={initialKiwiHref}
+                    target="_blank"
+                    rel={AFFILIATE_REL}
+                    data-aff-partner="kiwi"
+                    data-aff-dest={featuredDestinations[0].id}
+                    class="inline-flex items-center justify-center rounded-xl border border-sand-300 bg-paper px-2 py-2 text-center font-mono text-[11px] font-bold text-ink transition hover:border-terra hover:text-terra"
+                  >
+                    Kiwi ↗
+                  </a>
+                  <a
+                    id="wc-aff-esky"
+                    href={initialEskyHref}
+                    target="_blank"
+                    rel={AFFILIATE_REL}
+                    data-aff-partner="esky"
+                    data-aff-dest={featuredDestinations[0].id}
+                    class="inline-flex items-center justify-center rounded-xl border border-sand-300 bg-paper px-2 py-2 text-center font-mono text-[11px] font-bold text-ink transition hover:border-terra hover:text-terra"
+                  >
+                    eSky ↗
+                  </a>
+                </div>
+              </div>
+
+              <p class="mt-2 text-[10px] leading-snug text-muted">
+                {isSr
+                  ? "Partnerski linkovi (0 € dodatnog troška) · datumi i broj putnika se prosleđuju automatski."
+                  : "Partner links (€0 extra cost) · pre-filled with your traveler count & sample dates."}
+              </p>
+            </div>
 
             <div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
               <a
@@ -668,18 +840,27 @@ const allGuidesHref = localizePath("/guides", lang);
 
       const allDests = JSON.parse(root.getAttribute("data-presets") || "[]");
       const customTemplates = JSON.parse(root.getAttribute("data-templates") || "[]");
+      const originHubs = JSON.parse(root.getAttribute("data-origins") || "[]");
+      const travelMonths = JSON.parse(root.getAttribute("data-months") || "[]");
+      const seasonProfiles = JSON.parse(root.getAttribute("data-seasons") || "{}");
+      const affConfig = JSON.parse(root.getAttribute("data-aff") || "{}");
       const featuredIds = new Set(allDests.filter((d) => d.featured).map((d) => d.id));
 
       const params = new URLSearchParams(window.location.search);
       const paramDest = params.get("dest");
       const paramDays = Number(params.get("days") || "0");
-      const initialDest = (paramDest && allDests.find((d) => d.id === paramDest)) || allDests[0];
+      const initialDest =
+        (paramDest && allDests.find((d) => d.id === paramDest || d.slug === paramDest)) || allDests[0];
 
       let dest = initialDest;
       let tierIdx = 1;
       let days = paramDays >= 2 && paramDays <= 30 ? paramDays : 7;
       let people = 2;
       let shareRoom = true;
+      let originHub = originHubs[0] || { id: "lon", iata: "LON", routeMultipliers: { eu: 1 } };
+      let activeMonth = travelMonths[0] || { id: "shoulder", monthIndex: null, seasonHint: "" };
+      let liveFareCache = {}; // { [originIata]: { [destIata]: number } }
+      let usingLiveFare = false;
       let flightPerPerson = dest.flightDefault;
       let manualPrices = null; // { stay, food, transport, fun } when customized
 
@@ -711,6 +892,11 @@ const allGuidesHref = localizePath("/guides", lang);
       const dayChips = root.querySelectorAll("[data-day-chip]");
       const peopleBtns = root.querySelectorAll("[data-people]");
       const shareCheck = document.getElementById("wc-calc-share");
+      const originSelect = document.getElementById("wc-calc-origin");
+      const monthSelect = document.getElementById("wc-calc-month");
+      const seasonBadge = document.getElementById("wc-season-badge");
+      const seasonHint = document.getElementById("wc-season-hint");
+      const liveFareBadge = document.getElementById("wc-live-fare-badge");
       const flightInput = document.getElementById("wc-calc-flight");
       const flightVal = document.getElementById("wc-calc-flight-val");
 
@@ -727,6 +913,14 @@ const allGuidesHref = localizePath("/guides", lang);
       const recFlights = document.getElementById("wc-rec-flights");
       const recGuideLink = document.getElementById("wc-rec-guide-link");
       const copyBtn = document.getElementById("wc-rec-copy");
+
+      const bookRouteEl = document.getElementById("wc-book-route");
+      const affBookingEl = document.getElementById("wc-aff-booking");
+      const affBookingLabel = document.getElementById("wc-aff-booking-label");
+      const affFlightsWrap = document.getElementById("wc-aff-flights-wrap");
+      const affSkyEl = document.getElementById("wc-aff-skyscanner");
+      const affKiwiEl = document.getElementById("wc-aff-kiwi");
+      const affEskyEl = document.getElementById("wc-aff-esky");
 
       const norm = (str) =>
         (str || "")
@@ -757,10 +951,87 @@ const allGuidesHref = localizePath("/guides", lang);
         togglePricesBtn.setAttribute("aria-expanded", String(open));
       };
 
+      const getSeasonMultipliers = (targetDest) => {
+        if (activeMonth.monthIndex === null || activeMonth.monthIndex === undefined) {
+          return { stayMult: 1, flightMult: 1 };
+        }
+        const profileKey = targetDest.seasonProfile || "city-europe";
+        const prof = seasonProfiles[profileKey] || seasonProfiles["city-europe"];
+        if (!prof) return { stayMult: 1, flightMult: 1 };
+        return {
+          stayMult: prof.stay?.[activeMonth.monthIndex] ?? 1,
+          flightMult: prof.flight?.[activeMonth.monthIndex] ?? 1,
+        };
+      };
+
+      const computeSuggestedFlight = (targetDest) => {
+        if (!originHub || originHub.iata === "NONE") {
+          usingLiveFare = false;
+          return 0;
+        }
+        if (targetDest.iata && originHub.iata === targetDest.iata) {
+          usingLiveFare = false;
+          return 0;
+        }
+        const { flightMult } = getSeasonMultipliers(targetDest);
+        const cachedForOrigin = liveFareCache[originHub.iata];
+        if (cachedForOrigin && targetDest.iata && typeof cachedForOrigin[targetDest.iata] === "number") {
+          usingLiveFare = true;
+          return Math.round((cachedForOrigin[targetDest.iata] * flightMult) / 10) * 10;
+        }
+        usingLiveFare = false;
+        const macro = targetDest.macroRegion || "eu";
+        const routeMult = originHub.routeMultipliers?.[macro] ?? 1;
+        const raw = (targetDest.flightDefault || 140) * routeMult * flightMult;
+        return Math.min(1600, Math.max(0, Math.round(raw / 10) * 10));
+      };
+
+      const fetchLiveFaresForOrigin = async (iata) => {
+        if (!iata || iata === "NONE" || liveFareCache[iata]) return;
+        try {
+          const res = await fetch(`/api/flight-estimates?origin=${encodeURIComponent(iata)}`);
+          if (!res.ok) return;
+          const payload = await res.json();
+          if (payload && payload.live && payload.fares && typeof payload.fares === "object") {
+            liveFareCache[iata] = payload.fares;
+            if (originHub.iata === iata) {
+              flightPerPerson = computeSuggestedFlight(dest);
+              if (flightInput) flightInput.value = String(flightPerPerson);
+              render();
+            }
+          }
+        } catch {
+          // Silent fallback to researched seasonal route model
+        }
+      };
+
+      const computeTripDates = () => {
+        const now = new Date();
+        let start;
+        if (typeof activeMonth.monthIndex === "number") {
+          let year = now.getFullYear();
+          const candidate = new Date(Date.UTC(year, activeMonth.monthIndex, 10));
+          if (candidate.getTime() < now.getTime() + 7 * 86400000) year += 1;
+          start = new Date(Date.UTC(year, activeMonth.monthIndex, 10));
+        } else {
+          start = new Date(now.getTime() + 42 * 86400000);
+        }
+        const end = new Date(start.getTime() + Math.max(1, days) * 86400000);
+        const iso = (d) => d.toISOString().slice(0, 10);
+        const sky = (d) => iso(d).slice(2).replace(/-/g, "");
+        return { checkin: iso(start), checkout: iso(end), skyIn: sky(start), skyOut: sky(end) };
+      };
+
       const getActivePrices = () => {
         const base = dest.tiers[tierIdx];
         if (!manualPrices) {
-          return { stay: base.stay, food: base.food, transport: base.transport, fun: base.fun };
+          const { stayMult } = getSeasonMultipliers(dest);
+          return {
+            stay: Math.max(5, Math.round(base.stay * stayMult)),
+            food: base.food,
+            transport: base.transport,
+            fun: base.fun,
+          };
         }
         return manualPrices;
       };
@@ -776,7 +1047,7 @@ const allGuidesHref = localizePath("/guides", lang);
       const selectDestination = (nextDest, openEditor) => {
         dest = nextDest;
         manualPrices = null;
-        flightPerPerson = nextDest.flightDefault;
+        flightPerPerson = computeSuggestedFlight(nextDest);
         if (flightInput) flightInput.value = String(flightPerPerson);
         setPickerOpen(false);
         if (openEditor) setPriceEditorOpen(true);
@@ -867,10 +1138,12 @@ const allGuidesHref = localizePath("/guides", lang);
 
         tierBtns.forEach((btn, idx) => {
           const tData = dest.tiers[idx];
+          const { stayMult } = getSeasonMultipliers(dest);
+          const scaledStay = Math.max(5, Math.round(tData.stay * stayMult));
           const daily =
             idx === tierIdx && manualPrices
               ? manualPrices.stay + manualPrices.food + manualPrices.transport + manualPrices.fun
-              : tData.stay + tData.food + tData.transport + tData.fun;
+              : scaledStay + tData.food + tData.transport + tData.fun;
           const nameEl = btn.querySelector("[data-tier-name]");
           const priceEl = btn.querySelector("[data-tier-price]");
           if (nameEl) nameEl.textContent = tData.label;
@@ -926,6 +1199,92 @@ const allGuidesHref = localizePath("/guides", lang);
           }
         }
 
+        // Seasonal & live-fare badges
+        const { stayMult } = getSeasonMultipliers(dest);
+        if (seasonBadge) {
+          const diffPct = Math.round((stayMult - 1) * 100);
+          seasonBadge.textContent =
+            diffPct === 0 ? "1.00×" : diffPct > 0 ? `+${diffPct}%` : `${diffPct}%`;
+        }
+        if (seasonHint) {
+          seasonHint.textContent = activeMonth.seasonHint || "";
+        }
+        if (liveFareBadge) {
+          liveFareBadge.classList.toggle("hidden", !usingLiveFare);
+        }
+
+        // Update Smart Deep-Link Booking URLs
+        const dates = computeTripDates();
+        const rooms = shareRoom && people > 1 ? Math.ceil(people / 2) : people;
+        const nightlyRoomTarget = Math.max(12, Math.round(stayTotal / days / rooms));
+        const bookingQuery = dest.bookingQuery || `${dest.name}, ${dest.country}`;
+        const bookParams = new URLSearchParams({
+          ss: bookingQuery,
+          checkin: dates.checkin,
+          checkout: dates.checkout,
+          group_adults: String(people),
+          no_rooms: String(rooms),
+          selected_currency: "EUR",
+          lang: lang === "sr" ? "sr" : "en-us",
+          nflt: "review_score=80",
+          order: "review_score_and_price",
+        });
+        if (affConfig.bookingAid) bookParams.set("aid", affConfig.bookingAid);
+
+        if (affBookingEl) {
+          affBookingEl.setAttribute("href", `https://www.booking.com/searchresults.html?${bookParams.toString()}`);
+          affBookingEl.setAttribute("data-aff-dest", dest.id);
+        }
+        if (affBookingLabel) {
+          affBookingLabel.textContent =
+            lang === "sr"
+              ? `Booking.com · Smeštaj ~${nightlyRoomTarget} €/noć`
+              : `Booking.com · Stays ~€${nightlyRoomTarget}/night`;
+        }
+
+        const origCode = originHub && originHub.iata !== "NONE" ? originHub.iata : lang === "sr" ? "BEG" : "LON";
+        const destCode = dest.iata || "";
+        if (bookRouteEl) {
+          bookRouteEl.textContent =
+            originHub && originHub.iata === "NONE"
+              ? dates.checkin.slice(0, 7)
+              : destCode
+                ? `${origCode} → ${destCode}`
+                : origCode;
+        }
+        if (affFlightsWrap) {
+          affFlightsWrap.classList.toggle("opacity-60", Boolean(originHub && originHub.iata === "NONE"));
+        }
+        if (affSkyEl) {
+          const skyHref =
+            destCode && destCode.length === 3
+              ? `https://www.skyscanner.net/transport/flights/${origCode.toLowerCase()}/${destCode.toLowerCase()}/${dates.skyIn}/${dates.skyOut}/?adults=${people}&currency=EUR`
+              : "https://www.skyscanner.net/flights";
+          affSkyEl.setAttribute("href", skyHref);
+          affSkyEl.setAttribute("data-aff-dest", dest.id);
+        }
+        if (affKiwiEl) {
+          const kiwiParams = new URLSearchParams({
+            from: origCode,
+            to: destCode && destCode.length === 3 ? destCode : "anywhere",
+            departure: dates.checkin,
+            return: dates.checkout,
+            adults: String(people),
+            currency: "eur",
+          });
+          if (affConfig.kiwiAffilId) kiwiParams.set("affilid", affConfig.kiwiAffilId);
+          affKiwiEl.setAttribute("href", `https://www.kiwi.com/deep?${kiwiParams.toString()}`);
+          affKiwiEl.setAttribute("data-aff-dest", dest.id);
+        }
+        if (affEskyEl) {
+          const eskyBase = lang === "sr" ? "https://www.esky.rs/avionske-karte" : "https://www.esky.com/";
+          const eskyHref = affConfig.eskyPartnerId
+            ? `${eskyBase}?partner_id=${encodeURIComponent(affConfig.eskyPartnerId)}`
+            : eskyBase;
+          affEskyEl.setAttribute("href", eskyHref);
+          affEskyEl.setAttribute("data-aff-dest", dest.id);
+        }
+
         lastSummary = `${dest.name} (${tier.label}, ${days}d, ${people}x): ${fmt(grandTotal)} (${fmt(perPerson)}/pp) via wandercheap.com`;
       };
 
@@ -962,6 +1321,9 @@ const allGuidesHref = localizePath("/guides", lang);
             name: finalName,
             country: customTag,
             keywords: finalName,
+            bookingQuery: finalName,
+            macroRegion: "eu",
+            seasonProfile: "city-europe",
             flightDefault: tpl.flightDefault,
             tiers: tpl.tiers,
           };
@@ -1038,8 +1400,35 @@ const allGuidesHref = localizePath("/guides", lang);
         });
       }
 
+      if (originSelect) {
+        originSelect.addEventListener("change", () => {
+          const found = originHubs.find((h) => h.id === originSelect.value);
+          if (found) {
+            originHub = found;
+            flightPerPerson = computeSuggestedFlight(dest);
+            if (flightInput) flightInput.value = String(flightPerPerson);
+            render();
+            fetchLiveFaresForOrigin(originHub.iata);
+          }
+        });
+      }
+
+      if (monthSelect) {
+        monthSelect.addEventListener("change", () => {
+          const found = travelMonths.find((m) => m.id === monthSelect.value);
+          if (found) {
+            activeMonth = found;
+            flightPerPerson = computeSuggestedFlight(dest);
+            if (flightInput) flightInput.value = String(flightPerPerson);
+            if (!manualPrices) syncPriceInputs();
+            render();
+          }
+        });
+      }
+
       if (flightInput) {
         flightInput.addEventListener("input", () => {
+          usingLiveFare = false;
           flightPerPerson = Number(flightInput.value || "0");
           render();
         });
@@ -1061,10 +1450,12 @@ const allGuidesHref = localizePath("/guides", lang);
         });
       }
 
+      flightPerPerson = computeSuggestedFlight(dest);
       if (daysInput) daysInput.value = String(days);
       if (flightInput) flightInput.value = String(flightPerPerson);
       syncPriceInputs();
       render();
+      fetchLiveFaresForOrigin(originHub.iata);
     }
   </script>
 

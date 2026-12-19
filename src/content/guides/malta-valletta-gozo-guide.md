@@ -1,6 +1,6 @@
 ---
 title: "Malta & Gozo on €48/Day: Golden Fortresses, €2 Ferries & Spring Swims"
-seoTitle: "Malta & Gozo on €48/Day: 2027 Budget Travel Guide"
+seoTitle: "Malta Travel Cost & Budget Guide: €48/Day (2027)"
 subtitle: "How to pair Valletta's baroque waterfront, the silent limestone alleys of Mdina, and Gozo's rugged cliffs without paying St. Julian's resort markups."
 description: "Complete 2027 guide to Malta on a budget without a car: €48/day Malta travel cost, Tallinja Explore vs contactless math, best quiet bases, and 5-day Gozo loop."
 category: "destination-guides"
@@ -10,7 +10,7 @@ budgetBadge: "€48 / DAY"
 dailyBudgetNum: 48
 readTime: "8 min read"
 pubDate: 2026-04-20
-updatedDate: 2026-12-18
+updatedDate: 2026-12-19
 heroImage: "/images/malta.webp"
 heroAlt: "Golden limestone skyline and baroque dome of Valletta, Malta overlooking calm turquoise Mediterranean water"
 featured: false
@@ -43,7 +43,7 @@ budgetTiers:
     fun: "€4 (St. John's Co-Cathedral & prehistoric temples)"
     vibe: "Unrushed Mediterranean island life with sea breezes and zero rental-car stress."
 faq:
-  - q: "What is a realistic daily Malta travel cost in 2027?"
+  - q: "Is Malta expensive? What is a realistic daily Malta travel cost in 2027?"
     a: "Outside peak July and August, €44 to €50 per day covers a comfortable Malta trip: €26–€30 per person for a quiet limestone townhouse room in Birgu, Rabat, or Gozo, €0.60–€0.80 pastizzi breakfasts, €5.50 crunchy ftira lunches, unlimited island buses, and a casual pasta or rabbit stew dinner."
   - q: "Is the €25 Tallinja Explore card worth it compared to contactless bus taps?"
     a: "If you stay 5 to 7 days and explore without a car, yes. Single 2-hour contactless bus fares cost €2.00 in winter/spring and €2.50 in summer (€3.00 on Night and TD routes), so the €25 7-day Explore Card breaks even at 11 to 13 rides across Malta and Gozo. For shorter 3-day couples trips, the shareable €21 12-Journey card (€1.75/ride) often wins."

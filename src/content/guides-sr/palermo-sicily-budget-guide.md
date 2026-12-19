@@ -1,6 +1,6 @@
 ---
 title: "Palermo i zapadna Sicilija za 45 €/dan: Arapske kupole, arancine za 2,50 € i prolećno more"
-seoTitle: "Palermo i Sicilija za 45 €/dan bez auta (2027)"
+seoTitle: "Sicilija i Palermo cene 2027: Vodič za 45 €/dan"
 subtitle: "Zašto poseta Palermu, Čefaluu i Eričeu u aprilu ili maju donosi žive pijace, toplo more i upola niži račun za smeštaj nego leti."
 description: "Detaljan vodič za Palermo i Siciliju na budžetu bez auta u 2027. za 45 €/dan: prevoz sa PMO aerodroma, ruta za 5–7 dana vozom i busom, mirni kvartovi i coperto."
 category: "destination-guides"
@@ -10,7 +10,7 @@ budgetBadge: "45 € / DAN"
 dailyBudgetNum: 45
 readTime: "8 min čitanja"
 pubDate: 2026-04-16
-updatedDate: 2026-12-18
+updatedDate: 2026-12-19
 heroImage: "/images/palermo.webp"
 heroAlt: "Sunčana ulica u Palermu na Siciliji u zlatni sat sa crvenim arapsko-normanskim kupolama u daljini, gajbama crvenih narandži i kamenim balkonima"
 featured: true

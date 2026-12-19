@@ -277,12 +277,110 @@ function resolveMarkdownPath(pathname) {
   return clean.startsWith("/sr") ? "/md/sr.md" : "/llms.txt";
 }
 
+async function handleFlightEstimates(request, env, ctx) {
+  if (request.method !== "GET") {
+    const headers = new Headers({ "Content-Type": "application/json; charset=utf-8" });
+    applySecurityHeaders(headers);
+    return new Response(JSON.stringify({ error: "Method not allowed" }), { status: 405, headers });
+  }
+
+  const url = new URL(request.url);
+  const origin = (url.searchParams.get("origin") || "LON").toUpperCase();
+  if (!/^[A-Z]{3}$/.test(origin) || origin === "NON") {
+    const headers = new Headers({
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "public, max-age=3600",
+    });
+    applySecurityHeaders(headers);
+    return new Response(JSON.stringify({ live: false, origin: "NONE", currency: "EUR", fares: {} }), {
+      status: 200,
+      headers,
+    });
+  }
+
+  const token = env?.TRAVELPAYOUTS_API_TOKEN;
+  if (!token) {
+    const headers = new Headers({
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "public, max-age=3600",
+    });
+    applySecurityHeaders(headers);
+    return new Response(JSON.stringify({ live: false, origin, currency: "EUR", fares: {} }), {
+      status: 200,
+      headers,
+    });
+  }
+
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const cacheKey = new Request(`${url.origin}/api/flight-estimates?origin=${origin}`, { method: "GET" });
+  if (cache) {
+    const cached = await cache.match(cacheKey);
+    if (cached) return cached;
+  }
+
+  const fares = {};
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
+    const apiUrl = `https://api.travelpayouts.com/v1/prices/cheap?origin=${origin}&currency=EUR&token=${encodeURIComponent(token)}`;
+    const apiRes = await fetch(apiUrl, {
+      signal: controller.signal,
+      headers: { Accept: "application/json" },
+    });
+    clearTimeout(timer);
+
+    if (apiRes.ok) {
+      const payload = await apiRes.json();
+      const rawData = payload?.data || {};
+      for (const [destCode, offers] of Object.entries(rawData)) {
+        if (!/^[A-Z]{3}$/.test(destCode) || typeof offers !== "object" || !offers) continue;
+        let minPrice = Infinity;
+        for (const offer of Object.values(offers)) {
+          const p = Number(offer?.price);
+          if (Number.isFinite(p) && p > 10 && p < minPrice) minPrice = p;
+        }
+        if (Number.isFinite(minPrice)) fares[destCode] = Math.round(minPrice);
+      }
+    }
+  } catch {
+    // Graceful fallback when upstream API is unreachable
+  }
+
+  const hasFares = Object.keys(fares).length > 0;
+  const resHeaders = new Headers({
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": hasFares ? "public, max-age=86400" : "public, max-age=900",
+  });
+  applySecurityHeaders(resHeaders);
+
+  const response = new Response(
+    JSON.stringify({
+      live: hasFares,
+      origin,
+      currency: "EUR",
+      fares,
+      updatedAt: new Date().toISOString().slice(0, 10),
+    }),
+    { status: 200, headers: resHeaders },
+  );
+
+  if (cache && hasFares && ctx && typeof ctx.waitUntil === "function") {
+    ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  }
+
+  return response;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
       return handleMcpRequest(request, env);
+    }
+
+    if (url.pathname === "/api/flight-estimates") {
+      return handleFlightEstimates(request, env, ctx);
     }
 
     if (wantsMarkdown(request)) {
