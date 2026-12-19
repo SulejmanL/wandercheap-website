@@ -26,7 +26,12 @@ function externalLinks() {
     const href = node.properties?.href;
     if (node.type === "element" && node.tagName === "a" && typeof href === "string" && /^https?:\/\//.test(href) && !href.startsWith("https://wandercheap.com")) {
       node.properties.target = "_blank";
-      node.properties.rel = ["noopener", "noreferrer"];
+      const existing = Array.isArray(node.properties.rel)
+        ? node.properties.rel
+        : typeof node.properties.rel === "string"
+          ? node.properties.rel.split(/\s+/).filter(Boolean)
+          : [];
+      node.properties.rel = [...new Set([...existing, "noopener", "noreferrer"])];
     }
     (node.children ?? []).forEach(walk);
   };

@@ -139,6 +139,17 @@ const RAW_DESTINATIONS: RawDest[] = [
 
   // Additional guide-linked destinations (searchable)
   {
+    id: "albania",
+    en: "Albania (Tirana, Berat & Riviera)",
+    sr: "Albanija (Tirana, Berat i Rivijera)",
+    countryEn: "Albania",
+    countrySr: "Albanija",
+    aliases: "albania albanija tirana himara himare saranda sarande ksamil berat gjirokaster riviera",
+    slug: "albania-budget-guide",
+    flight: 95,
+    t: [[12, 8, 4, 2], [18, 10, 4, 2], [32, 16, 5, 3]],
+  },
+  {
     id: "tbilisi",
     en: "Tbilisi & Georgia",
     sr: "Tbilisi i Gruzija",
@@ -341,8 +352,9 @@ const RAW_DESTINATIONS: RawDest[] = [
     countryEn: "Hungary",
     countrySr: "Mađarska",
     aliases: "budapest budimpesta hungary madjarska",
+    slug: "budapest-budget-guide",
     flight: 90,
-    t: [[18, 12, 4, 5], [29, 17, 4, 7], [48, 25, 6, 10]],
+    t: [[16, 10, 3, 4], [24, 13, 3, 4], [42, 21, 4, 7]],
   },
   {
     id: "prague",
@@ -661,6 +673,7 @@ const RAW_DESTINATIONS: RawDest[] = [
 
 const DEST_BOOKING_ROUTING: Record<string, [string, string, DestMacroRegion, SeasonProfile]> = {
   balkans: ["TIV", "Kotor, Montenegro", "balkans", "mediterranean"],
+  albania: ["TIA", "Himare, Albania", "balkans", "mediterranean"],
   malta: ["MLA", "Valletta, Malta", "med", "mediterranean"],
   thessaloniki: ["SKG", "Thessaloniki, Greece", "med", "mediterranean"],
   madeira: ["FNC", "Funchal, Madeira, Portugal", "med", "winter-sun"],

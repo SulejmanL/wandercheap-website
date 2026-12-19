@@ -51,7 +51,7 @@ Kreni od toga **gde su avionska sedišta zaista jeftina** u tvom okvirnom termin
 
 ### Korak po korak: Pretraga kroz fleksibilni kalendar
 
-1. Otvori **[Google Flights Explore](https://www.google.com/travel/explore)** (ili Skyscanner *Everywhere*) i unesi matični aerodrom uz do tri obližnja čvorišta odvojena zarezom (npr. Beograd, Budimpešta, Temišvar).
+1. Otvori **[Google Flights Explore](https://www.google.com/travel/explore)** (ili Skyscanner *Everywhere* — pogledaj naše [veliko poređenje Skyscanner, Google Flights, Kiwi i eSky](/sr/guides/cheapest-flight-search-engines-compared)) i unesi matični aerodrom uz do tri obližnja čvorišta odvojena zarezom (npr. Beograd, Budimpešta, Temišvar).
 2. Prebaci datume na **„Fleksibilni datumi“**, izaberi **„1 nedelja“** u maju ili oktobru, a destinaciju postavi na „Evropa“ ili „Jugoistočna Azija“.
 3. Pregledaj mapu cena: redovno ćeš videti povratni let od 275 € za Milano, Atinu ili Madrid pored karte od 720 € za Amsterdam u istoj sedmici.
 4. Otvori dva najjeftinija grada, proveri **Date Grid** i **Price Graph** i uključi **„Track prices“** alarm za pad tarifnih klasa.

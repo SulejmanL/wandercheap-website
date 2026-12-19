@@ -90,7 +90,7 @@ Tbilisi pairs carved wooden balconies and sulfur bathhouses with slow-travel pri
 
 ### 3. The Western Balkans: Ohrid, Sarajevo & Berat (€32 to €35 a Day)
 
-Skip €160 coastal resorts and link **Lake Ohrid**, **Sarajevo**, and **Berat** by mountain bus and regional rail. In Ohrid's **Varoš** quarter, rooms above crystal-clear swimming piers sit near €28 outside August. North in Sarajevo, €1.80 copper-pot coffee and the €7.20 morning train down the emerald Neretva canyon to Mostar remain unbeatable values. Pack a non-EU Balkan eSIM and €1 coins for bus luggage tags—detailed in our [Balkans on €35/day route](/guides/balkans-budget-guide).
+Skip €160 coastal resorts and link **Lake Ohrid**, **Sarajevo**, and **Berat** by mountain bus and regional rail. In Ohrid's **Varoš** quarter, rooms above crystal-clear swimming piers sit near €28 outside August. North in Sarajevo, €1.80 copper-pot coffee and the €7.20 morning train down the emerald Neretva canyon to Mostar remain unbeatable values, while south of Berat the Ionian coast around **Himarë** delivers turquoise swims without resort inflation—see our dedicated [Albania on €34/day budget guide](/guides/albania-budget-guide) alongside our full [Balkans on €35/day route](/guides/balkans-budget-guide).
 
 <div class="inline-pair">
   <figure class="inline-postcard">
@@ -125,7 +125,7 @@ Sleep in quiet **Kalsa** or **Politeama** lanes (far from 2 AM Vucciria speakers
 
 ### 8. Budapest, Hungary (€43 a Day)
 
-Trade touristy Váci Street for inner **Újlipótváros (District XIII)** or the **Palace Quarter**. Buy the 15-day pass in the **BudapestGO** app (~€16), soak at **Lukács Thermal Bath** on weekday mornings, and order €7 two-course *napi menü* lunches using our [eating cheap in pricey cities guide](/guides/eat-cheap-expensive-europe-cities).
+Trade touristy Váci Street for inner **Újlipótváros (District XIII)** or the **Palace Quarter**. Buy the 15-day pass in the **BudapestGO** app (~€16), soak at **Lukács Thermal Bath** on weekday mornings, and order €7 two-course *napi menü* lunches using our [eating cheap in pricey cities guide](/guides/eat-cheap-expensive-europe-cities)—all mapped step by step in our [Budapest on €44/day budget guide](/guides/budapest-budget-guide).
 
 ### 9. Andalusia, Spain (€45 a Day)
 

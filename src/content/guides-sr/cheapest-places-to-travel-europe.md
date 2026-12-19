@@ -90,7 +90,7 @@ Tbilisi spaja drvene balkone i sumporna kupatila sa cenama za dugi ostanak. Slet
 
 ### 3. Zapadni Balkan: Ohrid, Sarajevo i Berat (32 do 35 € dnevno)
 
-Zaobiđi letovališta od 160 € i poveži **Ohridsko jezero**, **Sarajevo** i **Berat** autobusom i vozom. U ohridskoj **Varoši** sobe iznad kristalnih drvenih ponta koštaju oko 28 € van avgusta. U Sarajevu kafa iz džezve (1,80 €) i jutarnji voz za 7,20 € kroz kanjon Neretve do Mostara ostaju nepobediva klasika. Ponesi kovanice od 1 € za prtljag na stanicama—sve etape su u našem [vodiču za Balkan za 35 € dnevno](/sr/guides/balkans-budget-guide).
+Zaobiđi letovališta od 160 € i poveži **Ohridsko jezero**, **Sarajevo** i **Berat** autobusom i vozom. U ohridskoj **Varoši** sobe iznad kristalnih drvenih ponta koštaju oko 28 € van avgusta. U Sarajevu kafa iz džezve (1,80 €) i jutarnji voz za 7,20 € kroz kanjon Neretve do Mostara ostaju nepobediva klasika, dok južnije od Berata uvale oko **Himare** nude tirkizno Jonsko more bez skupih ležaljki — pročitaj naš poseban [vodič i cene u Albaniji za 34 €/dan](/sr/guides/albania-budget-guide) kao i kompletan [vodič za Balkan za 35 € dnevno](/sr/guides/balkans-budget-guide).
 
 <div class="inline-pair">
   <figure class="inline-postcard">
@@ -125,7 +125,7 @@ Spavaj u mirnoj **Kalsi** ili oko **Politeame** (daleko od noćne buke Vučirije
 
 ### 8. Budimpešta, Mađarska (43 € dnevno)
 
-Zameni Vaci ulicu dvorišnim stanovima u **Ujlipotvarošu (XIII okrug)** ili **Palata četvrti**. Uzmi petnaestodnevnu kartu u aplikaciji **BudapestGO** (~16 €), kupaj se radnim jutrom u **banji Lukač** i traži dvodelni *napi menü* ručak od 7 € uz trikove iz [vodiča za jeftinu hranu u skupim gradovima](/sr/guides/eat-cheap-expensive-europe-cities).
+Zameni Vaci ulicu dvorišnim stanovima u **Ujlipotvarošu (XIII okrug)** ili **Palata četvrti**. Uzmi petnaestodnevnu kartu u aplikaciji **BudapestGO** (~16 €), kupaj se radnim jutrom u **banji Lukač** i traži dvodelni *napi menü* ručak od 7 € uz trikove iz [vodiča za jeftinu hranu u skupim gradovima](/sr/guides/eat-cheap-expensive-europe-cities) — ceo plan čeka te u našem [vodiču za Budimpeštu za 44 €/dan](/sr/guides/budapest-budget-guide).
 
 ### 9. Andaluzija, Španija (45 € dnevno)
 

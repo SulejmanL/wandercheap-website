@@ -51,7 +51,7 @@ Start with **where the cheap seats actually are** during your rough travel windo
 
 ### Step-by-Step Flexible Calendar Workflow
 
-1. Open **[Google Flights Explore](https://www.google.com/travel/explore)** (or Skyscanner *Everywhere*) and enter your home airport plus up to three nearby hubs separated by commas.
+1. Open **[Google Flights Explore](https://www.google.com/travel/explore)** (or Skyscanner *Everywhere*—see our full [Skyscanner vs. Google Flights vs. Kiwi vs. eSky test](/guides/cheapest-flight-search-engines-compared)) and enter your home airport plus up to three nearby hubs separated by commas.
 2. Switch to **"Flexible dates"**, select **"1 week"** in a shoulder month like May or October, and set destination to "Europe" or "Southeast Asia."
 3. Scan the live price map—you will regularly spot €275 round-trips to Milan, Athens, or Madrid beside €720 fares to Amsterdam on the same week.
 4. Pick your cheapest gateways, inspect the **Date Grid** and **Price Graph**, and toggle **"Track prices"** alerts to catch fare-bucket drops.

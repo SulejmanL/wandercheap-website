@@ -11,8 +11,8 @@ import type { Lang } from "./i18n";
  * - eskyPartnerId: eSky Partner ID (`partner_id`)
  */
 export const AFFILIATE_CONFIG = {
-  travelpayoutsMarker: "620640",
-  travelpayoutsTrs: "",
+  travelpayoutsMarker: "825659",
+  travelpayoutsTrs: "620640",
   bookingAid: "",
   skyscannerAssociateId: "",
   kiwiAffilId: "",
@@ -341,6 +341,22 @@ export const GUIDE_BOOKING_META: Record<
     citySr: "Kotor i Sarajevo",
     bookingQuery: "Kotor, Montenegro",
     iata: "TIV",
+    defaultOriginEn: "LON",
+    defaultOriginSr: "BEG",
+  },
+  "albania-budget-guide": {
+    cityEn: "Albania & Riviera",
+    citySr: "Albanija i Rivijera",
+    bookingQuery: "Himare, Albania",
+    iata: "TIA",
+    defaultOriginEn: "LON",
+    defaultOriginSr: "BEG",
+  },
+  "budapest-budget-guide": {
+    cityEn: "Budapest",
+    citySr: "Budimpešta",
+    bookingQuery: "Budapest, Hungary",
+    iata: "BUD",
     defaultOriginEn: "LON",
     defaultOriginSr: "BEG",
   },
