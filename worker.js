@@ -542,6 +542,87 @@ async function handlePlacesSearch(request, _env, ctx) {
   return response;
 }
 
+const NEWSLETTER_WEBHOOK_URL = "https://n8n.srv1528732.hstgr.cloud/webhook/wandercheap-newsletter";
+
+async function handleNewsletterSignup(request) {
+  const jsonHeaders = new Headers({
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+  });
+  applySecurityHeaders(jsonHeaders);
+
+  if (request.method !== "POST") {
+    return new Response(JSON.stringify({ ok: false, error: "Method not allowed" }), {
+      status: 405,
+      headers: jsonHeaders,
+    });
+  }
+
+  if (Number(request.headers.get("content-length") || 0) > 4096) {
+    return new Response(JSON.stringify({ ok: false, error: "Payload too large" }), {
+      status: 413,
+      headers: jsonHeaders,
+    });
+  }
+
+  let body;
+  try {
+    const raw = await request.text();
+    if (raw.length > 4096) {
+      return new Response(JSON.stringify({ ok: false, error: "Payload too large" }), {
+        status: 413,
+        headers: jsonHeaders,
+      });
+    }
+    body = JSON.parse(raw);
+  } catch {
+    return new Response(JSON.stringify({ ok: false, error: "Invalid JSON" }), {
+      status: 400,
+      headers: jsonHeaders,
+    });
+  }
+
+  if (typeof body?.website === "string" && body.website.trim()) {
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: jsonHeaders });
+  }
+
+  const email = typeof body?.email === "string" ? body.email.trim().slice(0, 254) : "";
+  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/i.test(email)) {
+    return new Response(JSON.stringify({ ok: false, error: "Invalid email" }), {
+      status: 400,
+      headers: jsonHeaders,
+    });
+  }
+
+  const lang = body?.lang === "sr" ? "sr" : "en";
+  const page = typeof body?.page === "string" ? body.page.slice(0, 200) : "/";
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    const upstream = await fetch(NEWSLETTER_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, lang, page }),
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+
+    if (!upstream.ok) {
+      return new Response(JSON.stringify({ ok: false, error: "Upstream unavailable" }), {
+        status: 502,
+        headers: jsonHeaders,
+      });
+    }
+    return new Response(JSON.stringify({ ok: true, email }), { status: 200, headers: jsonHeaders });
+  } catch {
+    return new Response(JSON.stringify({ ok: false, error: "Upstream timeout" }), {
+      status: 502,
+      headers: jsonHeaders,
+    });
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -556,6 +637,10 @@ export default {
 
     if (url.pathname === "/api/places") {
       return handlePlacesSearch(request, env, ctx);
+    }
+
+    if (url.pathname === "/api/newsletter") {
+      return handleNewsletterSignup(request);
     }
 
     if (wantsMarkdown(request)) {

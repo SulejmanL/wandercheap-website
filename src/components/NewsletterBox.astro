@@ -1,5 +1,4 @@
 ---
-import { SITE } from "../data/site";
 import { UI, type Lang } from "../data/i18n";
 
 interface Props {
@@ -39,7 +38,7 @@ const webMcpFormAttrs: Record<string, string> = {
       <form
         {...webMcpFormAttrs}
         data-wc-newsletter
-        data-webhook={SITE.newsletterWebhook}
+        data-webhook="/api/newsletter"
         data-lang={lang}
         data-btn={t.nlBtn}
         data-sending={t.nlSending}
