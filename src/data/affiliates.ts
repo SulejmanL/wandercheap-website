@@ -14,7 +14,7 @@ export const AFFILIATE_CONFIG = {
   travelpayoutsMarker: "825659",
   travelpayoutsTrs: "620640",
   bookingAid: "",
-  stay22Aid: "",
+  stay22Aid: "6b26f7133af9d25955851b25",
   skyscannerAssociateId: "",
   kiwiAffilId: "",
   eskyPartnerId: "",
