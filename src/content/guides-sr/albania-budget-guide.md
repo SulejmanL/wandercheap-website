@@ -82,7 +82,7 @@ Pogrešan izbor baze na obali je glavni razlog zašto se neki putnici vrate razo
 
 ## Albanija bez automobila: Kako funkcionišu autobusi i *furgoni*
 
-Iznajmljivanje auta dodaje 30 do 45 € dnevno uz prilično temperamentna pravila na kružnim tokovima. Obilazak **Albanije autobusom** je jeftin, bezbedan i jednostavan uz tri lokalna pravila:
+Iznajmljivanje auta dodaje 30 do 45 € dnevno uz prilično temperamentna pravila na kružnim tokovima — isplati se tek ako vas putuje troje ili četvoro pa delite trošak da obiđete skrivene uvale (i u tom slučaju zaobiđi aerodromske lance koji blokiraju 1.000 € depozita na kreditnoj kartici i biraj proverene lokalne agencije bez depozita preko [Localrent-a](https://localrent.tpo.mx/QJnmxq9h)). Za solo putnike i parove, obilazak **Albanije autobusom** je jeftin, bezbedan i jednostavan uz tri lokalna pravila:
 
 - **Red vožnje gledaj na [Gjirafa Travel](https://travel.gjirafa.com), plaćaj kešom u vozilu:** Gjirafa prikazuje tačna vremena polazaka za celu zemlju. Čak i kada na sajtu nema onlajn karte, u 95% domaćih autobusa prosto uđeš, sedneš i na pola puta kondukteru platiš **gotovinom u lekima (`ALL`)**.
 - **Terminal Jug–Sever u Tirani (*Terminali Jug-Veri*):** Svi autobusi za Berat, Himaru, Sarandu, Đirokastru i Skadar polaze sa velikog terminala kod skretanja za Kamëz, oko 5 km od centra. Iz centra Tirane (kod Nacionalnog muzeja) sedni na zeleni **gradski autobus Instituti / Kamëz** (`40 ALL` / `0,40 €`) koji staje tačno preko puta perona sa natpisima gradova na šoferšajbnama.

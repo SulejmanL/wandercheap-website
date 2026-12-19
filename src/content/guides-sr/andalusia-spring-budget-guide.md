@@ -74,7 +74,7 @@ Većina posetilaca potroši 95 € dnevno samo zato što prati rute pisane za br
 
 ### Aerodrom Malaga i prigradski voz od 1,80 €
 
-Direktni letovi za mali aerodrom u Granadi (GRX) obično poskupljuju kartu za 100 €+. Umesto toga leti u **Malagu (AGP)** uz trikove iz našeg [vodiča za evropske low-cost avio-kompanije](/sr/guides/europe-budget-airlines-guide) i jedan ranac spakovan po [vodiču za ranac ispod sedišta](/sr/guides/underseat-backpack-packing-guide). Ispred Terminala 3 prisloni beskontaktnu karticu na rampu voza **Cercanías C1** (**1,80 €**) i za 12 minuta stižeš na stanicu **Málaga María Zambrano**, gde se nalaze i železnički peroni i glavna autobuska stanica.
+Direktni letovi za mali aerodrom u Granadi (GRX) obično poskupljuju kartu za 100 €+. Umesto toga leti u **Malagu (AGP)** uz trikove iz našeg [vodiča za evropske low-cost avio-kompanije](/sr/guides/europe-budget-airlines-guide) i jedan ranac spakovan po [vodiču za ranac ispod sedišta](/sr/guides/underseat-backpack-packing-guide). Ispred Terminala 3 prisloni beskontaktnu karticu na rampu voza **Cercanías C1** (**1,80 €**) i za 12 minuta stižeš na stanicu **Málaga María Zambrano**, gde se nalaze i železnički peroni i glavna autobuska stanica. *(Pošto u Španiji za kartice iz Srbije važe skupe EU roming tarife, a ALSA i Renfe koriste digitalne QR karte, pre poletanja instaliraj španski eSIM preko [Yesim-a](https://yesim.tpo.mx/Oull6TlT) da imaš internet čim sletiš.)*
 
 ### ALSA autobusi protiv Renfe Avant i Media Distancia vozova
 
@@ -94,7 +94,7 @@ Zaobiđi **Calle Navas** i bašte tik uz Katedralu gde konobari guraju plaćene 
 
 ### Kupovina karata za Alhambru 6 do 8 nedelja unapred
 
-Nikada ne plaćaj 68 €+ preprodavcima. Kupi kartu **Alhambra General** (**21 do 22,27 €**) **6 do 8 nedelja ranije** na [zvaničnom portalu Alhambre](https://tickets.alhambra-patronato.es) i obavezno ponesi **fizički pasoš** čiji je broj unet na karti. Odštampani polučasovni termin odnosi se strogo na ulaz u **Palate Nasrida**, pa kreni uzbrdo sa trga Plaza Nueva 45 minuta ranije. Ako nema mesta, proveri zvanični sajt posle ponoći ili besplatno obiđi renesansnu **Palatu Karla V** i vrtove **Carmen de los Mártires**.
+Nikada ne plaćaj 68 €+ uličnim preprodavcima. Kupi kartu **Alhambra General** (**21 do 22,27 €**) **6 do 8 nedelja ranije** na [zvaničnom portalu Alhambre](https://tickets.alhambra-patronato.es) i obavezno ponesi **fizički pasoš** čiji je broj unet na karti. Odštampani polučasovni termin odnosi se strogo na ulaz u **Palate Nasrida**, pa kreni uzbrdo sa trga Plaza Nueva 45 minuta ranije. Ako su tvoji datumi na zvaničnom portalu već rasprodati, proveri preostale ovlašćene ulaznice sa audio-vodičem na [Tiqets-u](https://tiqets.tpo.mx/OcFHsqgA), ili besplatno obiđi renesansnu **Palatu Karla V** i vrtove **Carmen de los Mártires**.
 
 ### Najbolji kvartovi u Granadi: Realejo vs. donji Albaicín
 

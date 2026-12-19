@@ -88,7 +88,7 @@ Spavanje unutar [srednjovekovnih zidina Kotora](https://whc.unesco.org/en/list/1
 
 > **Mačke gazde Kotora:** Kreni uz stepenice tvrđave Sveti Ivan (San Giovanni) u 6:45 ujutru pre sunca i gužve sa kruzera. Stazu ćeš deliti sa umiljatim mačkama; Kotor čak ima i zvanični **Muzej mačaka**, posvećen mačkama koje su mletački brodovi doneli pre više vekova da čuvaju skladišta žita.
 
-Za najlepši popodnevni izlet od 1,50 €, vozi se 20 minuta gradskim busom Blue Line do baroknog **Perasta**, odakle čamci za 5 € povratno voze do ostrvceta *Gospa od Škrpjela*.
+Za najlepši popodnevni izlet od 1,50 €, vozi se 20 minuta gradskim busom Blue Line do baroknog **Perasta**, odakle čamci za 5 € povratno voze do ostrvceta *Gospa od Škrpjela*. *(Ako sletiš u Tivat ili Podgoricu sa dvoje-troje prijatelja i poželiš da na 2 dana skokneš kolima preko Lovćena ili do Durmitora, zaobiđi šalter-lance koji zaključavaju 900 do 1.200 € depozita na kreditnoj kartici i rezerviši auto lokalnih crnogorskih agencija bez depozita na [Localrent-u](https://localrent.tpo.mx/QJnmxq9h).)*
 
 ## Baza 2: Sarajevo i Mostar, Bosna i Hercegovina
 

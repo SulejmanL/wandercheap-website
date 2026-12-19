@@ -22,6 +22,21 @@ export const AFFILIATE_CONFIG = {
 
 export const AFFILIATE_REL = "sponsored nofollow noopener noreferrer";
 
+/**
+ * Direct Travelpayouts short links (`*.tpo.mx`) generated from dashboard.
+ * Kept centralized here for contextual inline recommendations and comparison guides.
+ */
+export const TRAVELPAYOUTS_PARTNER_LINKS = {
+  yesim: "https://yesim.tpo.mx/Oull6TlT",
+  saily: "https://saily.tpo.mx/N5fApOFk",
+  airalo: "https://airalo.tpo.mx/MyoMVqYk",
+  localrent: "https://localrent.tpo.mx/QJnmxq9h",
+  tiqets: "https://tiqets.tpo.mx/OcFHsqgA",
+  klook: "https://klook.tpo.mx/BcN3UlPC",
+  wegotrip: "https://wegotrip.tpo.mx/GbE3cFOk",
+  kiwitaxi: "https://kiwi.tpo.mx/E1J9y8Iw",
+} as const;
+
 export type DestMacroRegion = "eu" | "med" | "balkans" | "mena" | "asia" | "americas";
 export type SeasonProfile = "mediterranean" | "city-europe" | "alpine-north" | "tropical-asia" | "winter-sun";
 

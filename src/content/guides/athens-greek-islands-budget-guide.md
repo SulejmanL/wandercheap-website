@@ -78,7 +78,7 @@ Sleeping in **Plaka** sounds romantic until you pay €125 for a tiny room above
 
 ### The 8:00 AM Acropolis Slot & Free Sunset Hills
 
-Reserve timed **Acropolis** entry directly on the official state portal (`hhticket.gr`)—never through "skip-the-line" resellers charging double. Lock the **8:00 AM opening slot** to beat tour buses and marble heat. At golden hour, climb **Philopappos Hill** or **Areopagus Rock** with a bakery pie for a €0 Parthenon sunset.
+Reserve timed **Acropolis** entry directly on the official state portal (`hhticket.gr`)—never through "skip-the-line" resellers charging double. Lock the **8:00 AM opening slot** to beat tour buses and marble heat, and if you want rich historical storytelling without paying €60 for a guided crowd walk, pair your morning climb with a €9–€12 offline self-guided audio tour on [WeGoTrip](https://wegotrip.tpo.mx/GbE3cFOk). At golden hour, climb **Philopappos Hill** or **Areopagus Rock** with a bakery pie for a €0 Parthenon sunset.
 
 ### €3.50 Souvlaki & Neighborhood *Mageireia*
 
@@ -118,7 +118,7 @@ Catch the 7:25 AM **Blue Star ferry to Naxos** (**€41 to €43 Deck**, 5h 15m)
 - **Frequent KTEL buses:** Right off the pier, coaches run every 20–30 minutes (**€2.00 to €3.20**) to golden **Agios Prokopios**, **Agia Anna**, and **Plaka** beaches plus mountain villages **Halki** and **Apiranthos**.
 - **Family *domatia* studios:** Sunny rooms in walkable **Agios Georgios** or Agios Prokopios drop to **€32 to €45/night** in May, early June, and late September, while local Naxian cheese and produce keep taverna plates around **€8 to €11**.
 
-With three extra days, hop 90 minutes on a **€10 Blue Star leg to Syros**. Working Cycladic capital **Ermoupoli** offers marble piazzas, free town mini-buses, €2.20 KTEL links to **Galissas** bay, and year-round local *ouzeri* pricing.
+With three extra days, hop 90 minutes on a **€10 Blue Star leg to Syros**. Working Cycladic capital **Ermoupoli** offers marble piazzas, free town mini-buses, €2.20 KTEL links to **Galissas** bay, and year-round local *ouzeri* pricing. *(Travelling in a trio or quad and tempted to rent a small hatchback for one day to reach remote inland Naxos villages? Check local island agencies with zero credit-card deposit hold on [Localrent](https://localrent.tpo.mx/QJnmxq9h) rather than freezing €800 at port chains.)*
 
 | Base / Island | Piraeus Ferry | Shoulder Studio | Car-Free Transit | Cozy Spend |
 | :--- | :--- | :--- | :--- | :--- |

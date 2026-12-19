@@ -118,7 +118,7 @@ Three hours north of Tbilisi, the legendary **Georgian Military Highway** climbs
 Choose between two smart transport strategies depending on group size:
 
 - **Solo Shoestring — Didube Marshrutka (€5.50):** Ride Tbilisi's metro to **Didube**, walk into the chaotic northern minibus yard, and board the Stepantsminda *marshrutka* (**15 to 20 GEL / €5 to €6.80 one-way**, cash). Vans depart hourly once full and take 3.5 hours nonstop—best if you stay overnight in Kazbegi (€18 to €26 mountain guesthouses), since minibuses do not pause at highway viewpoints.
-- **2 to 4 Travelers — GoTrip.ge Private Driver (€17 to €22 each):** Instead of haggling with street drivers, open **GoTrip.ge**, where vetted local drivers list fixed round-trip day rates (**190 to 240 GEL / €65 to €82 for the whole car**) with **unlimited free sightseeing stops** along the pass. Split three or four ways, a bespoke Caucasus road trip costs less than a Western European airport bus.
+- **2 to 4 Travelers — GoTrip.ge Private Driver or Local No-Deposit Car (€17 to €24 each):** Instead of haggling with street drivers, open **GoTrip.ge**, where vetted local drivers list fixed round-trip day rates (**190 to 240 GEL / €65 to €82 for the whole car**) with **unlimited free sightseeing stops** along the pass. Prefer driving your own loop across Kakheti's vineyards and Kazbegi for a few days? Skip airport chains freezing €800 deposits and book directly from vetted Georgian owners with zero deposit on [Localrent](https://localrent.tpo.mx/QJnmxq9h). Split three or four ways, a bespoke Caucasus road trip costs less than a Western European airport bus.
 
 Have an extra two days? Ride a €1.50 minibus 25 minutes to ancient river-confluence **Mtskheta**, or spend a night overlooking the Alazani Valley vineyards in walled **Signagi** (Kakheti).
 
@@ -128,7 +128,7 @@ Base yourself in leafy **Sololaki** (faded nineteenth-century mansions with carv
 
 Eat like royalty for **€10 a day**: pair warm cheese-filled *imeruli khachapuri* from a neighborhood bakery with coffee (**€3.00**), order 8 hand-pleated *khinkali* soup dumplings for lunch (**1.50 to 2.00 GEL / €0.55 each**—hold the top dough knot with your fingers, bite a small hole, sip the spiced broth first, and leave the boiled knots on your plate!), and finish dinner with walnut-garlic *badrijani* eggplant rolls and a carafe of house amber wine (**€7 to €9**). If you love crossroads food capitals like this, pair Georgia with our [Istanbul €36/day budget guide](/guides/istanbul-budget-guide).
 
-**Crucial Non-EU Roaming Warning:** Georgia is **outside EU roaming plans**—five minutes of home roaming at arrivals can trigger a €40 carrier charge. Preload a Georgia eSIM before takeoff so Bolt works immediately, or visit a **Magti** shop in town with your passport for a **15 to 30 GEL (€5 to €10) unlimited-data tourist SIM or eSIM**, offering Georgia's strongest mountain signal up to Kazbegi.
+**Crucial Non-EU Roaming Warning:** Georgia is **outside EU roaming plans**—five minutes of home roaming at arrivals can trigger a €40 carrier charge. Preload a Georgia eSIM on [Yesim](https://yesim.tpo.mx/Oull6TlT) before takeoff so Bolt works the moment your 3:00 AM Wizz Air flight touches down, or visit a **Magti** shop in town the next morning with your passport for a **15 to 30 GEL (€5 to €10) unlimited-data tourist SIM**, offering Georgia's strongest mountain signal up to Kazbegi.
 
 <div class="field-box">
   <p class="field-box-title">3 Georgian Words That Open Every Door</p>

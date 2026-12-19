@@ -118,7 +118,7 @@ Tri sata severno od Tbilisija čuveni **Gruzijski vojni put** penje se pored tir
 Izaberi prevoz prema broju saputnika:
 
 - **Solo budžet varijanta — Maršrutka sa stanice Didube (5,50 €):** Odvezi se metroom do stanice **Didube** i potraži kombi za Stepantsmindu (**15 do 20 GEL / 5 do 6,80 € po pravcu**, keš). Polaze na svakih sat vremena čim se popune i voze 3,5 sata bez stajanja — najbolje ako ostaješ da prespavaš u Kazbegiju (18 do 26 € planinski pansioni), jer maršrutka ne staje na vidikovcima.
-- **Za 2 do 4 putnika — GoTrip.ge privatni vozač (17 do 22 € po osobi):** Umesto cenkanja na ulici, otvori platformu **GoTrip.ge** gde provereni lokalni vozači nude fiksnu povratnu cenu za ceo dan (**190 do 240 GEL / 65 do 82 € za ceo automobil**) uz **neograničena besplatna stajanja** na svim tvrđavama i vidikovcima. Podeljeno na troje ili četvoro, sopstveni auto sa vozačem na Kavkazu košta manje od aerodromskog autobusa u Zapadnoj Evropi.
+- **Za 2 do 4 putnika — GoTrip.ge privatni vozač ili auto bez depozita (17 do 24 € po osobi):** Umesto cenkanja na ulici, otvori platformu **GoTrip.ge** gde provereni lokalni vozači nude fiksnu povratnu cenu za ceo dan (**190 do 240 GEL / 65 do 82 € za ceo automobil**) uz **neograničena besplatna stajanja** na svim tvrđavama i vidikovcima. Ako pak voliš sam da voziš par dana kroz vinograde Kahetija i Kavkaz, zaobiđi međunarodne šalter-agencije koje blokiraju 800 € depozita i iznajmi auto direktno od lokalnih gruzijskih vlasnika bez depozita na [Localrent-u](https://localrent.tpo.mx/QJnmxq9h). Podeljeno na troje ili četvoro, sopstvena tura po Kavkazu košta manje od aerodromskog autobusa u Zapadnoj Evropi.
 
 Ako imaš još dva slobodna dana, skokni kombijem od 1,50 € do drevne prestonice **Mchete** ili prespavaj iznad vinograda doline Alazani u utvrđenom **Signagiju** (Kaheti).
 
@@ -128,7 +128,7 @@ Za bazu biraj zeleni **Sololaki** (građanske kuće iz 19. veka sa drvenim balko
 
 Jedi kraljevski za **10 € dnevno**: spoji vruć *imeruli hačapuri* iz pekare sa kafom (**3,00 €**), za ručak naruči 8 ručno motanih *khinkali* knedli (**1,50 do 2,00 GEL / 0,55 € po komadu** — drži prstima vrh testa, zagrizi malu rupu, prvo popij začinjenu supu i ostavi vrhove na tanjiru!), a veče završi rolnicama od patlidžana i oraha (*badrijani*) uz bokal domaćeg ćilibarnog vina (**7 do 9 €**). Ako voliš ovakve gradove na raskršću kultura, uporedi Tbilisi sa našim [vodičem za Istanbul za 36 €/dan](/sr/guides/istanbul-budget-guide).
 
-**Važno roming upozorenje:** Gruzija **nije u EU ni regionalnim roming paketima** — par minuta uključenog rominga po sletanju pravi račun od 40 €. Aktiviraj gruzijski eSIM pre poletanja za Bolt, ili u gradu uz pasoš kupi **Magti** turistički SIM/eSIM (**15 do 30 GEL / 5 do 10 €** za 7 do 15 dana neograničenog interneta) sa najboljim signalom na Kavkazu.
+**Važno roming upozorenje:** Gruzija **nije u EU ni regionalnim roming paketima** — par minuta uključenog rominga po sletanju pravi račun od 40 €. Aktiviraj gruzijski eSIM preko [Yesim-a](https://yesim.tpo.mx/Oull6TlT) pre poletanja kako bi ti Bolt radio čim sletiš u 3 ujutru, ili sutradan u gradu uz pasoš kupi **Magti** turistički SIM (**15 do 30 GEL / 5 do 10 €** za 7 do 15 dana neograničenog interneta) sa najboljim signalom na Kavkazu.
 
 <div class="field-box">
   <p class="field-box-title">3 gruzijske reči koje otvaraju sva vrata</p>

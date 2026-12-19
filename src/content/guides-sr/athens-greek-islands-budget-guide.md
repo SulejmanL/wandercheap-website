@@ -65,7 +65,7 @@ Većina putnika tretira Atinu kao usputnu betonsku stanicu pre jutarnjeg broda. 
 
 ### Dolazak u grad: metro od 9 € umesto taksija od 45 €
 
-Kada sletiš na aerodrom u Atini (ATH) — idealno uz povoljnu kartu iz našeg [vodiča za evropske niskotarifne avio-kompanije](/sr/guides/europe-budget-airlines-guide) i samo [ranac ispod sedišta](/sr/guides/underseat-backpack-packing-guide) — zaobiđi red za taksi, gde dnevna fiksna tarifa počinje od 45 €, a noću prelazi 55 €.
+Kada sletiš na aerodrom u Atini (ATH) — idealno uz povoljnu kartu iz našeg [vodiča za evropske niskotarifne avio-kompanije](/sr/guides/europe-budget-airlines-guide) i samo [ranac ispod sedišta](/sr/guides/underseat-backpack-packing-guide) — zaobiđi red za taksi, gde dnevna fiksna tarifa počinje od 45 €, a noću prelazi 55 €. *(Pošto je Grčka u EU zoni gde kartice operatera iz Srbije naplaćuju skup roming, najisplativije je da pre polaska instaliraš grčki eSIM preko [Yesim-a](https://yesim.tpo.mx/Oull6TlT) kako bi ti redovi vožnje metroa i trajekata radili čim sletiš.)*
 
 Uhvati **Metro liniju 3 (Plava linija)** direktno do stanica **Sintagma**, **Monastiraki** ili pravo u **luku Pirej** za **9 € u jednom pravcu** (40 minuta do Sintagme). Slećeš posle ponoći? Autobus **X95** vozi 24/7 do Sintagme za **5,50 €**. U gradu na automatu kupi **petodnevnu ATH.ENA kartu od 8,20 €** za neograničen metro, tramvaj i prevoz do kapija u Pireju.
 
@@ -78,7 +78,7 @@ Hoteli u **Plaki** lako naplate 125 € za sobicu iznad turističkih taverni. Re
 
 ### Termin u 8:00 na Akropolju i besplatni zalasci
 
-Ulaznicu za **Akropolj** kupi direktno na državnom portalu (`hhticket.gr`), nikada preko preprodavaca po duploj ceni. Izaberi **termin u 8:00** pre vrućine i autobusa. Za besplatan zalazak sunca popni se sa pitom iz pekare na **brdo Filopapos** ili stenu **Areopaga** ispod Propileja.
+Ulaznicu za **Akropolj** kupi direktno na državnom portalu (`hhticket.gr`), nikada preko preprodavaca po duploj ceni. Izaberi **termin u 8:00** pre vrućine i autobusa, a ako želiš odličnu istorijsku priču bez plaćanja 60 € za grupnog vodiča, upari jutarnji obilazak sa oflajn audio-turom na telefonu od 9 do 12 € preko [WeGoTrip-a](https://wegotrip.tpo.mx/GbE3cFOk). Za besplatan zalazak sunca popni se sa pitom iz pekare na **brdo Filopapos** ili stenu **Areopaga** ispod Propileja.
 
 ### Suvlaki za 3,50 € i ručak u *mageireia* kuhinjama
 

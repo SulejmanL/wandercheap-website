@@ -76,7 +76,7 @@ Seeing the side-by-side math explains why neighborhood and ticket choices swing 
 
 Let us be completely transparent about sightseeing first. Official foreign tickets at **Topkapı Palace** (now bundled around €45 to €52), **Galata Tower** (€30), **Basilica Cistern** (€25 to €30), and the **Hagia Sophia upper visitor gallery** (€25) have soared. Trying to check off four ticketed monuments in 48 hours will torch a week's food budget before Wednesday.
 
-Instead, pick **one single paid splurge** for your entire trip—Topkapı's tiled Harem courtyards or the Istanbul Archaeological Museums usually deliver the deepest reward per euro—and balance the rest of your days around Istanbul's extraordinary free heritage. Active imperial mosques remain **100% free outside prayer windows** (bring a headscarf and modest shoulder/knee coverage):
+Instead, pick **one single paid splurge** for your entire trip—Topkapı's tiled Harem courtyards or the Istanbul Archaeological Museums usually deliver the deepest reward per euro (and if you want historical context without paying €65 for a flag-waving tour group, download an offline self-guided audio walk with ticket options on [WeGoTrip](https://wegotrip.tpo.mx/GbE3cFOk))—and balance the rest of your days around Istanbul's extraordinary free heritage. Active imperial mosques remain **100% free outside prayer windows** (bring a headscarf and modest shoulder/knee coverage):
 
 - **Süleymaniye Mosque:** Mimar Sinan's 16th-century masterpiece crowns Istanbul's Third Hill with zero ticket queues and a breezy courtyard terrace overlooking the Golden Horn and Bosphorus at once.
 - **Rüstem Pasha Mosque:** Tucked above hardware shops near the Spice Bazaar, covered floor-to-dome in jewel-blue Iznik ceramic tiles without the Blue Mosque's tour-bus lines.
@@ -113,7 +113,7 @@ Apply our [street food budget rule](/guides/street-food-budget-rule) once ashore
 
 ## IST & SAW Airport Transit Math + Non-EU eSIM Rules
 
-Low-cost flyers carrying a compact [40×30×20 underseat backpack](/guides/underseat-backpack-packing-guide) often land at **Sabiha Gökçen Airport (SAW)** on the Asian side. Walk straight downstairs to the **M4 Metro** and ride end-to-end to **Kadıköy waterfront** in 52 traffic-free minutes for **under €1**—zero taxi stress required. Landing at massive **Istanbul Airport (IST)** on the European side? Hop an air-conditioned **Havaist** coach directly to Kadıköy, Aksaray, or Beşiktaş for **€6 to €8.50** by contactless card, or connect the **M11 Metro** at Gayrettepe into the M2 line.
+Low-cost flyers carrying a compact [40×30×20 underseat backpack](/guides/underseat-backpack-packing-guide) often land at **Sabiha Gökçen Airport (SAW)** on the Asian side. Walk straight downstairs to the **M4 Metro** and ride end-to-end to **Kadıköy waterfront** in 52 traffic-free minutes for **under €1**—zero taxi stress required. Landing at massive **Istanbul Airport (IST)** on the European side? Hop an air-conditioned **Havaist** coach directly to Kadıköy, Aksaray, or Beşiktaş for **€6 to €8.50** by contactless card, or connect the **M11 Metro** at Gayrettepe into the M2 line. Because Turkey sits outside EU roaming, terminal SIM counters charge €35 to €45, and Turkish networks block downloads from several eSIM apps once inside the country, install and activate a Turkey eSIM via [Yesim](https://yesim.tpo.mx/Oull6TlT) on home Wi-Fi before boarding.
 
 <div class="field-box">
   <p class="field-box-title">3 Money & Connectivity Traps to Dodge Before Landing</p>

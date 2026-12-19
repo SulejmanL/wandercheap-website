@@ -19,8 +19,35 @@ for (const dir of ["guides", "guides-sr"]) {
   }
 }
 
-// Opens external (non-wandercheap.com) markdown links in a new tab with rel="noopener".
-// Editorial links to official sources are intentionally left followed (no nofollow).
+// Opens external (non-wandercheap.com) markdown links in a new tab with rel="noopener noreferrer".
+// Affiliate domains automatically receive rel="sponsored nofollow noopener noreferrer" and data-aff-partner
+// so GA4 tracks contextual inline clicks while official editorial sources remain clean followed links.
+const AFFILIATE_HOST_MAP = [
+  [/^yesim\.tpo\.mx$/i, "yesim"],
+  [/^saily\.tpo\.mx$/i, "saily"],
+  [/^airalo\.tpo\.mx$/i, "airalo"],
+  [/^localrent\.tpo\.mx$/i, "localrent"],
+  [/^tiqets\.tpo\.mx$/i, "tiqets"],
+  [/^klook\.tpo\.mx$/i, "klook"],
+  [/^wegotrip\.tpo\.mx$/i, "wegotrip"],
+  [/^kiwi\.tpo\.mx$/i, "kiwitaxi"],
+  [/(?:^|\.)(?:tpo\.mx|tp\.media|tp\.st)$/i, "travelpayouts"],
+  [/(?:^|\.)aviasales\.com$/i, "aviasales"],
+  [/(?:^|\.)booking\.com$/i, "booking"],
+  [/(?:^|\.)kiwi\.com$/i, "kiwi"],
+  [/(?:^|\.)esky\.(?:com|rs)$/i, "esky"],
+];
+
+function detectAffiliatePartner(href) {
+  try {
+    const host = new URL(href).hostname;
+    for (const [pattern, partner] of AFFILIATE_HOST_MAP) {
+      if (pattern.test(host)) return partner;
+    }
+  } catch {}
+  return null;
+}
+
 function externalLinks() {
   const walk = (node) => {
     const href = node.properties?.href;
@@ -31,7 +58,12 @@ function externalLinks() {
         : typeof node.properties.rel === "string"
           ? node.properties.rel.split(/\s+/).filter(Boolean)
           : [];
-      node.properties.rel = [...new Set([...existing, "noopener", "noreferrer"])];
+      const affPartner = detectAffiliatePartner(href);
+      const extraRels = affPartner ? ["sponsored", "nofollow", "noopener", "noreferrer"] : ["noopener", "noreferrer"];
+      node.properties.rel = [...new Set([...existing, ...extraRels])];
+      if (affPartner && !node.properties["data-aff-partner"]) {
+        node.properties["data-aff-partner"] = affPartner;
+      }
     }
     (node.children ?? []).forEach(walk);
   };

@@ -94,7 +94,7 @@ Skip **Calle Navas** and the tourist terraces beside the Cathedral, where touts 
 
 ### Booking Official Alhambra Tickets 6 to 8 Weeks Ahead
 
-Never pay €68+ to last-minute resellers. Book your **Alhambra General** ticket (**€21 to €22.27**) **6 to 8 weeks out** on the [official Alhambra Patronato portal](https://tickets.alhambra-patronato.es) and carry the **physical passport or ID** entered at checkout. Your printed 30-minute window applies strictly to the **Nasrid Palaces**—allow 45 minutes to walk uphill from Plaza Nueva beforehand. If sold out, check official overnight release slots after midnight or explore the Renaissance **Palace of Charles V** and **Carmen de los Mártires** gardens completely free.
+Never pay €68+ to last-minute street touts. Book your **Alhambra General** ticket (**€21 to €22.27**) **6 to 8 weeks out** on the [official Alhambra Patronato portal](https://tickets.alhambra-patronato.es) and carry the **physical passport or ID** entered at checkout. Your printed 30-minute window applies strictly to the **Nasrid Palaces**—allow 45 minutes to walk uphill from Plaza Nueva beforehand. If official Patronato dates are already sold out for your week, check remaining authorized timed-entry or audio-guide allocations on [Tiqets](https://tiqets.tpo.mx/OcFHsqgA) before giving up, or explore the Renaissance **Palace of Charles V** and **Carmen de los Mártires** gardens completely free.
 
 ### Best Granada Neighborhoods: Realejo vs. Lower Albaicín
 

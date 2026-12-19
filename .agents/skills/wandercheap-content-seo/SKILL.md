@@ -40,10 +40,15 @@ All partner IDs live in `src/data/affiliates.ts`. Always keep `rel="sponsored no
 - **eSky Partners (Pending Review):**
   - Account registered at `affiliates.esky.com` under review by Adrian Warchol.
   - Once approved, drop `eskyPartnerId` into `src/data/affiliates.ts` — the calculator automatically promotes eSky to the primary flight button.
-- **Future High-Yield Additions (Already unlocked in Travelpayouts):**
-  - **Yesim (18%, 90d cookie) / Saily (15%) / Airalo (12%):** Put in non-EU roaming guides (Albania, Balkans, Istanbul, Georgia, Thailand).
-  - **Localrent.com (7.5–10%):** Put in Montenegro, Albania, Crete/Greece, and Georgia guides.
-  - **Tiqets (3.5–8%) / Klook (2–5%):** Put in city-break guides (Budapest, Barcelona, Rome, Athens, Istanbul).
+- **High-Yield Contextual Travelpayouts Partners (Active `*.tpo.mx` links in `src/data/affiliates.ts`):**
+  - **Yesim (`https://yesim.tpo.mx/Oull6TlT`, 18%, 90d cookie)** / **Saily (`https://saily.tpo.mx/N5fApOFk`, 15%)** / **Airalo (`https://airalo.tpo.mx/MyoMVqYk`, 12%)**
+  - **Localrent.com (`https://localrent.tpo.mx/QJnmxq9h`, 7.5–10%)** — No-deposit local car rentals (Montenegro, Albania, Greece, Georgia).
+  - **WeGoTrip (`https://wegotrip.tpo.mx/GbE3cFOk`, up to 41%)** / **Tiqets (`https://tiqets.tpo.mx/OcFHsqgA`, 3.5–8%)** / **Klook (`https://klook.tpo.mx/BcN3UlPC`, 2–5%, Asia)** / **Kiwitaxi (`https://kiwi.tpo.mx/E1J9y8Iw`)**
+  - **SEO & UX Placement Rules (Strictly Enforced):**
+    - Keep `BudgetBreakdown.astro` above-the-fold widget strictly for **Flights + Stays** (no extra pill bloat).
+    - Place **at most 1 to 2 natural contextual inline links** inside a destination guide's Markdown prose (maintaining >= 3:1 ratio of internal + non-affiliate authority links vs affiliate links). `astro.config.mjs` automatically injects `rel="sponsored nofollow noopener noreferrer"` and `data-aff-partner` on `*.tpo.mx` / affiliate domains.
+    - **One winner per problem** in destination guides (e.g., Yesim for eSIM); reserve multi-brand comparisons (*Yesim vs Saily vs Airalo*) for dedicated BOFU comparison guides.
+    - **EN vs SR Roaming Localization:** On EN, pitch Yesim eSIM in non-EU guides (Albania, Montenegro/Balkans, Turkey, Georgia, Thailand). On SR, **never** pitch eSIM for Western Balkans countries (Montenegro, Albania, BiH, North Macedonia have free regional roaming for Serbian SIMs) — instead pitch Yesim eSIM on SR guides for **EU countries** (Greece, Hungary, Italy, Spain, Bulgaria) plus Turkey, Georgia, and Thailand!
 
 ## 4. Trip Budget Calculator Rules (`CalculatorView.astro`)
 - Top section: Clean side-by-side **FROM (`Odakle`)** `⇄` **TO (`Kuda`)** bar with centered swap button, circular `flagcdn.com` country flags, and automatic jump from Origin → Destination search on first pick.

@@ -88,7 +88,7 @@ Sleeping inside [Kotor's UNESCO medieval walls](https://whc.unesco.org/en/list/1
 
 > **Cat landlords of Kotor:** Hike Kotor's San Giovanni Fortress steps at 6:45 AM to beat midday sun and cruise-ship groups. You will share the switchbacks with friendly mountain cats; Kotor even maintains an official **Cats Museum** honoring the felines Venetian trading galleys brought centuries ago to guard grain stores.
 
-For an easy €1.50 afternoon bus ride, head 20 minutes up the bay to baroque **Perast**, where wooden skiffs cross to *Our Lady of the Rocks* for €5 round-trip.
+For an easy €1.50 afternoon bus ride, head 20 minutes up the bay to baroque **Perast**, where wooden skiffs cross to *Our Lady of the Rocks* for €5 round-trip. *(Planning a 2-day mountain detour up to Durmitor National Park with two or three friends? Skip international airport chains that lock €900–€1,200 deposits on a credit card and book a local Montenegrin hatchback with zero deposit via [Localrent](https://localrent.tpo.mx/QJnmxq9h).)*
 
 ## Base 2: Sarajevo & Mostar, Bosnia & Herzegovina
 
@@ -130,7 +130,7 @@ Family guesthouses in historic **Mangalem** or quieter **Gorica** across the foo
 - **ATM tip:** Standalone Euronet ATMs charge €5 to €7 fees plus steep conversion spreads. Withdraw once per country from major local banks (Unicredit in Bosnia, Credins in Albania) and always decline on-screen conversion.
 
 ### Don't Get Burned by Non-EU Roaming
-Montenegro, Bosnia, and Albania sit **outside the European Union**, so standard EU or UK SIMs can rack up €6 to €10 *per megabyte* within minutes. Instead, leverage the **Western Balkans zero-surcharge roaming pact**: buy one **€10 tourist prepaid SIM** with your passport at your first arrival kiosk (MTEL/One in Montenegro, BH Telecom in Bosnia, or Vodafone in Albania), confirm its regional Western Balkans data allowance, and use that single SIM across all three countries.
+Montenegro, Bosnia, and Albania sit **outside the European Union**, so standard EU or UK SIMs can rack up €6 to €10 *per megabyte* within minutes. Your cleanest zero-hassle move is installing a single multi-country Balkans eSIM via [Yesim](https://yesim.tpo.mx/Oull6TlT) before boarding so one data plan follows you across every border. Prefer a physical card? Leverage the **Western Balkans zero-surcharge roaming pact**: buy one **€10 tourist prepaid SIM** with your passport at your first arrival kiosk (MTEL/One in Montenegro, BH Telecom in Bosnia, or Vodafone in Albania), confirm its regional Western Balkans data allowance, and use that single SIM across all three countries.
 
 <div class="field-box">
   <p class="field-box-title">Bus Station Etiquette & 3 Handy Phrases</p>
