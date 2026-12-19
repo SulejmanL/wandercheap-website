@@ -419,16 +419,50 @@ const navCats = CATEGORIES.filter((c) =>
     <footer class="mt-20 border-t border-sand-300/80 bg-[#EFE8DC] text-ink journal-dots">
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
         <div class="grid gap-10 md:grid-cols-12">
-          <div class="md:col-span-5">
-            <a href={homeHref} class="group inline-flex items-center">
-              <Logo lang={lang} />
-            </a>
-            <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              {t.footerBlurb}
-            </p>
-            <p class="mt-5 font-mono text-xs uppercase tracking-[0.16em] text-teal">
-              {t.footerTag}
-            </p>
+          <div class="md:col-span-5 flex flex-col justify-between">
+            <div>
+              <a href={homeHref} class="group inline-flex items-center">
+                <Logo lang={lang} />
+              </a>
+              <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+                {t.footerBlurb}
+              </p>
+              <p class="mt-5 font-mono text-xs uppercase tracking-[0.16em] text-teal">
+                {t.footerTag}
+              </p>
+            </div>
+            {socialLinks.length > 0 && (
+              <div class="mt-8 flex flex-wrap items-center gap-2.5">
+                {socialLinks.map(([key, url]) => (
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    aria-label={socialLabels[key] ?? key}
+                    class="inline-flex items-center gap-2 rounded-full border border-sand-200 bg-white px-3.5 py-2 text-xs font-semibold text-ink shadow-2xs transition hover:border-terra/40 hover:text-terra"
+                  >
+                    {key === "pinterest" && (
+                      <svg class="h-4 w-4 shrink-0 text-[#E60023]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12.017 2C6.486 2 2 6.486 2 12.017c0 4.238 2.636 7.86 6.356 9.313-.088-.792-.167-2.008.035-2.873.182-.781 1.175-4.98 1.175-4.98s-.3-.6-.3-1.487c0-1.393.807-2.433 1.812-2.433.854 0 1.267.641 1.267 1.41 0 .859-.547 2.144-.83 3.334-.236.998.5 1.812 1.484 1.812 1.781 0 3.15-1.878 3.15-4.588 0-2.399-1.724-4.076-4.186-4.076-2.852 0-4.527 2.139-4.527 4.35 0 .862.332 1.786.746 2.288a.3.3 0 0 1 .069.288c-.076.316-.246.998-.279 1.138-.044.184-.146.223-.337.134-1.258-.585-2.044-2.423-2.044-3.899 0-3.175 2.307-6.091 6.652-6.091 3.492 0 6.206 2.488 6.206 5.814 0 3.469-2.187 6.261-5.223 6.261-1.02 0-1.979-.53-2.307-1.157l-.628 2.393c-.227.875-.842 1.972-1.254 2.641.944.292 1.946.45 2.987.45C17.514 22.034 22 17.548 22 12.017 22 6.486 17.514 2 12.017 2Z" />
+                      </svg>
+                    )}
+                    {key === "instagram" && (
+                      <svg class="h-4 w-4 shrink-0 text-[#E4405F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                      </svg>
+                    )}
+                    {key === "facebook" && (
+                      <svg class="h-4 w-4 shrink-0 text-[#1877F2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+                      </svg>
+                    )}
+                    <span>{socialLabels[key] ?? key}</span>
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           <div class="md:col-span-4">
@@ -467,13 +501,6 @@ const navCats = CATEGORIES.filter((c) =>
                   {t.cookieSettings}
                 </button>
               </li>
-              {socialLinks.map(([key, url]) => (
-                <li>
-                  <a href={url} target="_blank" rel="me noopener" class="text-ink/80 transition hover:text-teal">
-                    {socialLabels[key] ?? key}
-                  </a>
-                </li>
-              ))}
             </ul>
           </div>
         </div>
