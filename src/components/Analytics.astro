@@ -70,6 +70,17 @@ const privacyHref = localizePath("/privacy", lang);
       if (gaId) window["ga-disable-" + gaId] = true;
     }
     function show() { if (banner) { banner.hidden = false; } }
+    function showAfterFonts() {
+      var reveal = function () {
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(show, show);
+        } else {
+          show();
+        }
+      };
+      if (document.readyState === "complete") reveal();
+      else window.addEventListener("load", reveal, { once: true });
+    }
     function hide() { if (banner) { banner.hidden = true; } }
 
     window.wcTrack = function (name, params) {
@@ -81,7 +92,7 @@ const privacyHref = localizePath("/privacy", lang);
     var current = read();
     if (current === "granted") loadGA();
     else if (current === "denied") disableGA();
-    else show();
+    else showAfterFonts();
 
     document.addEventListener("click", function (e) {
       var target = e.target instanceof Element ? e.target : null;

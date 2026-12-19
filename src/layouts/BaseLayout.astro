@@ -163,26 +163,6 @@ const navCats = CATEGORIES.filter((c) =>
     )}
 
     <title>{resolvedTitle}</title>
-    <script is:inline data-noptimize="1" data-cfasync="false" data-wpfc-render="false" data-no-defer="1" data-cmp-ab="2">
-      (function () {
-        var script = document.createElement("script");
-        script.async = 1;
-        script.setAttribute("data-cmp-ab", "2");
-        script.src = "https://emrldtp.com/NjIwNjQw.js?t=620640";
-        document.head.appendChild(script);
-      })();
-    </script>
-    <script is:inline>
-      (function (s, t, a, y, twenty, two) {
-        s.Stay22 = s.Stay22 || {};
-        s.Stay22.params = { lmaID: "6b26f7133af9d25955851b25" };
-        twenty = t.createElement(a);
-        two = t.getElementsByTagName(a)[0];
-        twenty.async = 1;
-        twenty.src = y;
-        two.parentNode.insertBefore(twenty, two);
-      })(window, document, "script", "https://lma.stay22.com/letmeallez.js");
-    </script>
     <meta name="description" content={resolvedDesc} />
 
     <meta property="og:type" content={type} />
@@ -637,5 +617,36 @@ const navCats = CATEGORIES.filter((c) =>
       } catch {}
     </script>
     <Analytics lang={lang} />
+    <script is:inline>
+      (function () {
+        var loaded = false;
+        var events = ["pointermove", "pointerdown", "touchstart", "scroll", "keydown"];
+        function bootPartners() {
+          if (loaded) return;
+          loaded = true;
+          for (var i = 0; i < events.length; i++) {
+            window.removeEventListener(events[i], bootPartners);
+          }
+          try {
+            window.Stay22 = window.Stay22 || {};
+            window.Stay22.params = { lmaID: "6b26f7133af9d25955851b25" };
+            var s22 = document.createElement("script");
+            s22.async = true;
+            s22.src = "https://lma.stay22.com/letmeallez.js";
+            document.head.appendChild(s22);
+          } catch (e) {}
+          try {
+            var tp = document.createElement("script");
+            tp.async = true;
+            tp.setAttribute("data-cmp-ab", "2");
+            tp.src = "https://emrldtp.com/NjIwNjQw.js?t=620640";
+            document.head.appendChild(tp);
+          } catch (e) {}
+        }
+        for (var j = 0; j < events.length; j++) {
+          window.addEventListener(events[j], bootPartners, { once: true, passive: true });
+        }
+      })();
+    </script>
   </body>
 </html>

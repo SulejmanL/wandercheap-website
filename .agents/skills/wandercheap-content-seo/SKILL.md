@@ -22,18 +22,20 @@ Use this skill whenever creating new guides, optimizing existing EN/SR articles,
 ## 2. Images (STRICTLY NO AI-GENERATED IMAGES)
 - **Never** use `image-generator` for site content.
 - Always source **real, free-license public photographs** (e.g., Wikimedia Commons via Wikipedia's `en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=original` API).
-- Resize with `sharp` into two WebP files inside `public/images/`:
-  - `<name>.webp` (`960×720`)
-  - `<name>-sm.webp` (`680×510`)
-- Always verify every image visually before shipping.
+- Resize with `sharp` into two WebP files inside `public/images/` using `{ effort: 6, smartSubsample: true }` and **strictly enforce PageSpeed byte budgets**:
+  - `<name>.webp` (`960×720`, `quality: 68–72`) — **target `<= 150 KiB`** (never exceed `180 KiB`).
+  - `<name>-sm.webp` (`680×510`, `quality: 54–62`) — **target `<= 55 KiB`** (never exceed `60 KiB`, as new guides appear on the homepage grid and oversized `-sm.webp` cards trigger Lighthouse *Improve image delivery* penalties).
+  - Playbox guess thumbnails (`public/images/guess/<name>-sm.webp`, `520×390`, `quality: 50–60`) — **target `<= 35 KiB`**.
+- Always check actual KiB sizes (`Get-Item public/images/<name>*.webp`) and verify every image visually before shipping.
 
 ## 3. Affiliate & Monetization Stack
 All partner IDs live in `src/data/affiliates.ts`. Always keep `rel="sponsored nofollow noopener noreferrer"` on affiliate links.
 - **Stay22 (Active — Booking.com, Expedia, Agoda, Vrbo, GetYourGuide):**
-  - Script installed globally in `src/layouts/BaseLayout.astro` (`lmaID: "6b26f7133af9d25955851b25"`).
+  - Interaction-deferred loader in `src/layouts/BaseLayout.astro` (`lmaID: "6b26f7133af9d25955851b25"`).
   - Automatically monetizes existing `Booking.com` URLs across the calculator and all guides with 0 traffic minimum.
+  - **CSP requirement:** Stay22 spawns an internal `blob:` Web Worker — `worker-src 'self' blob:;` MUST remain in CSP in both `public/_headers` and `worker.js`.
 - **Travelpayouts Drive (Active — Aviasales 40% + Kiwi.com 3%):**
-  - Marker ID: `825659`, Project TRS ID: `620640` (`https://emrldtp.com/NjIwNjQw.js?t=620640`).
+  - Marker ID: `825659`, Project TRS ID: `620640` (`https://emrldtp.com/NjIwNjQw.js?t=620640`, loaded on first user interaction alongside Stay22 in `BaseLayout.astro`).
   - `TRAVELPAYOUTS_API_TOKEN` is stored **only** in Cloudflare Worker Production Secrets (never commit it).
   - Powers `/api/places` (worldwide city/airport autocomplete) and `/api/flight-estimates` (Aviasales v3 `prices_for_dates` with edge cache).
   - Do **not** link unmonetized Skyscanner as a primary CTA; keep **Aviasales** primary and **Kiwi.com** + **eSky** under `Explore other options`.
@@ -73,7 +75,18 @@ Next high-volume wave ideas (EN + SR pairs):
 
 ## 7. Security & Pre-Push Verification
 - Never commit API keys, `.env*`, `.dev.vars*`, or service-account JSONs.
-- Keep CSP headers synchronized in **both** `public/_headers` and `worker.js` (including `flagcdn.com`, `emrldtp.com`, `*.travelpayouts.com`, `*.stay22.com`).
+- Keep security headers & CSP 100% synchronized in **both** `public/_headers` and `worker.js` — including `Cross-Origin-Opener-Policy: same-origin-allow-popups`, `worker-src 'self' blob:;` (required by Stay22), and `connect-src` allowlists (`flagcdn.com`, `emrldtp.com`, `*.travelpayouts.com`, `tp.media`, `*.tp.media`, `*.tpo.mx`, `*.stay22.com`).
 - Escape `<` in JSON-LD (`\u003c`), escape HTML entities in any dynamic DOM rendering.
 - Always run `node --check worker.js` (if edited) and `$env:ASTRO_TELEMETRY_DISABLED="1"; npm.cmd run build` (`0 errors, 0 warnings`) before committing and pushing.
 - Never stage or modify unrelated local files (`AGENTS.md`, `.antigravity/`).
+
+## 8. PageSpeed Insights (Performance & Best Practices 100) Guardrails
+Follow these rules on every update so Lighthouse Performance, Accessibility, Best Practices, and SEO stay green:
+1. **Never Load 3rd-Party Affiliate/Tracking JS Eagerly in `<head>`:**
+   - Scripts like `lma.stay22.com/letmeallez.js` (`110+ KiB`, 1h cache TTL, legacy polyfills) and `emrldtp.com` (`88 KiB`, 13 chunks, `/entrypoint_config` CORS noise in headless Lighthouse) MUST stay inside the first-interaction loader (`pointermove`, `pointerdown`, `touchstart`, `scroll`, `keydown`) at the bottom of `BaseLayout.astro` (and GA4 strictly behind `Analytics.astro` consent). Never move them back into `<head>`.
+2. **Keep Below-the-Fold Interactive Bundles Out of `<head>` Critical Request Chains:**
+   - Standard Astro `<script>` tags inject `<script type="module" src="/_astro/...">` into `<head>`, adding a critical-path network hop (`330+ ms`). Heavy below-the-fold widgets (like `TravelPlaybox.astro` → `/playbox-client.js`) must lazy-load via `IntersectionObserver` (`rootMargin: "550px"`) rather than eager `<head>` module tags.
+3. **Zero CLS on Floating UI & Web Fonts:**
+   - Reveal floating overlays like `#wc-consent` (`Analytics.astro`) only after `window.load` + `document.fonts.ready` so async Google Font swaps never reflow banner text (`0.000` CLS).
+4. **Enforce Thumbnail Byte Budgets on Every New Guide:**
+   - Because newest guides render at the top of the homepage (`/` and `/sr`), any `<name>-sm.webp` over `60 KiB` immediately triggers Lighthouse *Improve image delivery*. Always tune `sharp` WebP quality (`54–62`) until `<name>-sm.webp <= 55 KiB`.

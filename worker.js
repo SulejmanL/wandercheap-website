@@ -72,9 +72,10 @@ const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+  "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
   "Content-Security-Policy":
-    "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://emrldtp.com https://*.emrldtp.com https://*.travelpayouts.com https://*.stay22.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://n8n.srv1528732.hstgr.cloud https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://emrldtp.com https://*.emrldtp.com https://*.travelpayouts.com https://*.stay22.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://emrldtp.com https://*.emrldtp.com https://*.travelpayouts.com https://*.stay22.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://n8n.srv1528732.hstgr.cloud https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://emrldtp.com https://*.emrldtp.com https://*.travelpayouts.com https://tp.media https://*.tp.media https://*.tpo.mx https://*.stay22.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
 };
 
 function applySecurityHeaders(headers) {

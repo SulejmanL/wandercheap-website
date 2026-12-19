@@ -81,7 +81,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes("/md/") && !page.includes("/quiz-"),
+      filter: (page) => !page.includes("/md/") && !page.includes("/quiz-") && !page.includes("/playbox-client"),
       i18n: {
         defaultLocale: "en",
         locales: { en: "en-US", sr: "sr-RS" },
