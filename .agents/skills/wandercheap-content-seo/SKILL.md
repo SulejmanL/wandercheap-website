@@ -1,0 +1,74 @@
+---
+name: wandercheap-content-seo
+description: Complete editorial, SEO, real-photo, affiliate, and Pinterest workflow for WanderCheap (EN/SR) guides, calculator updates, and data-driven content planning.
+---
+
+# WanderCheap Content, SEO & Growth Guide
+
+Use this skill whenever creating new guides, optimizing existing EN/SR articles, updating the Trip Budget Calculator, wiring affiliate partners, or preparing Pinterest pins for `wandercheap.com`.
+
+## 1. Brand, Tone & Bilingual Architecture
+- **Site:** WanderCheap (EN: `/...`) & Putuj lagano (SR: `/sr/...`), built on Astro 5 + Tailwind v4 + Cloudflare Worker (`trailingSlash: "never"`).
+- **Voice:** Warm, honest, practical travel journal. Real euro math, quiet neighborhood tips, zero hype, transparent AI research note via `GuideView.astro`.
+- **Always publish bilingual pairs:**
+  - EN: `src/content/guides/<slug>.md`
+  - SR: `src/content/guides-sr/<slug>.md` (exact same slug!)
+- **Categories:** `destination-guides`, `flight-hacks`, `budget-stays`, `eat-like-a-local`, `nomad-slow-travel`.
+- **Schema constraints (`src/content.config.ts`):**
+  - `seoTitle` MUST be **52 characters or fewer** (`<= 52`).
+  - Include realistic `budgetTiers`, `quickFacts`, `quickJoke`, `faq` (for rich FAQPage schema), and `pillar` link.
+  - Wire internal links to the relevant pillar guide and `/calculator?dest=<slug>`.
+
+## 2. Images (STRICTLY NO AI-GENERATED IMAGES)
+- **Never** use `image-generator` for site content.
+- Always source **real, free-license public photographs** (e.g., Wikimedia Commons via Wikipedia's `en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=original` API).
+- Resize with `sharp` into two WebP files inside `public/images/`:
+  - `<name>.webp` (`960×720`)
+  - `<name>-sm.webp` (`680×510`)
+- Always verify every image visually before shipping.
+
+## 3. Affiliate & Monetization Stack
+All partner IDs live in `src/data/affiliates.ts`. Always keep `rel="sponsored nofollow noopener noreferrer"` on affiliate links.
+- **Stay22 (Active — Booking.com, Expedia, Agoda, Vrbo, GetYourGuide):**
+  - Script installed globally in `src/layouts/BaseLayout.astro` (`lmaID: "6b26f7133af9d25955851b25"`).
+  - Automatically monetizes existing `Booking.com` URLs across the calculator and all guides with 0 traffic minimum.
+- **Travelpayouts Drive (Active — Aviasales 40% + Kiwi.com 3%):**
+  - Marker ID: `825659`, Project TRS ID: `620640` (`https://emrldtp.com/NjIwNjQw.js?t=620640`).
+  - `TRAVELPAYOUTS_API_TOKEN` is stored **only** in Cloudflare Worker Production Secrets (never commit it).
+  - Powers `/api/places` (worldwide city/airport autocomplete) and `/api/flight-estimates` (Aviasales v3 `prices_for_dates` with edge cache).
+  - Do **not** link unmonetized Skyscanner as a primary CTA; keep **Aviasales** primary and **Kiwi.com** + **eSky** under `Explore other options`.
+- **eSky Partners (Pending Review):**
+  - Account registered at `affiliates.esky.com` under review by Adrian Warchol.
+  - Once approved, drop `eskyPartnerId` into `src/data/affiliates.ts` — the calculator automatically promotes eSky to the primary flight button.
+- **Future High-Yield Additions (Already unlocked in Travelpayouts):**
+  - **Yesim (18%, 90d cookie) / Saily (15%) / Airalo (12%):** Put in non-EU roaming guides (Albania, Balkans, Istanbul, Georgia, Thailand).
+  - **Localrent.com (7.5–10%):** Put in Montenegro, Albania, Crete/Greece, and Georgia guides.
+  - **Tiqets (3.5–8%) / Klook (2–5%):** Put in city-break guides (Budapest, Barcelona, Rome, Athens, Istanbul).
+
+## 4. Trip Budget Calculator Rules (`CalculatorView.astro`)
+- Top section: Clean side-by-side **FROM (`Odakle`)** `⇄` **TO (`Kuda`)** bar with centered swap button, circular `flagcdn.com` country flags, and automatic jump from Origin → Destination search on first pick.
+- Directly below route: Clean flight offer bar showing route, human dates (`Jan 30 – Feb 6`), proper singular/plural traveler count (`1 putnik` / `2 putnika`), primary flight button (`Aviasales`, switching to `eSky` once approved), and `Explore other options: Kiwi.com ↗ · eSky ↗`.
+- Controls: Date picker + days slider (`2–30`), travelers (`1–4`, hiding room-sharing checkbox when solo `1`), 3 travel styles, expandable manual price/flight override.
+- Right sticky `Trip Receipt`: Single-line `Origin → Dest` with circular flags, itemized breakdown, primary flight button + `Explore other options`, and `Stays · Booking.com` button with monochrome bed SVG icon.
+
+## 5. Content Strategy & High-Search-Volume Backlog
+Prioritize guides using real GA4/GSC queries (high impressions, low CTR, positions 4–20 first).
+Next high-volume wave ideas (EN + SR pairs):
+1. **Croatia on a Budget (Split / Zadar vs Dubrovnik)** — high Balkan + EU search demand, strong Stay22 + Localrent fit.
+2. **Montenegro Budget Guide (Kotor, Budva, Žabljak)** — high SR/EN demand, pairs with Localrent + Yesim eSIM.
+3. **Prague on €48/Day** — perennial high-volume Europe city break, strong Booking/Tiqets fit.
+4. **Rome on €65/Day (Free Sights & Quiet Bases)** — huge global search volume, high Booking + Tiqets payout.
+5. **Best eSIM for Europe & Balkans (2027 Comparison)** — direct high-margin Yesim (18%) / Saily (15%) / Airalo (12%) affiliate intent.
+6. **Ryanair vs Wizz Air Baggage & Seat Fees (2027)** — high evergreen flight-hack CTR.
+
+## 6. Pinterest Distribution
+- Pin images live in `public/pinterest/<slug>.jpg` (`https://wandercheap.com/pinterest/<slug>.jpg`).
+- Scripts: `npm run pins` / `npm run pins:csv` (outputs `pinterest-bulk.csv` for **Pinterest Business → Create → Bulk create Pins**).
+- For small waves of new posts, generate a targeted CSV (e.g., `pinterest-new-3.csv`) so existing scheduled rows aren't overwritten.
+
+## 7. Security & Pre-Push Verification
+- Never commit API keys, `.env*`, `.dev.vars*`, or service-account JSONs.
+- Keep CSP headers synchronized in **both** `public/_headers` and `worker.js` (including `flagcdn.com`, `emrldtp.com`, `*.travelpayouts.com`, `*.stay22.com`).
+- Escape `<` in JSON-LD (`\u003c`), escape HTML entities in any dynamic DOM rendering.
+- Always run `node --check worker.js` (if edited) and `$env:ASTRO_TELEMETRY_DISABLED="1"; npm.cmd run build` (`0 errors, 0 warnings`) before committing and pushing.
+- Never stage or modify unrelated local files (`AGENTS.md`, `.antigravity/`).

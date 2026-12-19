@@ -2,11 +2,25 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import NewsletterBox from "../components/NewsletterBox.astro";
 import { SITE } from "../data/site";
+const founderSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.author,
+  url: `${SITE.url}/about`,
+  jobTitle: "AI & Customer Support Operations",
+  sameAs: ["https://pixelflow.cloud"],
+  worksFor: {
+    "@type": "Organization",
+    name: SITE.name,
+    url: SITE.url,
+  },
+};
 ---
 
 <BaseLayout
   title={`About | ${SITE.name}`}
   description="Why WanderCheap exists: estimated daily budgets, cozy budget travel, and zero luxury-hotel gatekeeping."
+  jsonLd={founderSchema}
 >
   <section class="py-12 sm:py-16">
     <div class="mx-auto max-w-4xl px-5 sm:px-8">
@@ -30,6 +44,27 @@ import { SITE } from "../data/site";
           finding quiet guesthouses two streets away from the tourist strip, and tracking honest
           numbers so travel stays a habit rather than a once-every-five-years financial crisis.
         </p>
+
+        <div class="my-6 rounded-2xl border border-sand-200 bg-white p-6 text-sm leading-relaxed text-ink shadow-[0_12px_32px_-24px_rgba(31,42,40,0.18)]">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-teal-deep">
+            Who runs WanderCheap
+          </p>
+          <p class="mt-2.5">
+            Hi, I&apos;m <strong>Sulejman Lekovic</strong>. By day I work in AI and customer support
+            (CS) operations and build workflows over at{" "}
+            <a
+              href="https://pixelflow.cloud"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-teal underline decoration-teal/40 underline-offset-4 hover:text-terra"
+            >
+              PixelFlow.cloud
+            </a>
+            . Travel has always been my favorite hobby, so I started <strong>WanderCheap</strong>{" "}
+            to share honest, practical recommendations with other travelers, teaming up with Kompas
+            to gather up-to-date routes, transit tips, and real EUR prices in one calm place.
+          </p>
+        </div>
 
         <div class="my-6 rounded-2xl border border-sand-200 bg-cream/85 p-6 text-sm leading-relaxed text-ink">
           <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-terra">
