@@ -543,6 +543,52 @@ async function handlePlacesSearch(request, _env, ctx) {
 }
 
 const NEWSLETTER_WEBHOOK_URL = "https://n8n.srv1528732.hstgr.cloud/webhook/wandercheap-newsletter";
+const UNSUBSCRIBE_WEBHOOK_URL = "https://n8n.srv1528732.hstgr.cloud/webhook/wandercheap-unsubscribe";
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+async function handleUnsubscribe(request) {
+  const url = new URL(request.url);
+  const email = (url.searchParams.get("email") || "").trim().slice(0, 254);
+  const isSr = url.searchParams.get("lang") === "sr";
+
+  if (/^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/i.test(email)) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4500);
+      await fetch(UNSUBSCRIBE_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+    } catch {
+      // Graceful fallback
+    }
+  }
+
+  const safeEmail = escapeHtml(email);
+  const title = isSr ? "Odjava sa liste | WanderCheap" : "Unsubscribed | WanderCheap";
+  const heading = isSr ? "Uspešno si odjavljen sa liste." : "You've been unsubscribed.";
+  const bodyText = isSr
+    ? `Adresa <strong>${safeEmail || "tvoj email"}</strong> više neće dobijati nedeljne razglednice.`
+    : `<strong>${safeEmail || "Your email"}</strong> will no longer receive Sunday Postcards.`;
+  const backLabel = isSr ? "← Nazad na WanderCheap" : "← Back to WanderCheap";
+  const backHref = isSr ? "/sr" : "/";
+
+  const html = `<!doctype html><html lang="${isSr ? "sr" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title></head><body style="margin:0;background:#FAF7F2;color:#1F2A28;font-family:system-ui,-apple-system,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px;"><main style="max-width:460px;background:#fff;border:1px solid #E6DEC8;border-radius:24px;padding:32px;text-align:center;"><p style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#C46D45;font-weight:700;margin:0 0 8px;">WanderCheap</p><h1 style="font-size:24px;margin:0 0 12px;">${heading}</h1><p style="font-size:15px;line-height:1.6;color:#475451;margin:0 0 24px;">${bodyText}</p><a href="${backHref}" style="display:inline-block;background:#3E6B5C;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:700;font-size:14px;">${backLabel}</a></main></body></html>`;
+
+  const headers = new Headers({
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": "no-store",
+    "X-Robots-Tag": "noindex",
+  });
+  applySecurityHeaders(headers);
+  return new Response(html, { status: 200, headers });
+}
 
 async function handleNewsletterSignup(request) {
   const jsonHeaders = new Headers({
@@ -641,6 +687,10 @@ export default {
 
     if (url.pathname === "/api/newsletter") {
       return handleNewsletterSignup(request);
+    }
+
+    if (url.pathname === "/api/unsubscribe") {
+      return handleUnsubscribe(request);
     }
 
     if (wantsMarkdown(request)) {
