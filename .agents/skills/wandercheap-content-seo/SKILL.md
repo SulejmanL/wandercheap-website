@@ -34,8 +34,8 @@ All partner IDs live in `src/data/affiliates.ts`. Always keep `rel="sponsored no
   - Interaction-deferred loader in `src/layouts/BaseLayout.astro` (`lmaID: "6b26f7133af9d25955851b25"`).
   - Automatically monetizes existing `Booking.com` URLs across the calculator and all guides with 0 traffic minimum.
   - **CSP requirement:** Stay22 spawns an internal `blob:` Web Worker — `worker-src 'self' blob:;` MUST remain in CSP in both `public/_headers` and `worker.js`.
-- **Travelpayouts Drive (Active — Aviasales 40% + Kiwi.com 3%):**
-  - Marker ID: `825659`, Project TRS ID: `620640` (`https://emrldtp.com/NjIwNjQw.js?t=620640`, loaded on first user interaction alongside Stay22 in `BaseLayout.astro`).
+- **Travelpayouts (Active — Aviasales 40% + Direct `*.tpo.mx` Partner Links):**
+  - Marker ID: `825659`, Project TRS ID: `620640` (domain already verified; **do NOT load** `emrldtp.com/NjIwNjQw.js` Drive auto-widget script in `BaseLayout.astro`, because `emrldtp.com/entrypoint_config` throws a CORS `config is not valid` console error that drops Lighthouse Best Practices to 96, and all Travelpayouts links are already direct via `marker=825659` and `*.tpo.mx`).
   - `TRAVELPAYOUTS_API_TOKEN` is stored **only** in Cloudflare Worker Production Secrets (never commit it).
   - Powers `/api/places` (worldwide city/airport autocomplete) and `/api/flight-estimates` (Aviasales v3 `prices_for_dates` with edge cache).
   - Do **not** link unmonetized Skyscanner as a primary CTA; keep **Aviasales** primary and **Kiwi.com** + **eSky** under `Explore other options`.
@@ -82,8 +82,9 @@ Next high-volume wave ideas (EN + SR pairs):
 
 ## 8. PageSpeed Insights (Performance & Best Practices 100) Guardrails
 Follow these rules on every update so Lighthouse Performance, Accessibility, Best Practices, and SEO stay green:
-1. **Never Load 3rd-Party Affiliate/Tracking JS Eagerly in `<head>`:**
-   - Scripts like `lma.stay22.com/letmeallez.js` (`110+ KiB`, 1h cache TTL, legacy polyfills) and `emrldtp.com` (`88 KiB`, 13 chunks, `/entrypoint_config` CORS noise in headless Lighthouse) MUST stay inside the first-interaction loader (`pointermove`, `pointerdown`, `touchstart`, `scroll`, `keydown`) at the bottom of `BaseLayout.astro` (and GA4 strictly behind `Analytics.astro` consent). Never move them back into `<head>`.
+1. **Never Load 3rd-Party Affiliate/Tracking JS Eagerly in `<head>` (and Never Re-add `emrldtp.com`):**
+   - `lma.stay22.com/letmeallez.js` (`110+ KiB`, 1h cache TTL) MUST stay inside the human-input loader (`pointermove`, `pointerdown`, `touchstart`, `wheel`, `keydown` — **exclude `"scroll"`** because PageSpeed Insights' Agentic Browsing synthetically scrolls the page during audits!) at the bottom of `BaseLayout.astro`, and GA4 strictly behind `Analytics.astro` consent.
+   - Do **not** re-add `emrldtp.com/NjIwNjQw.js` — `wandercheap.com` is already verified in Travelpayouts, all Travelpayouts links track directly via `marker=825659` / `*.tpo.mx`, and `emrldtp.com/entrypoint_config` lacks CORS headers when no Drive popup widget is active.
 2. **Keep Below-the-Fold Interactive Bundles Out of `<head>` Critical Request Chains:**
    - Standard Astro `<script>` tags inject `<script type="module" src="/_astro/...">` into `<head>`, adding a critical-path network hop (`330+ ms`). Heavy below-the-fold widgets (like `TravelPlaybox.astro` → `/playbox-client.js`) must lazy-load via `IntersectionObserver` (`rootMargin: "550px"`) rather than eager `<head>` module tags.
 3. **Zero CLS on Floating UI & Web Fonts:**

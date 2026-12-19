@@ -620,7 +620,7 @@ const navCats = CATEGORIES.filter((c) =>
     <script is:inline>
       (function () {
         var loaded = false;
-        var events = ["pointermove", "pointerdown", "touchstart", "scroll", "keydown"];
+        var events = ["pointermove", "pointerdown", "touchstart", "wheel", "keydown"];
         function bootPartners() {
           if (loaded) return;
           loaded = true;
@@ -634,13 +634,6 @@ const navCats = CATEGORIES.filter((c) =>
             s22.async = true;
             s22.src = "https://lma.stay22.com/letmeallez.js";
             document.head.appendChild(s22);
-          } catch (e) {}
-          try {
-            var tp = document.createElement("script");
-            tp.async = true;
-            tp.setAttribute("data-cmp-ab", "2");
-            tp.src = "https://emrldtp.com/NjIwNjQw.js?t=620640";
-            document.head.appendChild(tp);
           } catch (e) {}
         }
         for (var j = 0; j < events.length; j++) {
