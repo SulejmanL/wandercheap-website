@@ -11,7 +11,7 @@ import type { Lang } from "./i18n";
  * - eskyPartnerId: eSky Partner ID (`partner_id`)
  */
 export const AFFILIATE_CONFIG = {
-  travelpayoutsMarker: "",
+  travelpayoutsMarker: "620640",
   travelpayoutsTrs: "",
   bookingAid: "",
   skyscannerAssociateId: "",
