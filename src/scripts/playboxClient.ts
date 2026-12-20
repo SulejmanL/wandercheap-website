@@ -114,8 +114,16 @@ const box = document.getElementById("wc-playbox");
       if (curioBackPlace) curioBackPlace.textContent = `${c.city} · ${c.country}`;
       if (curioSealCity) curioSealCity.textContent = c.city;
       if (curioPhoto && c.image) {
+        curioPhoto.loading = "eager";
         curioPhoto.src = c.image;
         curioPhoto.alt = c.caption || `${c.city}, ${c.country}`;
+        if (curioPhoto.decode) curioPhoto.decode().catch(() => {});
+      }
+      // Pre-warm next curio photo in browser cache so Next -> Flip never stalls mid-rotation
+      const nextC = curios[(idx + 1) % curios.length];
+      if (nextC?.image) {
+        const pre = new Image();
+        pre.src = nextC.image;
       }
       if (curioCaption) curioCaption.textContent = c.caption || `${c.city} · ${c.country}`;
       if (curioAddrCity) curioAddrCity.textContent = `${c.city}, ${c.country}`;
@@ -159,7 +167,7 @@ const box = document.getElementById("wc-playbox");
     document.getElementById("wc-curio-next-back-btn")?.addEventListener("click", (e) => {
       e.stopPropagation();
       flipCard?.classList.remove("is-flipped");
-      setTimeout(nextCurio, 230);
+      setTimeout(nextCurio, 270);
     });
 
     renderCurio(todayIdx, false);
@@ -180,92 +188,195 @@ const box = document.getElementById("wc-playbox");
     } catch {}
 
     let audioCtx: AudioContext | null = null;
-    const withAudio = (fn: (ctx: AudioContext) => void) => {
-      if (soundMuted) return;
+    let masterGain: GainNode | null = null;
+    let unlockedOnce = false;
+
+    const getAudioOut = (ctx: AudioContext): GainNode => {
+      if (!masterGain || masterGain.context !== ctx) {
+        masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(soundMuted ? 0 : 1, ctx.currentTime);
+        masterGain.connect(ctx.destination);
+      }
+      return masterGain;
+    };
+
+    const playSilentUnlock = (ctx: AudioContext) => {
+      try {
+        const buf = ctx.createBuffer(1, 1, 22050);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+        src.start(0);
+      } catch {}
+    };
+
+    const createFreshContext = (): AudioContext | null => {
       try {
         const Ctx = window.AudioContext || (window as any).webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") {
-          audioCtx
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+        masterGain = null;
+        getAudioOut(audioCtx);
+        return audioCtx;
+      } catch {
+        return null;
+      }
+    };
+
+    const withAudio = (fn: (ctx: AudioContext, out: GainNode) => void) => {
+      if (soundMuted) return;
+      try {
+        if (!audioCtx || audioCtx.state === "closed") {
+          if (!createFreshContext()) return;
+        }
+        const ctx = audioCtx!;
+        // Handle both standard "suspended" AND iOS Safari WebKit "interrupted" states
+        if ((ctx.state as string) !== "running") {
+          ctx
             .resume()
             .then(() => {
-              if (audioCtx && !soundMuted) fn(audioCtx);
+              if (!audioCtx || soundMuted) return;
+              if (!unlockedOnce) {
+                unlockedOnce = true;
+                playSilentUnlock(audioCtx);
+              }
+              fn(audioCtx, getAudioOut(audioCtx));
             })
-            .catch(() => {});
+            .catch(() => {
+              // Recover from iOS Safari stuck-interrupted AudioContext by recreating it inside user gesture
+              const fresh = createFreshContext();
+              if (!fresh) return;
+              fresh
+                .resume()
+                .then(() => {
+                  if (!soundMuted) {
+                    playSilentUnlock(fresh);
+                    fn(fresh, getAudioOut(fresh));
+                  }
+                })
+                .catch(() => {});
+            });
         } else {
-          fn(audioCtx);
+          fn(ctx, getAudioOut(ctx));
         }
       } catch {}
     };
 
-    // Pre-warm AudioContext on first pointer interaction inside Playbox so first game sound has 0ms delay
-    box.addEventListener(
-      "pointerdown",
-      () => {
-        if (soundMuted) return;
-        try {
-          const Ctx = window.AudioContext || (window as any).webkitAudioContext;
-          if (!Ctx) return;
-          if (!audioCtx) audioCtx = new Ctx();
-          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-        } catch {}
-      },
-      { once: true, passive: true }
-    );
+    // Keep iOS Safari WebKit AudioContext alive across tab switches, notifications, and screen locks
+    const keepAudioUnlocked = () => {
+      if (soundMuted) return;
+      try {
+        if (!audioCtx || audioCtx.state === "closed") {
+          createFreshContext();
+        }
+        if (audioCtx && (audioCtx.state as string) !== "running") {
+          audioCtx
+            .resume()
+            .then(() => {
+              if (audioCtx && !unlockedOnce) {
+                unlockedOnce = true;
+                playSilentUnlock(audioCtx);
+              }
+            })
+            .catch(() => {
+              createFreshContext();
+            });
+        }
+      } catch {}
+    };
+    box.addEventListener("touchend", keepAudioUnlocked, { passive: true });
+    box.addEventListener("click", keepAudioUnlocked, { passive: true });
 
-    // Tactile brass/wood mechanical detent tick for Compass wheel (0 KB, synthesized)
-    const playBrassTick = (speedRatio: number) => {
-      withAudio((ctx) => {
-        try {
-          const t = ctx.currentTime;
+    const scheduleBrassTickAt = (ctx: AudioContext, out: AudioNode, when: number, speedRatio: number) => {
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        const ratio = Math.min(1, Math.max(0, speedRatio));
+        const baseFreq = 380 + ratio * 240;
+        osc.frequency.setValueAtTime(baseFreq, when);
+        osc.frequency.exponentialRampToValueAtTime(145, when + 0.028);
+        const vol = 0.055 + ratio * 0.045;
+        gain.gain.setValueAtTime(vol, when);
+        gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.03);
+        osc.connect(gain);
+        gain.connect(out);
+        osc.start(when);
+        osc.stop(when + 0.032);
+      } catch {}
+    };
+
+    const scheduleLockChimeAt = (ctx: AudioContext, out: AudioNode, when: number) => {
+      try {
+        [587.33, 880].forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = "triangle";
-          const ratio = Math.min(1, Math.max(0, speedRatio));
-          const baseFreq = 380 + ratio * 240;
-          osc.frequency.setValueAtTime(baseFreq, t);
-          osc.frequency.exponentialRampToValueAtTime(145, t + 0.028);
-          const vol = 0.055 + ratio * 0.045;
-          gain.gain.setValueAtTime(vol, t);
-          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+          osc.type = "sine";
+          const start = when + idx * 0.06;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.095, start);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.19);
           osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(t);
-          osc.stop(t + 0.032);
-        } catch {}
+          gain.connect(out);
+          osc.start(start);
+          osc.stop(start + 0.2);
+        });
+      } catch {}
+    };
+
+    // Immediate single brass tick (used when testing sound toggle button)
+    const playBrassTick = (speedRatio: number) => {
+      withAudio((ctx, out) => {
+        scheduleBrassTickAt(ctx, out, ctx.currentTime, speedRatio);
       });
     };
 
-    // Soft compass lock chime when needle settles on destination
-    const playLockChime = () => {
-      withAudio((ctx) => {
-        try {
-          const t = ctx.currentTime;
-          [587.33, 880].forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = "sine";
-            const start = t + idx * 0.06;
-            osc.frequency.setValueAtTime(freq, start);
-            gain.gain.setValueAtTime(0.095, start);
-            gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.19);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(start);
-            osc.stop(start + 0.2);
-          });
-        } catch {}
+    // Pre-schedule entire Compass spin tick sequence + landing chime on hardware clock inside the click gesture
+    // (100% immune to iOS Safari requestAnimationFrame gesture blocks & scroll interruptions)
+    const scheduleCompassSpinAudio = (
+      startDeg: number,
+      totalDelta: number,
+      endDeg: number,
+      durationMs: number
+    ) => {
+      withAudio((ctx, out) => {
+        const baseNow = ctx.currentTime + 0.005;
+        scheduleBrassTickAt(ctx, out, baseNow, 0.92);
+
+        let prevSlot = Math.floor((((startDeg % 360) + 360 + 15) % 360) / 30) % 12;
+        let lastScheduledSec = 0;
+        const steps = 180;
+        for (let k = 1; k <= steps; k++) {
+          const t = k / steps;
+          let deg: number;
+          if (t < 0.82) {
+            const p = t / 0.82;
+            deg = startDeg + (totalDelta + 11) * (1 - Math.pow(1 - p, 3.3));
+          } else {
+            const w = (t - 0.82) / 0.18;
+            deg = endDeg + 11 * Math.cos(w * Math.PI * 2.2) * Math.pow(1 - w, 1.85);
+          }
+          const norm = ((deg % 360) + 360) % 360;
+          const slot = Math.floor(((norm + 15) % 360) / 30) % 12;
+          if (slot !== prevSlot) {
+            prevSlot = slot;
+            const sec = (t * durationMs) / 1000;
+            if (sec - lastScheduledSec >= 0.026) {
+              lastScheduledSec = sec;
+              scheduleBrassTickAt(ctx, out, baseNow + sec, 1 - t);
+            }
+          }
+        }
+        scheduleLockChimeAt(ctx, out, baseNow + durationMs / 1000);
       });
     };
 
     // Realistic physical metal coin double-clink (Bessel disc modes + micro contact transient + natural shimmer)
     const playCoinChime = () => {
-      withAudio((ctx) => {
+      withAudio((ctx, out) => {
         try {
           const t = ctx.currentTime;
 
-          // Helper: tiny band-passed metallic edge contact click (real metal touching metal)
           const triggerMetalClick = (when: number, centerHz: number, amp: number) => {
             const len = Math.max(32, Math.floor(ctx.sampleRate * 0.009));
             const buf = ctx.createBuffer(1, len, ctx.sampleRate);
@@ -284,11 +395,10 @@ const box = document.getElementById("wc-playbox");
             g.gain.setValueAtTime(amp, when);
             src.connect(bp);
             bp.connect(g);
-            g.connect(ctx.destination);
+            g.connect(out);
             src.start(when);
           };
 
-          // Helper: circular coin plate modal partials (inharmonic real Euro-coin bell ratios)
           const triggerCoinModes = (
             when: number,
             partials: Array<{ f: number; a: number; d: number }>
@@ -302,13 +412,12 @@ const box = document.getElementById("wc-playbox");
               g.gain.linearRampToValueAtTime(p.a, when + 0.0018);
               g.gain.exponentialRampToValueAtTime(0.0001, when + p.d);
               osc.connect(g);
-              g.connect(ctx.destination);
+              g.connect(out);
               osc.start(when);
               osc.stop(when + p.d + 0.01);
             });
           };
 
-          // First contact tap (coin touches counter/second coin, damped bounce)
           triggerMetalClick(t, 4500, 0.12);
           triggerCoinModes(t, [
             { f: 2380, a: 0.06, d: 0.075 },
@@ -317,7 +426,6 @@ const box = document.getElementById("wc-playbox");
             { f: 6890, a: 0.016, d: 0.032 },
           ]);
 
-          // Second settle clink 56ms later (free metallic coin ring with natural 6.5 Hz radial shimmer beat)
           const t2 = t + 0.056;
           triggerMetalClick(t2, 5100, 0.085);
           triggerCoinModes(t2, [
@@ -326,7 +434,6 @@ const box = document.getElementById("wc-playbox");
             { f: 3960, a: 0.062, d: 0.22 },
             { f: 5640, a: 0.036, d: 0.14 },
             { f: 7260, a: 0.018, d: 0.085 },
-            // Subtle warm wooden counter body resonance so tiny phone speakers also feel warmth
             { f: 1270, a: 0.032, d: 0.18 },
           ]);
         } catch {}
@@ -335,23 +442,22 @@ const box = document.getElementById("wc-playbox");
 
     // Warm, natural acoustic rosewood marimba two-note interval (G4 -> E4, zero synthetic pitch glide)
     const playSoftMiss = () => {
-      withAudio((ctx) => {
+      withAudio((ctx, out) => {
         try {
           const t = ctx.currentTime;
           const lp = ctx.createBiquadFilter();
           lp.type = "lowpass";
           lp.frequency.setValueAtTime(1150, t);
           lp.Q.setValueAtTime(0.75, t);
-          lp.connect(ctx.destination);
+          lp.connect(out);
 
           const notes = [
-            { freq: 392.0, delay: 0, dur: 0.2, vol: 0.105 }, // G4
-            { freq: 329.63, delay: 0.095, dur: 0.26, vol: 0.11 }, // E4
+            { freq: 392.0, delay: 0, dur: 0.2, vol: 0.105 },
+            { freq: 329.63, delay: 0.095, dur: 0.26, vol: 0.11 },
           ];
 
           notes.forEach((n) => {
             const start = t + n.delay;
-            // Warm wooden bar fundamental
             const osc = ctx.createOscillator();
             const g = ctx.createGain();
             osc.type = "sine";
@@ -364,7 +470,6 @@ const box = document.getElementById("wc-playbox");
             osc.start(start);
             osc.stop(start + n.dur + 0.015);
 
-            // Real carved marimba 4x harmonic mallet strike transient (decays in 36ms)
             const mallet = ctx.createOscillator();
             const gm = ctx.createGain();
             mallet.type = "sine";
@@ -416,6 +521,11 @@ const box = document.getElementById("wc-playbox");
         try {
           localStorage.setItem(MUTE_KEY, soundMuted ? "1" : "0");
         } catch {}
+        if (audioCtx && masterGain) {
+          try {
+            masterGain.gain.setValueAtTime(soundMuted ? 0 : 1, audioCtx.currentTime);
+          } catch {}
+        }
         syncSoundIcon();
         if (!soundMuted) {
           if (btn.id === "wc-quiz-sound") playCoinChime();
@@ -538,7 +648,6 @@ const box = document.getElementById("wc-playbox");
       }
 
       spinning = true;
-      playBrassTick(0.9);
 
       if (compStatusEl) {
         compStatusEl.textContent = isSr ? "✦ Igla traži azimut..." : "✦ Locking onto bearing...";
@@ -558,6 +667,9 @@ const box = document.getElementById("wc-playbox");
       const durationMs = 1780;
       const startTime = performance.now();
       let lastTickSlot = Math.floor((((startDeg % 360) + 360 + 15) % 360) / 30) % 12;
+
+      // Schedule all ticks + lock chime synchronously inside user click gesture (reliable on iOS Safari)
+      scheduleCompassSpinAudio(startDeg, totalDelta, endDeg, durationMs);
 
       const step = (nowTs: number) => {
         const elapsed = nowTs - startTime;
@@ -591,7 +703,6 @@ const box = document.getElementById("wc-playbox");
           if (slotCity && t < 0.84) {
             renderCompassCity(slotCity, true);
           }
-          playBrassTick(1 - t);
         }
 
         if (t < 1) {
@@ -614,7 +725,6 @@ const box = document.getElementById("wc-playbox");
             void compCardEl.offsetWidth;
             compCardEl.classList.add("wc-ticket-pop");
           }
-          playLockChime();
           try {
             navigator.vibrate?.(14);
           } catch {}
@@ -656,8 +766,8 @@ const box = document.getElementById("wc-playbox");
         compVibeBtns.forEach((b) => {
           b.className =
             b === btn
-              ? "cursor-pointer inline-flex items-center gap-1 rounded-full border border-teal bg-teal px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-white shadow-2xs transition"
-              : "cursor-pointer inline-flex items-center gap-1 rounded-full border border-sand-200 bg-paper px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-ink hover:border-teal/50 transition";
+              ? "cursor-pointer inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border border-teal bg-teal px-1.5 py-1 sm:px-3 sm:py-1.5 text-[10.5px] sm:text-xs font-semibold text-white shadow-2xs transition"
+              : "cursor-pointer inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border border-sand-200 bg-paper px-1.5 py-1 sm:px-3 sm:py-1.5 text-[10.5px] sm:text-xs font-semibold text-ink hover:border-teal/50 transition";
         });
         markFilterReady();
       });
@@ -778,6 +888,7 @@ const box = document.getElementById("wc-playbox");
     const quizGuideLink = document.getElementById("wc-quiz-guide-link");
     const quizNextBtn = document.getElementById("wc-quiz-next");
     const quizRank = document.getElementById("wc-quiz-rank");
+    const quizRankIcon = document.getElementById("wc-quiz-rank-icon");
     const quizSealScore = document.getElementById("wc-quiz-seal-score");
     const quizStatHits = document.getElementById("wc-quiz-stat-hits");
     const quizStatSaved = document.getElementById("wc-quiz-stat-saved");
@@ -1122,14 +1233,50 @@ const box = document.getElementById("wc-playbox");
       });
     };
 
-    const getRank = (s: number) => {
-      if (s >= 5) return isSr ? "🏆 Majstor malog budžeta" : "🏆 Budget Travel Grandmaster";
-      if (s >= 3) return isSr ? "🎒 Pametni lokalni putnik" : "🎒 Savvy Local Explorer";
-      return isSr ? "🕶️ Turista u potrazi za kafom" : "🕶️ Airport-Water Survivor";
+    const RANK_SKETCHES: Record<string, string> = {
+      trophy:
+        '<path d="M15 11h18v9a9 9 0 0 1-18 0v-9Z"/><path d="M15 14h-4a3.5 3.5 0 0 0 0 7h4M33 14h4a3.5 3.5 0 0 1 0 7h-4" stroke="#945D18"/><path d="M24 29v7M17 38h14"/><path d="M24 15.5l1.3 2.6 2.8.4-2 2 .5 2.8-2.6-1.4-2.6 1.4.5-2.8-2-2 2.8-.4 1.3-2.6Z" fill="#945D18" stroke="none"/>',
+      compass:
+        '<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="10.5" stroke-dasharray="2 3.5" stroke="#945D18"/><polygon points="24,14 27,24 24,27 21,24" fill="#945D18" stroke="#945D18"/><polygon points="24,34 27,24 24,21 21,24" fill="currentColor" stroke="currentColor"/>',
+      coffee:
+        '<path d="M11 19h20v8.5a8.5 8.5 0 0 1-8.5 8.5h-3A8.5 8.5 0 0 1 11 27.5V19Zm20 2h3.5a3.5 3.5 0 0 1 0 7H31"/><path d="M16.5 13c0-2 2-3.2 2-5.2M23.5 13c0-2 2-3.2 2-5.2" stroke="#945D18"/><path d="M8.5 39h25"/>',
+      suitcase:
+        '<rect x="9" y="16" width="30" height="21" rx="3.5"/><path d="M19 16v-3.5A2.5 2.5 0 0 1 21.5 10h5A2.5 2.5 0 0 1 29 12.5V16"/><path d="M16 16v21M32 16v21M22 24l4 2-2 4-4-2 2-4Z" stroke="#945D18"/>',
+    };
+
+    const getRankInfo = (s: number) => {
+      if (s >= 5) {
+        return {
+          icon: "trophy",
+          emoji: "🏆",
+          title: isSr ? "Majstor lokalnih cena" : "Local Price Grandmaster",
+        };
+      }
+      if (s >= 3) {
+        return {
+          icon: "compass",
+          emoji: "🧭",
+          title: isSr ? "Iskusni lokalni putnik" : "Savvy Local Explorer",
+        };
+      }
+      if (s >= 1) {
+        return {
+          icon: "coffee",
+          emoji: "☕",
+          title: isSr ? "Turista u potrazi za kafom" : "Traveler Hunting Morning Coffee",
+        };
+      }
+      return {
+        icon: "suitcase",
+        emoji: "🧳",
+        title: isSr ? "Putnik tek sleteo u grad" : "Traveler Fresh Off the Plane",
+      };
     };
 
     const renderReceiptSummary = () => {
-      if (quizRank) quizRank.textContent = getRank(score);
+      const rank = getRankInfo(score);
+      if (quizRank) quizRank.textContent = rank.title;
+      if (quizRankIcon) quizRankIcon.innerHTML = RANK_SKETCHES[rank.icon] || RANK_SKETCHES.coffee;
       if (quizSealScore) quizSealScore.textContent = `${score}/${quizDeck.length}`;
       if (quizStatHits) quizStatHits.textContent = `${score} / ${quizDeck.length}`;
       if (quizStatSaved) {
@@ -1202,10 +1349,11 @@ const box = document.getElementById("wc-playbox");
     });
 
     quizCopyBtn?.addEventListener("click", async () => {
+      const rank = getRankInfo(score);
       const savedStr = `${savedTotal > 0 ? "+" : ""}${fmtQuizEur(savedTotal)}`;
       const summary = isSr
-        ? `WanderCheap Putni račun: ${score}/${quizDeck.length} pogođenih cena · Sačuvano od zamki: ${savedStr} (${getRank(score)}) · https://wandercheap.com/sr`
-        : `WanderCheap Local Price Receipt: ${score}/${quizDeck.length} · Saved vs. tourist traps: ${savedStr} (${getRank(score)}) · https://wandercheap.com`;
+        ? `WanderCheap Putni račun: ${score}/${quizDeck.length} pogođenih cena · Sačuvano od zamki: ${savedStr} (${rank.emoji} ${rank.title}) · https://wandercheap.com/sr`
+        : `WanderCheap Local Price Receipt: ${score}/${quizDeck.length} · Saved vs. tourist traps: ${savedStr} (${rank.emoji} ${rank.title}) · https://wandercheap.com`;
       try {
         await navigator.clipboard.writeText(summary);
         const orig = quizCopyBtn.textContent;
@@ -1233,11 +1381,15 @@ const box = document.getElementById("wc-playbox");
     const picRevealFact = document.getElementById("wc-pic-reveal-fact");
     const picGuideLink = document.getElementById("wc-pic-guide-link");
     const picAttemptsLabel = document.getElementById("wc-pic-attempts-label");
-    const picDots = document.getElementById("wc-pic-dots");
+    const picMobileAttemptsEls = box.querySelectorAll("[data-pic-attempts-text]");
+    const picDotGroups = box.querySelectorAll("[data-pic-dots-group]");
+    const picControlsActive = document.getElementById("wc-pic-controls-active");
+    const picStarters = document.getElementById("wc-pic-starters");
     const picForm = document.getElementById("wc-pic-form") as HTMLFormElement | null;
     const picInput = document.getElementById("wc-pic-input") as HTMLInputElement | null;
     const picSubmit = document.getElementById("wc-pic-submit") as HTMLButtonElement | null;
     const picHistory = document.getElementById("wc-pic-history");
+    const picFooter = document.getElementById("wc-pic-footer");
     const picHintBtn = document.getElementById("wc-pic-hint-btn") as HTMLButtonElement | null;
     const picEndBtn = document.getElementById("wc-pic-end-btn");
     const picNextBtn = document.getElementById("wc-pic-next-btn");
@@ -1251,6 +1403,14 @@ const box = document.getElementById("wc-playbox");
     let picStreak = 0;
     let picFinished = false;
     let picDotStates: string[] = [];
+    let picEntries: Array<{
+      guessLabel: string;
+      badgeText: string;
+      badgeTone: string;
+      clueText: string;
+      clueTag: string;
+    }> = [];
+    let activePicEntryIdx = 0;
 
     try {
       const savedPic = JSON.parse(sessionStorage.getItem(PIC_SESSION_KEY) || "null");
@@ -1316,64 +1476,131 @@ const box = document.getElementById("wc-playbox");
           ? `Pokušaj ${picAttempts} / ${MAX_PIC_ATTEMPTS}`
           : `Attempt ${picAttempts} / ${MAX_PIC_ATTEMPTS}`;
       }
-      if (!picDots) return;
-      Array.from(picDots.children).forEach((dot, i) => {
-        const st = picDotStates[i];
-        if (st === "win") dot.className = "h-2.5 w-2.5 rounded-full bg-teal";
-        else if (st === "warm") dot.className = "h-2.5 w-2.5 rounded-full bg-honey";
-        else if (st === "miss") dot.className = "h-2.5 w-2.5 rounded-full bg-terra";
-        else dot.className = "h-2.5 w-2.5 rounded-full bg-sand-300";
+      picMobileAttemptsEls.forEach((el) => {
+        el.textContent = `${picAttempts}/${MAX_PIC_ATTEMPTS}`;
+      });
+      if (picAttempts > 0) {
+        picStarters?.setAttribute("data-mobile-collapse", "true");
+      } else {
+        picStarters?.removeAttribute("data-mobile-collapse");
+      }
+      picDotGroups.forEach((group, gi) => {
+        const sizeCls = gi === 0 ? "h-2 w-2" : "h-2.5 w-2.5";
+        Array.from(group.children).forEach((dot, i) => {
+          const st = picDotStates[i];
+          if (st === "win") dot.className = `${sizeCls} rounded-full bg-teal`;
+          else if (st === "warm") dot.className = `${sizeCls} rounded-full bg-honey`;
+          else if (st === "miss") dot.className = `${sizeCls} rounded-full bg-terra`;
+          else dot.className = `${sizeCls} rounded-full bg-sand-300`;
+        });
       });
     };
 
-    const appendPicEntry = (guessLabel: string, badgeText: string, badgeTone: string, clueText: string, clueTag = "") => {
+    const renderPicClueDeck = () => {
       if (!picHistory) return;
+      picHistory.innerHTML = "";
+      if (!picEntries.length) return;
+
+      const safeIdx = Math.min(Math.max(0, activePicEntryIdx), picEntries.length - 1);
+      const entry = picEntries[safeIdx];
       const toneClass =
-        badgeTone === "win"
+        entry.badgeTone === "win"
           ? "border-teal/40 bg-teal-soft/60 text-teal-deep"
-          : badgeTone === "warm"
+          : entry.badgeTone === "warm"
             ? "border-honey/40 bg-terra-soft/75 text-terra-deep"
             : "border-sand-200 bg-paper text-ink";
       const pillClass =
-        badgeTone === "win"
+        entry.badgeTone === "win"
           ? "bg-teal text-white"
-          : badgeTone === "warm"
+          : entry.badgeTone === "warm"
             ? "bg-honey text-white"
             : "bg-terra/15 text-terra-deep";
 
-      const row = document.createElement("div");
-      row.className = `rounded-2xl border p-3 ${toneClass}`;
+      const card = document.createElement("div");
+      card.className = `rounded-xl sm:rounded-2xl border p-2.5 sm:p-3.5 transition-colors ${toneClass}`;
 
+      // Top bar: In-place #1..#5 clue switcher pills (when 2+ clues exist) + current guess label + result badge
       const top = document.createElement("div");
-      top.className = "flex flex-wrap items-center justify-between gap-2";
+      top.className = "flex flex-wrap items-center justify-between gap-1.5 sm:gap-2";
 
-      const left = document.createElement("span");
-      left.className = "font-mono text-xs font-bold";
-      left.textContent = guessLabel;
+      const leftWrap = document.createElement("div");
+      leftWrap.className = "flex min-w-0 items-center gap-1.5";
 
-      const right = document.createElement("span");
-      right.className = `rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold ${pillClass}`;
-      right.textContent = badgeText;
-
-      top.appendChild(left);
-      top.appendChild(right);
-      row.appendChild(top);
-
-      if (clueText) {
-        const clue = document.createElement("p");
-        clue.className = "mt-2 text-[13px] leading-relaxed font-medium text-ink";
-        if (clueTag) {
-          const tag = document.createElement("span");
-          tag.className =
-            "mr-2 inline-block rounded-md border border-teal/30 bg-teal-soft px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-teal-deep";
-          tag.textContent = clueTag;
-          clue.appendChild(tag);
-        }
-        clue.appendChild(document.createTextNode(clueText));
-        row.appendChild(clue);
+      if (picEntries.length > 1) {
+        const tabs = document.createElement("div");
+        tabs.className = "flex shrink-0 items-center gap-1";
+        picEntries.forEach((item, idx) => {
+          const tab = document.createElement("button");
+          tab.type = "button";
+          const isCurrent = idx === safeIdx;
+          const dotTone =
+            item.badgeTone === "win"
+              ? isCurrent
+                ? "bg-teal text-white border-teal"
+                : "bg-teal-soft text-teal-deep border-teal/35"
+              : item.badgeTone === "warm"
+                ? isCurrent
+                  ? "bg-terra text-white border-terra"
+                  : "bg-white/90 text-terra-deep border-honey/45"
+                : isCurrent
+                  ? "bg-ink text-white border-ink"
+                  : "bg-white/80 text-muted border-sand-300";
+          tab.className = `cursor-pointer rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none transition ${dotTone}`;
+          tab.textContent = `#${idx + 1}`;
+          tab.setAttribute(
+            "aria-label",
+            isSr ? `Prikaži trag ${idx + 1}` : `Show clue ${idx + 1}`
+          );
+          tab.addEventListener("click", () => {
+            activePicEntryIdx = idx;
+            renderPicClueDeck();
+          });
+          tabs.appendChild(tab);
+        });
+        leftWrap.appendChild(tabs);
       }
 
-      picHistory.prepend(row);
+      const leftLabel = document.createElement("span");
+      leftLabel.className = "truncate font-mono text-[11px] sm:text-xs font-bold";
+      leftLabel.textContent = entry.guessLabel;
+      leftWrap.appendChild(leftLabel);
+
+      const rightBadge = document.createElement("span");
+      rightBadge.className = `shrink-0 rounded-full px-2 py-0.5 sm:px-2.5 font-mono text-[10px] sm:text-[11px] font-bold ${pillClass}`;
+      rightBadge.textContent = entry.badgeText;
+
+      top.appendChild(leftWrap);
+      top.appendChild(rightBadge);
+      card.appendChild(top);
+
+      if (entry.clueText) {
+        const clue = document.createElement("p");
+        clue.className =
+          "mt-1.5 sm:mt-2 text-xs sm:text-[13px] leading-snug sm:leading-relaxed font-medium text-ink";
+        if (entry.clueTag) {
+          const tag = document.createElement("span");
+          tag.className =
+            "mr-1.5 inline-block rounded-md border border-teal/30 bg-teal-soft px-1.5 py-0.5 font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-wider text-teal-deep";
+          tag.textContent = entry.clueTag;
+          clue.appendChild(tag);
+        }
+        clue.appendChild(document.createTextNode(entry.clueText));
+        card.appendChild(clue);
+      }
+
+      picHistory.appendChild(card);
+    };
+
+    const appendPicEntry = (
+      guessLabel: string,
+      badgeText: string,
+      badgeTone: string,
+      clueText: string,
+      clueTag = ""
+    ) => {
+      picEntries.push({ guessLabel, badgeText, badgeTone, clueText, clueTag });
+      activePicEntryIdx = picEntries.length - 1;
+      renderPicClueDeck();
     };
 
     const finishPictureRound = (won: boolean) => {
@@ -1383,6 +1610,9 @@ const box = document.getElementById("wc-playbox");
       if (picInput) picInput.disabled = true;
       if (picSubmit) picSubmit.disabled = true;
       if (picHintBtn) picHintBtn.disabled = true;
+      picControlsActive?.setAttribute("data-mobile-collapse", "true");
+      picHistory?.setAttribute("data-mobile-collapse", "true");
+      picFooter?.setAttribute("data-mobile-collapse", "true");
 
       let earned = 0;
       if (won) {
@@ -1425,6 +1655,8 @@ const box = document.getElementById("wc-playbox");
       picAttempts = 0;
       picFinished = false;
       picDotStates = [];
+      picEntries = [];
+      activePicEntryIdx = 0;
       if (picImg && !isInitial) {
         const smSrc = item.image.replace(/\.webp$/, "-sm.webp");
         picImg.setAttribute("src", smSrc);
@@ -1443,6 +1675,10 @@ const box = document.getElementById("wc-playbox");
       }
       if (picSubmit) picSubmit.disabled = false;
       if (picHintBtn) picHintBtn.disabled = false;
+      picControlsActive?.removeAttribute("data-mobile-collapse");
+      picStarters?.removeAttribute("data-mobile-collapse");
+      picHistory?.removeAttribute("data-mobile-collapse");
+      picFooter?.removeAttribute("data-mobile-collapse");
       picReveal?.classList.add("hidden");
       updatePicDots();
       updatePicScoreUI();
@@ -1469,7 +1705,7 @@ const box = document.getElementById("wc-playbox");
       if (!trimmed && !isManualHint) return;
 
       const clueIdx = Math.min(picAttempts, item.clues.length - 1);
-      const clueTag = `💡 ${isSr ? "Asocijacija" : "Association"} #${picAttempts + 1}`;
+      const clueTag = `💡 ${isSr ? "Trag" : "Clue"} #${picAttempts + 1}`;
       const nextClue = item.clues[clueIdx];
       picAttempts++;
 
@@ -1506,7 +1742,7 @@ const box = document.getElementById("wc-playbox");
           trimmed,
           isSr ? `🎯 Tačno! +${earned} poena` : `🎯 Spot on! +${earned} pts`,
           "win",
-          `${item.title} — ${item.city}, ${item.country}`
+          `${item.title} · ${item.city}, ${item.country}`
         );
         finishPictureRound(true);
         return;
@@ -1632,7 +1868,7 @@ const box = document.getElementById("wc-playbox");
       );
     });
 
-    // --- Click-to-Zoom (~1.9x pure GPU FLIP transform, zero layout/blur stutter) ---
+    // --- Click-to-Zoom (0ms instant GPU FLIP transform + background hi-res swap, zero box-shadow paint jank) ---
     const picZoomWrap = document.getElementById("wc-pic-zoom-wrap");
     let activeZoom: {
       backdrop: HTMLDivElement;
@@ -1670,49 +1906,69 @@ const box = document.getElementById("wc-playbox");
         const dy = backRect.top - targetTop;
         const sx = backRect.width / targetW;
         const sy = backRect.height / targetH;
-        clone.style.boxShadow = "0 6px 20px -12px rgba(0,0,0,0.18)";
+        clone.style.transition = "transform 250ms cubic-bezier(0.22, 1, 0.36, 1)";
         clone.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
         clone.addEventListener("transitionend", cleanup, { once: true });
-        setTimeout(cleanup, 380);
+        setTimeout(cleanup, 290);
       } else {
         cleanup();
       }
     };
 
-    const openPicZoom = async () => {
+    const openPicZoom = () => {
       if (!picImg || activeZoom || zoomBusy) return;
+      const rect = picImg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       zoomBusy = true;
 
       try {
+        const currentSrc = picImg.currentSrc || picImg.src;
+        const fullSrc = picImg.getAttribute("data-full-src") || currentSrc;
+
         const clone = document.createElement("img");
-        clone.src = picImg.getAttribute("data-full-src") || picImg.currentSrc || picImg.src;
+        // Start immediately with already-decoded thumbnail for 0ms tap response
+        clone.src = currentSrc;
         clone.alt = picImg.alt || "";
-        clone.decoding = "sync";
+        clone.decoding = "async";
         clone.className = "wc-cursor-zoom-out";
 
-        // Pre-decode full bitmap in memory BEFORE mounting or hiding thumbnail (zero frame drop)
-        if (clone.decode) {
-          await clone.decode().catch(() => {});
-        }
-
-        const rect = picImg.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-
-        const pad = 16;
+        const isMobileViewport = window.innerWidth < 640;
+        const pad = isMobileViewport ? 12 : 20;
         const maxW = Math.max(240, window.innerWidth - pad * 2);
         const maxH = Math.max(180, window.innerHeight - pad * 2);
-        const scale = Math.min(1.9, maxW / rect.width, maxH / rect.height);
-        const targetW = Math.round(rect.width * scale);
-        const targetH = Math.round(rect.height * scale);
+        const aspect = rect.width / rect.height;
 
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const targetLeft = Math.round(
-          Math.max(pad, Math.min(window.innerWidth - pad - targetW, cx - targetW / 2))
-        );
-        const targetTop = Math.round(
-          Math.max(pad, Math.min(window.innerHeight - pad - targetH, cy - targetH / 2))
-        );
+        let targetW: number;
+        let targetH: number;
+        if (isMobileViewport) {
+          targetW = maxW;
+          targetH = Math.round(targetW / aspect);
+          if (targetH > maxH) {
+            targetH = maxH;
+            targetW = Math.round(targetH * aspect);
+          }
+        } else {
+          const scale = Math.min(1.9, maxW / rect.width, maxH / rect.height);
+          targetW = Math.round(rect.width * scale);
+          targetH = Math.round(rect.height * scale);
+        }
+
+        const targetLeft = isMobileViewport
+          ? Math.round((window.innerWidth - targetW) / 2)
+          : Math.round(
+              Math.max(
+                pad,
+                Math.min(window.innerWidth - pad - targetW, rect.left + rect.width / 2 - targetW / 2)
+              )
+            );
+        const targetTop = isMobileViewport
+          ? Math.round((window.innerHeight - targetH) / 2)
+          : Math.round(
+              Math.max(
+                pad,
+                Math.min(window.innerHeight - pad - targetH, rect.top + rect.height / 2 - targetH / 2)
+              )
+            );
 
         const dx = rect.left - targetLeft;
         const dy = rect.top - targetTop;
@@ -1723,9 +1979,10 @@ const box = document.getElementById("wc-playbox");
         const backdrop = document.createElement("div");
         backdrop.className = "wc-cursor-zoom-out";
         backdrop.style.cssText =
-          "position:fixed;inset:0;z-index:9998;background:rgba(18,28,25,0.52);opacity:0;will-change:opacity;transition:opacity 300ms cubic-bezier(0.2,0.9,0.25,1);";
+          "position:fixed;inset:0;z-index:9998;background:rgba(18,28,25,0.58);opacity:0;will-change:opacity;transition:opacity 240ms ease;";
 
-        clone.style.cssText = `position:fixed;z-index:9999;object-fit:cover;left:${targetLeft}px;top:${targetTop}px;width:${targetW}px;height:${targetH}px;border-radius:1.25rem;transform-origin:0 0;will-change:transform;backface-visibility:hidden;transform:translate3d(${dx}px,${dy}px,0) scale(${sx},${sy});box-shadow:0 8px 24px -12px rgba(0,0,0,0.2);`;
+        // Static shadow (never animate box-shadow!) so 100% of frames run on GPU compositor
+        clone.style.cssText = `position:fixed;z-index:9999;object-fit:cover;left:${targetLeft}px;top:${targetTop}px;width:${targetW}px;height:${targetH}px;border-radius:1.15rem;transform-origin:0 0;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translate3d(${dx}px,${dy}px,0) scale(${sx},${sy});box-shadow:0 24px 54px -16px rgba(0,0,0,0.48);`;
 
         const onKey = (e: KeyboardEvent) => {
           if (e.key === "Escape") closePicZoom();
@@ -1737,7 +1994,6 @@ const box = document.getElementById("wc-playbox");
 
         document.body.appendChild(backdrop);
         document.body.appendChild(clone);
-        // Commit initial FLIP transform before enabling GPU transition
         void clone.offsetWidth;
         picImg.style.visibility = "hidden";
 
@@ -1752,17 +2008,33 @@ const box = document.getElementById("wc-playbox");
           closing: false,
         };
 
+        const upgradeToFullRes = () => {
+          if (!fullSrc || fullSrc === currentSrc || !activeZoom || activeZoom.closing) return;
+          const hi = new Image();
+          hi.decoding = "async";
+          hi.src = fullSrc;
+          const swap = () => {
+            if (activeZoom && !activeZoom.closing && activeZoom.clone === clone) {
+              clone.src = fullSrc;
+            }
+          };
+          if (hi.decode) {
+            hi.decode().then(swap).catch(() => {});
+          } else {
+            hi.onload = swap;
+          }
+        };
+
         if (reduceMotion) {
           backdrop.style.opacity = "1";
           clone.style.transform = "translate3d(0,0,0) scale(1,1)";
-          clone.style.boxShadow = "0 32px 80px -16px rgba(0,0,0,0.55)";
+          upgradeToFullRes();
         } else {
           requestAnimationFrame(() => {
             backdrop.style.opacity = "1";
-            clone.style.transition =
-              "transform 340ms cubic-bezier(0.2, 0.9, 0.25, 1), box-shadow 340ms ease";
+            clone.style.transition = "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)";
             clone.style.transform = "translate3d(0, 0, 0) scale(1, 1)";
-            clone.style.boxShadow = "0 32px 80px -16px rgba(0,0,0,0.55)";
+            clone.addEventListener("transitionend", upgradeToFullRes, { once: true });
           });
         }
       } finally {

@@ -895,9 +895,9 @@ const allGuidesHref = localizePath("/guides", lang);
             : "Compare researched 2027 per-person daily travel costs in euros across popular European and Asian destinations for three travel styles: Shoestring (quiet hostels & bakeries), Cozy Budget (private guesthouses & local eateries), and Slow Comfort (boutique apartments & guided sights)."}
         </p>
 
-        <div class="mt-6 overflow-x-auto">
-          <table class="w-full min-w-[580px] border-collapse text-left text-sm">
-            <thead>
+        <div class="mt-6">
+          <table class="wc-bench-table w-full border-collapse text-left text-sm">
+            <thead class="max-sm:sr-only">
               <tr class="border-b border-sand-200 font-mono text-[11px] uppercase tracking-wider text-muted">
                 <th class="py-3 pr-4">{isSr ? "Destinacija" : "Destination"}</th>
                 <th class="py-3 px-3">{isSr ? "Skromno" : "Shoestring"}</th>
@@ -906,27 +906,44 @@ const allGuidesHref = localizePath("/guides", lang);
                 <th class="py-3 pl-3">{isSr ? "Vodič" : "Field Guide"}</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-sand-200/70">
+            <tbody class="max-sm:grid max-sm:gap-2.5 sm:divide-y sm:divide-sand-200/70">
               {benchmarkRows.map((d) => {
                 const t0 = d.tiers[0].stay + d.tiers[0].food + d.tiers[0].transport + d.tiers[0].fun;
                 const t1 = d.tiers[1].stay + d.tiers[1].food + d.tiers[1].transport + d.tiers[1].fun;
                 const t2 = d.tiers[2].stay + d.tiers[2].food + d.tiers[2].transport + d.tiers[2].fun;
                 return (
-                  <tr class="hover:bg-paper/70">
-                    <td class="py-3 pr-4 font-semibold text-ink">
+                  <tr class="max-sm:grid max-sm:grid-cols-3 max-sm:items-center max-sm:gap-1.5 max-sm:rounded-2xl max-sm:border max-sm:border-sand-200 max-sm:bg-paper/75 max-sm:p-3 sm:hover:bg-paper/70">
+                    <td class="max-sm:col-span-2 max-sm:p-0 py-3 pr-4 font-semibold text-ink">
                       {d.name} <span class="font-normal text-xs text-muted">· {d.country}</span>
                     </td>
-                    <td class="py-3 px-3 font-mono text-xs text-muted">{isSr ? `${t0} €/dan` : `€${t0}/day`}</td>
-                    <td class="py-3 px-3 font-mono text-xs font-bold text-teal-deep">{isSr ? `${t1} €/dan` : `€${t1}/day`}</td>
-                    <td class="py-3 px-3 font-mono text-xs text-muted">{isSr ? `${t2} €/dan` : `€${t2}/day`}</td>
-                    <td class="py-3 pl-3 text-xs font-semibold">
+                    <td
+                      data-tier-label={isSr ? "Skromno" : "Shoestring"}
+                      class="wc-bench-tier max-sm:order-3 max-sm:rounded-xl max-sm:border max-sm:border-sand-200/80 max-sm:bg-white max-sm:px-2 max-sm:py-1.5 py-3 px-3 font-mono text-xs text-muted"
+                    >
+                      {isSr ? `${t0} €/dan` : `€${t0}/day`}
+                    </td>
+                    <td
+                      data-tier-label={isSr ? "Prijatan" : "Cozy"}
+                      class="wc-bench-tier max-sm:order-4 max-sm:rounded-xl max-sm:border max-sm:border-teal/30 max-sm:bg-teal-soft/75 max-sm:px-2 max-sm:py-1.5 py-3 px-3 font-mono text-xs font-bold text-teal-deep"
+                    >
+                      {isSr ? `${t1} €/dan` : `€${t1}/day`}
+                    </td>
+                    <td
+                      data-tier-label={isSr ? "Komfor" : "Comfort"}
+                      class="wc-bench-tier max-sm:order-5 max-sm:rounded-xl max-sm:border max-sm:border-sand-200/80 max-sm:bg-white max-sm:px-2 max-sm:py-1.5 py-3 px-3 font-mono text-xs text-muted"
+                    >
+                      {isSr ? `${t2} €/dan` : `€${t2}/day`}
+                    </td>
+                    <td class="max-sm:order-2 max-sm:col-span-1 max-sm:p-0 max-sm:text-right py-3 pl-3 text-xs font-semibold">
                       {d.slug ? (
-                        <a href={`${guidePrefix}${d.slug}`} class="text-teal hover:text-terra hover:underline underline-offset-4">
-                          {isSr ? "Otvori vodič →" : "Read guide →"}
+                        <a href={`${guidePrefix}${d.slug}`} class="whitespace-nowrap text-teal hover:text-terra hover:underline underline-offset-4">
+                          <span class="sm:hidden">{isSr ? "Vodič →" : "Guide →"}</span>
+                          <span class="hidden sm:inline">{isSr ? "Otvori vodič →" : "Read guide →"}</span>
                         </a>
                       ) : (
-                        <a href={localizePath("/guides/cheapest-places-to-travel-europe", lang)} class="text-muted hover:text-teal">
-                          {isSr ? "Uporedi u Evropi →" : "Europe index →"}
+                        <a href={localizePath("/guides/cheapest-places-to-travel-europe", lang)} class="whitespace-nowrap text-muted hover:text-teal">
+                          <span class="sm:hidden">{isSr ? "Evropa →" : "Index →"}</span>
+                          <span class="hidden sm:inline">{isSr ? "Uporedi u Evropi →" : "Europe index →"}</span>
                         </a>
                       )}
                     </td>
@@ -936,6 +953,24 @@ const allGuidesHref = localizePath("/guides", lang);
             </tbody>
           </table>
         </div>
+        <style>
+          @media (max-width: 639px) {
+            .wc-bench-table,
+            .wc-bench-table tbody {
+              display: block;
+            }
+            .wc-bench-tier::before {
+              content: attr(data-tier-label);
+              display: block;
+              font-size: 9px;
+              font-weight: 600;
+              text-transform: uppercase;
+              letter-spacing: 0.06em;
+              opacity: 0.75;
+              margin-bottom: 1px;
+            }
+          }
+        </style>
       </section>
 
       <!-- Calculator SEO FAQ Section -->

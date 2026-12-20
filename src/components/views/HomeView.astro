@@ -160,7 +160,13 @@ const homeSchemas = [
           <!-- Quick Spotlight Banner to Interactive Notebook -->
           <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-terra/25 bg-terra-soft/65 px-4 py-3 shadow-xs">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-terra text-sm text-white" aria-hidden="true">🖼️</span>
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-terra text-white shadow-2xs" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                  <circle cx="8.5" cy="9.5" r="1.5" />
+                  <path d="m21 15-4.5-4.5L7 20" />
+                </svg>
+              </span>
               <div class="min-w-0">
                 <p class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-terra-deep">
                   {lang === "sr" ? "Interaktivna sveska · Novo" : "Interactive Journal · New"}
@@ -195,7 +201,7 @@ const homeSchemas = [
             <a
               href={localizePath(`/guides/${peekGuide.id}`, lang)}
               aria-label={`${t.featuredDispatch}: ${peekGuide.data.title}`}
-              class="group/peek hidden sm:block absolute right-0 -top-2 w-56 rotate-[5.5deg] rounded-3xl border border-sand-200 bg-white p-2.5 pb-4 shadow-[0_14px_32px_-16px_rgba(31,42,40,0.22)] transition-[transform,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-4 hover:translate-x-2 hover:rotate-[8.5deg] hover:scale-[1.03] hover:shadow-[0_26px_48px_-16px_rgba(31,42,40,0.28)] will-change-transform"
+              class="group/peek hidden sm:block absolute right-0 -top-2 w-56 rotate-[5.5deg] rounded-3xl border border-sand-200 bg-white p-2.5 pb-4 shadow-[0_14px_32px_-16px_rgba(31,42,40,0.22)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-4 hover:translate-x-2 hover:rotate-[8.5deg] hover:scale-[1.03] will-change-transform"
             >
               <img
                 src={peekSmall}
@@ -217,7 +223,7 @@ const homeSchemas = [
           {heroGuide && (
             <a
               href={localizePath(`/guides/${heroGuide.id}`, lang)}
-              class="group relative z-10 block sm:mr-8 -rotate-[1.2deg] rounded-[2rem] border border-sand-200 bg-white p-3 pb-5 shadow-[0_28px_60px_-28px_rgba(15,76,92,0.34)] transition-[transform,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rotate-0 hover:-translate-y-1 hover:shadow-[0_34px_66px_-26px_rgba(15,76,92,0.38)] will-change-transform sm:p-4 sm:pb-6"
+              class="group relative z-10 block sm:mr-8 -rotate-[1.2deg] rounded-[2rem] border border-sand-200 bg-white p-3 pb-5 shadow-[0_28px_60px_-28px_rgba(15,76,92,0.34)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rotate-0 hover:-translate-y-1 will-change-transform sm:p-4 sm:pb-6"
             >
               <div class="relative overflow-hidden rounded-[1.4rem] bg-cream">
                 <img

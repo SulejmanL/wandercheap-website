@@ -133,7 +133,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
             <!-- FRONT SIDE: Vintage Mystery Postcard -->
             <div
               data-curio-surface="front"
-              class="wc-flip-face wc-flip-front wc-postcard-paper relative min-w-0 cursor-pointer overflow-hidden rounded-[1.4rem] sm:rounded-[1.65rem] border border-[#D4C5AE] bg-[#FAF5EB] shadow-[0_22px_50px_-26px_rgba(27,36,40,0.34)]"
+              class="wc-flip-face wc-flip-front wc-postcard-paper relative min-w-0 cursor-pointer overflow-hidden rounded-[1.4rem] sm:rounded-[1.65rem] border border-[#D4C5AE] bg-[#FAF5EB] shadow-[0_14px_28px_-18px_rgba(27,36,40,0.26)]"
             >
               <div class="wc-airmail-bar" aria-hidden="true"></div>
 
@@ -243,7 +243,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
             <!-- BACK SIDE: Compact Mobile Collage + Divided Desktop Carte Postale -->
             <div
               data-curio-surface="back"
-              class="wc-flip-face wc-flip-back wc-postcard-paper relative min-w-0 cursor-pointer overflow-hidden rounded-[1.4rem] sm:rounded-[1.65rem] border border-[#CBBAA0] bg-[#F8F1E3] shadow-[0_22px_50px_-26px_rgba(27,36,40,0.36)]"
+              class="wc-flip-face wc-flip-back wc-postcard-paper relative min-w-0 cursor-pointer overflow-hidden rounded-[1.4rem] sm:rounded-[1.65rem] border border-[#CBBAA0] bg-[#F8F1E3] shadow-[0_14px_28px_-18px_rgba(27,36,40,0.28)]"
             >
               <div class="wc-airmail-bar" aria-hidden="true"></div>
 
@@ -403,10 +403,10 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
 
       <!-- PANEL 2: Expedition Roulette Compass Game -->
       <div data-pb-panel="compass" class="mt-4 sm:mt-6 hidden">
-        <div class="rounded-[1.4rem] sm:rounded-[1.75rem] border border-sand-200 bg-white p-3.5 sm:p-7">
-          <!-- Compact 2-Row Mobile / 1-Row Desktop Vibe + Budget + Sound Controls -->
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sand-200/80 pb-2.5 sm:pb-3.5">
-            <div class="flex flex-wrap items-center gap-1 sm:gap-1.5" id="wc-comp-vibes" role="group" aria-label={isSr ? "Vajb putovanja" : "Travel vibe"}>
+        <div class="rounded-[1.4rem] sm:rounded-[1.75rem] border border-sand-200 bg-white p-3 sm:p-7">
+          <!-- Guaranteed 2-Row Mobile (4-col vibe grid) / 1-Row Desktop Controls -->
+          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2 border-b border-sand-200/80 pb-2.5 sm:pb-3.5">
+            <div class="grid w-full grid-cols-4 gap-1 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-1.5" id="wc-comp-vibes" role="group" aria-label={isSr ? "Vajb putovanja" : "Travel vibe"}>
               {[
                 { id: "all", icon: "🌍", label: isSr ? "Sve" : "All" },
                 { id: "sea", icon: "🌊", label: isSr ? "More" : "Sea" },
@@ -416,13 +416,13 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                 <button
                   type="button"
                   data-comp-vibe={v.id}
-                  class={`cursor-pointer inline-flex items-center gap-1 rounded-full border px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-semibold transition ${
+                  class={`cursor-pointer inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border px-1.5 py-1 sm:px-3 sm:py-1.5 text-[10.5px] sm:text-xs font-semibold transition ${
                     i === 0
                       ? "border-teal bg-teal text-white shadow-2xs"
                       : "border-sand-200 bg-paper text-ink hover:border-teal/50"
                   }`}
                 >
-                  <span aria-hidden="true" class="text-[11px] sm:text-[12px]">{v.icon}</span>
+                  <span aria-hidden="true" class="text-[10.5px] sm:text-[12px]">{v.icon}</span>
                   <span>{v.label}</span>
                 </button>
               ))}
@@ -468,9 +468,9 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
           </div>
 
           <!-- Centerpiece Game Arena -->
-          <div class="mt-3.5 grid items-center gap-3.5 sm:mt-5 sm:gap-6 lg:grid-cols-12 lg:gap-8">
+          <div class="mt-2.5 grid items-center gap-2.5 sm:mt-5 sm:gap-6 lg:grid-cols-12 lg:gap-8">
             <div class="flex flex-col items-center justify-center lg:col-span-6">
-              <div class="relative flex h-[13.25rem] w-[13.25rem] sm:h-[18.5rem] sm:w-[18.5rem] lg:h-[19.5rem] lg:w-[19.5rem] items-center justify-center select-none">
+              <div class="relative flex h-[11.25rem] w-[11.25rem] sm:h-[18.5rem] sm:w-[18.5rem] lg:h-[19.5rem] lg:w-[19.5rem] items-center justify-center select-none">
                 <div
                   id="wc-comp-ping"
                   class="pointer-events-none absolute inset-6 sm:inset-8 rounded-full border-2 border-honey/0 opacity-0"
@@ -551,32 +551,32 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
             <div class="min-w-0 lg:col-span-6">
               <div
                 id="wc-comp-card"
-                class="wc-boarding-card relative overflow-hidden rounded-2xl sm:rounded-3xl border border-sand-200 bg-paper p-3.5 sm:p-6 shadow-[0_18px_38px_-26px_rgba(27,36,40,0.28)] transition-transform duration-300"
+                class="wc-boarding-card relative overflow-hidden rounded-2xl sm:rounded-3xl border border-sand-200 bg-paper p-3 sm:p-6 shadow-[0_18px_38px_-26px_rgba(27,36,40,0.28)] transition-transform duration-300"
               >
-                <div class="flex items-center justify-between gap-2 border-b border-dashed border-sand-300 pb-2 sm:pb-3">
+                <div class="flex items-center justify-between gap-2 border-b border-dashed border-sand-300 pb-1.5 sm:pb-3">
                   <div class="flex min-w-0 items-center gap-1 sm:gap-1.5">
                     <span
                       id="wc-comp-status"
-                      class="truncate font-mono text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.13em] text-terra"
+                      class="truncate font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.13em] text-terra"
                     >
                       {isSr ? "✦ Izvučena ruta" : "✦ Drawn Route"}
                     </span>
                     <span class="text-sand-300" aria-hidden="true">·</span>
                     <span
                       id="wc-comp-bearing"
-                      class="shrink-0 font-mono text-[10px] sm:text-[10.5px] font-bold text-muted"
+                      class="shrink-0 font-mono text-[9.5px] sm:text-[10.5px] font-bold text-muted"
                     >
                       126° SE
                     </span>
                   </div>
                   <span
                     id="wc-comp-cost"
-                    class="shrink-0 rounded-full border border-teal/25 bg-teal-soft px-2.5 py-0.5 sm:px-3 font-mono text-[11px] sm:text-xs font-bold text-teal-deep"
+                    class="shrink-0 rounded-full border border-teal/25 bg-teal-soft px-2 py-0.5 sm:px-3 font-mono text-[10.5px] sm:text-xs font-bold text-teal-deep"
                   ></span>
                 </div>
 
-                <div class="mt-2.5 sm:mt-4 flex items-center gap-2.5 sm:gap-3.5">
-                  <div class="h-12 w-12 sm:h-[4.5rem] sm:w-[4.5rem] shrink-0 overflow-hidden rounded-xl sm:rounded-2xl border-2 border-white bg-cream shadow-sm ring-1 ring-sand-200">
+                <div class="mt-2 sm:mt-4 flex items-center gap-2.5 sm:gap-3.5">
+                  <div class="h-10 w-10 sm:h-[4.5rem] sm:w-[4.5rem] shrink-0 overflow-hidden rounded-xl sm:rounded-2xl border-2 border-white bg-cream shadow-sm ring-1 ring-sand-200">
                     <img
                       id="wc-comp-photo"
                       src={emptyPixel}
@@ -590,19 +590,19 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                   </div>
                   <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-baseline gap-1.5 sm:gap-2">
-                      <h3 id="wc-comp-city" class="font-serif text-[1.18rem] font-semibold leading-tight text-ink sm:text-[1.85rem]"></h3>
+                      <h3 id="wc-comp-city" class="font-serif text-[1.1rem] font-semibold leading-tight text-ink sm:text-[1.85rem]"></h3>
                       <span
                         id="wc-comp-code-pill"
-                        class="rounded-md bg-cream px-1.5 py-0.5 font-mono text-[9.5px] sm:text-[10px] font-bold text-teal-deep border border-sand-200"
+                        class="rounded-md bg-cream px-1.5 py-0.5 font-mono text-[9px] sm:text-[10px] font-bold text-teal-deep border border-sand-200"
                       ></span>
                     </div>
-                    <p id="wc-comp-country" class="mt-0.5 font-mono text-[10.5px] sm:text-[11.5px] text-muted"></p>
+                    <p id="wc-comp-country" class="mt-0.5 font-mono text-[10px] sm:text-[11.5px] text-muted"></p>
                   </div>
                 </div>
 
-                <p id="wc-comp-fact" class="mt-2 sm:mt-3.5 text-[12.5px] sm:text-sm leading-snug sm:leading-relaxed text-ink/90"></p>
+                <p id="wc-comp-fact" class="mt-1.5 sm:mt-3.5 line-clamp-2 sm:line-clamp-none text-xs sm:text-sm leading-snug sm:leading-relaxed text-ink/90"></p>
 
-                <div class="mt-3 sm:mt-5 flex items-center gap-2 border-t border-sand-200/90 pt-2.5 sm:pt-4">
+                <div class="mt-2.5 sm:mt-5 flex items-center gap-2 border-t border-sand-200/90 pt-2 sm:pt-4">
                   <a
                     id="wc-comp-guide-link"
                     href={guidePrefix}
@@ -775,16 +775,33 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
             <!-- End-of-Round Stamped Market Receipt -->
             <div id="wc-quiz-done" class="hidden py-0.5 sm:py-2">
               <div class="mx-auto max-w-xl">
-                <div class="flex items-start justify-between gap-2.5 border-b border-dashed border-[#CBBAA0] pb-2.5 sm:pb-3.5">
-                  <div class="min-w-0">
-                    <p class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-terra">
-                      {isSr ? "✦ Putni račun zaključen" : "✦ Local Receipt Stamped"}
-                    </p>
-                    <h3 id="wc-quiz-rank" class="mt-1 font-serif text-xl font-semibold text-ink sm:text-3xl"></h3>
+                <div class="flex items-center justify-between gap-2.5 border-b border-dashed border-[#CBBAA0] pb-2.5 sm:pb-3.5">
+                  <div class="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
+                    <div
+                      class="flex h-11 w-11 sm:h-13 sm:w-13 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl border border-[#CBBAA0] bg-[#F2E9D8] p-1.5 sm:p-2 text-[#2F5548] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        id="wc-quiz-rank-icon"
+                        class="h-7 w-7 sm:h-8 sm:w-8"
+                        viewBox="0 0 48 48"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.65"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="font-mono text-[9.5px] sm:text-xs font-bold uppercase tracking-[0.14em] text-terra">
+                        {isSr ? "✦ Putni račun zaključen" : "✦ Local Receipt Stamped"}
+                      </p>
+                      <h3 id="wc-quiz-rank" class="mt-0.5 font-serif text-[1.15rem] leading-tight font-semibold text-ink sm:text-2xl"></h3>
+                    </div>
                   </div>
 
                   <div
-                    class="flex h-12 w-12 sm:h-16 sm:w-16 shrink-0 -rotate-6 flex-col items-center justify-center rounded-full border-2 border-dashed border-[#2F5548]/75 bg-white/75 text-center font-mono font-bold uppercase leading-none text-[#2F5548]"
+                    class="flex h-12 w-12 sm:h-15 sm:w-15 shrink-0 -rotate-6 flex-col items-center justify-center rounded-full border-2 border-dashed border-[#2F5548]/75 bg-white/75 text-center font-mono font-bold uppercase leading-none text-[#2F5548]"
                     aria-hidden="true"
                   >
                     <span class="text-[6px] tracking-widest opacity-75">LOCAL</span>
@@ -845,12 +862,12 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
         </div>
       </div>
 
-      <!-- PANEL 4: Guess What's in the Picture (5 Attempts + Distance + Associations) -->
+      <!-- PANEL 4: Guess What's in the Picture (Mobile-Compact + 5 Attempts + Distance + Associations) -->
       <div data-pb-panel="picture" class="mt-4 sm:mt-6">
-        <div class="grid gap-5 rounded-[1.5rem] sm:rounded-[1.75rem] border border-sand-200 bg-white p-4 sm:p-8 lg:grid-cols-12">
+        <div class="grid gap-3 rounded-[1.4rem] sm:rounded-[1.75rem] border border-sand-200 bg-white p-3 sm:gap-5 sm:p-8 lg:grid-cols-12">
           <!-- Left: Framed authentic photo -->
           <div class="min-w-0 flex flex-col justify-between lg:col-span-5">
-            <div class="rounded-2xl sm:rounded-3xl border border-sand-200 bg-paper p-2.5 sm:p-3 shadow-xs">
+            <div class="rounded-2xl sm:rounded-3xl border border-sand-200 bg-paper p-2 sm:p-3 shadow-xs">
               <div
                 id="wc-pic-zoom-wrap"
                 role="button"
@@ -863,60 +880,73 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                   id="wc-pic-img"
                   src={initialPictureSmall}
                   srcset={`${initialPictureSmall} 520w, ${initialPicture.image} 960w`}
-                  sizes="(max-width: 640px) calc(100vw - 130px), (max-width: 1024px) 520px, 420px"
+                  sizes="(max-width: 640px) calc(100vw - 110px), (max-width: 1024px) 520px, 420px"
                   data-full-src={initialPicture.image}
-                  alt={isSr ? "Zagonetna putna destinacija — pogodi šta je na slici" : "Mystery travel landmark — guess what's in the picture"}
+                  alt={isSr ? "Zagonetna putna destinacija · pogodi šta je na slici" : "Mystery travel landmark · guess what's in the picture"}
                   width="520"
                   height="390"
                   loading="lazy"
                   decoding="async"
-                  class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  class="aspect-[16/10] sm:aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                 />
-                <div class="pointer-events-none absolute inset-x-2.5 top-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="pointer-events-none absolute inset-x-2 top-2 sm:inset-x-2.5 sm:top-2.5 flex flex-wrap items-center justify-between gap-2">
                   <span
                     id="wc-pic-counter"
-                    class="rounded-full border border-white/60 bg-paper/92 px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[10px] sm:text-[11px] font-bold text-teal-deep shadow-xs backdrop-blur-sm"
+                    class="rounded-full border border-white/60 bg-paper/92 px-2 py-0.5 sm:px-3 sm:py-1 font-mono text-[10px] sm:text-[11px] font-bold text-teal-deep shadow-xs backdrop-blur-sm"
                   >
                     01 / {String(pictureItems.length).padStart(2, "0")}
                   </span>
                   <span
                     id="wc-pic-streak"
-                    class="rounded-full border border-white/60 bg-paper/92 px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[10px] sm:text-[11px] font-bold text-terra shadow-xs backdrop-blur-sm"
+                    class="rounded-full border border-white/60 bg-paper/92 px-2 py-0.5 sm:px-3 sm:py-1 font-mono text-[10px] sm:text-[11px] font-bold text-terra shadow-xs backdrop-blur-sm"
                   >
                     {isSr ? "0 bod · 🔥0" : "0 pts · 🔥0"}
                   </span>
                 </div>
-                <div class="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-ink/60 px-2.5 py-1 font-mono text-[10px] font-semibold text-white opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100">
-                  🔍 {isSr ? "Uvećaj" : "Zoom"}
+                <div class="pointer-events-none absolute bottom-2 right-2 rounded-full bg-ink/60 px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[9.5px] sm:text-[10px] font-semibold text-white opacity-80 sm:opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100">
+                  🔍 <span class="hidden sm:inline">{isSr ? "Uvećaj" : "Zoom"}</span>
                 </div>
               </div>
 
-              <div class="mt-3 flex items-center justify-between gap-2 px-1">
-                <p id="wc-pic-caption" class="font-serif text-base font-semibold text-ink">
+              <div class="mt-2 sm:mt-3 flex items-center justify-between gap-2 px-1">
+                <p id="wc-pic-caption" class="truncate font-serif text-sm sm:text-base font-semibold text-ink">
                   {isSr ? "Zagonetna lokacija" : "Mystery Location"}
                 </p>
-                <span id="wc-pic-geo-badge" class="font-mono text-[11px] font-semibold text-muted">
+                <span id="wc-pic-geo-badge" class="hidden sm:inline font-mono text-[11px] font-semibold text-muted">
                   {isSr ? "5 pokušaja" : "5 attempts"}
                 </span>
+                <!-- Mobile inline attempt counter + dots right beside caption (saves an entire header row on mobile) -->
+                <div class="flex items-center gap-1.5 sm:hidden">
+                  <span data-pic-attempts-text class="font-mono text-[10.5px] font-bold text-teal-deep">
+                    0/5
+                  </span>
+                  <div data-pic-dots-group class="flex items-center gap-1" aria-hidden="true">
+                    <span class="h-2 w-2 rounded-full bg-sand-300"></span>
+                    <span class="h-2 w-2 rounded-full bg-sand-300"></span>
+                    <span class="h-2 w-2 rounded-full bg-sand-300"></span>
+                    <span class="h-2 w-2 rounded-full bg-sand-300"></span>
+                    <span class="h-2 w-2 rounded-full bg-sand-300"></span>
+                  </div>
+                </div>
               </div>
             </div>
 
             <!-- Revealed Fun Fact + Guide Link (shown when round ends) -->
-            <div id="wc-pic-reveal" class="mt-4 hidden rounded-2xl border border-teal/30 bg-teal-soft/45 p-4">
-              <p id="wc-pic-reveal-title" class="font-serif text-lg font-semibold text-teal-deep"></p>
-              <p id="wc-pic-reveal-fact" class="mt-1.5 text-xs leading-relaxed text-ink/90"></p>
-              <div class="mt-3 flex flex-wrap gap-2">
+            <div id="wc-pic-reveal" class="mt-2.5 sm:mt-4 hidden rounded-2xl border border-teal/30 bg-teal-soft/45 p-3 sm:p-4">
+              <p id="wc-pic-reveal-title" class="font-serif text-base sm:text-lg font-semibold text-teal-deep"></p>
+              <p id="wc-pic-reveal-fact" class="mt-1 sm:mt-1.5 text-xs leading-snug sm:leading-relaxed text-ink/90"></p>
+              <div class="mt-2.5 sm:mt-3 flex items-center gap-2">
                 <a
                   id="wc-pic-guide-link"
                   href={guidePrefix}
-                  class="inline-flex items-center rounded-full bg-terra px-4 py-2 text-xs font-bold text-white transition hover:bg-teal"
+                  class="inline-flex items-center whitespace-nowrap rounded-full bg-terra px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-white transition hover:bg-teal"
                 >
-                  {isSr ? "Pročitaj vodič →" : "Read guide →"}
+                  {isSr ? "Vodič →" : "Read guide →"}
                 </a>
                 <button
                   type="button"
                   id="wc-pic-next-reveal"
-                  class="cursor-pointer rounded-full border border-sand-300 bg-white px-4 py-2 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+                  class="cursor-pointer whitespace-nowrap rounded-full border border-sand-300 bg-white px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
                 >
                   {isSr ? "Sledeća slika →" : "Next picture →"}
                 </button>
@@ -927,7 +957,8 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
           <!-- Right: Input, 5-attempt tracker, distance & associations -->
           <div class="min-w-0 flex flex-col justify-between lg:col-span-7">
             <div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
+              <!-- Desktop-only header & tutorial (on mobile, dots sit inline on the photo frame above) -->
+              <div class="hidden sm:flex flex-wrap items-center justify-between gap-2">
                 <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-terra">
                   {isSr ? "✦ Pogodi mesto, grad ili znamenitost" : "✦ Guess the place, city, or landmark"}
                 </span>
@@ -935,7 +966,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                   <span id="wc-pic-attempts-label" class="font-mono text-xs font-bold text-teal-deep">
                     {isSr ? "Pokušaj 0 / 5" : "Attempt 0 / 5"}
                   </span>
-                  <div id="wc-pic-dots" class="flex items-center gap-1" aria-hidden="true">
+                  <div id="wc-pic-dots" data-pic-dots-group class="flex items-center gap-1" aria-hidden="true">
                     <span class="h-2.5 w-2.5 rounded-full bg-sand-300"></span>
                     <span class="h-2.5 w-2.5 rounded-full bg-sand-300"></span>
                     <span class="h-2.5 w-2.5 rounded-full bg-sand-300"></span>
@@ -945,73 +976,78 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                 </div>
               </div>
 
-              <p class="mt-2 text-sm text-muted">
+              <p class="hidden sm:block mt-2 text-sm text-muted">
                 {isSr
-                  ? "Nisi siguran šta je na slici? Kreni od kontinenta, države ili grada — svaki pokušaj otkriva koliko si daleko i daje novu asocijaciju."
-                  : "Not sure yet? Start with a continent, country, or city — every guess tells you how far away it is and unlocks a new association."}
+                  ? "Nisi siguran šta je na slici? Kreni od kontinenta, države ili grada, jer svaki pokušaj otkriva koliko si daleko i daje novu asocijaciju."
+                  : "Not sure yet? Start with a continent, country, or city: every guess tells you how far away it is and unlocks a new association."}
               </p>
 
-              <!-- Guess input form -->
-              <form id="wc-pic-form" class="mt-4 flex flex-col gap-2.5 sm:flex-row">
-                <input
-                  id="wc-pic-input"
-                  type="text"
-                  autocomplete="off"
-                  placeholder={isSr ? "npr. Evropa, Italija, Palermo, more..." : "e.g. Europe, Italy, Palermo, sea..."}
-                  class="flex-1 rounded-2xl border border-sand-300 bg-paper px-4 py-3 text-sm font-medium text-ink placeholder:text-muted/70 focus:border-teal focus:bg-white focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  id="wc-pic-submit"
-                  class="cursor-pointer rounded-2xl bg-teal px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition hover:bg-terra disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  {isSr ? "Proveri" : "Guess"}
-                </button>
-              </form>
-
-              <!-- Quick starter chips -->
-              <div id="wc-pic-starters" class="mt-2.5 flex flex-wrap items-center gap-1.5">
-                <span class="font-mono text-[10px] uppercase tracking-wider text-muted">
-                  {isSr ? "Brzi početak:" : "Quick start:"}
-                </span>
-                {(isSr ? ["Evropa", "Azija", "More", "Planina"] : ["Europe", "Asia", "Sea", "Mountain"]).map((chip) => (
+              <!-- Active Guess Controls (Single-row input + single-row 4-col chips on mobile) -->
+              <div id="wc-pic-controls-active">
+                <form id="wc-pic-form" class="sm:mt-4 flex flex-row items-center gap-1.5 sm:gap-2.5">
+                  <input
+                    id="wc-pic-input"
+                    type="text"
+                    autocomplete="off"
+                    placeholder={isSr ? "Unesi grad, državu, more..." : "Type city, country, sea..."}
+                    class="min-w-0 flex-1 rounded-xl sm:rounded-2xl border border-sand-300 bg-paper px-3 py-2 sm:px-4 sm:py-3 text-[16px] sm:text-sm font-medium text-ink placeholder:text-muted/70 focus:border-teal focus:bg-white focus:outline-none"
+                  />
                   <button
-                    type="button"
-                    data-pic-chip={chip}
-                    class="cursor-pointer rounded-full border border-sand-300 bg-paper px-2.5 py-1 font-mono text-[11px] font-semibold text-ink/80 transition hover:border-teal hover:text-teal"
+                    type="submit"
+                    id="wc-pic-submit"
+                    class="shrink-0 cursor-pointer rounded-xl sm:rounded-2xl bg-teal px-3.5 py-2.5 sm:px-6 sm:py-3 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-xs transition hover:bg-terra disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    {chip}
+                    {isSr ? "Proveri" : "Guess"}
                   </button>
-                ))}
+                </form>
+
+                <!-- Quick starter chips (4-column single row on mobile, never wraps Planina onto orphan row) -->
+                <div id="wc-pic-starters" class="mt-2 sm:mt-2.5 grid grid-cols-4 gap-1.5 sm:flex sm:flex-wrap sm:items-center">
+                  <span class="hidden sm:inline font-mono text-[10px] uppercase tracking-wider text-muted">
+                    {isSr ? "Brzi početak:" : "Quick start:"}
+                  </span>
+                  {(isSr ? ["Evropa", "Azija", "More", "Planina"] : ["Europe", "Asia", "Sea", "Mountain"]).map((chip) => (
+                    <button
+                      type="button"
+                      data-pic-chip={chip}
+                      class="cursor-pointer truncate rounded-full border border-sand-300 bg-paper px-2 py-1 sm:px-2.5 font-mono text-[10.5px] sm:text-[11px] font-semibold text-ink/80 text-center transition hover:border-teal hover:text-teal"
+                    >
+                      {chip}
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              <!-- Attempts & Associations Log -->
-              <div id="wc-pic-history" class="mt-4 space-y-2.5"></div>
+              <!-- Single-Slot Active Clue Deck (switches #1..#5 in-place, zero vertical stacking) -->
+              <div id="wc-pic-history" class="mt-2.5 sm:mt-4 empty:mt-0"></div>
             </div>
 
-            <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-sand-200 pt-4">
-              <div class="flex flex-wrap items-center gap-2">
+            <div id="wc-pic-footer" class="mt-3 sm:mt-5 flex items-center justify-between gap-1.5 sm:gap-2 border-t border-sand-200 pt-2.5 sm:pt-4">
+              <div class="flex items-center gap-1.5 sm:gap-2">
                 <button
                   type="button"
                   id="wc-pic-hint-btn"
-                  class="cursor-pointer rounded-full border border-sand-300 bg-paper px-4 py-2 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+                  class="cursor-pointer whitespace-nowrap rounded-full border border-sand-300 bg-paper px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
                 >
-                  💡 {isSr ? "Iskoristi pokušaj za asocijaciju" : "Use 1 attempt for a clue"}
+                  <span class="sm:hidden">💡 {isSr ? "Asocijacija" : "Clue"}</span>
+                  <span class="hidden sm:inline">💡 {isSr ? "Iskoristi pokušaj za asocijaciju" : "Use 1 attempt for a clue"}</span>
                 </button>
                 <button
                   type="button"
                   id="wc-pic-end-btn"
-                  class="hidden cursor-pointer rounded-full border border-terra/35 bg-terra-soft/70 px-3.5 py-2 text-xs font-semibold text-terra-deep transition hover:bg-terra hover:text-white"
+                  class="hidden cursor-pointer whitespace-nowrap rounded-full border border-terra/35 bg-terra-soft/70 px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-terra-deep transition hover:bg-terra hover:text-white"
                 >
-                  {isSr ? "Završi igru" : "End game"}
+                  <span class="sm:hidden">{isSr ? "Završi" : "End"}</span>
+                  <span class="hidden sm:inline">{isSr ? "Završi igru" : "End game"}</span>
                 </button>
               </div>
               <button
                 type="button"
                 id="wc-pic-next-btn"
-                class="cursor-pointer rounded-full border border-sand-300 bg-white px-4 py-2 text-xs font-semibold text-teal-deep transition hover:border-teal"
+                class="cursor-pointer whitespace-nowrap rounded-full border border-sand-300 bg-white px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold text-teal-deep transition hover:border-teal"
               >
-                {isSr ? "Preskoči / Sledeća slika →" : "Skip / Next picture →"}
+                <span class="sm:hidden">{isSr ? "Sledeća →" : "Skip →"}</span>
+                <span class="hidden sm:inline">{isSr ? "Preskoči / Sledeća slika →" : "Skip / Next picture →"}</span>
               </button>
             </div>
           </div>
@@ -1023,21 +1059,30 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
 
 <style>
   .wc-flip-scene {
-    perspective: 1400px;
+    perspective: 1200px;
+    -webkit-perspective: 1200px;
   }
   .wc-flip-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     transform-style: preserve-3d;
-    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    -webkit-transform-style: preserve-3d;
+    will-change: transform;
+    transform: rotateY(0deg) translateZ(0);
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .wc-flip-card.is-flipped {
-    transform: rotateY(180deg);
+    transform: rotateY(180deg) translateZ(0);
   }
   .wc-flip-face {
     grid-area: 1 / 1;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
+    will-change: transform;
+    contain: layout paint;
+  }
+  .wc-flip-front {
+    transform: rotateY(0deg) translateZ(0.5px);
   }
   .wc-flip-card:not(.is-flipped) .wc-flip-back {
     pointer-events: none;
@@ -1046,7 +1091,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
     pointer-events: none;
   }
   .wc-flip-back {
-    transform: rotateY(180deg);
+    transform: rotateY(180deg) translateZ(0.5px);
   }
 
   /* Retro Carte Postale textures, airmail trim, serrated stamp & darkroom monochrome print */
@@ -1073,7 +1118,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
   .wc-postage-stamp {
     padding: 5px;
     background: radial-gradient(circle at 0 0, transparent 3px, #efe4d0 3.4px) 0 0 / 10px 10px;
-    filter: drop-shadow(0 4px 8px rgba(27, 36, 40, 0.14));
+    box-shadow: 0 4px 10px -3px rgba(27, 36, 40, 0.16);
   }
   .wc-postage-inner {
     background: #fbf6ec;
@@ -1093,6 +1138,9 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
   }
   .wc-retro-photo {
     filter: grayscale(100%) sepia(20%) contrast(1.12) brightness(0.98);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
   }
   .wc-photo-corner {
     position: absolute;
@@ -1311,6 +1359,11 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
   :global(.wc-cursor-zoom-out) {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='13' cy='13' r='9.5' fill='%23faf7f2' fill-opacity='0.94' stroke='%23945d18' stroke-width='2.2'/%3E%3Cpath d='M20.2 20.2 L28 28' stroke='%232f5548' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M9 13 H17' stroke='%23945d18' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 13 13, zoom-out;
   }
+  @media (max-width: 639px) {
+    :global([data-mobile-collapse="true"]) {
+      display: none !important;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .wc-flip-card {
       transition: none;
@@ -1333,7 +1386,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
       if (loading) return;
       loading = true;
       var s = document.createElement("script");
-      s.src = "/playbox-client.js?v=8";
+      s.src = "/playbox-client.js?v=10";
       s.defer = true;
       s.onload = function () {
         ready = true;
