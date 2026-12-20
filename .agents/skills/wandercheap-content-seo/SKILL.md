@@ -8,8 +8,8 @@ description: Complete editorial, SEO, real-photo, affiliate, and Pinterest workf
 Use this skill whenever creating new guides, optimizing existing EN/SR articles, updating the Trip Budget Calculator, wiring affiliate partners, or preparing Pinterest pins for `wandercheap.com`.
 
 ## 1. Brand, Tone & Bilingual Architecture
-- **Site:** WanderCheap (EN: `/...`) & Putuj lagano (SR: `/sr/...`), built on Astro 5 + Tailwind v4 + Cloudflare Worker (`trailingSlash: "never"`).
-- **Voice:** Warm, honest, practical travel journal. Real euro math, quiet neighborhood tips, zero hype, transparent AI research note via `GuideView.astro`.
+- **Site:** WanderCheap — *Travel cheap around the world* (EN: `/...`) & *Putuj jeftino oko sveta* (SR: `/sr/...`), built on Astro 5 + Tailwind v4 + Cloudflare Worker (`trailingSlash: "never"`).
+- **Voice:** Warm, honest, practical travel journal. Real euro math, quiet neighborhood tips, zero hype, transparent AI research note on the About page (`/about` & `/sr/about`).
 - **Always publish bilingual pairs:**
   - EN: `src/content/guides/<slug>.md`
   - SR: `src/content/guides-sr/<slug>.md` (exact same slug!)

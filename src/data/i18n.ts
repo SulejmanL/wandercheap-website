@@ -60,7 +60,7 @@ export const UI = {
     aboutContact: "About & Contact",
     footerBlurb:
       "Honest budget travel notes, estimated daily budgets, and flight tricks for people who want warm mornings in new cities without selling a kidney for airfare.",
-    footerTag: "Researched numbers · Cozy stays · Zero tourist traps",
+    footerTag: "Travel cheap around the world · Researched numbers · Zero tourist traps",
     exploreGuides: "Explore Guides",
     allFieldGuides: "All Field Guides",
     aboutUs: "About Us",
@@ -188,7 +188,7 @@ export const UI = {
     latestEntries: "Latest entries in this feed",
   },
   sr: {
-    siteTitle: "Putuj lagano | Vodiči za jeftina putovanja, dnevni budžeti i letovi | WanderCheap",
+    siteTitle: "Putuj jeftino | Vodiči za jeftina putovanja, dnevni budžeti i letovi | WanderCheap",
     siteTagline: "Obiđi svet. Sačuvaj kiriju.",
     siteDesc:
       "Praktični vodiči za jeftina putovanja kroz Evropu i Aziju za 2027, realni dnevni troškovi u evrima, trikovi za jeftine letove, smeštaj ispod 25 € i besplatan kalkulator budžeta.",
@@ -202,7 +202,7 @@ export const UI = {
     aboutContact: "O nama i kontakt",
     footerBlurb:
       "Iskrene beleške za putovanja, procenjeni dnevni budžeti i trikovi za letove za ljude koji vole topla jutra u novim gradovima bez prodaje bubrega za avionsku kartu.",
-    footerTag: "Putuj lagano · Istražene brojke · Nula turističkih zamki",
+    footerTag: "Putuj jeftino oko sveta · Istražene brojke · Nula turističkih zamki",
     exploreGuides: "Istraži vodiče",
     allFieldGuides: "Svi vodiči",
     aboutUs: "O nama",

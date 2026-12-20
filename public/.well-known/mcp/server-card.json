@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "com.wandercheap/travel-guides",
   "version": "1.0.0",
-  "title": "WanderCheap (Putuj lagano) Budget Travel MCP Server",
+  "title": "WanderCheap (Putuj jeftino) Budget Travel MCP Server",
   "description": "Read-only Model Context Protocol server for searching bilingual (English & Serbian) budget travel field guides with realistic EUR daily budgets and estimating total trip costs.",
   "websiteUrl": "https://wandercheap.com",
   "endpoint": "https://wandercheap.com/mcp",

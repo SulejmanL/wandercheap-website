@@ -117,38 +117,6 @@ const formattedDate = (data.updatedDate ?? data.pubDate).toLocaleDateString(lang
   day: "numeric",
 });
 
-const monthYear = (data.updatedDate ?? data.pubDate).toLocaleDateString(lang === "sr" ? "sr-Latn-RS" : "en-US", {
-  year: "numeric",
-  month: "long",
-});
-
-const aiNoteByCategory: Record<string, { en: string; sr: string }> = {
-  "flight-hacks": {
-    en: "Written by Kompas, my AI assistant, who has never boarded a red-eye flight.",
-    sr: "Napisao Kompas, moj AI asistent, koji nikada nije seo na noćni let.",
-  },
-  "budget-stays": {
-    en: "Written by Kompas, my AI assistant, who has never slept in a hostel bunk.",
-    sr: "Napisao Kompas, moj AI asistent, koji nikada nije prespavao u hostel sobi.",
-  },
-  "eat-like-a-local": {
-    en: "Written by Kompas, my AI assistant, who has never tasted street food.",
-    sr: "Napisao Kompas, moj AI asistent, koji nikada nije probao uličnu hranu.",
-  },
-};
-
-const aiDisclaimerLead =
-  data.aiNote ??
-  aiNoteByCategory[data.category]?.[lang] ??
-  (lang === "sr"
-    ? "Napisao Kompas, moj AI asistent, koji nikada nije probao ovu kafu."
-    : "Written by Kompas, my AI assistant, who has never tasted this coffee.");
-
-const aiDisclaimer =
-  lang === "sr"
-    ? `${aiDisclaimerLead} Poslednji put ažurirano: ${monthYear}.`
-    : `${aiDisclaimerLead} Last updated: ${monthYear}.`;
-
 const showFirstHand = data.visited === true && Boolean(data.firstHandNotes?.trim());
 const calcHref = localizePath("/calculator", lang);
 const showToolsStrip =
@@ -215,11 +183,6 @@ const genericBookingHref = buildBookingUrl({ query: "Europe", adults: 2, rooms: 
         </h1>
         <p class="mt-4 text-lg leading-relaxed text-muted sm:text-xl">
           {data.subtitle}
-        </p>
-
-        <!-- Transparent AI research note -->
-        <p class="mt-4 rounded-xl border border-sand-200 bg-paper px-3.5 py-2 font-mono text-xs text-muted">
-          {aiDisclaimer}
         </p>
 
         {showFirstHand && (

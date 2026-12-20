@@ -7,7 +7,7 @@ const MCP_TOOLS = [
   {
     name: "search_wandercheap_guides",
     description:
-      "Search WanderCheap (Putuj lagano) budget travel guides by destination, keyword, category, language (en or sr), or maximum daily budget in EUR.",
+      "Search WanderCheap (Putuj jeftino) budget travel guides by destination, keyword, category, language (en or sr), or maximum daily budget in EUR.",
     inputSchema: {
       type: "object",
       properties: {
@@ -672,6 +672,18 @@ async function handleNewsletterSignup(request) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    if (url.pathname === "/contacts" || url.pathname === "/contacts/") {
+      const headers = new Headers({ Location: `${url.origin}/contact` });
+      applySecurityHeaders(headers);
+      return new Response(null, { status: 301, headers });
+    }
+
+    if (url.pathname === "/sr/contacts" || url.pathname === "/sr/contacts/") {
+      const headers = new Headers({ Location: `${url.origin}/sr/contact` });
+      applySecurityHeaders(headers);
+      return new Response(null, { status: 301, headers });
+    }
 
     if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
       return handleMcpRequest(request, env);

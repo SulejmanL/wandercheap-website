@@ -49,7 +49,8 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: SITE.name,
-  alternateName: "Putuj lagano",
+  alternateName: "Putuj jeftino",
+  slogan: lang === "sr" ? "Putuj jeftino oko sveta" : "Travel cheap around the world",
   description: SITE.description,
   url: SITE.url,
   ...(socialLinks.length > 0 && { sameAs: socialLinks.map(([, url]) => url) }),
@@ -57,10 +58,6 @@ const organizationSchema = {
   founder: {
     "@type": "Person",
     name: SITE.author,
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "RS",
   },
   contactPoint: {
     "@type": "ContactPoint",
@@ -80,8 +77,9 @@ const organizationSchema = {
 const defaultSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: lang === "sr" ? "Putuj lagano | WanderCheap" : SITE.name,
-  alternateName: lang === "sr" ? "WanderCheap" : "Putuj lagano",
+  name: lang === "sr" ? "Putuj jeftino | WanderCheap" : SITE.name,
+  alternateName: lang === "sr" ? "WanderCheap" : "Putuj jeftino",
+  slogan: lang === "sr" ? "Putuj jeftino oko sveta" : "Travel cheap around the world",
   url: lang === "sr" ? `${SITE.url}/sr` : SITE.url,
   inLanguage: lang,
   description: resolvedDesc,
@@ -208,17 +206,15 @@ const navCats = CATEGORIES.filter((c) =>
       <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
     ))}
 
-    {lang === "sr" && (
-      <script is:inline>
-        try {
-          if (sessionStorage.getItem("wc_just_switched_sr") === "1") {
-            sessionStorage.removeItem("wc_just_switched_sr");
-            document.documentElement.classList.add("wc-sr-just-switched");
-            setTimeout(() => document.documentElement.classList.remove("wc-sr-just-switched"), 950);
-          }
-        } catch {}
-      </script>
-    )}
+    <script is:inline>
+      try {
+        if (sessionStorage.getItem("wc_just_switched_sr") === "1") {
+          sessionStorage.removeItem("wc_just_switched_sr");
+          document.documentElement.classList.add("wc-sr-just-switched");
+          setTimeout(() => document.documentElement.classList.remove("wc-sr-just-switched"), 950);
+        }
+      } catch {}
+    </script>
   </head>
 
   <body class="min-h-screen flex flex-col bg-paper text-ink antialiased">
@@ -232,7 +228,7 @@ const navCats = CATEGORIES.filter((c) =>
     <!-- Cozy sticky travel-journal header -->
     <header class="sticky top-0 z-40 border-b border-sand-200/90 bg-paper/90 backdrop-blur-md">
       <div class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-1.5 px-3 sm:gap-3 sm:px-8">
-        <a href={homeHref} class="group inline-flex items-center shrink-0" aria-label={lang === "sr" ? "WanderCheap Putuj lagano početna" : "WanderCheap home"}>
+        <a href={homeHref} class="group inline-flex items-center shrink-0" aria-label={lang === "sr" ? "WanderCheap — Putuj jeftino oko sveta (početna)" : "WanderCheap — Travel cheap around the world (home)"}>
           <Logo lang={lang} inHeader />
         </a>
 
@@ -295,6 +291,7 @@ const navCats = CATEGORIES.filter((c) =>
             <a
               href={enPath}
               hreflang="en"
+              data-lang-switch="en"
               aria-current={lang === "en" ? "page" : undefined}
               class={`group inline-flex items-center gap-1 rounded-full px-1.5 py-1.5 sm:px-2.5 transition-all duration-300 ${
                 lang === "en"
@@ -517,7 +514,7 @@ const navCats = CATEGORIES.filter((c) =>
           btn.setAttribute("aria-expanded", String(open));
         });
       }
-      document.querySelectorAll('[data-lang-switch="sr"]').forEach((el) => {
+      document.querySelectorAll("[data-lang-switch]").forEach((el) => {
         el.addEventListener("click", () => {
           try {
             sessionStorage.setItem("wc_just_switched_sr", "1");
@@ -531,7 +528,7 @@ const navCats = CATEGORIES.filter((c) =>
         if (mc && typeof mc.registerTool === "function") {
           mc.registerTool({
             name: "search_wandercheap_guides",
-            description: "Search WanderCheap (Putuj lagano) budget travel guides by destination, keyword, category, language (en or sr), or maximum daily budget in EUR.",
+            description: "Search WanderCheap (Putuj jeftino) budget travel guides by destination, keyword, category, language (en or sr), or maximum daily budget in EUR.",
             inputSchema: {
               type: "object",
               properties: {

@@ -72,8 +72,8 @@ export function renderGuideMarkdown(
   lines.push(
     "---",
     isSr
-      ? `Izvor: [WanderCheap / Putuj lagano](${SITE.url}/sr) · Kontakt: ${SITE.email} · [llms.txt](${SITE.url}/llms.txt)`
-      : `Source: [WanderCheap](${SITE.url}) · Contact: ${SITE.email} · [llms.txt](${SITE.url}/llms.txt)`,
+      ? `Izvor: [WanderCheap / Putuj jeftino](${SITE.url}/sr) · Kontakt: ${SITE.email} · [llms.txt](${SITE.url}/llms.txt)`
+      : `Source: [WanderCheap — Travel cheap around the world](${SITE.url}) · Contact: ${SITE.email} · [llms.txt](${SITE.url}/llms.txt)`,
     "",
   );
 

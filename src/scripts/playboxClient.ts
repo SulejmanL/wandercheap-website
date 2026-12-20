@@ -476,7 +476,7 @@ const box = document.getElementById("wc-playbox");
 
     quizCopyBtn?.addEventListener("click", async () => {
       const summary = isSr
-        ? `WanderCheap (Putuj lagano) Kviz cena: ${score}/${quizDeck.length} (${getRank(score)}) · https://wandercheap.com/sr`
+        ? `WanderCheap (Putuj jeftino) Kviz cena: ${score}/${quizDeck.length} (${getRank(score)}) · https://wandercheap.com/sr`
         : `WanderCheap Local Price Quiz: ${score}/${quizDeck.length} (${getRank(score)}) · https://wandercheap.com`;
       try {
         await navigator.clipboard.writeText(summary);

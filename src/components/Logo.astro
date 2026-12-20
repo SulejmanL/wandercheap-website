@@ -66,76 +66,81 @@ const planeAccent = inverted ? "#FAF7F2" : "#3E6B5C";
     <span class="font-serif">
       <strong class="font-bold" style={`color: ${primaryGreen};`}>Wander</strong><span class="font-medium" style={`color: ${wordmarkCaramel};`}>Cheap</span>
     </span>
-    {lang === "sr" && (
-      <span
-        class={`mt-[2.5px] inline-flex items-center gap-1 font-serif text-[9.5px] sm:text-[11px] leading-none tracking-[-0.01em] whitespace-nowrap ${
-          inHeader ? "wc-sr-sub-anim" : ""
-        }`}
-      >
+    <span
+      class={`mt-[2.5px] inline-flex items-center gap-1 font-serif text-[8.5px] min-[390px]:text-[9.5px] sm:text-[11px] leading-none tracking-[-0.01em] whitespace-nowrap ${
+        inHeader ? "wc-sr-sub-anim" : ""
+      }`}
+    >
+      {lang === "sr" ? (
         <span>
-          <strong class="font-bold" style={`color: ${primaryGreen};`}>Putuj lagano</strong>{" "}
+          <strong class="font-bold" style={`color: ${primaryGreen};`}>Putuj jeftino</strong>{" "}
           <span class="font-medium" style={`color: ${wordmarkCaramel};`}>oko sveta</span>
         </span>
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          class="h-[12px] w-[12px] sm:h-[14px] sm:w-[14px] shrink-0 translate-y-[0.5px]"
-          aria-hidden="true"
-        >
-          <defs>
-            <clipPath id={`${globeUid}-clip`}>
-              <circle cx="12" cy="12" r="10.4" />
-            </clipPath>
-            <radialGradient id={`${globeUid}-sea`} cx="35%" cy="30%" r="72%">
-              <stop offset="0%" stop-color="#68A8AE" />
-              <stop offset="58%" stop-color="#356E74" />
-              <stop offset="100%" stop-color="#21484B" />
-            </radialGradient>
-            <linearGradient id={`${globeUid}-land`} x1="15%" y1="10%" x2="85%" y2="90%">
-              <stop offset="0%" stop-color="#D49B4B" />
-              <stop offset="52%" stop-color="#B98236" />
-              <stop offset="100%" stop-color="#4A7A63" />
-            </linearGradient>
-            <radialGradient id={`${globeUid}-shine`} cx="32%" cy="26%" r="55%">
-              <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.48" />
-              <stop offset="60%" stop-color="#FFFDF8" stop-opacity="0.06" />
-              <stop offset="100%" stop-color="#1A3532" stop-opacity="0.22" />
-            </radialGradient>
-          </defs>
-          <!-- Ocean sphere -->
-          <circle cx="12" cy="12" r="10.4" fill={`url(#${globeUid}-sea)`} />
-          <!-- Stylized real continents (Europe, Africa, Americas edge, Asia) in caramel-eucalyptus palette -->
-          <g clip-path={`url(#${globeUid}-clip)`}>
-            <!-- Subtle latitude/longitude arcs -->
-            <path d="M 1.6 12 H 22.4 M 3.5 7.2 Q 12 9 20.5 7.2 M 3.5 16.8 Q 12 15 20.5 16.8" stroke="#FAF7F2" stroke-opacity="0.18" stroke-width="0.65" />
-            <ellipse cx="12" cy="12" rx="5.2" ry="10.4" stroke="#FAF7F2" stroke-opacity="0.16" stroke-width="0.65" />
-            <!-- Europe & Mediterranean -->
-            <path
-              d="M 9.2 4.2 C 10.6 3.5, 13.4 3.4, 15.1 4.5 C 16.3 5.2, 16.8 6.4, 15.8 7.5 C 14.9 8.3, 13.5 8.1, 12.6 8.8 C 11.7 9.4, 10.1 9.5, 9.3 8.8 C 8.6 8.2, 8.9 7.1, 9.5 6.4 C 8.8 5.7, 8.5 4.8, 9.2 4.2 Z"
-              fill={`url(#${globeUid}-land)`}
-            />
-            <!-- Africa -->
-            <path
-              d="M 10.4 10.3 C 12.2 9.9, 14.8 10.3, 16.1 11.7 C 17.2 12.9, 16.7 14.6, 15.7 16.2 C 14.9 17.6, 14.4 19.4, 13.1 19.6 C 11.8 19.8, 11.4 17.9, 11 16.3 C 10.6 14.7, 9.2 13.6, 9.4 12 C 9.5 11, 9.8 10.5, 10.4 10.3 Z"
-              fill={`url(#${globeUid}-land)`}
-            />
-            <!-- Western Americas rim -->
-            <path
-              d="M 1.4 6.2 C 3.4 6.5, 5.1 7.7, 5.4 9.5 C 5.6 10.8, 4.3 11.6, 4.6 13 C 5 14.6, 6.2 15.7, 5.4 17.5 C 4.7 18.9, 3.1 19.4, 1.4 18.8 Z"
-              fill="#5C8A70"
-            />
-            <!-- Eastern Asia landmass edge -->
-            <path
-              d="M 17.4 5.8 C 19.2 5.4, 21.4 6.4, 22.6 8.2 L 22.6 13.6 C 20.9 13.9, 19.3 12.8, 18.6 11.3 C 17.9 9.8, 16.4 8.3, 16.8 6.8 C 16.9 6.2, 17.1 5.9, 17.4 5.8 Z"
-              fill="#C79041"
-            />
-            <!-- Lighting & depth sheen -->
-            <circle cx="12" cy="12" r="10.4" fill={`url(#${globeUid}-shine)`} />
-          </g>
-          <!-- Crisp brand-colored outer rim -->
-          <circle cx="12" cy="12" r="10.4" stroke={primaryGreen} stroke-width="1.15" />
-        </svg>
-      </span>
-    )}
+      ) : (
+        <span>
+          <strong class="font-bold" style={`color: ${primaryGreen};`}>Travel cheap</strong>{" "}
+          <span class="font-medium" style={`color: ${wordmarkCaramel};`}>around the world</span>
+        </span>
+      )}
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        class="h-[11px] w-[11px] min-[390px]:h-[12px] min-[390px]:w-[12px] sm:h-[14px] sm:w-[14px] shrink-0 translate-y-[0.5px]"
+        aria-hidden="true"
+      >
+        <defs>
+          <clipPath id={`${globeUid}-clip`}>
+            <circle cx="12" cy="12" r="10.4" />
+          </clipPath>
+          <radialGradient id={`${globeUid}-sea`} cx="35%" cy="30%" r="72%">
+            <stop offset="0%" stop-color="#68A8AE" />
+            <stop offset="58%" stop-color="#356E74" />
+            <stop offset="100%" stop-color="#21484B" />
+          </radialGradient>
+          <linearGradient id={`${globeUid}-land`} x1="15%" y1="10%" x2="85%" y2="90%">
+            <stop offset="0%" stop-color="#D49B4B" />
+            <stop offset="52%" stop-color="#B98236" />
+            <stop offset="100%" stop-color="#4A7A63" />
+          </linearGradient>
+          <radialGradient id={`${globeUid}-shine`} cx="32%" cy="26%" r="55%">
+            <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.48" />
+            <stop offset="60%" stop-color="#FFFDF8" stop-opacity="0.06" />
+            <stop offset="100%" stop-color="#1A3532" stop-opacity="0.22" />
+          </radialGradient>
+        </defs>
+        <!-- Ocean sphere -->
+        <circle cx="12" cy="12" r="10.4" fill={`url(#${globeUid}-sea)`} />
+        <!-- Stylized real continents (Europe, Africa, Americas edge, Asia) in caramel-eucalyptus palette -->
+        <g clip-path={`url(#${globeUid}-clip)`}>
+          <!-- Subtle latitude/longitude arcs -->
+          <path d="M 1.6 12 H 22.4 M 3.5 7.2 Q 12 9 20.5 7.2 M 3.5 16.8 Q 12 15 20.5 16.8" stroke="#FAF7F2" stroke-opacity="0.18" stroke-width="0.65" />
+          <ellipse cx="12" cy="12" rx="5.2" ry="10.4" stroke="#FAF7F2" stroke-opacity="0.16" stroke-width="0.65" />
+          <!-- Europe & Mediterranean -->
+          <path
+            d="M 9.2 4.2 C 10.6 3.5, 13.4 3.4, 15.1 4.5 C 16.3 5.2, 16.8 6.4, 15.8 7.5 C 14.9 8.3, 13.5 8.1, 12.6 8.8 C 11.7 9.4, 10.1 9.5, 9.3 8.8 C 8.6 8.2, 8.9 7.1, 9.5 6.4 C 8.8 5.7, 8.5 4.8, 9.2 4.2 Z"
+            fill={`url(#${globeUid}-land)`}
+          />
+          <!-- Africa -->
+          <path
+            d="M 10.4 10.3 C 12.2 9.9, 14.8 10.3, 16.1 11.7 C 17.2 12.9, 16.7 14.6, 15.7 16.2 C 14.9 17.6, 14.4 19.4, 13.1 19.6 C 11.8 19.8, 11.4 17.9, 11 16.3 C 10.6 14.7, 9.2 13.6, 9.4 12 C 9.5 11, 9.8 10.5, 10.4 10.3 Z"
+            fill={`url(#${globeUid}-land)`}
+          />
+          <!-- Western Americas rim -->
+          <path
+            d="M 1.4 6.2 C 3.4 6.5, 5.1 7.7, 5.4 9.5 C 5.6 10.8, 4.3 11.6, 4.6 13 C 5 14.6, 6.2 15.7, 5.4 17.5 C 4.7 18.9, 3.1 19.4, 1.4 18.8 Z"
+            fill="#5C8A70"
+          />
+          <!-- Eastern Asia landmass edge -->
+          <path
+            d="M 17.4 5.8 C 19.2 5.4, 21.4 6.4, 22.6 8.2 L 22.6 13.6 C 20.9 13.9, 19.3 12.8, 18.6 11.3 C 17.9 9.8, 16.4 8.3, 16.8 6.8 C 16.9 6.2, 17.1 5.9, 17.4 5.8 Z"
+            fill="#C79041"
+          />
+          <!-- Lighting & depth sheen -->
+          <circle cx="12" cy="12" r="10.4" fill={`url(#${globeUid}-shine)`} />
+        </g>
+        <!-- Crisp brand-colored outer rim -->
+        <circle cx="12" cy="12" r="10.4" stroke={primaryGreen} stroke-width="1.15" />
+      </svg>
+    </span>
   </span>
 </span>

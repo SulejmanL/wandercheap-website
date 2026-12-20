@@ -8,12 +8,12 @@ export const GET: APIRoute = async () => {
   );
 
   const lines = [
-    "# WanderCheap: See the world. Keep your rent money.",
+    "# WanderCheap: Travel cheap around the world",
     "",
     `> ${SITE.description}`,
     "",
     `- **Canonical URL**: ${SITE.url}/`,
-    `- **Serbian Version (Putuj lagano)**: ${SITE.url}/sr`,
+    `- **Serbian Version (Putuj jeftino)**: ${SITE.url}/sr`,
     `- **Interactive Trip Budget Calculator (59+ Cities)**: ${SITE.url}/calculator`,
     `- **Contact Email**: ${SITE.email}`,
     `- **Agent Index**: ${SITE.url}/llms.txt`,
