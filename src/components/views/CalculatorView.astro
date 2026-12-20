@@ -91,11 +91,11 @@ const initialSecondaryAltPartner = eskyActive ? "aviasales" : "esky";
 const initialSecondaryAltName = eskyActive ? "Aviasales" : "eSky";
 
 const pageTitle = isSr
-  ? `Kalkulator troškova putovanja (2027): Izračun budžeta za ceo svet | ${SITE.name}`
-  : `Travel Budget & Trip Cost Calculator (2027): Worldwide Routes | ${SITE.name}`;
+  ? `Kalkulator troškova putovanja (Online izračun) | ${SITE.name}`
+  : `Trip Cost & Travel Budget Calculator Online | ${SITE.name}`;
 const pageDesc = isSr
-  ? "Besplatan kalkulator troškova putovanja za 2027: izaberi odakle polaziš i kuda putuješ (svi gradovi i aerodromi sveta), broj dana i putnika, uz direktne linkove za letove i smeštaj."
-  : "Free 2027 travel budget and trip cost calculator: pick your starting city and destination anywhere in the world, set dates and travelers, and compare matched flights and stays.";
+  ? "Besplatan online kalkulator troškova putovanja (2027): brz izračun troška putovanja, letova, smeštaja i dnevnog budžeta u evrima za bilo koji grad sveta."
+  : "Free online trip cost and travel budget calculator (2027): estimate flights, daily hotel, food, and transport costs in EUR for any destination worldwide.";
 
 const calcFaqs = isSr
   ? [
@@ -147,7 +147,8 @@ const appSchema = [
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: isSr ? "WanderCheap Kalkulator putnog budžeta" : "WanderCheap Trip Budget Calculator",
+    name: isSr ? "WanderCheap Kalkulator troškova putovanja" : "WanderCheap Trip Cost & Travel Budget Calculator",
+    description: pageDesc,
     url: new URL(localizePath("/calculator", lang), SITE.url).toString(),
     applicationCategory: "TravelApplication",
     operatingSystem: "Any",

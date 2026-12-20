@@ -36,8 +36,9 @@ const resolvedTitle = title ?? t.siteTitle;
 const resolvedDesc = description ?? t.siteDesc;
 
 const currentPath = Astro.url.pathname;
-const enPath = noindex ? "/" : localizePath(currentPath, "en");
-const srPath = noindex ? "/sr" : localizePath(currentPath, "sr");
+const is404 = currentPath === "/404" || currentPath === "/404.html" || currentPath === "/404/";
+const enPath = is404 ? "/" : localizePath(currentPath, "en");
+const srPath = is404 ? "/sr" : localizePath(currentPath, "sr");
 const enUrl = new URL(enPath, SITE.url).toString();
 const srUrl = new URL(srPath, SITE.url).toString();
 const canonicalUrl = lang === "sr" ? srUrl : enUrl;

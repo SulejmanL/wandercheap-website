@@ -40,10 +40,18 @@
 /llms.txt
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
+  X-Robots-Tag: noindex, follow
 
 /md/*
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
+  X-Robots-Tag: noindex, follow
+
+/rss.xml
+  X-Robots-Tag: noindex, follow
+
+/sr/rss.xml
+  X-Robots-Tag: noindex, follow
 
 /guides-index.json
   Content-Type: application/json; charset=utf-8

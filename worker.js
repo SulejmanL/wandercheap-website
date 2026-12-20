@@ -738,6 +738,15 @@ export default {
     if (!headers.has("Link")) {
       headers.set("Link", '</llms.txt>; rel="llms-txt"');
     }
+    if (
+      (url.pathname === "/llms.txt" ||
+        url.pathname.startsWith("/md/") ||
+        url.pathname === "/rss.xml" ||
+        url.pathname === "/sr/rss.xml") &&
+      !headers.has("X-Robots-Tag")
+    ) {
+      headers.set("X-Robots-Tag", "noindex, follow");
+    }
     applySecurityHeaders(headers);
 
     return new Response(assetRes.body, {
