@@ -46,14 +46,37 @@ const box = document.getElementById("wc-playbox");
       document.getElementById("travel-playbox")?.scrollIntoView({ behavior: "smooth" });
     });
 
-    // --- Mode 1: Postcard of the Day ---
+    // --- Mode 1: Retro Carte Postale of the Day ---
+    const STAMP_SKETCHES: Record<string, string> = {
+      columns: '<path d="M6 33h36M11 33V15M20 33V15M28 33V15M37 33V15M8 15h32L24 7 8 15Z" />',
+      cup: '<path d="M12 16h19v9a8 8 0 0 1-8 8h-3a8 8 0 0 1-8-8v-9Zm19 2h3a3.5 3.5 0 0 1 0 7h-3M17 11c0-2 2-3 2-5M24 11c0-2 2-3 2-5M10 35h23" />',
+      ferry: '<path d="M5 31c4 2 8-2 12 0s8-2 12 0 8-2 14 0M9 26l4-7h22l4 7M16 19v-6h14v6M22 13V8h4v5M35 9c2-1.5 4-1 5 0 1-1 3-1.5 4 0" />',
+      sled: '<path d="M6 33l36-9M13 26l3-10h16l2 7M11 29c2 2 5 2 8 1l18-4.5c2-.5 3-2 2.5-3.5M19 16v-4h10v4" />',
+      amphora: '<path d="M19 8h10M21 8v4c-5 3-7 8-6 13 1 5 5 9 9 11 4-2 8-6 9-11 1-5-1-10-6-13V8M15 15c-3 0-4 3-2 5M33 15c3 0 4 3 2 5" />',
+      cat: '<path d="M16 34h16M18 34c-1-6 0-12 3-15l-1-6 4 3h4l4-3-1 6c3 3 4 9 3 15M32 31c5 0 7-4 5-8M22 19h.5M26 19h.5" />',
+      tiles: '<rect x="9" y="6" width="30" height="28" rx="2" /><path d="M24 6v28M9 20h30M24 12l6 8-6 8-6-8 6-8ZM14 11l3 3M34 11l-3 3M14 29l3-3M34 29l-3-3" />',
+      fountain: '<path d="M8 34h32M13 34V19h22v15M10 19l14-10 14 10M24 9V5M19 34v-8a5 5 0 0 1 10 0v8" />',
+      clocks: '<rect x="8" y="10" width="14" height="24" /><rect x="26" y="10" width="14" height="24" /><circle cx="15" cy="18" r="4.2" /><circle cx="33" cy="18" r="4.2" /><path d="M15 18v-2.5M15 18l2 1M33 18v2.2M33 18l-2-1.2M12 10l3-4 3 4M30 10l3-4 3 4" />',
+      mountain: '<path d="M5 33l13-19 7 10 7-13 11 22H5Zm13-19l4 6 3-3M9 12h6M33 9h5" />',
+      patio: '<path d="M10 34V19a14 14 0 0 1 28 0v15M6 34h36M24 16v7M20 23h8l-1.5 6h-5L20 23ZM14 13h2M32 13h2" />',
+      lake: '<path d="M5 29c5 2 9-2 14 0s9-2 14 0 7-1 10 0M8 34c6 1.5 11-1.5 16 0s11-1.5 16 0M16 24l6-12 5 7 5-5 6 10M22 12V8M20.5 9.5h3" />',
+      dome: '<path d="M7 34h34M11 34v-8h26v8M13 26a11 11 0 0 1 22 0M24 15v-3M18 10c0-2 1.5-3 1.5-4.5M30 10c0-2 1.5-3 1.5-4.5" />',
+    };
+
     const flipCard = document.getElementById("wc-flip-card");
     const curioStamp = document.getElementById("wc-curio-stamp");
     const curioMeta = document.getElementById("wc-curio-meta");
     const curioCounter = document.getElementById("wc-curio-counter");
+    const curioFrontNo = document.getElementById("wc-curio-front-no");
+    const curioSketch = document.getElementById("wc-curio-sketch");
     const curioTeaser = document.getElementById("wc-curio-teaser");
+    const curioBackEras = box.querySelectorAll("[data-curio-era]");
     const curioBackPlace = document.getElementById("wc-curio-back-place");
-    const curioPricePill = document.getElementById("wc-curio-price-pill");
+    const curioSealCity = document.getElementById("wc-curio-seal-city");
+    const curioPhoto = document.getElementById("wc-curio-photo") as HTMLImageElement | null;
+    const curioCaption = document.getElementById("wc-curio-caption");
+    const curioAddrCity = document.getElementById("wc-curio-addr-city");
+    const curioPrices = box.querySelectorAll("[data-curio-price]");
     const curioBackstory = document.getElementById("wc-curio-backstory");
     const curioLink = document.getElementById("wc-curio-link");
 
@@ -66,32 +89,47 @@ const box = document.getElementById("wc-playbox");
     const renderCurio = (idx: number, flipped: boolean) => {
       const c = curios[idx];
       if (!c) return;
+      const numLabel = `${String(idx + 1).padStart(2, "0")}/${String(curios.length).padStart(2, "0")}`;
       if (flipCard) flipCard.classList.toggle("is-flipped", Boolean(flipped));
       if (curioStamp) {
         curioStamp.textContent =
           idx === todayIdx
             ? isSr
-              ? "✦ Razglednica dana"
-              : "✦ Today's Postcard"
+              ? "Razglednica dana"
+              : "Today's Postcard"
             : isSr
-              ? "✦ Iz arhive priča"
-              : "✦ From the Archive";
+              ? "Iz arhive priča"
+              : "Archive Dispatch";
       }
       if (curioMeta) curioMeta.textContent = `${c.city} · ${c.country} · ${c.era}`;
-      if (curioCounter) {
-        curioCounter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(curios.length).padStart(2, "0")}`;
+      if (curioCounter) curioCounter.textContent = numLabel;
+      if (curioFrontNo) curioFrontNo.textContent = numLabel;
+      if (curioSketch) {
+        curioSketch.innerHTML = STAMP_SKETCHES[c.stampKind] || STAMP_SKETCHES.columns;
       }
       if (curioTeaser) curioTeaser.textContent = c.teaser;
-      if (curioBackPlace) curioBackPlace.textContent = `${c.city} · ${c.country} · ${c.era}`;
-      if (curioPricePill) curioPricePill.textContent = c.priceFact;
+      curioBackEras.forEach((el) => {
+        el.textContent = c.era;
+      });
+      if (curioBackPlace) curioBackPlace.textContent = `${c.city} · ${c.country}`;
+      if (curioSealCity) curioSealCity.textContent = c.city;
+      if (curioPhoto && c.image) {
+        curioPhoto.src = c.image;
+        curioPhoto.alt = c.caption || `${c.city}, ${c.country}`;
+      }
+      if (curioCaption) curioCaption.textContent = c.caption || `${c.city} · ${c.country}`;
+      if (curioAddrCity) curioAddrCity.textContent = `${c.city}, ${c.country}`;
+      curioPrices.forEach((el) => {
+        el.textContent = c.priceFact;
+      });
       if (curioBackstory) curioBackstory.textContent = c.backstory;
       if (curioLink) {
         if (c.slug) {
           curioLink.setAttribute("href", `${guidePrefix}${c.slug}`);
-          curioLink.textContent = isSr ? "Otvori vodič za ovu destinaciju →" : "Read this destination guide →";
+          curioLink.textContent = isSr ? "Vodič →" : "Guide →";
         } else {
           curioLink.setAttribute("href", `${calcHref}?dest=${encodeURIComponent(c.destId)}&days=5`);
-          curioLink.textContent = isSr ? "Izračunaj budžet za ovaj grad →" : "Estimate budget for this city →";
+          curioLink.textContent = isSr ? "Kalkulator →" : "Calculator →";
         }
       }
     };
@@ -101,73 +139,375 @@ const box = document.getElementById("wc-playbox");
       renderCurio(curioIdx, false);
     };
 
-    document.getElementById("wc-curio-flip-btn")?.addEventListener("click", () => {
-      flipCard?.classList.add("is-flipped");
+    box.querySelectorAll("[data-curio-surface]").forEach((surface) => {
+      surface.addEventListener("click", (e) => {
+        const target = e.target as HTMLElement | null;
+        if (target?.closest("[data-no-flip], a")) return;
+        const side = surface.getAttribute("data-curio-surface");
+        if (side === "front") {
+          flipCard?.classList.add("is-flipped");
+        } else {
+          flipCard?.classList.remove("is-flipped");
+        }
+      });
     });
-    document.getElementById("wc-curio-flip-back-btn")?.addEventListener("click", () => {
-      flipCard?.classList.remove("is-flipped");
+
+    document.getElementById("wc-curio-next-btn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      nextCurio();
     });
-    document.getElementById("wc-curio-next-btn")?.addEventListener("click", nextCurio);
-    document.getElementById("wc-curio-next-back-btn")?.addEventListener("click", () => {
+    document.getElementById("wc-curio-next-back-btn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
       flipCard?.classList.remove("is-flipped");
-      setTimeout(nextCurio, 220);
+      setTimeout(nextCurio, 230);
     });
 
     renderCurio(todayIdx, false);
 
-    // --- Mode 2: Spin the Budget Compass ---
+    // --- Mode 2: Expedition Roulette Compass Game ---
+    const COMP_DAYS = 5;
     let compBudget = 400;
-    let compDays = 5;
     let compVibe = "all";
     let lastCompId = "";
     let spinning = false;
+    let currentNeedleDeg = 30;
+    let rimCities: any[] = [];
+
+    const MUTE_KEY = "wc_comp_mute";
+    let soundMuted = false;
+    try {
+      soundMuted = localStorage.getItem(MUTE_KEY) === "1";
+    } catch {}
+
+    let audioCtx: AudioContext | null = null;
+    const withAudio = (fn: (ctx: AudioContext) => void) => {
+      if (soundMuted) return;
+      try {
+        const Ctx = window.AudioContext || (window as any).webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") {
+          audioCtx
+            .resume()
+            .then(() => {
+              if (audioCtx && !soundMuted) fn(audioCtx);
+            })
+            .catch(() => {});
+        } else {
+          fn(audioCtx);
+        }
+      } catch {}
+    };
+
+    // Pre-warm AudioContext on first pointer interaction inside Playbox so first game sound has 0ms delay
+    box.addEventListener(
+      "pointerdown",
+      () => {
+        if (soundMuted) return;
+        try {
+          const Ctx = window.AudioContext || (window as any).webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        } catch {}
+      },
+      { once: true, passive: true }
+    );
+
+    // Tactile brass/wood mechanical detent tick for Compass wheel (0 KB, synthesized)
+    const playBrassTick = (speedRatio: number) => {
+      withAudio((ctx) => {
+        try {
+          const t = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const ratio = Math.min(1, Math.max(0, speedRatio));
+          const baseFreq = 380 + ratio * 240;
+          osc.frequency.setValueAtTime(baseFreq, t);
+          osc.frequency.exponentialRampToValueAtTime(145, t + 0.028);
+          const vol = 0.055 + ratio * 0.045;
+          gain.gain.setValueAtTime(vol, t);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.032);
+        } catch {}
+      });
+    };
+
+    // Soft compass lock chime when needle settles on destination
+    const playLockChime = () => {
+      withAudio((ctx) => {
+        try {
+          const t = ctx.currentTime;
+          [587.33, 880].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            const start = t + idx * 0.06;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.095, start);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.19);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.2);
+          });
+        } catch {}
+      });
+    };
+
+    // Realistic physical metal coin double-clink (Bessel disc modes + micro contact transient + natural shimmer)
+    const playCoinChime = () => {
+      withAudio((ctx) => {
+        try {
+          const t = ctx.currentTime;
+
+          // Helper: tiny band-passed metallic edge contact click (real metal touching metal)
+          const triggerMetalClick = (when: number, centerHz: number, amp: number) => {
+            const len = Math.max(32, Math.floor(ctx.sampleRate * 0.009));
+            const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+              const env = Math.exp(-i / (len * 0.22));
+              data[i] = (Math.random() * 2 - 1) * env;
+            }
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const bp = ctx.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.frequency.setValueAtTime(centerHz, when);
+            bp.Q.setValueAtTime(4.2, when);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(amp, when);
+            src.connect(bp);
+            bp.connect(g);
+            g.connect(ctx.destination);
+            src.start(when);
+          };
+
+          // Helper: circular coin plate modal partials (inharmonic real Euro-coin bell ratios)
+          const triggerCoinModes = (
+            when: number,
+            partials: Array<{ f: number; a: number; d: number }>
+          ) => {
+            partials.forEach((p) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(p.f, when);
+              g.gain.setValueAtTime(0.0001, when);
+              g.gain.linearRampToValueAtTime(p.a, when + 0.0018);
+              g.gain.exponentialRampToValueAtTime(0.0001, when + p.d);
+              osc.connect(g);
+              g.connect(ctx.destination);
+              osc.start(when);
+              osc.stop(when + p.d + 0.01);
+            });
+          };
+
+          // First contact tap (coin touches counter/second coin, damped bounce)
+          triggerMetalClick(t, 4500, 0.12);
+          triggerCoinModes(t, [
+            { f: 2380, a: 0.06, d: 0.075 },
+            { f: 3710, a: 0.048, d: 0.06 },
+            { f: 5320, a: 0.03, d: 0.045 },
+            { f: 6890, a: 0.016, d: 0.032 },
+          ]);
+
+          // Second settle clink 56ms later (free metallic coin ring with natural 6.5 Hz radial shimmer beat)
+          const t2 = t + 0.056;
+          triggerMetalClick(t2, 5100, 0.085);
+          triggerCoinModes(t2, [
+            { f: 2540, a: 0.082, d: 0.32 },
+            { f: 2546.5, a: 0.044, d: 0.3 },
+            { f: 3960, a: 0.062, d: 0.22 },
+            { f: 5640, a: 0.036, d: 0.14 },
+            { f: 7260, a: 0.018, d: 0.085 },
+            // Subtle warm wooden counter body resonance so tiny phone speakers also feel warmth
+            { f: 1270, a: 0.032, d: 0.18 },
+          ]);
+        } catch {}
+      });
+    };
+
+    // Warm, natural acoustic rosewood marimba two-note interval (G4 -> E4, zero synthetic pitch glide)
+    const playSoftMiss = () => {
+      withAudio((ctx) => {
+        try {
+          const t = ctx.currentTime;
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(1150, t);
+          lp.Q.setValueAtTime(0.75, t);
+          lp.connect(ctx.destination);
+
+          const notes = [
+            { freq: 392.0, delay: 0, dur: 0.2, vol: 0.105 }, // G4
+            { freq: 329.63, delay: 0.095, dur: 0.26, vol: 0.11 }, // E4
+          ];
+
+          notes.forEach((n) => {
+            const start = t + n.delay;
+            // Warm wooden bar fundamental
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(n.freq, start);
+            g.gain.setValueAtTime(0.0001, start);
+            g.gain.linearRampToValueAtTime(n.vol, start + 0.007);
+            g.gain.exponentialRampToValueAtTime(0.0001, start + n.dur);
+            osc.connect(g);
+            g.connect(lp);
+            osc.start(start);
+            osc.stop(start + n.dur + 0.015);
+
+            // Real carved marimba 4x harmonic mallet strike transient (decays in 36ms)
+            const mallet = ctx.createOscillator();
+            const gm = ctx.createGain();
+            mallet.type = "sine";
+            mallet.frequency.setValueAtTime(n.freq * 4, start);
+            gm.gain.setValueAtTime(0.0001, start);
+            gm.gain.linearRampToValueAtTime(n.vol * 0.24, start + 0.003);
+            gm.gain.exponentialRampToValueAtTime(0.0001, start + 0.038);
+            mallet.connect(gm);
+            gm.connect(lp);
+            mallet.start(start);
+            mallet.stop(start + 0.045);
+          });
+        } catch {}
+      });
+    };
 
     const compBudgetBtns = box.querySelectorAll("[data-comp-budget]");
-    const compDayBtns = box.querySelectorAll("[data-comp-days]");
     const compVibeBtns = box.querySelectorAll("[data-comp-vibe]");
-    const compSpinBtn = document.getElementById("wc-comp-spin");
-    const compIconEl = document.getElementById("wc-comp-icon");
-    const compDialEl = document.getElementById("wc-comp-dial");
-    const compAvatarEl = document.getElementById("wc-comp-avatar");
+    const soundBtns = Array.from(box.querySelectorAll("[data-pb-sound]"));
+    const compWheelBtn = document.getElementById("wc-comp-wheel-btn");
+    const compNeedleEl = document.getElementById("wc-comp-needle");
+    const compRingEl = document.getElementById("wc-comp-ring");
+    const compPingEl = document.getElementById("wc-comp-ping");
+    const compBearingEl = document.getElementById("wc-comp-bearing");
+    const compCardEl = document.getElementById("wc-comp-card");
     const compStatusEl = document.getElementById("wc-comp-status");
+    const compPhotoEl = document.getElementById("wc-comp-photo") as HTMLImageElement | null;
     const compCityEl = document.getElementById("wc-comp-city");
+    const compCodePillEl = document.getElementById("wc-comp-code-pill");
     const compCountryEl = document.getElementById("wc-comp-country");
     const compCostEl = document.getElementById("wc-comp-cost");
     const compFactEl = document.getElementById("wc-comp-fact");
     const compCalcLink = document.getElementById("wc-comp-calc-link");
     const compGuideLink = document.getElementById("wc-comp-guide-link");
+    const rimSlotEls = Array.from(box.querySelectorAll("[data-rim-slot]")) as HTMLElement[];
+
+    const syncSoundIcon = () => {
+      soundBtns.forEach((btn) => {
+        btn.querySelector('[data-sound-icon="on"]')?.classList.toggle("hidden", soundMuted);
+        btn.querySelector('[data-sound-icon="off"]')?.classList.toggle("hidden", !soundMuted);
+        btn.setAttribute("aria-pressed", String(!soundMuted));
+      });
+    };
+    syncSoundIcon();
+
+    soundBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        soundMuted = !soundMuted;
+        try {
+          localStorage.setItem(MUTE_KEY, soundMuted ? "1" : "0");
+        } catch {}
+        syncSoundIcon();
+        if (!soundMuted) {
+          if (btn.id === "wc-quiz-sound") playCoinChime();
+          else playBrassTick(0.8);
+        }
+      });
+    });
 
     const getMatchingCities = () => {
       const byVibe = compVibe === "all" ? compassData : compassData.filter((c) => c.vibe === compVibe);
-      const within = byVibe.filter((c) => c.cozyDailyEur * compDays + c.flightEur <= compBudget + 40);
+      const within = byVibe.filter((c) => c.cozyDailyEur * COMP_DAYS + c.flightEur <= compBudget + 40);
       if (within.length > 0) return within;
-      // Fallback: cheapest options matching vibe
-      return [...byVibe].sort((a, b) => a.cozyDailyEur * compDays + a.flightEur - (b.cozyDailyEur * compDays + b.flightEur)).slice(0, 3);
+      return [...byVibe]
+        .sort((a, b) => a.cozyDailyEur * COMP_DAYS + a.flightEur - (b.cozyDailyEur * COMP_DAYS + b.flightEur))
+        .slice(0, 4);
     };
 
-    const renderCompassCity = (city: any) => {
+    const rebuildRim = (pool: any[]) => {
+      const poolIds = new Set(pool.map((c) => c.destId));
+      const rest = compassData.filter((c) => !poolIds.has(c.destId));
+      rimCities = [...pool, ...rest].slice(0, 12);
+      rimSlotEls.forEach((el, i) => {
+        const city = rimCities[i];
+        if (!city) return;
+        el.textContent = city.code || city.name.slice(0, 3).toUpperCase();
+        if (poolIds.has(city.destId)) {
+          el.removeAttribute("data-rim-dim");
+        } else {
+          el.setAttribute("data-rim-dim", "true");
+        }
+        el.removeAttribute("data-rim-active");
+        el.removeAttribute("data-rim-winner");
+      });
+    };
+
+    const highlightRimSlot = (slotIdx: number, isWinner: boolean) => {
+      rimSlotEls.forEach((el, idx) => {
+        if (idx === slotIdx) {
+          if (isWinner) {
+            el.removeAttribute("data-rim-active");
+            el.setAttribute("data-rim-winner", "true");
+          } else {
+            el.removeAttribute("data-rim-winner");
+            el.setAttribute("data-rim-active", "true");
+          }
+        } else {
+          el.removeAttribute("data-rim-active");
+          el.removeAttribute("data-rim-winner");
+        }
+      });
+    };
+
+    const renderCompassCity = (city: any, previewOnly = false) => {
       if (!city) return;
-      const total = city.cozyDailyEur * compDays + city.flightEur;
+      const total = city.cozyDailyEur * COMP_DAYS + city.flightEur;
       if (compCityEl) compCityEl.textContent = city.name;
+      if (compCodePillEl) compCodePillEl.textContent = city.code || "";
       if (compCountryEl) {
         compCountryEl.textContent = `${city.country} · ${fmtEur(city.cozyDailyEur)}${isSr ? "/dan" : "/day"} + ${isSr ? "let ~" : "flight ~"}${fmtEur(city.flightEur)}`;
       }
       if (compCostEl) {
-        compCostEl.textContent = `${compDays}d ≈ ${fmtEur(total)}`;
+        compCostEl.textContent = `${COMP_DAYS}d ≈ ${fmtEur(total)}`;
       }
-      if (compFactEl) compFactEl.textContent = city.fact;
-      if (compCalcLink) {
-        compCalcLink.setAttribute("href", `${calcHref}?dest=${encodeURIComponent(city.destId)}&days=${compDays}`);
-      }
-      if (compGuideLink) {
-        if (city.slug) {
-          compGuideLink.setAttribute("href", `${guidePrefix}${city.slug}`);
-          compGuideLink.classList.remove("hidden");
-          compGuideLink.classList.add("inline-flex");
-        } else {
-          compGuideLink.classList.add("hidden");
-          compGuideLink.classList.remove("inline-flex");
+      if (!previewOnly) {
+        if (compBearingEl) compBearingEl.textContent = city.bearing || "126° SE";
+        if (compPhotoEl && city.image) {
+          compPhotoEl.src = city.image;
+          compPhotoEl.alt = city.name;
         }
+        if (compFactEl) compFactEl.textContent = city.fact;
+        if (compCalcLink) {
+          compCalcLink.setAttribute("href", `${calcHref}?dest=${encodeURIComponent(city.destId)}&days=${COMP_DAYS}`);
+        }
+        if (compGuideLink) {
+          if (city.slug) {
+            compGuideLink.setAttribute("href", `${guidePrefix}${city.slug}`);
+            compGuideLink.classList.remove("hidden");
+            compGuideLink.classList.add("inline-flex");
+          } else {
+            compGuideLink.classList.add("hidden");
+            compGuideLink.classList.remove("inline-flex");
+          }
+        }
+      }
+    };
+
+    const setNeedleTransform = (deg: number) => {
+      if (compNeedleEl) {
+        compNeedleEl.style.transform = `rotate(${deg.toFixed(2)}deg)`;
+      }
+      if (compRingEl) {
+        compRingEl.style.transform = `rotate(${(-deg * 0.28).toFixed(2)}deg)`;
       }
     };
 
@@ -175,116 +515,273 @@ const box = document.getElementById("wc-playbox");
       if (spinning) return;
       const pool = getMatchingCities();
       if (!pool.length) return;
-      const nonRepeat = pool.length > 1 ? pool.filter((c) => c.destId !== lastCompId) : pool;
+      rebuildRim(pool);
+
+      const candidates = pool.filter((c) => rimCities.some((r) => r.destId === c.destId));
+      const usable = candidates.length ? candidates : [rimCities[0]];
+      const nonRepeat = usable.length > 1 ? usable.filter((c) => c.destId !== lastCompId) : usable;
       const chosen = nonRepeat[Math.floor(Math.random() * nonRepeat.length)];
       lastCompId = chosen.destId;
 
-      if (!animate) {
-        renderCompassCity(chosen);
+      const targetSlot = Math.max(0, rimCities.findIndex((r) => r.destId === chosen.destId));
+      const targetSlotDeg = targetSlot * 30;
+
+      const reducedMotion =
+        typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+      if (!animate || reducedMotion) {
+        currentNeedleDeg = targetSlotDeg;
+        setNeedleTransform(currentNeedleDeg);
+        highlightRimSlot(targetSlot, true);
+        renderCompassCity(chosen, false);
         return;
       }
 
       spinning = true;
-      if (compDialEl) {
-        compDialEl.classList.remove("is-spinning");
-        void compDialEl.offsetWidth;
-        compDialEl.classList.add("is-spinning");
-      }
-      if (compAvatarEl) {
-        compAvatarEl.classList.remove("is-spinning");
-        void compAvatarEl.offsetWidth;
-        compAvatarEl.classList.add("is-spinning");
-      }
-      if (compIconEl) {
-        compIconEl.style.display = "inline-block";
-        compIconEl.style.transition = "transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)";
-        compIconEl.style.transform = "rotate(720deg)";
-      }
+      playBrassTick(0.9);
+
       if (compStatusEl) {
-        compStatusEl.textContent = isSr
-          ? "✦ Kompas traži idealan grad..."
-          : "✦ Kompas is scouting your next city...";
+        compStatusEl.textContent = isSr ? "✦ Igla traži azimut..." : "✦ Locking onto bearing...";
+      }
+      if (compFactEl) {
+        compFactEl.textContent = isSr
+          ? "Preračunavam letove, mirne kvartove i dnevni budžet..."
+          : "Scanning low-cost routes, quiet quarters, and daily costs...";
       }
 
-      let ticks = 0;
-      const iv = setInterval(() => {
-        const preview = compassData[Math.floor(Math.random() * compassData.length)];
-        renderCompassCity(preview);
-        ticks++;
-        if (ticks >= 10) {
-          clearInterval(iv);
-          renderCompassCity(chosen);
+      const startDeg = currentNeedleDeg;
+      const baseMod = ((startDeg % 360) + 360) % 360;
+      const extraSpins = (3 + Math.floor(Math.random() * 2)) * 360; // 1080° or 1440°
+      const forwardDelta = ((targetSlotDeg - baseMod + 360) % 360) || 360;
+      const totalDelta = extraSpins + forwardDelta;
+      const endDeg = startDeg + totalDelta;
+      const durationMs = 1780;
+      const startTime = performance.now();
+      let lastTickSlot = Math.floor((((startDeg % 360) + 360 + 15) % 360) / 30) % 12;
+
+      const step = (nowTs: number) => {
+        const elapsed = nowTs - startTime;
+        const t = Math.min(1, elapsed / durationMs);
+
+        // Two-stage magnetic needle curve: smooth wheel deceleration + realistic magnetic overshoot wobble
+        let deg: number;
+        if (t < 0.82) {
+          const p = t / 0.82;
+          const easeOut = 1 - Math.pow(1 - p, 3.3);
+          deg = startDeg + (totalDelta + 11) * easeOut;
+        } else {
+          const w = (t - 0.82) / 0.18;
+          const damped = 11 * Math.cos(w * Math.PI * 2.2) * Math.pow(1 - w, 1.85);
+          deg = endDeg + damped;
+        }
+
+        currentNeedleDeg = deg;
+        setNeedleTransform(deg);
+
+        const normDeg = (((deg % 360) + 360) % 360);
+        if (compBearingEl) {
+          compBearingEl.textContent = `${String(Math.round(normDeg)).padStart(3, "0")}°`;
+        }
+
+        const activeSlot = Math.floor(((normDeg + 15) % 360) / 30) % 12;
+        if (activeSlot !== lastTickSlot) {
+          lastTickSlot = activeSlot;
+          highlightRimSlot(activeSlot, false);
+          const slotCity = rimCities[activeSlot];
+          if (slotCity && t < 0.84) {
+            renderCompassCity(slotCity, true);
+          }
+          playBrassTick(1 - t);
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          currentNeedleDeg = endDeg;
+          setNeedleTransform(endDeg);
+          highlightRimSlot(targetSlot, true);
+          renderCompassCity(chosen, false);
           if (compStatusEl) {
-            compStatusEl.textContent = isSr
-              ? "✦ Kompas predlaže ovu destinaciju"
-              : "✦ Kompas recommends this match";
+            compStatusEl.textContent = isSr ? "✦ Izvučena ruta" : "✦ Drawn Route";
           }
-          if (compIconEl) {
-            compIconEl.style.transition = "none";
-            compIconEl.style.transform = "rotate(0deg)";
+          if (compPingEl) {
+            compPingEl.classList.remove("wc-ping-active");
+            void compPingEl.offsetWidth;
+            compPingEl.classList.add("wc-ping-active");
           }
-          compDialEl?.classList.remove("is-spinning");
-          compAvatarEl?.classList.remove("is-spinning");
+          if (compCardEl) {
+            compCardEl.classList.remove("wc-ticket-pop");
+            void compCardEl.offsetWidth;
+            compCardEl.classList.add("wc-ticket-pop");
+          }
+          playLockChime();
+          try {
+            navigator.vibrate?.(14);
+          } catch {}
           spinning = false;
         }
-      }, 90);
+      };
+
+      requestAnimationFrame(step);
+    };
+
+    const markFilterReady = () => {
+      const pool = getMatchingCities();
+      if (pool.length) rebuildRim(pool);
+      if (compStatusEl) {
+        compStatusEl.textContent = isSr
+          ? "✦ Tapni ZAVRTI"
+          : "✦ Tap SPIN";
+      }
     };
 
     compBudgetBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (spinning) return;
         compBudget = Number(btn.getAttribute("data-comp-budget") || "400");
         compBudgetBtns.forEach((b) => {
           b.className =
             b === btn
-              ? "cursor-pointer rounded-full border border-teal bg-teal px-3.5 py-1.5 font-mono text-xs font-bold text-white transition"
-              : "cursor-pointer rounded-full border border-sand-300 bg-paper px-3.5 py-1.5 font-mono text-xs font-bold text-ink hover:border-teal transition";
+              ? "cursor-pointer rounded-full bg-terra px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[10.5px] sm:text-[11px] font-bold text-white shadow-2xs transition"
+              : "cursor-pointer rounded-full px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[10.5px] sm:text-[11px] font-bold text-muted hover:text-ink transition";
         });
-        spinCompass(false);
-      });
-    });
-
-    compDayBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        compDays = Number(btn.getAttribute("data-comp-days") || "5");
-        compDayBtns.forEach((b) => {
-          b.className =
-            b === btn
-              ? "flex-1 cursor-pointer rounded-xl border border-teal bg-teal-soft py-2 font-mono text-xs font-bold text-teal-deep transition"
-              : "flex-1 cursor-pointer rounded-xl border border-sand-300 bg-paper py-2 font-mono text-xs font-bold text-ink hover:border-teal transition";
-        });
-        spinCompass(false);
+        markFilterReady();
       });
     });
 
     compVibeBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (spinning) return;
         compVibe = btn.getAttribute("data-comp-vibe") || "all";
         compVibeBtns.forEach((b) => {
           b.className =
             b === btn
-              ? "cursor-pointer rounded-xl border border-teal bg-teal-soft px-3 py-2 text-xs font-semibold text-teal-deep transition"
-              : "cursor-pointer rounded-xl border border-sand-300 bg-paper px-3 py-2 text-xs font-semibold text-ink hover:border-teal transition";
+              ? "cursor-pointer inline-flex items-center gap-1 rounded-full border border-teal bg-teal px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-white shadow-2xs transition"
+              : "cursor-pointer inline-flex items-center gap-1 rounded-full border border-sand-200 bg-paper px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-ink hover:border-teal/50 transition";
         });
-        spinCompass(false);
+        markFilterReady();
       });
     });
 
-    compSpinBtn?.addEventListener("click", () => spinCompass(true));
+    compWheelBtn?.addEventListener("click", () => spinCompass(true));
     spinCompass(false);
 
-    // --- Mode 3: Guess the Price (100-Question Non-Repeating Deck) ---
+    // --- Mode 3: Bistro Receipt & Tactile Price Tags (100-Question Non-Repeating Deck) ---
+    const QUIZ_SKETCHES: Record<string, string> = {
+      coffee:
+        '<path d="M11 19h20v8.5a8.5 8.5 0 0 1-8.5 8.5h-3A8.5 8.5 0 0 1 11 27.5V19Zm20 2h3.5a3.5 3.5 0 0 1 0 7H31"/><path d="M16.5 13c0-2 2-3.2 2-5.2M23.5 13c0-2 2-3.2 2-5.2" stroke="#945D18"/><path d="M8.5 39h25"/>',
+      streetfood:
+        '<path d="M10 31c0-8 6.5-14 14-14s14 6 14 14H10Z"/><path d="M7 31h34l-3 6H10l-3-6Z"/><path d="M17 24c2-1.5 4-1.5 6 0M25 24c2-1.5 4-1.5 6 0M19 12c0-2 1.8-3 1.8-4.8M27 12c0-2 1.8-3 1.8-4.8" stroke="#945D18"/>',
+      tavern:
+        '<path d="M10 24h28l-2.5 11.5a4 4 0 0 1-3.9 3.1H16.4a4 4 0 0 1-3.9-3.1L10 24Z"/><path d="M7 24h34M15 24a9 9 0 0 1 18 0"/><path d="M24 15v-2.5M18 11c0-1.8 1.5-2.8 1.5-4.5M30 11c0-1.8 1.5-2.8 1.5-4.5" stroke="#945D18"/>',
+      transit:
+        '<rect x="11" y="13" width="26" height="21" rx="4"/><path d="M11 25h26M18 13l6-5 6 5M14 8h20"/><circle cx="17" cy="29.5" r="1.6" fill="currentColor"/><circle cx="31" cy="29.5" r="1.6" fill="currentColor"/><path d="M15 34l-3 5M33 34l3 5M9 39h30" stroke="#945D18"/>',
+      ferry:
+        '<path d="M6 34c4 2.2 8-2.2 12 0s8-2.2 12 0 8-2.2 12 0" stroke="#945D18"/><path d="M10 29l3.5-7h21l3.5 7M16 22v-6.5h16V22M22 15.5V10h4v5.5"/><path d="M34 11c1.8-1.5 3.6-1 4.5 0 1-1 2.7-1.5 4.5 0"/>',
+      culture:
+        '<path d="M7 38h34M10 38v-3h28v3M13 35V18M21 35V18M27 35V18M35 35V18M9 18h30L24 9 9 18Z"/><circle cx="24" cy="14.2" r="1.4" fill="#945D18" stroke="none"/>',
+    };
+
+    const getQuizCategory = (id: string) => {
+      if (/-(boat|ferry|vaporetto)$/.test(id)) {
+        return { key: "ferry", label: isSr ? "Luka & Trajekt" : "Harbor & Ferry" };
+      }
+      if (/-(theatre|walls|monastery|pantheon|mezquita|opera|museums|sunrise)$/.test(id)) {
+        return { key: "culture", label: isSr ? "Kultura & Vidikovci" : "Culture & Sights" };
+      }
+      if (
+        /-(metro|bus|train|tram|tram2|transit|bled|airport|tallinja|sintra|tcasual|guagua|brasov|vienna|kazbegi|scooter)$/.test(
+          id
+        )
+      ) {
+        return { key: "transit", label: isSr ? "Lokalni prevoz" : "Local Transit" };
+      }
+      if (/-(espresso|coffee|poncha|horchata|pilsner|water|juice|tea)$/.test(id)) {
+        return { key: "coffee", label: isSr ? "Kafe & Piće" : "Café & Drink" };
+      }
+      if (
+        /-(dinner|dakos|ragu|tapas|dia|milkbar|market|lokanta|tagine|koshary|khaosoi|pho|nasicampur|ramen|menu)$/.test(
+          id
+        )
+      ) {
+        return { key: "tavern", label: isSr ? "Lokalna trpeza" : "Local Table" };
+      }
+      return { key: "streetfood", label: isSr ? "Ulična hrana" : "Street Food" };
+    };
+
+    const getQuizGuide = (id: string): { slug: string; label: string } => {
+      const s = id.toLowerCase();
+      if (s.includes("plovdiv")) return { slug: "plovdiv-bulgaria-budget-guide", label: isSr ? "Vodič: Plovdiv →" : "Plovdiv guide →" };
+      if (s.includes("berat")) return { slug: "albania-budget-guide", label: isSr ? "Vodič: Albanija →" : "Albania guide →" };
+      if (/(kotor|sarajevo|belgrade|mostar|ohrid|sofia|dubrovnik|split|ljubljana)/.test(s))
+        return { slug: "balkans-budget-guide", label: isSr ? "Vodič: Balkan →" : "Balkans guide →" };
+      if (/(skg|bougatsa|sithonia|meteora)/.test(s))
+        return { slug: "thessaloniki-greece-budget-guide", label: isSr ? "Vodič: Solun →" : "Thessaloniki guide →" };
+      if (/(athens|freddo|crete|santorini|corfu)/.test(s))
+        return { slug: "athens-greek-islands-budget-guide", label: isSr ? "Vodič: Grčka →" : "Greece guide →" };
+      if (/(gozo|pastizz|valletta|malta)/.test(s))
+        return { slug: "malta-valletta-gozo-guide", label: isSr ? "Vodič: Malta →" : "Malta guide →" };
+      if (/(palermo|cefalu)/.test(s))
+        return { slug: "palermo-sicily-budget-guide", label: isSr ? "Vodič: Sicilija →" : "Sicily guide →" };
+      if (/(granada|seville|cordoba)/.test(s))
+        return { slug: "andalusia-spring-budget-guide", label: isSr ? "Vodič: Andaluzija →" : "Andalusia guide →" };
+      if (s.includes("madeira")) return { slug: "madeira-budget-guide", label: isSr ? "Vodič: Madeira →" : "Madeira guide →" };
+      if (/(porto|lisbon|azores)/.test(s))
+        return { slug: "shoulder-season-portugal", label: isSr ? "Vodič: Portugal →" : "Portugal guide →" };
+      if (s.includes("budapest")) return { slug: "budapest-budget-guide", label: isSr ? "Vodič: Budimpešta →" : "Budapest guide →" };
+      if (s.includes("tbilisi")) return { slug: "tbilisi-georgia-budget-guide", label: isSr ? "Vodič: Tbilisi →" : "Tbilisi guide →" };
+      if (/(istanbul|cappadocia)/.test(s))
+        return { slug: "istanbul-budget-guide", label: isSr ? "Vodič: Istanbul →" : "Istanbul guide →" };
+      if (/(chiangmai|bangkok)/.test(s))
+        return { slug: "northern-thailand-budget-guide", label: isSr ? "Vodič: Tajland →" : "Thailand guide →" };
+      if (/(paris|london|amsterdam|vienna-opera|vienna-wurstel|zurich|reykjavik|edinburgh|brussels|rome|venice|florence|bologna|barcelona|spain-menu)/.test(s))
+        return { slug: "eat-cheap-expensive-europe-cities", label: isSr ? "Vodič: Pametan obrok →" : "Eat cheap guide →" };
+      if (/(prague|krakow|warsaw|bucharest|bratislava|tallinn|riga|naples|bari|cyprus|tenerife|valencia|berlin)/.test(s))
+        return { slug: "cheapest-places-to-travel-europe", label: isSr ? "Najjeftiniji gradovi →" : "Cheapest cities →" };
+      return { slug: "street-food-budget-rule", label: isSr ? "Vodič: Ulična hrana →" : "Street food guide →" };
+    };
+
+    const parsePriceNum = (raw: string): number => {
+      const cleaned = String(raw || "")
+        .replace(/[^0-9.,]/g, "")
+        .replace(",", ".");
+      const n = parseFloat(cleaned);
+      return Number.isFinite(n) ? n : 0;
+    };
+
+    const fmtQuizEur = (n: number): string => {
+      const rounded = Math.round(n * 100) / 100;
+      const isWhole = Math.abs(rounded - Math.round(rounded)) < 0.005;
+      if (isSr) {
+        return isWhole
+          ? `${Math.round(rounded)} €`
+          : `${rounded.toFixed(2).replace(".", ",")} €`;
+      }
+      return isWhole ? `€${Math.round(rounded)}` : `€${rounded.toFixed(2)}`;
+    };
+
     const quizActive = document.getElementById("wc-quiz-active");
     const quizDone = document.getElementById("wc-quiz-done");
+    const quizStepsWrap = document.getElementById("wc-quiz-steps");
+    const quizWalletEl = document.getElementById("wc-quiz-wallet");
+    const quizWalletPill = document.getElementById("wc-quiz-wallet-pill");
+    const quizIconEl = document.getElementById("wc-quiz-icon");
     const quizPlace = document.getElementById("wc-quiz-place");
-    const quizBankMeta = document.getElementById("wc-quiz-bank-meta");
-    const quizProgress = document.getElementById("wc-quiz-progress");
+    const quizCatEl = document.getElementById("wc-quiz-cat");
     const quizQuestion = document.getElementById("wc-quiz-question");
     const quizOptions = document.getElementById("wc-quiz-options");
     const quizFeedback = document.getElementById("wc-quiz-feedback");
+    const quizFeedbackCard = document.getElementById("wc-quiz-feedback-card");
     const quizVerdict = document.getElementById("wc-quiz-verdict");
+    const quizDeltaEl = document.getElementById("wc-quiz-delta");
     const quizNote = document.getElementById("wc-quiz-note");
+    const quizGuideLink = document.getElementById("wc-quiz-guide-link");
     const quizNextBtn = document.getElementById("wc-quiz-next");
     const quizRank = document.getElementById("wc-quiz-rank");
+    const quizSealScore = document.getElementById("wc-quiz-seal-score");
+    const quizStatHits = document.getElementById("wc-quiz-stat-hits");
+    const quizStatSaved = document.getElementById("wc-quiz-stat-saved");
+    const quizReceiptList = document.getElementById("wc-quiz-receipt-list");
     const quizScoreLine = document.getElementById("wc-quiz-score-line");
     const quizCopyBtn = document.getElementById("wc-quiz-copy");
 
@@ -297,6 +794,9 @@ const box = document.getElementById("wc-playbox");
     let quizDeck: any[] = [];
     let qIdx = 0;
     let score = 0;
+    let savedTotal = 0;
+    let stepStates: Array<"win" | "miss" | null> = [];
+    let roundLog: Array<{ place: string; price: string; won: boolean; slug: string }> = [];
     let answered = false;
 
     try {
@@ -338,7 +838,6 @@ const box = document.getElementById("wc-playbox");
     const drawUniqueRound = () => {
       let pool = allQuiz.filter((q) => !seenIds.has(q.id));
       if (pool.length < ROUND_SIZE) {
-        // Full 100-question cycle finished: reset seen pool while still excluding the immediately previous round
         const prevSet = new Set(lastRoundIds);
         seenIds = new Set();
         pool = allQuiz.filter((q) => !prevSet.has(q.id));
@@ -351,11 +850,49 @@ const box = document.getElementById("wc-playbox");
       return picked;
     };
 
+    const updateQuizHud = (popWallet = false) => {
+      if (quizWalletEl) {
+        const prefix = savedTotal > 0 ? "+" : "";
+        quizWalletEl.textContent = isSr
+          ? `Sačuvano: ${prefix}${fmtQuizEur(savedTotal)}`
+          : `Saved: ${prefix}${fmtQuizEur(savedTotal)}`;
+      }
+      if (popWallet && quizWalletPill) {
+        quizWalletPill.classList.remove("wc-ticket-pop");
+        void quizWalletPill.offsetWidth;
+        quizWalletPill.classList.add("wc-ticket-pop");
+      }
+      if (!quizStepsWrap) return;
+      Array.from(quizStepsWrap.children).forEach((el, idx) => {
+        const st = stepStates[idx];
+        if (st === "win") {
+          el.className =
+            "inline-flex h-5.5 w-5.5 sm:h-6 sm:w-6 items-center justify-center rounded-md sm:rounded-lg border border-teal bg-teal-soft font-mono text-[10.5px] sm:text-[11px] font-extrabold text-teal-deep";
+          el.textContent = "✓";
+        } else if (st === "miss") {
+          el.className =
+            "inline-flex h-5.5 w-5.5 sm:h-6 sm:w-6 items-center justify-center rounded-md sm:rounded-lg border border-terra/45 bg-terra/15 font-mono text-[10px] sm:text-[10.5px] font-extrabold text-terra-deep";
+          el.textContent = "✕";
+        } else if (idx === qIdx) {
+          el.className =
+            "inline-flex h-5.5 w-5.5 sm:h-6 sm:w-6 items-center justify-center rounded-md sm:rounded-lg border border-teal bg-teal font-mono text-[10px] sm:text-[10.5px] font-bold text-white shadow-2xs ring-2 ring-teal/20";
+          el.textContent = String(idx + 1);
+        } else {
+          el.className =
+            "inline-flex h-5.5 w-5.5 sm:h-6 sm:w-6 items-center justify-center rounded-md sm:rounded-lg border border-[#D6C7AF] bg-white/80 font-mono text-[10px] sm:text-[10.5px] font-bold text-[#85755E]";
+          el.textContent = String(idx + 1);
+        }
+      });
+    };
+
     const startQuiz = async () => {
       await ensureFullQuizBank();
       quizDeck = drawUniqueRound();
       qIdx = 0;
       score = 0;
+      savedTotal = 0;
+      stepStates = Array(ROUND_SIZE).fill(null);
+      roundLog = [];
       quizDone?.classList.add("hidden");
       quizActive?.classList.remove("hidden");
       renderQuestion();
@@ -366,83 +903,221 @@ const box = document.getElementById("wc-playbox");
       if (!q || !quizOptions) return;
       answered = false;
       quizFeedback?.classList.add("hidden");
+      updateQuizHud(false);
+
+      const cat = getQuizCategory(q.id);
+      const guide = getQuizGuide(q.id);
+
+      if (quizIconEl) {
+        quizIconEl.innerHTML = QUIZ_SKETCHES[cat.key] || QUIZ_SKETCHES.streetfood;
+      }
       if (quizPlace) quizPlace.textContent = q.place;
-      if (quizBankMeta) {
-        const totalBank = allQuiz.length;
-        const playedCount = Math.min(seenIds.size, totalBank);
-        quizBankMeta.textContent = isSr
-          ? `Baza: ${totalBank} pitanja (${playedCount}/${totalBank})`
-          : `${totalBank}-question bank (${playedCount}/${totalBank})`;
-      }
-      if (quizProgress) {
-        quizProgress.textContent = isSr
-          ? `Pitanje ${qIdx + 1} / ${quizDeck.length} · Bodovi: ${score}`
-          : `Question ${qIdx + 1} / ${quizDeck.length} · Score: ${score}`;
-      }
+      if (quizCatEl) quizCatEl.textContent = cat.label;
       if (quizQuestion) quizQuestion.textContent = q.question;
+      if (quizGuideLink) {
+        quizGuideLink.setAttribute("href", `${guidePrefix}${guide.slug}`);
+        quizGuideLink.textContent = guide.label;
+      }
       if (quizNextBtn) {
         quizNextBtn.textContent =
           qIdx + 1 === quizDeck.length
             ? isSr
-              ? "Prikaži rezultat →"
-              : "See final rank →"
+              ? "Pečatiraj račun →"
+              : "Stamp receipt →"
             : isSr
-              ? "Sledeće pitanje →"
-              : "Next question →";
+              ? "Sledeća stavka →"
+              : "Next item →";
       }
 
-      // Shuffle answer option slots dynamically so correct position is always unpredictable
       const optOrder = shuffle([0, 1, 2]);
       const shuffledCorrectPos = optOrder.indexOf(q.correctIdx);
       const correctText = q.options[q.correctIdx];
+      const parsedAll = q.options.map((o: string) => parsePriceNum(o));
+      const correctVal = parsedAll[q.correctIdx];
+      const maxVal = Math.max(...parsedAll);
+      const tagLetters = ["A", "B", "C"];
+
+      const setBadgeLabels = (el: HTMLElement, mobileText: string, desktopText: string) => {
+        el.textContent = "";
+        const mSpan = document.createElement("span");
+        mSpan.className = "sm:hidden";
+        mSpan.textContent = mobileText;
+        const dSpan = document.createElement("span");
+        dSpan.className = "hidden sm:inline";
+        dSpan.textContent = desktopText;
+        el.appendChild(mSpan);
+        el.appendChild(dSpan);
+      };
 
       quizOptions.innerHTML = "";
       optOrder.forEach((origIdx, displayPos) => {
         const opt = q.options[origIdx];
+        const thisVal = parsedAll[origIdx];
+
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.textContent = opt;
-        btn.className =
-          "cursor-pointer rounded-2xl border border-sand-300 bg-paper px-4 py-3.5 font-mono text-base font-bold text-ink transition hover:border-teal hover:bg-teal-soft/50";
+        btn.className = "wc-price-tag cursor-pointer";
+
+        const hole = document.createElement("span");
+        hole.className = "wc-tag-hole";
+        hole.setAttribute("aria-hidden", "true");
+
+        const body = document.createElement("span");
+        body.className = "wc-tag-body";
+
+        const metaBadge = document.createElement("span");
+        metaBadge.setAttribute("data-tag-meta", "true");
+        metaBadge.className =
+          "rounded-md border border-[#DFD2BC] bg-[#F6EFE2] px-1.5 sm:px-2 py-0.5 font-mono text-[8.5px] sm:text-[10px] font-bold uppercase tracking-wider text-[#7A6A55] whitespace-nowrap";
+        setBadgeLabels(
+          metaBadge,
+          isSr ? `CENA ${tagLetters[displayPos]}` : `TAG ${tagLetters[displayPos]}`,
+          isSr ? `CENA ${tagLetters[displayPos]}` : `TAG ${tagLetters[displayPos]}`
+        );
+
+        const priceSpan = document.createElement("span");
+        priceSpan.setAttribute("data-tag-price", "true");
+        priceSpan.className =
+          "font-mono text-[0.96rem] sm:text-[1.35rem] font-extrabold tracking-tight text-ink whitespace-nowrap";
+        priceSpan.textContent = opt;
+
+        body.appendChild(metaBadge);
+        body.appendChild(priceSpan);
+        btn.appendChild(hole);
+        btn.appendChild(body);
+
         btn.addEventListener("click", () => {
           if (answered) return;
           answered = true;
           const isRight = displayPos === shuffledCorrectPos;
-          if (isRight) score++;
+          const trapDiff = Math.max(0, Math.round((maxVal - correctVal) * 100) / 100);
+          const earnedSave = isRight ? trapDiff : 0;
+
+          if (isRight) {
+            score++;
+            savedTotal = Math.round((savedTotal + earnedSave) * 100) / 100;
+            stepStates[qIdx] = "win";
+            playCoinChime();
+          } else {
+            stepStates[qIdx] = "miss";
+            playSoftMiss();
+          }
+
+          roundLog.push({
+            place: q.place,
+            price: correctText,
+            won: isRight,
+            slug: guide.slug,
+          });
+
+          updateQuizHud(earnedSave > 0);
 
           Array.from(quizOptions.children).forEach((child, ci) => {
+            const el = child as HTMLButtonElement;
+            el.disabled = true;
+            el.classList.remove("cursor-pointer");
+            const badge = el.querySelector("[data-tag-meta]") as HTMLElement | null;
+            const pEl = el.querySelector("[data-tag-price]") as HTMLElement | null;
+            const cVal = parsedAll[optOrder[ci]];
+
             if (ci === shuffledCorrectPos) {
-              child.className =
-                "rounded-2xl border-2 border-teal bg-teal-soft px-4 py-3.5 font-mono text-base font-bold text-teal-deep";
+              el.classList.add("is-correct", "wc-ticket-pop");
+              if (pEl)
+                pEl.className =
+                  "font-mono text-[0.96rem] sm:text-[1.35rem] font-extrabold tracking-tight text-teal-deep whitespace-nowrap";
+              if (badge) {
+                badge.className =
+                  "rounded-md bg-teal px-1.5 sm:px-2 py-0.5 font-mono text-[8.5px] sm:text-[10px] font-bold uppercase tracking-wider text-white whitespace-nowrap";
+                setBadgeLabels(
+                  badge,
+                  correctVal === 0 ? (isSr ? "✓ 0 €" : "✓ FREE") : isSr ? "✓ LOKAL" : "✓ LOCAL",
+                  correctVal === 0
+                    ? isSr
+                      ? "✓ BESPLATNO!"
+                      : "✓ FREE GEM!"
+                    : isSr
+                      ? "✓ LOKALNA CENA"
+                      : "✓ LOCAL PRICE"
+                );
+              }
             } else if (ci === displayPos) {
-              child.className =
-                "rounded-2xl border-2 border-terra bg-terra/10 px-4 py-3.5 font-mono text-base font-bold text-terra";
+              el.classList.add("is-wrong-picked");
+              if (pEl)
+                pEl.className =
+                  "font-mono text-[0.96rem] sm:text-[1.35rem] font-extrabold tracking-tight text-terra-deep line-through decoration-terra/60 whitespace-nowrap";
+              if (badge) {
+                badge.className =
+                  "rounded-md bg-terra px-1.5 sm:px-2 py-0.5 font-mono text-[8.5px] sm:text-[10px] font-bold uppercase tracking-wider text-white whitespace-nowrap";
+                setBadgeLabels(
+                  badge,
+                  cVal > correctVal ? (isSr ? "✕ ZAMKA" : "✕ TRAP") : isSr ? "✕ NISKO" : "✕ LOW",
+                  cVal > correctVal
+                    ? isSr
+                      ? "✕ TURISTIČKA ZAMKA"
+                      : "✕ TOURIST TRAP"
+                    : isSr
+                      ? "✕ PRENISKO"
+                      : "✕ TOO LOW"
+                );
+              }
             } else {
-              child.className =
-                "rounded-2xl border border-sand-200 bg-paper/60 px-4 py-3.5 font-mono text-base font-bold text-muted opacity-65";
+              el.classList.add("is-muted-tag");
+              if (badge) {
+                badge.className =
+                  "rounded-md border border-[#DFD2BC] bg-white/70 px-1.5 sm:px-2 py-0.5 font-mono text-[8px] sm:text-[9.5px] font-semibold uppercase tracking-wider text-[#85755E] whitespace-nowrap";
+                setBadgeLabels(
+                  badge,
+                  cVal > correctVal ? (isSr ? "Zamka" : "Trap") : isSr ? "Prenisko" : "Too low",
+                  cVal > correctVal
+                    ? isSr
+                      ? "Turistička zamka"
+                      : "Tourist trap"
+                    : isSr
+                      ? "Ispod cene"
+                      : "Below cost"
+                );
+              }
             }
           });
+
+          if (quizFeedbackCard) {
+            quizFeedbackCard.className = isRight
+              ? "rounded-2xl border border-teal/35 bg-[#EBF4F0]/90 p-2.5 sm:p-4"
+              : "rounded-2xl border border-terra/35 bg-[#FDF4E7]/95 p-2.5 sm:p-4";
+          }
 
           if (quizVerdict) {
             quizVerdict.textContent = isRight
               ? isSr
-                ? "✓ Tačno!"
-                : "✓ Spot on!"
-              : isSr
-                ? `✕ Blizu, tačan odgovor je ${correctText}`
-                : `✕ Close, the real local price is ${correctText}`;
+                ? "✓ Pogodak · Lokalna mera!"
+                : "✓ Spot on · Real local fare!"
+              : thisVal > correctVal
+                ? isSr
+                  ? `✕ Zamka · Lokalna cena je ${correctText}`
+                  : `✕ Trap · Locals pay ${correctText}`
+                : isSr
+                  ? `✕ Prenisko · Prava cena je ${correctText}`
+                  : `✕ Too low · Real price is ${correctText}`;
             quizVerdict.className = isRight
-              ? "font-mono text-xs font-bold uppercase tracking-wider text-teal-deep"
-              : "font-mono text-xs font-bold uppercase tracking-wider text-terra";
+              ? "font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider text-teal-deep"
+              : "font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider text-terra-deep";
           }
+
+          if (quizDeltaEl) {
+            if (isRight && earnedSave > 0) {
+              quizDeltaEl.textContent = isSr
+                ? `+${fmtQuizEur(earnedSave)} sačuvano`
+                : `+${fmtQuizEur(earnedSave)} saved`;
+              quizDeltaEl.classList.remove("hidden");
+            } else {
+              quizDeltaEl.classList.add("hidden");
+            }
+          }
+
           if (quizNote) quizNote.textContent = q.note;
-          if (quizProgress) {
-            quizProgress.textContent = isSr
-              ? `Pitanje ${qIdx + 1} / ${quizDeck.length} · Bodovi: ${score}`
-              : `Question ${qIdx + 1} / ${quizDeck.length} · Score: ${score}`;
-          }
           quizFeedback?.classList.remove("hidden");
         });
+
         quizOptions.appendChild(btn);
       });
     };
@@ -453,6 +1128,64 @@ const box = document.getElementById("wc-playbox");
       return isSr ? "🕶️ Turista u potrazi za kafom" : "🕶️ Airport-Water Survivor";
     };
 
+    const renderReceiptSummary = () => {
+      if (quizRank) quizRank.textContent = getRank(score);
+      if (quizSealScore) quizSealScore.textContent = `${score}/${quizDeck.length}`;
+      if (quizStatHits) quizStatHits.textContent = `${score} / ${quizDeck.length}`;
+      if (quizStatSaved) {
+        const prefix = savedTotal > 0 ? "+" : "";
+        quizStatSaved.textContent = `${prefix}${fmtQuizEur(savedTotal)}`;
+      }
+      if (quizReceiptList) {
+        quizReceiptList.innerHTML = "";
+        roundLog.forEach((entry) => {
+          const row = document.createElement("div");
+          row.className = "flex items-center justify-between gap-2 py-2";
+
+          const left = document.createElement("div");
+          left.className = "flex min-w-0 items-center gap-2";
+
+          const mark = document.createElement("span");
+          mark.className = entry.won
+            ? "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-teal-soft font-mono text-[10px] font-extrabold text-teal-deep"
+            : "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-terra/15 font-mono text-[10px] font-extrabold text-terra-deep";
+          mark.textContent = entry.won ? "✓" : "✕";
+
+          const placeSpan = document.createElement("span");
+          placeSpan.className = "truncate font-medium text-ink";
+          placeSpan.textContent = entry.place;
+
+          left.appendChild(mark);
+          left.appendChild(placeSpan);
+
+          const right = document.createElement("div");
+          right.className = "flex shrink-0 items-center gap-2";
+
+          const pricePill = document.createElement("span");
+          pricePill.className = "font-mono text-xs font-extrabold text-teal-deep";
+          pricePill.textContent = entry.price;
+
+          const link = document.createElement("a");
+          link.href = `${guidePrefix}${entry.slug}`;
+          link.className =
+            "rounded-full border border-[#D8C8AE] bg-[#FAF6EE] px-2 py-0.5 font-mono text-[10px] font-bold text-terra-deep transition hover:border-teal hover:text-teal-deep";
+          link.textContent = isSr ? "Vodič →" : "Guide →";
+
+          right.appendChild(pricePill);
+          right.appendChild(link);
+          row.appendChild(left);
+          row.appendChild(right);
+          quizReceiptList.appendChild(row);
+        });
+      }
+      if (quizScoreLine) {
+        const remaining = Math.max(0, allQuiz.length - seenIds.size);
+        quizScoreLine.textContent = isSr
+          ? `U svesci te čeka još ${remaining} novih lokalnih cena bez ponavljanja.`
+          : `${remaining} fresh unseen local prices remain in your journal.`;
+      }
+    };
+
     quizNextBtn?.addEventListener("click", () => {
       if (qIdx + 1 < quizDeck.length) {
         qIdx++;
@@ -460,13 +1193,7 @@ const box = document.getElementById("wc-playbox");
       } else {
         quizActive?.classList.add("hidden");
         quizDone?.classList.remove("hidden");
-        if (quizRank) quizRank.textContent = getRank(score);
-        if (quizScoreLine) {
-          const remaining = Math.max(0, allQuiz.length - seenIds.size);
-          quizScoreLine.textContent = isSr
-            ? `Pogodio si ${score} od ${quizDeck.length} realnih lokalnih cena. Ostalo je još ${remaining} novih pitanja bez ponavljanja.`
-            : `You nailed ${score} out of ${quizDeck.length} real local prices. ${remaining} fresh unseen questions remain in the bank.`;
-        }
+        renderReceiptSummary();
       }
     });
 
@@ -475,9 +1202,10 @@ const box = document.getElementById("wc-playbox");
     });
 
     quizCopyBtn?.addEventListener("click", async () => {
+      const savedStr = `${savedTotal > 0 ? "+" : ""}${fmtQuizEur(savedTotal)}`;
       const summary = isSr
-        ? `WanderCheap (Putuj jeftino) Kviz cena: ${score}/${quizDeck.length} (${getRank(score)}) · https://wandercheap.com/sr`
-        : `WanderCheap Local Price Quiz: ${score}/${quizDeck.length} (${getRank(score)}) · https://wandercheap.com`;
+        ? `WanderCheap Putni račun: ${score}/${quizDeck.length} pogođenih cena · Sačuvano od zamki: ${savedStr} (${getRank(score)}) · https://wandercheap.com/sr`
+        : `WanderCheap Local Price Receipt: ${score}/${quizDeck.length} · Saved vs. tourist traps: ${savedStr} (${getRank(score)}) · https://wandercheap.com`;
       try {
         await navigator.clipboard.writeText(summary);
         const orig = quizCopyBtn.textContent;

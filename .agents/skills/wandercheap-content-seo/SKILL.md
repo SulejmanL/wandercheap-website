@@ -91,3 +91,13 @@ Follow these rules on every update so Lighthouse Performance, Accessibility, Bes
    - Reveal floating overlays like `#wc-consent` (`Analytics.astro`) only after `window.load` + `document.fonts.ready` so async Google Font swaps never reflow banner text (`0.000` CLS).
 4. **Enforce Thumbnail Byte Budgets on Every New Guide:**
    - Because newest guides render at the top of the homepage (`/` and `/sr`), any `<name>-sm.webp` over `60 KiB` immediately triggers Lighthouse *Improve image delivery*. Always tune `sharp` WebP quality (`54–62`) until `<name>-sm.webp <= 55 KiB`.
+
+## 9. Mobile Viewport Density & Interactive Widget Parity (Pre-Push Requirement)
+Before **every** push that touches UI components, articles, tables, or Interactive Journal (`TravelPlaybox.astro`) games, explicitly audit mobile (`360px–390px` width, `~740px` height) alongside desktop:
+1. **Single-Viewport Mobile Fit & Cross-Tab Height Parity:**
+   - Sibling tabs/panels inside multi-mode widgets (such as the 4 games in `TravelPlaybox.astro`) MUST stay visually balanced in mobile height (`target ~360px–540px` active content height on `375px` screens) so switching tabs never jumps into a massive `800px+` panel where the result or primary CTA is cut off below the fold.
+2. **Prevent Orphan Pill/Chip Wrapping on `360px–390px` Screens:**
+   - Filter bars, segmented controls, and footer action strips (`3–4` items) must be sized (`px-2.5 py-1 text-[11px]`, concise mobile labels or horizontal `grid-cols-3` / single-row `flex` layouts) so a 4th pill (e.g., *Priroda*) or secondary CTA button never wraps onto an awkward orphan row on mobile.
+3. **Zero Horizontal Scroll & Editorial Cleanliness:**
+   - Tables must render full-width without horizontal scroll on desktop and as clean stacked comparison cards on mobile (no stray list bullets, no em-dashes `—` in prose/headings).
+   - Whenever `/playbox-client.js` (`src/scripts/playboxClient.ts`) changes, bump the `?v=N` cache-buster query in `TravelPlaybox.astro`.

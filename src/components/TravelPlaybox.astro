@@ -19,6 +19,16 @@ const initialPictureSmall = initialPicture.image.replace(/\.webp$/, "-sm.webp");
 
 const guidePrefix = localizePath("/guides/", lang);
 const calcHref = localizePath("/calculator", lang);
+const emptyPixel = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+const rimSlots = Array.from({ length: 12 }, (_, idx) => {
+  const city = compassCities[idx % compassCities.length];
+  const angleDeg = idx * 30;
+  const rad = (angleDeg * Math.PI) / 180;
+  const leftPct = (50 + Math.sin(rad) * 43.2).toFixed(2);
+  const topPct = (50 - Math.cos(rad) * 43.2).toFixed(2);
+  return { idx, angleDeg, leftPct, topPct, code: city.code, destId: city.destId };
+});
 ---
 
 <section
@@ -116,328 +126,722 @@ const calcHref = localizePath("/calculator", lang);
         </div>
       </div>
 
-      <!-- PANEL 1: 3D Flip Postcard of the Day -->
+      <!-- PANEL 1: 3D Flip Retro Carte Postale -->
       <div data-pb-panel="curio" class="mt-4 sm:mt-6 hidden">
         <div class="wc-flip-scene">
           <div id="wc-flip-card" class="wc-flip-card">
-            <!-- FRONT SIDE -->
-            <div class="wc-flip-face wc-flip-front min-w-0 rounded-[1.5rem] sm:rounded-[1.75rem] border border-sand-200 bg-white p-4 sm:p-8 shadow-[0_18px_44px_-28px_rgba(31,42,40,0.22)]">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span
-                    id="wc-curio-stamp"
-                    class="inline-flex items-center gap-1.5 rounded-full border border-teal/25 bg-teal-soft px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-teal-deep"
-                  >
-                    {isSr ? "✦ Priča dana" : "✦ Today's Curio"}
-                  </span>
-                  <span
-                    id="wc-curio-meta"
-                    class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted"
-                  >
-                    {initialCurio.city} · {initialCurio.country} · {initialCurio.era}
-                  </span>
+            <!-- FRONT SIDE: Vintage Mystery Postcard -->
+            <div
+              data-curio-surface="front"
+              class="wc-flip-face wc-flip-front wc-postcard-paper relative min-w-0 cursor-pointer overflow-hidden rounded-[1.4rem] sm:rounded-[1.65rem] border border-[#D4C5AE] bg-[#FAF5EB] shadow-[0_22px_50px_-26px_rgba(27,36,40,0.34)]"
+            >
+              <div class="wc-airmail-bar" aria-hidden="true"></div>
+
+              <div class="p-3.5 sm:p-7 lg:p-8">
+                <div class="flex items-start justify-between gap-2.5">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                      <span class="font-serif text-[11px] sm:text-sm font-bold uppercase tracking-[0.2em] text-teal-deep">
+                        Carte Postale
+                      </span>
+                      <span class="text-[#C8B79C]" aria-hidden="true">·</span>
+                      <span
+                        id="wc-curio-stamp"
+                        class="font-mono text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.13em] text-terra"
+                      >
+                        {isSr ? "Razglednica dana" : "Today's Postcard"}
+                      </span>
+                    </div>
+                    <p
+                      id="wc-curio-meta"
+                      class="mt-1 font-mono text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.11em] text-muted"
+                    >
+                      {initialCurio.city} · {initialCurio.country} · {initialCurio.era}
+                    </p>
+                  </div>
+
+                  <!-- Vintage Perforated Stamp + Circular Wavy Postmark -->
+                  <div class="relative flex items-center shrink-0 pr-0.5" aria-hidden="true">
+                    <div class="pointer-events-none -mr-4 z-10 hidden sm:flex items-center gap-1 -rotate-[9deg] opacity-75 text-[#2F5548]">
+                      <svg class="h-11 w-16" viewBox="0 0 88 54" fill="none">
+                        <circle cx="27" cy="27" r="23" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 1.5" />
+                        <circle cx="27" cy="27" r="18" stroke="currentColor" stroke-width="0.9" />
+                        <text x="27" y="24" text-anchor="middle" fill="currentColor" font-size="6.2" font-family="monospace" font-weight="700">PAR AVION</text>
+                        <text id="wc-curio-front-no" x="27" y="33" text-anchor="middle" fill="currentColor" font-size="6.5" font-family="monospace" font-weight="700">01/{String(curios.length).padStart(2, "0")}</text>
+                        <path d="M52 17c4-2.5 8 2.5 12 0s8 2.5 12 0 8 2.5 10 1M52 27c4-2.5 8 2.5 12 0s8 2.5 12 0 8 2.5 10 1M52 37c4-2.5 8 2.5 12 0s8 2.5 12 0 8 2.5 10 1" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" />
+                      </svg>
+                    </div>
+
+                    <div class="wc-postage-stamp rotate-[2deg]">
+                      <div class="wc-postage-inner">
+                        <div class="flex items-center justify-between font-mono text-[7.5px] sm:text-[8px] font-bold uppercase tracking-wider text-[#5B4B3A]">
+                          <span>EUR</span>
+                          <span id="wc-curio-counter">01/{String(curios.length).padStart(2, "0")}</span>
+                        </div>
+                        <svg
+                          id="wc-curio-sketch"
+                          viewBox="0 0 48 40"
+                          class="my-0.5 h-7 w-9 sm:h-9 sm:w-11 text-[#2B3A36]"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M6 33h36M11 33V15M20 33V15M28 33V15M37 33V15M8 15h32L24 7 8 15Z" />
+                        </svg>
+                        <p class="text-center font-mono text-[6.5px] sm:text-[7px] font-bold uppercase tracking-[0.16em] text-terra-deep">
+                          POSTES
+                        </p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
-                <!-- Vintage postage stamp graphic -->
-                <div class="hidden sm:flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-terra/40 bg-paper px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-terra">
-                  <span>AIR MAIL</span>
-                  <span id="wc-curio-counter" class="text-teal-deep">01 / {String(curios.length).padStart(2, "0")}</span>
+                <div class="mt-3 sm:mt-5 max-w-3xl">
+                  <p
+                    id="wc-curio-teaser"
+                    class="font-serif text-[1.12rem] font-semibold leading-[1.38] text-ink sm:text-[1.75rem] sm:leading-snug"
+                  >
+                    {initialCurio.teaser}
+                  </p>
+                  <p class="mt-2 inline-flex items-center gap-1.5 font-mono text-[10.5px] sm:text-[11px] text-muted">
+                    <span class="text-terra" aria-hidden="true">↻</span>
+                    <span class="sm:hidden">
+                      {isSr ? "Tapni razglednicu za priču i retro sliku" : "Tap postcard for the photo & backstory"}
+                    </span>
+                    <span class="hidden sm:inline">
+                      {isSr
+                        ? "Tapni razglednicu da je okreneš i vidiš arhivsku sliku i priču sa poleđine"
+                        : "Tap anywhere on the postcard to flip it for the archival photo & backstory"}
+                    </span>
+                  </p>
+                </div>
+
+                <div class="mt-4 sm:mt-5 flex items-center justify-between gap-2 border-t border-[#DFD3BF] pt-3.5 sm:pt-4">
+                  <button
+                    type="button"
+                    id="wc-curio-flip-btn"
+                    class="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-teal px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white shadow-xs transition hover:-translate-y-0.5 hover:bg-terra"
+                  >
+                    <span>{isSr ? "Okreni ↻" : "Flip ↻"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="wc-curio-next-btn"
+                    data-no-flip
+                    class="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#D2C3AA] bg-white/80 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+                  >
+                    <span>{isSr ? "Sledeća →" : "Next →"}</span>
+                  </button>
                 </div>
               </div>
 
-              <div class="mt-5 max-w-3xl">
-                <p
-                  id="wc-curio-teaser"
-                  class="font-serif text-2xl font-semibold leading-snug text-ink sm:text-[1.9rem]"
-                >
-                  {initialCurio.teaser}
-                </p>
-                <p class="mt-3 text-sm text-muted">
-                  {isSr
-                    ? "Okreni razglednicu da otkriješ istorijsku pozadinu i realnu cenu na licu mesta."
-                    : "Flip the postcard to uncover the historical backstory and the real local price."}
-                </p>
-              </div>
-
-              <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-sand-200 pt-5">
-                <button
-                  type="button"
-                  id="wc-curio-flip-btn"
-                  class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-teal px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-terra"
-                >
-                  <span>{isSr ? "Okreni razglednicu ↻" : "Flip postcard ↻"}</span>
-                </button>
-                <button
-                  type="button"
-                  id="wc-curio-next-btn"
-                  class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-sand-300 bg-paper px-4 py-2.5 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
-                >
-                  <span>{isSr ? "Izvuci drugu zanimljivost →" : "Draw another curio →"}</span>
-                </button>
-              </div>
+              <div class="wc-airmail-bar" aria-hidden="true"></div>
             </div>
 
-            <!-- BACK SIDE -->
-            <div class="wc-flip-face wc-flip-back min-w-0 rounded-[1.5rem] sm:rounded-[1.75rem] border border-teal/30 bg-[#FAF6EE] p-4 sm:p-8 shadow-[0_18px_44px_-28px_rgba(31,42,40,0.22)]">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span
-                  id="wc-curio-back-place"
-                  class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-teal-deep"
-                >
-                  {initialCurio.city} · {initialCurio.country}
-                </span>
-                <span
-                  id="wc-curio-price-pill"
-                  class="rounded-full border border-terra/30 bg-white px-3.5 py-1 font-mono text-xs font-bold text-terra"
-                >
-                  {initialCurio.priceFact}
-                </span>
+            <!-- BACK SIDE: Compact Mobile Collage + Divided Desktop Carte Postale -->
+            <div
+              data-curio-surface="back"
+              class="wc-flip-face wc-flip-back wc-postcard-paper relative min-w-0 cursor-pointer overflow-hidden rounded-[1.4rem] sm:rounded-[1.65rem] border border-[#CBBAA0] bg-[#F8F1E3] shadow-[0_22px_50px_-26px_rgba(27,36,40,0.36)]"
+            >
+              <div class="wc-airmail-bar" aria-hidden="true"></div>
+
+              <div class="p-3.5 sm:p-7 lg:p-8">
+                <!-- Desktop-only Carte Postale Micro-Header -->
+                <div class="hidden md:flex items-center justify-between gap-2 border-b border-[#DFD2BC] pb-2.5 mb-4">
+                  <span class="font-serif text-xs font-bold uppercase tracking-[0.24em] text-[#6A5A46]">
+                    {isSr ? "Carte Postale · Poleđina dopisnice" : "Carte Postale · Correspondence"}
+                  </span>
+                  <span
+                    data-curio-era
+                    class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-terra-deep"
+                  >
+                    {initialCurio.era}
+                  </span>
+                </div>
+
+                <!-- Responsive Grid:
+                     Mobile (<md): Row 1 = [Place+Era+Price | Mini Tilted B&W Photo], Row 2 = [Full-width compact story]
+                     Desktop (md+): Col 1 = [Place + Story on ruled lines], Col 2 = [Large B&W Photo + Postmark + Ruled Price] -->
+                <div class="grid grid-cols-[minmax(0,1fr)_8.25rem] items-start gap-x-3 gap-y-3 md:grid-cols-[1.3fr_1fr] md:gap-x-7 md:gap-y-2">
+                  <!-- Block A: Place + Era + Mobile Price Stamp -->
+                  <div class="col-start-1 row-start-1 min-w-0 md:border-r md:border-dashed md:border-[#C9B99E] md:pr-7">
+                    <p
+                      id="wc-curio-back-place"
+                      class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] text-teal-deep leading-snug"
+                    >
+                      {initialCurio.city} · {initialCurio.country}
+                    </p>
+                    <p
+                      data-curio-era
+                      class="mt-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#7A6A55] md:hidden"
+                    >
+                      {initialCurio.era}
+                    </p>
+                    <!-- Compact Mobile Inline Price Stamp -->
+                    <div class="mt-2 inline-block rounded-lg border border-[#D8C8AE] bg-white/75 px-2 py-1 md:hidden">
+                      <p data-curio-price class="font-mono text-[10.5px] font-bold leading-snug text-terra-deep">
+                        {initialCurio.priceFact}
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Block C: Archival Black & White Photo Print + Ink Postmark (+ Desktop Address Lines) -->
+                  <div class="col-start-2 row-start-1 flex flex-col justify-between gap-3.5 md:row-span-2">
+                    <div class="relative mx-auto w-full max-w-[8.25rem] md:max-w-[18rem]">
+                      <div
+                        class="pointer-events-none absolute -right-1.5 -top-2 z-20 flex h-10 w-10 md:-right-2 md:-top-3 md:h-15 md:w-15 -rotate-[12deg] flex-col items-center justify-center rounded-full border border-dashed border-[#2F5548]/75 bg-[#F8F1E3]/90 text-center font-mono font-bold uppercase leading-none text-[#2F5548] shadow-2xs"
+                        aria-hidden="true"
+                      >
+                        <span class="hidden md:block tracking-widest text-[6px] opacity-75">POSTMARK</span>
+                        <span id="wc-curio-seal-city" class="max-w-[2.3rem] md:max-w-[3.4rem] truncate px-0.5 text-[6.5px] md:text-[8px] text-terra-deep">
+                          {initialCurio.city}
+                        </span>
+                        <span class="mt-0.5 text-[6px] tracking-tighter opacity-70">✦ ✦</span>
+                      </div>
+
+                      <figure class="wc-darkroom-frame relative rotate-[1.6deg] rounded-[4px] border border-[#CFC0A7] bg-white p-1 md:p-2 md:pb-2.5 shadow-[0_10px_22px_-14px_rgba(27,36,40,0.45)]">
+                        <div class="relative overflow-hidden bg-[#E7DFD1]">
+                          <span class="wc-photo-corner wc-pc-tl" aria-hidden="true"></span>
+                          <span class="wc-photo-corner wc-pc-tr" aria-hidden="true"></span>
+                          <span class="wc-photo-corner wc-pc-bl" aria-hidden="true"></span>
+                          <span class="wc-photo-corner wc-pc-br" aria-hidden="true"></span>
+                          <img
+                            id="wc-curio-photo"
+                            src={emptyPixel}
+                            alt={initialCurio.caption}
+                            width="320"
+                            height="200"
+                            loading="lazy"
+                            decoding="async"
+                            class="wc-retro-photo aspect-[16/10] w-full object-cover"
+                          />
+                          <div class="pointer-events-none absolute inset-0 shadow-[inset_0_0_20px_rgba(27,36,40,0.26)]" aria-hidden="true"></div>
+                        </div>
+                        <figcaption
+                          id="wc-curio-caption"
+                          class="hidden md:block mt-1.5 text-center font-mono text-[10px] tracking-wide text-[#5E5141]"
+                        >
+                          {initialCurio.caption}
+                        </figcaption>
+                      </figure>
+                    </div>
+
+                    <!-- Desktop-only Ruled Postcard Address & Price Lines -->
+                    <div class="hidden md:block space-y-2 pt-1 text-xs">
+                      <div class="flex items-baseline justify-between gap-2 border-b border-[#D5C6AE] pb-1">
+                        <span class="font-mono text-[9.5px] font-semibold uppercase tracking-wider text-[#7A6A55]">
+                          {isSr ? "Lokacija" : "Destination"}
+                        </span>
+                        <span id="wc-curio-addr-city" class="font-serif text-xs font-semibold text-ink">
+                          {initialCurio.city}, {initialCurio.country}
+                        </span>
+                      </div>
+                      <div class="flex items-baseline justify-between gap-2 border-b border-[#D5C6AE] pb-1">
+                        <span class="font-mono text-[9.5px] font-semibold uppercase tracking-wider text-[#7A6A55]">
+                          {isSr ? "Na terenu" : "Local cost"}
+                        </span>
+                        <span data-curio-price class="font-mono text-[11px] font-bold text-terra-deep text-right">
+                          {initialCurio.priceFact}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Block B: Story Text (Compact full-width on mobile, ruled left column on desktop) -->
+                  <div class="col-span-2 row-start-2 flex flex-col justify-between md:col-span-1 md:col-start-1 md:border-r md:border-dashed md:border-[#C9B99E] md:pr-7">
+                    <p
+                      id="wc-curio-backstory"
+                      class="wc-postcard-lines text-[13.5px] leading-[1.54] text-ink md:text-[1.01rem] md:leading-[1.82]"
+                    >
+                      {initialCurio.backstory}
+                    </p>
+                    <p class="hidden md:block mt-3 font-serif text-xs italic text-[#6E5F4B]">
+                      {isSr ? "Zabeleženo u putnoj svesci · WanderCheap" : "Field dispatch · WanderCheap Archive"}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Single-Row Compact Footer Actions (Never wraps into 2 rows on mobile) -->
+                <div class="mt-3.5 sm:mt-5 flex items-center justify-between gap-2 border-t border-[#DFD2BC] pt-3 sm:pt-4">
+                  <a
+                    id="wc-curio-link"
+                    data-no-flip
+                    href={initialCurio.slug ? `${guidePrefix}${initialCurio.slug}` : `${calcHref}?dest=${initialCurio.destId}`}
+                    class="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-terra px-3.5 py-2 sm:px-4.5 sm:py-2.5 text-[11.5px] sm:text-xs font-bold text-white shadow-xs transition hover:bg-teal"
+                  >
+                    {isSr ? "Vodič →" : "Guide →"}
+                  </a>
+                  <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button
+                      type="button"
+                      id="wc-curio-flip-back-btn"
+                      aria-label={isSr ? "Okreni na prednju stranu" : "Flip to front"}
+                      class="cursor-pointer whitespace-nowrap rounded-full border border-[#D2C3AA] bg-white/85 px-2.5 py-2 sm:px-3.5 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+                    >
+                      <span class="sm:hidden">↺</span>
+                      <span class="hidden sm:inline">{isSr ? "↺ Prednja" : "↺ Front"}</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="wc-curio-next-back-btn"
+                      data-no-flip
+                      class="cursor-pointer whitespace-nowrap rounded-full border border-[#D2C3AA] bg-white/85 px-3 py-2 sm:px-3.5 text-xs font-semibold text-teal-deep transition hover:border-teal"
+                    >
+                      {isSr ? "Sledeća →" : "Next →"}
+                    </button>
+                  </div>
+                </div>
               </div>
 
-              <p
-                id="wc-curio-backstory"
-                class="mt-4 max-w-3xl text-base leading-relaxed text-ink sm:text-[1.08rem]"
-              >
-                {initialCurio.backstory}
-              </p>
-
-              <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-sand-200 pt-5">
-                <a
-                  id="wc-curio-link"
-                  href={initialCurio.slug ? `${guidePrefix}${initialCurio.slug}` : `${calcHref}?dest=${initialCurio.destId}`}
-                  class="inline-flex items-center gap-1.5 rounded-full bg-terra px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-teal"
-                >
-                  {isSr ? "Otvori vodič za ovu destinaciju →" : "Read this destination guide →"}
-                </a>
-                <button
-                  type="button"
-                  id="wc-curio-flip-back-btn"
-                  class="cursor-pointer rounded-full border border-sand-300 bg-white px-4 py-2.5 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
-                >
-                  {isSr ? "← Nazad na pitanje" : "← Flip back"}
-                </button>
-                <button
-                  type="button"
-                  id="wc-curio-next-back-btn"
-                  class="cursor-pointer rounded-full border border-sand-300 bg-white px-4 py-2.5 text-xs font-semibold text-teal-deep transition hover:border-teal"
-                >
-                  {isSr ? "Sledeća razglednica →" : "Next postcard →"}
-                </button>
-              </div>
+              <div class="wc-airmail-bar" aria-hidden="true"></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PANEL 2: Spin the Budget Compass -->
+      <!-- PANEL 2: Expedition Roulette Compass Game -->
       <div data-pb-panel="compass" class="mt-4 sm:mt-6 hidden">
-        <div class="grid gap-5 sm:gap-6 rounded-[1.5rem] sm:rounded-[1.75rem] border border-sand-200 bg-white p-4 sm:p-8 lg:grid-cols-12">
-          <div class="min-w-0 space-y-4 lg:col-span-6">
-            <div>
-              <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-                {isSr ? "01 · Ukupan budžet (sa letom po osobi)" : "01 · Total budget (incl. flight per person)"}
-              </p>
-              <div class="mt-2 flex flex-wrap gap-2" id="wc-comp-budgets">
+        <div class="rounded-[1.4rem] sm:rounded-[1.75rem] border border-sand-200 bg-white p-3.5 sm:p-7">
+          <!-- Compact 2-Row Mobile / 1-Row Desktop Vibe + Budget + Sound Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sand-200/80 pb-2.5 sm:pb-3.5">
+            <div class="flex flex-wrap items-center gap-1 sm:gap-1.5" id="wc-comp-vibes" role="group" aria-label={isSr ? "Vajb putovanja" : "Travel vibe"}>
+              {[
+                { id: "all", icon: "🌍", label: isSr ? "Sve" : "All" },
+                { id: "sea", icon: "🌊", label: isSr ? "More" : "Sea" },
+                { id: "city", icon: "🏛️", label: isSr ? "Grad" : "City" },
+                { id: "nature", icon: "⛰️", label: isSr ? "Priroda" : "Nature" },
+              ].map((v, i) => (
+                <button
+                  type="button"
+                  data-comp-vibe={v.id}
+                  class={`cursor-pointer inline-flex items-center gap-1 rounded-full border px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-semibold transition ${
+                    i === 0
+                      ? "border-teal bg-teal text-white shadow-2xs"
+                      : "border-sand-200 bg-paper text-ink hover:border-teal/50"
+                  }`}
+                >
+                  <span aria-hidden="true" class="text-[11px] sm:text-[12px]">{v.icon}</span>
+                  <span>{v.label}</span>
+                </button>
+              ))}
+            </div>
+
+            <div class="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-2">
+              <div class="inline-flex items-center rounded-full border border-sand-200 bg-paper p-0.5" id="wc-comp-budgets" role="group" aria-label={isSr ? "Budžet za 5 dana sa letom" : "5-day budget incl. flight"}>
                 {[250, 400, 600, 950].map((val, i) => (
                   <button
                     type="button"
                     data-comp-budget={val}
-                    class={`cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-xs font-bold transition ${
+                    class={`cursor-pointer rounded-full px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[10.5px] sm:text-[11px] font-bold transition ${
                       i === 1
-                        ? "border-teal bg-teal text-white"
-                        : "border-sand-300 bg-paper text-ink hover:border-teal"
+                        ? "bg-terra text-white shadow-2xs"
+                        : "text-muted hover:text-ink"
                     }`}
                   >
-                    {isSr ? `do ${val} €` : `up to €${val}`}
+                    ≤{val}€
                   </button>
                 ))}
               </div>
+
+              <button
+                type="button"
+                id="wc-comp-sound"
+                data-pb-sound
+                aria-label={isSr ? "Zvuk igara" : "Game sound"}
+                title={isSr ? "Uključi / isključi zvučne efekte" : "Toggle sound effects"}
+                class="cursor-pointer inline-flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-sand-200 bg-paper text-teal-deep transition hover:border-teal"
+              >
+                <svg data-sound-icon="on" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <svg data-sound-icon="off" class="hidden h-3.5 w-3.5 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <line x1="23" y1="9" x2="17" y2="15" />
+                  <line x1="17" y1="9" x2="23" y2="15" />
+                </svg>
+              </button>
             </div>
-
-            <div class="grid gap-4 sm:grid-cols-2">
-              <div>
-                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-                  {isSr ? "02 · Trajanje" : "02 · Trip length"}
-                </p>
-                <div class="mt-2 flex gap-2" id="wc-comp-days">
-                  {[3, 5, 7].map((d, i) => (
-                    <button
-                      type="button"
-                      data-comp-days={d}
-                      class={`flex-1 cursor-pointer rounded-xl border py-2 font-mono text-xs font-bold transition ${
-                        i === 1
-                          ? "border-teal bg-teal-soft text-teal-deep"
-                          : "border-sand-300 bg-paper text-ink hover:border-teal"
-                      }`}
-                    >
-                      {isSr ? `${d} dana` : `${d} days`}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-                  {isSr ? "03 · Vajb putovanja" : "03 · Travel vibe"}
-                </p>
-                <div class="mt-2 flex flex-wrap gap-1.5" id="wc-comp-vibes">
-                  {[
-                    { id: "all", label: isSr ? "Sve" : "Any" },
-                    { id: "sea", label: isSr ? "More" : "Sea" },
-                    { id: "city", label: isSr ? "Grad" : "City" },
-                    { id: "nature", label: isSr ? "Priroda" : "Nature" },
-                  ].map((v, i) => (
-                    <button
-                      type="button"
-                      data-comp-vibe={v.id}
-                      class={`cursor-pointer rounded-xl border px-3 py-2 text-xs font-semibold transition ${
-                        i === 0
-                          ? "border-teal bg-teal-soft text-teal-deep"
-                          : "border-sand-300 bg-paper text-ink hover:border-teal"
-                      }`}
-                    >
-                      {v.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              id="wc-comp-spin"
-              class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-terra sm:w-auto"
-            >
-              <span id="wc-comp-icon" aria-hidden="true">🧭</span>
-              <span>{isSr ? "Zavrti kompas i predloži grad" : "Spin the compass"}</span>
-            </button>
           </div>
 
-          <!-- Compass Result Card (with AI Assistant Kompas Avatar & Spin Dial) -->
-          <div class="min-w-0 flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-sand-200 bg-paper p-4 sm:p-6 lg:col-span-6">
-            <div class="min-w-0">
-              <!-- Kompas AI Assistant header with animated spinning dial -->
-              <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-sand-200/80 pb-3.5 sm:pb-4">
-                <div class="flex items-center gap-3 min-w-0">
-                  <div class="relative flex h-12 w-12 sm:h-16 sm:w-16 shrink-0 items-center justify-center">
-                    <svg
-                      id="wc-comp-dial"
-                      viewBox="0 0 80 80"
-                      class="wc-comp-dial pointer-events-none absolute inset-0 h-full w-full"
-                      aria-hidden="true"
-                    >
-                      <circle cx="40" cy="40" r="37" fill="none" stroke="#c4893b" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7" />
-                      <polygon points="40,1 44,9 36,9" fill="#945d18" />
-                      <polygon points="40,79 44,71 36,71" fill="#3e6b5c" opacity="0.65" />
-                      <polygon points="79,40 71,44 71,36" fill="#3e6b5c" opacity="0.65" />
-                      <polygon points="1,40 9,44 9,36" fill="#3e6b5c" opacity="0.65" />
-                    </svg>
-                    <span
-                      id="wc-comp-avatar"
-                      class="wc-comp-avatar flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-full border-2 border-honey/60 bg-cream text-lg sm:text-2xl shadow-xs select-none"
-                      aria-hidden="true"
-                    >
-                      🧭
-                    </span>
-                  </div>
-                  <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="font-serif text-sm font-bold text-ink">Kompas</span>
-                      <span class="rounded-full border border-teal/25 bg-teal-soft px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-teal-deep">
-                        {isSr ? "AI asistent" : "AI Assistant"}
-                      </span>
-                    </div>
-                    <p id="wc-comp-status" class="mt-0.5 font-mono text-[11px] leading-snug text-terra break-words">
-                      {isSr ? "✦ Moj predlog za tvoj budžet" : "✦ My pick for your budget"}
-                    </p>
-                  </div>
-                </div>
-                <span
-                  id="wc-comp-cost"
-                  class="shrink-0 rounded-full border border-teal/25 bg-white px-2.5 py-1 sm:px-3 font-mono text-[11px] sm:text-xs font-bold text-teal-deep"
-                ></span>
-              </div>
+          <!-- Centerpiece Game Arena -->
+          <div class="mt-3.5 grid items-center gap-3.5 sm:mt-5 sm:gap-6 lg:grid-cols-12 lg:gap-8">
+            <div class="flex flex-col items-center justify-center lg:col-span-6">
+              <div class="relative flex h-[13.25rem] w-[13.25rem] sm:h-[18.5rem] sm:w-[18.5rem] lg:h-[19.5rem] lg:w-[19.5rem] items-center justify-center select-none">
+                <div
+                  id="wc-comp-ping"
+                  class="pointer-events-none absolute inset-6 sm:inset-8 rounded-full border-2 border-honey/0 opacity-0"
+                  aria-hidden="true"
+                ></div>
 
-              <h3 id="wc-comp-city" class="mt-3.5 font-serif text-2xl font-semibold text-ink sm:text-3xl"></h3>
-              <p id="wc-comp-country" class="font-mono text-xs text-muted"></p>
-              <p id="wc-comp-fact" class="mt-3 text-sm leading-relaxed text-ink/90"></p>
+                <button
+                  type="button"
+                  id="wc-comp-wheel-btn"
+                  aria-label={isSr ? "Zavrti kompas" : "Spin the compass"}
+                  class="group relative h-full w-full cursor-pointer rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                >
+                  <svg viewBox="0 0 280 280" class="h-full w-full drop-shadow-[0_14px_28px_rgba(27,36,40,0.16)]" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="wcCompassFace" cx="50%" cy="45%" r="55%">
+                        <stop offset="0%" stop-color="#FFFDF9" />
+                        <stop offset="72%" stop-color="#F7F0E4" />
+                        <stop offset="100%" stop-color="#ECE1CE" />
+                      </radialGradient>
+                    </defs>
+
+                    <circle cx="140" cy="140" r="136" fill="url(#wcCompassFace)" stroke="#D4C3A8" stroke-width="2" />
+                    <circle cx="140" cy="140" r="105" fill="none" stroke="#C4893B" stroke-width="1.2" stroke-opacity="0.45" />
+
+                    <g id="wc-comp-ring" style="transform-origin: 140px 140px;">
+                      <circle cx="140" cy="140" r="96" fill="none" stroke="#3E6B5C" stroke-width="1" stroke-dasharray="2 6" stroke-opacity="0.55" />
+                      <circle cx="140" cy="140" r="88" fill="none" stroke="#C4893B" stroke-width="0.85" stroke-dasharray="1 14" stroke-opacity="0.7" />
+                      <polygon points="140,56 149,131 224,140 149,149 140,224 131,149 56,140 131,131" fill="#3E6B5C" fill-opacity="0.06" stroke="#3E6B5C" stroke-opacity="0.22" stroke-width="0.9" />
+                      <polygon points="140,78 146,134 202,140 146,146 140,202 134,146 78,140 134,134" fill="#C4893B" fill-opacity="0.08" />
+                    </g>
+
+                    <text x="140" y="53" text-anchor="middle" fill="#945D18" font-size="10" font-family="monospace" font-weight="700">{isSr ? "S" : "N"}</text>
+                    <text x="231" y="143.5" text-anchor="middle" fill="#58656B" font-size="9.5" font-family="monospace" font-weight="700">{isSr ? "I" : "E"}</text>
+                    <text x="140" y="235" text-anchor="middle" fill="#58656B" font-size="9.5" font-family="monospace" font-weight="700">{isSr ? "J" : "S"}</text>
+                    <text x="49" y="143.5" text-anchor="middle" fill="#58656B" font-size="9.5" font-family="monospace" font-weight="700">{isSr ? "Z" : "W"}</text>
+
+                    <g id="wc-comp-needle" style="transform-origin: 140px 140px; transform: rotate(30deg);">
+                      <polygon points="140,38 148,140 140,214 132,140" fill="rgba(27,36,40,0.12)" transform="translate(2, 3)" />
+                      <polygon points="140,36 148.5,140 140,140" fill="#B65E18" />
+                      <polygon points="140,36 131.5,140 140,140" fill="#945D18" />
+                      <circle cx="140" cy="41" r="2.3" fill="#FFF7E8" />
+                      <polygon points="140,212 147.5,140 140,140" fill="#3E6B5C" />
+                      <polygon points="140,212 132.5,140 140,140" fill="#2F5548" />
+                    </g>
+
+                    <circle cx="140" cy="140" r="28" fill="#FAF5EB" stroke="#C4893B" stroke-width="2.2" />
+                    <circle cx="140" cy="140" r="23" fill="#2F5548" class="transition-colors duration-200 group-hover:fill-[#945D18]" />
+                    <text
+                      x="140"
+                      y="140"
+                      dominant-baseline="central"
+                      text-anchor="middle"
+                      fill="#FFFFFF"
+                      font-size={isSr ? "7.8" : "9"}
+                      font-family="Plus Jakarta Sans, Inter, system-ui, -apple-system, sans-serif"
+                      font-weight="700"
+                      letter-spacing={isSr ? "0.07em" : "0.09em"}
+                      style="text-rendering: geometricPrecision;"
+                    >
+                      {isSr ? "ZAVRTI" : "SPIN"}
+                    </text>
+                  </svg>
+
+                  {rimSlots.map((slot) => (
+                    <span
+                      data-rim-slot={slot.idx}
+                      style={`left: ${slot.leftPct}%; top: ${slot.topPct}%;`}
+                      class="wc-rim-node pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-sand-300/90 bg-white/95 px-1.5 py-0.5 sm:px-2 font-mono text-[8.5px] sm:text-[10px] font-bold tracking-wider text-ink/80 shadow-2xs transition-all duration-150"
+                    >
+                      {slot.code}
+                    </span>
+                  ))}
+                </button>
+              </div>
             </div>
 
-            <div class="mt-5 flex flex-wrap gap-2.5 border-t border-sand-200 pt-4">
-              <a
-                id="wc-comp-calc-link"
-                href={calcHref}
-                class="inline-flex items-center rounded-full bg-teal px-4 py-2 text-xs font-bold text-white transition hover:bg-terra"
+            <!-- Right: Destination Boarding Ticket Card -->
+            <div class="min-w-0 lg:col-span-6">
+              <div
+                id="wc-comp-card"
+                class="wc-boarding-card relative overflow-hidden rounded-2xl sm:rounded-3xl border border-sand-200 bg-paper p-3.5 sm:p-6 shadow-[0_18px_38px_-26px_rgba(27,36,40,0.28)] transition-transform duration-300"
               >
-                {isSr ? "Otvori u kalkulatoru →" : "Open in calculator →"}
-              </a>
-              <a
-                id="wc-comp-guide-link"
-                href={guidePrefix}
-                class="hidden items-center rounded-full border border-sand-300 bg-white px-4 py-2 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
-              >
-                {isSr ? "Pročitaj vodič →" : "Read full guide →"}
-              </a>
+                <div class="flex items-center justify-between gap-2 border-b border-dashed border-sand-300 pb-2 sm:pb-3">
+                  <div class="flex min-w-0 items-center gap-1 sm:gap-1.5">
+                    <span
+                      id="wc-comp-status"
+                      class="truncate font-mono text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.13em] text-terra"
+                    >
+                      {isSr ? "✦ Izvučena ruta" : "✦ Drawn Route"}
+                    </span>
+                    <span class="text-sand-300" aria-hidden="true">·</span>
+                    <span
+                      id="wc-comp-bearing"
+                      class="shrink-0 font-mono text-[10px] sm:text-[10.5px] font-bold text-muted"
+                    >
+                      126° SE
+                    </span>
+                  </div>
+                  <span
+                    id="wc-comp-cost"
+                    class="shrink-0 rounded-full border border-teal/25 bg-teal-soft px-2.5 py-0.5 sm:px-3 font-mono text-[11px] sm:text-xs font-bold text-teal-deep"
+                  ></span>
+                </div>
+
+                <div class="mt-2.5 sm:mt-4 flex items-center gap-2.5 sm:gap-3.5">
+                  <div class="h-12 w-12 sm:h-[4.5rem] sm:w-[4.5rem] shrink-0 overflow-hidden rounded-xl sm:rounded-2xl border-2 border-white bg-cream shadow-sm ring-1 ring-sand-200">
+                    <img
+                      id="wc-comp-photo"
+                      src={emptyPixel}
+                      alt=""
+                      width="96"
+                      height="96"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover transition-transform duration-300"
+                    />
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-baseline gap-1.5 sm:gap-2">
+                      <h3 id="wc-comp-city" class="font-serif text-[1.18rem] font-semibold leading-tight text-ink sm:text-[1.85rem]"></h3>
+                      <span
+                        id="wc-comp-code-pill"
+                        class="rounded-md bg-cream px-1.5 py-0.5 font-mono text-[9.5px] sm:text-[10px] font-bold text-teal-deep border border-sand-200"
+                      ></span>
+                    </div>
+                    <p id="wc-comp-country" class="mt-0.5 font-mono text-[10.5px] sm:text-[11.5px] text-muted"></p>
+                  </div>
+                </div>
+
+                <p id="wc-comp-fact" class="mt-2 sm:mt-3.5 text-[12.5px] sm:text-sm leading-snug sm:leading-relaxed text-ink/90"></p>
+
+                <div class="mt-3 sm:mt-5 flex items-center gap-2 border-t border-sand-200/90 pt-2.5 sm:pt-4">
+                  <a
+                    id="wc-comp-guide-link"
+                    href={guidePrefix}
+                    class="hidden items-center whitespace-nowrap rounded-full bg-teal px-3.5 py-1.5 sm:px-4 sm:py-2 text-[11.5px] sm:text-xs font-bold text-white shadow-2xs transition hover:bg-terra"
+                  >
+                    <span class="sm:hidden">{isSr ? "Vodič →" : "Guide →"}</span>
+                    <span class="hidden sm:inline">{isSr ? "Vodič za grad →" : "City guide →"}</span>
+                  </a>
+                  <a
+                    id="wc-comp-calc-link"
+                    href={calcHref}
+                    class="inline-flex items-center whitespace-nowrap rounded-full border border-sand-300 bg-white px-3.5 py-1.5 sm:px-4 sm:py-2 text-[11.5px] sm:text-xs font-bold text-ink transition hover:border-teal hover:text-teal"
+                  >
+                    <span class="sm:hidden">{isSr ? "Kalkulator →" : "Calculator →"}</span>
+                    <span class="hidden sm:inline">{isSr ? "Kalkulator budžeta →" : "Trip calculator →"}</span>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PANEL 3: Guess the Local Price Mini-Quiz -->
+      <!-- PANEL 3: Bistro Receipt & Tactile Price Tags ("Pogodi cenu") -->
       <div data-pb-panel="quiz" class="mt-4 sm:mt-6 hidden">
-        <div class="min-w-0 rounded-[1.5rem] sm:rounded-[1.75rem] border border-sand-200 bg-white p-4 sm:p-8">
-          <div id="wc-quiz-active">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span
-                id="wc-quiz-place"
-                class="rounded-full border border-terra/25 bg-paper px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-terra"
-              ></span>
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span id="wc-quiz-bank-meta" class="font-mono text-[11px] text-muted"></span>
-                <span id="wc-quiz-progress" class="font-mono text-xs font-bold text-teal-deep"></span>
+        <div class="wc-receipt-sheet wc-postcard-paper relative min-w-0 overflow-hidden rounded-[1.4rem] sm:rounded-[1.65rem] border border-[#D4C4AC] bg-[#FAF6EE] shadow-[0_22px_50px_-26px_rgba(27,36,40,0.34)]">
+          <div class="wc-receipt-perf" aria-hidden="true"></div>
+
+          <div class="p-3 sm:p-7 lg:p-8">
+            <div id="wc-quiz-active">
+              <!-- Top Game HUD: 5 Visual Round Stamps + Savings Wallet + Sound Toggle -->
+              <div class="flex items-center justify-between gap-1.5 border-b border-dashed border-[#D3C3A8] pb-2.5 sm:pb-3">
+                <div class="flex items-center gap-1.5">
+                  <div
+                    id="wc-quiz-steps"
+                    class="flex items-center gap-1 sm:gap-1.5"
+                    aria-label={isSr ? "Napredak runde" : "Round progress"}
+                  >
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <span
+                        data-quiz-step={n - 1}
+                        class={`inline-flex h-5.5 w-5.5 sm:h-6 sm:w-6 items-center justify-center rounded-md sm:rounded-lg border font-mono text-[10px] sm:text-[10.5px] font-bold transition ${
+                          n === 1
+                            ? "border-teal bg-teal text-white shadow-2xs"
+                            : "border-[#D6C7AF] bg-white/80 text-[#85755E]"
+                        }`}
+                      >
+                        {n}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                  <div
+                    id="wc-quiz-wallet-pill"
+                    class="inline-flex items-center gap-1 rounded-full border border-teal/30 bg-[#EBF4F0] px-2 py-0.5 sm:px-3 sm:py-1 font-mono text-[10px] sm:text-xs font-bold text-teal-deep transition-transform"
+                  >
+                    <svg class="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 text-terra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                      <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                    </svg>
+                    <span id="wc-quiz-wallet">
+                      {isSr ? "Sačuvano: 0 €" : "Saved: €0"}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    id="wc-quiz-sound"
+                    data-pb-sound
+                    aria-label={isSr ? "Zvuk igara" : "Game sound"}
+                    title={isSr ? "Uključi / isključi zvučne efekte" : "Toggle sound effects"}
+                    class="cursor-pointer inline-flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-[#D4C4AC] bg-white/85 text-teal-deep transition hover:border-teal"
+                  >
+                    <svg data-sound-icon="on" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                    </svg>
+                    <svg data-sound-icon="off" class="hidden h-3.5 w-3.5 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                      <line x1="23" y1="9" x2="17" y2="15" />
+                      <line x1="17" y1="9" x2="23" y2="15" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Illustrated Item Header: Vintage Category Sketch + Destination + Question -->
+              <div class="mt-3 sm:mt-5 flex items-start gap-2.5 sm:gap-4">
+                <div
+                  class="flex h-11 w-11 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl border border-[#CBBAA0] bg-[#F2E9D8] p-1.5 sm:p-2 text-[#2F5548] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]"
+                  aria-hidden="true"
+                >
+                  <svg
+                    id="wc-quiz-icon"
+                    class="h-7 w-7 sm:h-10 sm:w-10"
+                    viewBox="0 0 48 48"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.65"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 18h19v9a8 8 0 0 1-8 8h-3a8 8 0 0 1-8-8v-9Zm19 2h3a3.5 3.5 0 0 1 0 7h-3M17 12c0-2 2-3 2-5M24 12c0-2 2-3 2-5M10 38h23" />
+                  </svg>
+                </div>
+
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1 sm:gap-1.5">
+                    <span
+                      id="wc-quiz-place"
+                      class="rounded-full border border-teal/25 bg-white/90 px-2 py-0.5 sm:px-2.5 font-mono text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.1em] text-teal-deep"
+                    ></span>
+                    <span
+                      id="wc-quiz-cat"
+                      class="rounded-full border border-[#D8C8AE] bg-[#F2E9D8]/90 px-2 py-0.5 sm:px-2.5 font-mono text-[9px] sm:text-[10.5px] font-semibold uppercase tracking-[0.09em] text-terra-deep"
+                    ></span>
+                  </div>
+
+                  <h3
+                    id="wc-quiz-question"
+                    class="mt-1.5 sm:mt-2 max-w-2xl font-serif text-[1.02rem] sm:text-[1.58rem] font-semibold leading-[1.32] text-ink"
+                  ></h3>
+                </div>
+              </div>
+
+              <!-- 3 Tactile Cardboard Price Tags (3-column hanging tags on mobile, 3-column horizontal tags on desktop) -->
+              <div id="wc-quiz-options" class="mt-3 sm:mt-5 grid grid-cols-3 gap-1.5 sm:gap-3.5"></div>
+
+              <!-- Tear-Off Verdict & Local Field Note -->
+              <div
+                id="wc-quiz-feedback"
+                class="mt-3 sm:mt-5 hidden border-t border-dashed border-[#CBBAA0] pt-2.5 sm:pt-4"
+              >
+                <div
+                  id="wc-quiz-feedback-card"
+                  class="rounded-2xl border border-teal/30 bg-[#EBF4F0]/90 p-2.5 sm:p-4"
+                >
+                  <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+                    <p id="wc-quiz-verdict" class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider text-teal-deep"></p>
+                    <span
+                      id="wc-quiz-delta"
+                      class="hidden rounded-full bg-teal px-2 py-0.5 sm:px-2.5 font-mono text-[10px] sm:text-[10.5px] font-bold text-white"
+                    ></span>
+                  </div>
+                  <p id="wc-quiz-note" class="mt-1 sm:mt-1.5 text-[12.5px] sm:text-sm leading-snug sm:leading-relaxed text-ink/90"></p>
+
+                  <div class="mt-2.5 sm:mt-3 flex items-center justify-between gap-2 pt-0.5">
+                    <a
+                      id="wc-quiz-guide-link"
+                      href={guidePrefix}
+                      class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#CFC0A7] bg-white/90 px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-teal-deep transition hover:border-teal hover:text-terra"
+                    >
+                      {isSr ? "Vodič →" : "Guide →"}
+                    </a>
+                    <button
+                      type="button"
+                      id="wc-quiz-next"
+                      class="cursor-pointer whitespace-nowrap rounded-full bg-teal px-3.5 py-1.5 sm:px-5 sm:py-2 text-[11.5px] sm:text-xs font-bold text-white shadow-2xs transition hover:bg-terra"
+                    >
+                      {isSr ? "Sledeća →" : "Next →"}
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <h3 id="wc-quiz-question" class="mt-4 max-w-2xl font-serif text-2xl font-semibold leading-snug text-ink sm:text-[1.7rem]"></h3>
+            <!-- End-of-Round Stamped Market Receipt -->
+            <div id="wc-quiz-done" class="hidden py-0.5 sm:py-2">
+              <div class="mx-auto max-w-xl">
+                <div class="flex items-start justify-between gap-2.5 border-b border-dashed border-[#CBBAA0] pb-2.5 sm:pb-3.5">
+                  <div class="min-w-0">
+                    <p class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.15em] text-terra">
+                      {isSr ? "✦ Putni račun zaključen" : "✦ Local Receipt Stamped"}
+                    </p>
+                    <h3 id="wc-quiz-rank" class="mt-1 font-serif text-xl font-semibold text-ink sm:text-3xl"></h3>
+                  </div>
 
-            <div id="wc-quiz-options" class="mt-5 grid gap-3 sm:grid-cols-3"></div>
+                  <div
+                    class="flex h-12 w-12 sm:h-16 sm:w-16 shrink-0 -rotate-6 flex-col items-center justify-center rounded-full border-2 border-dashed border-[#2F5548]/75 bg-white/75 text-center font-mono font-bold uppercase leading-none text-[#2F5548]"
+                    aria-hidden="true"
+                  >
+                    <span class="text-[6px] tracking-widest opacity-75">LOCAL</span>
+                    <span id="wc-quiz-seal-score" class="mt-0.5 text-[11px] sm:text-sm text-terra-deep">5/5</span>
+                    <span class="mt-0.5 text-[5.5px] tracking-wider opacity-75">✦ OK ✦</span>
+                  </div>
+                </div>
 
-            <div id="wc-quiz-feedback" class="mt-5 hidden rounded-2xl border border-sand-200 bg-paper p-4">
-              <p id="wc-quiz-verdict" class="font-mono text-xs font-bold uppercase tracking-wider"></p>
-              <p id="wc-quiz-note" class="mt-1 text-sm text-ink/90"></p>
-              <button
-                type="button"
-                id="wc-quiz-next"
-                class="mt-3 cursor-pointer rounded-full bg-teal px-5 py-2 text-xs font-bold text-white transition hover:bg-terra"
-              >
-                {isSr ? "Sledeće pitanje →" : "Next question →"}
-              </button>
+                <!-- 2-Column Receipt Totals -->
+                <div class="mt-2.5 sm:mt-3.5 grid grid-cols-2 gap-2 sm:gap-3">
+                  <div class="rounded-xl sm:rounded-2xl border border-[#D8C8AE] bg-white/80 p-2.5 sm:p-3">
+                    <p class="font-mono text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-wider text-[#7A6A55]">
+                      {isSr ? "Pogođene cene" : "Prices nailed"}
+                    </p>
+                    <p id="wc-quiz-stat-hits" class="mt-0.5 font-mono text-base sm:text-xl font-extrabold text-ink">
+                      0 / 5
+                    </p>
+                  </div>
+                  <div class="rounded-xl sm:rounded-2xl border border-teal/30 bg-[#EBF4F0]/85 p-2.5 sm:p-3">
+                    <p class="font-mono text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-wider text-teal-deep">
+                      {isSr ? "Sačuvano od zamki" : "Saved vs. traps"}
+                    </p>
+                    <p id="wc-quiz-stat-saved" class="mt-0.5 font-mono text-base sm:text-xl font-extrabold text-teal-deep">
+                      +0 €
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 5-Item Receipt Tape with Direct Guide Links -->
+                <div
+                  id="wc-quiz-receipt-list"
+                  class="mt-2.5 sm:mt-3.5 divide-y divide-dashed divide-[#E2D5C1] rounded-xl sm:rounded-2xl border border-[#D8C8AE] bg-white/85 px-2.5 sm:px-3.5 py-1 text-[11.5px] sm:text-xs"
+                ></div>
+
+                <p id="wc-quiz-score-line" class="mt-2.5 text-center font-mono text-[10.5px] sm:text-[11px] text-[#6E5F4B]"></p>
+
+                <div class="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    id="wc-quiz-restart"
+                    class="cursor-pointer rounded-full bg-teal px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-white shadow-2xs transition hover:bg-terra"
+                  >
+                    {isSr ? "Igraj novu turu ↻" : "Play another round ↻"}
+                  </button>
+                  <button
+                    type="button"
+                    id="wc-quiz-copy"
+                    class="cursor-pointer rounded-full border border-[#CFC0A7] bg-white/90 px-3.5 py-2 sm:px-4 sm:py-2.5 font-mono text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+                  >
+                    {isSr ? "Kopiraj račun" : "Copy receipt"}
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div id="wc-quiz-done" class="hidden text-center py-4">
-            <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
-              {isSr ? "✦ Kviz završen" : "✦ Quiz Complete"}
-            </p>
-            <h3 id="wc-quiz-rank" class="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl"></h3>
-            <p id="wc-quiz-score-line" class="mt-2 text-sm text-muted"></p>
-            <div class="mt-6 flex flex-wrap justify-center gap-3">
-              <button
-                type="button"
-                id="wc-quiz-restart"
-                class="cursor-pointer rounded-full bg-teal px-5 py-2.5 text-xs font-bold text-white transition hover:bg-terra"
-              >
-                {isSr ? "Igraj novu turu ↻" : "Play another round ↻"}
-              </button>
-              <button
-                type="button"
-                id="wc-quiz-copy"
-                class="cursor-pointer rounded-full border border-sand-300 bg-paper px-5 py-2.5 font-mono text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
-              >
-                {isSr ? "Kopiraj rezultat" : "Copy score"}
-              </button>
-            </div>
-          </div>
+          <div class="wc-receipt-perf wc-receipt-perf-bottom" aria-hidden="true"></div>
         </div>
       </div>
 
@@ -619,13 +1023,13 @@ const calcHref = localizePath("/calculator", lang);
 
 <style>
   .wc-flip-scene {
-    perspective: 1200px;
+    perspective: 1400px;
   }
   .wc-flip-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     transform-style: preserve-3d;
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .wc-flip-card.is-flipped {
     transform: rotateY(180deg);
@@ -635,38 +1039,272 @@ const calcHref = localizePath("/calculator", lang);
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
   }
+  .wc-flip-card:not(.is-flipped) .wc-flip-back {
+    pointer-events: none;
+  }
+  .wc-flip-card.is-flipped .wc-flip-front {
+    pointer-events: none;
+  }
   .wc-flip-back {
     transform: rotateY(180deg);
   }
-  @keyframes wc-kompas-spin {
-    0% {
-      transform: rotate(0deg);
-    }
-    70% {
-      transform: rotate(620deg);
-    }
-    88% {
-      transform: rotate(745deg);
-    }
-    100% {
-      transform: rotate(720deg);
+
+  /* Retro Carte Postale textures, airmail trim, serrated stamp & darkroom monochrome print */
+  .wc-postcard-paper {
+    background-image: radial-gradient(rgba(148, 93, 24, 0.055) 1px, transparent 0);
+    background-size: 18px 18px;
+  }
+  .wc-airmail-bar {
+    height: 4px;
+    width: 100%;
+    opacity: 0.55;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      #945d18 0,
+      #945d18 10px,
+      transparent 10px,
+      transparent 17px,
+      #3e6b5c 17px,
+      #3e6b5c 27px,
+      transparent 27px,
+      transparent 34px
+    );
+  }
+  .wc-postage-stamp {
+    padding: 5px;
+    background: radial-gradient(circle at 0 0, transparent 3px, #efe4d0 3.4px) 0 0 / 10px 10px;
+    filter: drop-shadow(0 4px 8px rgba(27, 36, 40, 0.14));
+  }
+  .wc-postage-inner {
+    background: #fbf6ec;
+    border: 1px solid #9f8c72;
+    padding: 4px 6px 3px;
+  }
+  @media (min-width: 768px) {
+    .wc-postcard-lines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(1.82em - 1px),
+        rgba(182, 159, 126, 0.28) calc(1.82em - 1px),
+        rgba(182, 159, 126, 0.28) 1.82em
+      );
     }
   }
-  @keyframes wc-kompas-pulse {
-    0%,
+  .wc-retro-photo {
+    filter: grayscale(100%) sepia(20%) contrast(1.12) brightness(0.98);
+  }
+  .wc-photo-corner {
+    position: absolute;
+    z-index: 10;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+  }
+  .wc-pc-tl {
+    top: 0;
+    left: 0;
+    border-top: 2.5px solid #6b5842;
+    border-left: 2.5px solid #6b5842;
+  }
+  .wc-pc-tr {
+    top: 0;
+    right: 0;
+    border-top: 2.5px solid #6b5842;
+    border-right: 2.5px solid #6b5842;
+  }
+  .wc-pc-bl {
+    bottom: 0;
+    left: 0;
+    border-bottom: 2.5px solid #6b5842;
+    border-left: 2.5px solid #6b5842;
+  }
+  .wc-pc-br {
+    bottom: 0;
+    right: 0;
+    border-bottom: 2.5px solid #6b5842;
+    border-right: 2.5px solid #6b5842;
+  }
+
+  /* Expedition Compass rim highlights, radar lock pulse & ticket reveal */
+  .wc-rim-node[data-rim-dim="true"] {
+    opacity: 0.34;
+  }
+  .wc-rim-node[data-rim-active="true"] {
+    background: #945d18;
+    border-color: #945d18;
+    color: #ffffff;
+    transform: translate(-50%, -50%) scale(1.16);
+    box-shadow: 0 6px 16px -4px rgba(148, 93, 24, 0.55);
+    opacity: 1;
+  }
+  .wc-rim-node[data-rim-winner="true"] {
+    background: #2f5548;
+    border-color: #c4893b;
+    color: #ffffff;
+    transform: translate(-50%, -50%) scale(1.18);
+    box-shadow: 0 0 0 3px rgba(196, 137, 59, 0.28), 0 8px 18px -4px rgba(47, 85, 72, 0.5);
+    opacity: 1;
+  }
+  @keyframes wcRadarPing {
+    0% {
+      transform: scale(0.55);
+      border-color: rgba(196, 137, 59, 0.7);
+      opacity: 0.95;
+    }
+    100% {
+      transform: scale(1.16);
+      border-color: rgba(62, 107, 92, 0);
+      opacity: 0;
+    }
+  }
+  .wc-ping-active {
+    animation: wcRadarPing 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes wcTicketPop {
+    0% {
+      transform: scale(0.975);
+    }
+    50% {
+      transform: scale(1.015);
+    }
     100% {
       transform: scale(1);
     }
-    50% {
-      transform: scale(1.07);
+  }
+  .wc-ticket-pop {
+    animation: wcTicketPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Bistro Receipt & Tactile Cardboard Price Tags ("Pogodi cenu") */
+  .wc-receipt-perf {
+    height: 6px;
+    width: 100%;
+    background-image: radial-gradient(circle at 7px 0, rgba(212, 196, 172, 0.55) 3.2px, transparent 3.6px);
+    background-size: 14px 6px;
+  }
+  .wc-receipt-perf-bottom {
+    background-image: radial-gradient(circle at 7px 6px, rgba(212, 196, 172, 0.55) 3.2px, transparent 3.6px);
+  }
+  :global(.wc-price-tag) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.36rem;
+    width: 100%;
+    text-align: center;
+    border-radius: 0.85rem;
+    border: 1.5px solid #cfc0a7;
+    background: linear-gradient(180deg, #f6efe2 0, #f6efe2 1.45rem, #fffdf9 1.45rem, #fffdf9 100%);
+    padding: 0.42rem 0.35rem 0.55rem;
+    box-shadow: 0 8px 18px -14px rgba(27, 36, 40, 0.38);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+  :global(.wc-price-tag:not(:disabled):hover) {
+    transform: translateY(-2px);
+    border-color: #3e6b5c;
+    box-shadow: 0 14px 24px -16px rgba(47, 85, 72, 0.45);
+  }
+  :global(.wc-tag-hole) {
+    position: relative;
+    flex-shrink: 0;
+    width: 0.62rem;
+    height: 0.62rem;
+    border-radius: 9999px;
+    border: 2px solid #b5a082;
+    background: #ebe1cf;
+    box-shadow: inset 0 1px 2px rgba(27, 36, 40, 0.2);
+  }
+  :global(.wc-tag-hole::before) {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 1.5px;
+    height: 0.38rem;
+    transform: translateX(-50%);
+    background: #c5b296;
+  }
+  :global(.wc-tag-body) {
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.22rem;
+    border-top: 1.5px dashed #d5c5ab;
+    padding-top: 0.38rem;
+  }
+  @media (min-width: 640px) {
+    :global(.wc-price-tag) {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.7rem;
+      text-align: left;
+      border-radius: 0.95rem;
+      background: linear-gradient(135deg, #f6efe2 0, #f6efe2 2.25rem, #fffdf9 2.25rem, #fffdf9 100%);
+      padding: 0.9rem 1rem 0.9rem 0.8rem;
+    }
+    :global(.wc-tag-hole) {
+      width: 0.82rem;
+      height: 0.82rem;
+    }
+    :global(.wc-tag-hole::before) {
+      bottom: auto;
+      left: auto;
+      right: 100%;
+      top: 50%;
+      width: 0.5rem;
+      height: 1.5px;
+      transform: translateY(-50%);
+    }
+    :global(.wc-tag-body) {
+      flex: 1;
+      align-items: flex-start;
+      gap: 0.28rem;
+      border-top: 0;
+      border-left: 1.5px dashed #d5c5ab;
+      padding-top: 0;
+      padding-left: 0.85rem;
     }
   }
-  .wc-comp-dial.is-spinning {
-    animation: wc-kompas-spin 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  :global(.wc-price-tag.is-correct) {
+    border-color: #2f5548;
+    border-width: 2px;
+    background: linear-gradient(180deg, #dcece5 0, #dcece5 1.45rem, #eff7f3 1.45rem, #eff7f3 100%);
+    box-shadow: 0 12px 24px -16px rgba(47, 85, 72, 0.5);
   }
-  .wc-comp-avatar.is-spinning {
-    animation: wc-kompas-pulse 0.45s ease-in-out 2;
+  :global(.wc-price-tag.is-correct .wc-tag-hole) {
+    border-color: #2f5548;
+    background: #3e6b5c;
   }
+  :global(.wc-price-tag.is-wrong-picked) {
+    border-color: #945d18;
+    border-width: 2px;
+    background: linear-gradient(180deg, #f6e5cf 0, #f6e5cf 1.45rem, #fdf5ea 1.45rem, #fdf5ea 100%);
+  }
+  :global(.wc-price-tag.is-wrong-picked .wc-tag-hole) {
+    border-color: #945d18;
+    background: #c4893b;
+  }
+  :global(.wc-price-tag.is-muted-tag) {
+    opacity: 0.72;
+    background: linear-gradient(180deg, #efe7d8 0, #efe7d8 1.45rem, #f8f3ea 1.45rem, #f8f3ea 100%);
+    box-shadow: none;
+  }
+  @media (min-width: 640px) {
+    :global(.wc-price-tag.is-correct) {
+      background: linear-gradient(135deg, #dcece5 0, #dcece5 2.25rem, #eff7f3 2.25rem, #eff7f3 100%);
+    }
+    :global(.wc-price-tag.is-wrong-picked) {
+      background: linear-gradient(135deg, #f6e5cf 0, #f6e5cf 2.25rem, #fdf5ea 2.25rem, #fdf5ea 100%);
+    }
+    :global(.wc-price-tag.is-muted-tag) {
+      background: linear-gradient(135deg, #efe7d8 0, #efe7d8 2.25rem, #f8f3ea 2.25rem, #f8f3ea 100%);
+    }
+  }
+
   .wc-cursor-zoom-in {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='13' cy='13' r='9.5' fill='%23faf7f2' fill-opacity='0.94' stroke='%232f5548' stroke-width='2.2'/%3E%3Cpath d='M20.2 20.2 L28 28' stroke='%23945d18' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M13 9 V17 M9 13 H17' stroke='%232f5548' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 13 13, zoom-in;
   }
@@ -677,8 +1315,8 @@ const calcHref = localizePath("/calculator", lang);
     .wc-flip-card {
       transition: none;
     }
-    .wc-comp-dial.is-spinning,
-    .wc-comp-avatar.is-spinning {
+    .wc-ping-active,
+    .wc-ticket-pop {
       animation: none;
     }
   }
@@ -695,7 +1333,7 @@ const calcHref = localizePath("/calculator", lang);
       if (loading) return;
       loading = true;
       var s = document.createElement("script");
-      s.src = "/playbox-client.js";
+      s.src = "/playbox-client.js?v=8";
       s.defer = true;
       s.onload = function () {
         ready = true;
