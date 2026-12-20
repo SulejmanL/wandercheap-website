@@ -41,7 +41,7 @@ budgetTiers:
     food: "€18 (dining out freely & craft cafés)"
     transport: "€5 (intercity rail & occasional taxis)"
     fun: "€8 (full-time dedicated coworking desk & weekend escapes)"
-    vibe: "Around €1,650/month—still less than rent alone in Amsterdam or Dublin."
+    vibe: "Around €1,650/month, still less than rent alone in Amsterdam or Dublin."
 faq:
   - q: "What is the absolute cheapest city in Europe for digital nomads?"
     a: "Bansko in Bulgaria and Berat in Albania are the lowest-cost European bases with reliable fiber internet, where furnished monthly studios start at €290 to €390 and a comfortable all-in monthly lifestyle sits between €880 and €980."
@@ -52,7 +52,7 @@ faq:
   - q: "Which affordable European nomad cities have the fastest internet?"
     a: "Brașov (Romania) regularly delivers 300 to 900 Mbps residential fiber via Digi, while Plovdiv, Bansko, and Tbilisi consistently offer 100 to 300 Mbps fiber connections plus inexpensive 5G mobile data backups."
   - q: "Do EU SIM cards include free roaming in Georgia, Bosnia, and Albania?"
-    a: "No. Georgia, Bosnia & Herzegovina, and Albania sit outside EU Roam Like at Home regulations. Buy a local prepaid tourist SIM or regional eSIM upon arrival—typically €10 to €15 for 30 GB to unlimited 5G data."
+    a: "No. Georgia, Bosnia & Herzegovina, and Albania sit outside EU Roam Like at Home regulations. Buy a local prepaid tourist SIM or regional eSIM upon arrival, typically €10 to €15 for 30 GB to unlimited 5G data."
 ---
 
 Five years ago, every list of the **best places to work remotely in Europe** started with Lisbon, Barcelona, and Berlin. Try renting a sunny one-bedroom flat in central Lisbon today, however, and rent alone swallows €1,500 before you have plugged in your laptop or ordered a morning espresso.
@@ -79,7 +79,7 @@ Look toward the Balkans, Transylvania, the Caucasus, and off-peak Mediterranean 
 
 Bulgaria offers two contrasting hubs an afternoon bus apart. Alpine **Bansko**, beneath Pirin National Park, packs Europe's highest per-capita coworking density: furnished studios near the **Gondola** or cobblestone **Old Town** run **€320 to €420/month** outside peak February ski weeks, while Coworking Bansko and Altspace organize hikes and hot-spring evenings.
 
-Prefer urban culture and Roman ruins? Base two hours east in **Plovdiv**—featured in our [Plovdiv €30/day guide](/guides/plovdiv-bulgaria-budget-guide). Rent on the quiet fringe of creative **Kapana** or leafy **Marasha** for **€390 to €470/month**, with €9 intercity rail links to Sofia Airport. Bulgaria's café work etiquette is refreshingly relaxed, power outlets are plentiful in modern roasteries along Tsaribrod Street, and lunchtime *obedno menu* blackboard specials keep hot two-course weekday meals under €6.50.
+Prefer urban culture and Roman ruins? Base two hours east in **Plovdiv**, featured in our [Plovdiv €30/day guide](/guides/plovdiv-bulgaria-budget-guide). Rent on the quiet fringe of creative **Kapana** or leafy **Marasha** for **€390 to €470/month**, with €9 intercity rail links to Sofia Airport. Bulgaria's café work etiquette is refreshingly relaxed, power outlets are plentiful in modern roasteries along Tsaribrod Street, and lunchtime *obedno menu* blackboard specials keep hot two-course weekday meals under €6.50.
 
 ### 2. Tbilisi, Georgia (€990–€1,120/Mo · Non-Schengen, 365-Day Visa-Free)
 
@@ -102,9 +102,9 @@ Need heavy video uploads? Romania's Digi fiber delivers **300 to 900 Mbps** into
 
 ### 4. Sarajevo, Bosnia & Herzegovina (€980–€1,110/Mo · Non-Schengen)
 
-When Schengen days run low, **Sarajevo** blends Ottoman bazaar lanes, Austro-Hungarian avenues, Tershouse coworking, and unhurried café culture. Rent on the flat valley floor—**Marijin Dvor**, **Grbavica**, or lower **Mejtaš** (**€400 to €520/month**)—to avoid steep winter hills. Grab a non-EU **BH Telecom tourist eSIM (~€12)** and run weekend rail trips from our [Balkans €35/day guide](/guides/balkans-budget-guide).
+When Schengen days run low, **Sarajevo** blends Ottoman bazaar lanes, Austro-Hungarian avenues, Tershouse coworking, and unhurried café culture. Rent on the flat valley floor, **Marijin Dvor**, **Grbavica**, or lower **Mejtaš** (**€400 to €520/month**), to avoid steep winter hills. Grab a non-EU **BH Telecom tourist eSIM (~€12)** and run weekend rail trips from our [Balkans €35/day guide](/guides/balkans-budget-guide).
 
-### 5. Thessaloniki, Greece — Off-Peak Oct to May (€1,090–€1,190/Mo · Schengen)
+### 5. Thessaloniki, Greece: Off-Peak Oct to May (€1,090–€1,190/Mo · Schengen)
 
 While islands hibernate in winter, **Thessaloniki** buzzes with 80,000 students, a new Metro line, and a 5 km seafront promenade. Off-peak studios in **Ano Poli**, **Analipsi**, or quiet **Valaoritou** side lanes cost **€460 to €560/month**, leaving plenty for Coho coworking, *freddo* cafés, and street feasts from our [Thessaloniki budget guide](/guides/thessaloniki-greece-budget-guide).
 
@@ -112,22 +112,22 @@ While islands hibernate in winter, **Thessaloniki** buzzes with 80,000 students,
 
 Albania delivers sunshine plus **Non-Schengen relief** (90 days visa-free for most; **1 full year for US passports**). In **Tirana**, skip loud Blloku clubs for **Komuna e Parisit** or **Pazari i Ri** (**€420 to €520/month**) near Coolab coworking. For deep focus, ride a €5 bus south to UNESCO **Berat**, where stone apartments rent for **€290 to €370/month**. Pick up a non-EU **Vodafone Albania eSIM (~€15)**.
 
-### 7. Granada & Outer Valencia Barrios, Spain — €1,180 Ceiling (Schengen)
+### 7. Granada & Outer Valencia Barrios, Spain: €1,180 Ceiling (Schengen)
 
-Finding **cheap European cities to live for a month** in Western Europe under €1,200 requires housing honesty—solo central Valencia flats now top €1,350. Stay under **€1,180/month** with 600 Mbps Spanish fiber via two smart routes:
+Finding **cheap European cities to live for a month** in Western Europe under €1,200 requires housing honesty, solo central Valencia flats now top €1,350. Stay under **€1,180/month** with 600 Mbps Spanish fiber via two smart routes:
 
 - **Granada (Solo Studio):** Compact flats in **Zaidín** or lower **Realejo** run **€500 to €580/month**, and free hot *tapas* with every €2.60 drink (see our [Andalusia spring budget guide](/guides/andalusia-spring-budget-guide)) slash dinner bills.
 - **Outer Valencia (Flatshare):** A sunny private desk room in a quiet professional flat in tram-linked **Benimaclet** or **Patraix** costs **€430 to €510/month**.
 
 ## The 2027 "Schengen Shuffle" Digital Nomad Strategy
 
-Non-EU citizens get **90 Schengen days in any rolling 180-day period**—and because **Bulgaria and Romania are now full Schengen members**, Sofia and Bucharest no longer pause your clock. Rotate overland instead:
+Non-EU citizens get **90 Schengen days in any rolling 180-day period**, and because **Bulgaria and Romania are now full Schengen members**, Sofia and Bucharest no longer pause your clock. Rotate overland instead:
 
 1. **75 Schengen Days:** Base in **Plovdiv/Bansko** or off-peak **Thessaloniki** (saving 15 buffer days).
 2. **90+ Non-Schengen Days:** Bus into **Tirana/Berat** or **Sarajevo**, or fly €45 to **Tbilisi** until your 180-day window resets.
 3. **Fresh 90 Days:** Re-enter Schengen via **Brașov** or **Granada**.
 
-Keeping those 15 buffer days unspent inside every 180-day cycle is the veteran remote-work move that prevents border anxiety if a flight gets rescheduled or you want a spontaneous weekend conference in Vienna or Munich. Because intercity coaches between Sofia, Skopje, Tirana, and Sarajevo cost €22 to €38 and take half a day, switching between Schengen and Non-Schengen Europe costs less than a single airport taxi in London—turning visa compliance into a slow, scenic overland rhythm rather than an expensive logistical headache.
+Keeping those 15 buffer days unspent inside every 180-day cycle is the veteran remote-work move that prevents border anxiety if a flight gets rescheduled or you want a spontaneous weekend conference in Vienna or Munich. Because intercity coaches between Sofia, Skopje, Tirana, and Sarajevo cost €22 to €38 and take half a day, switching between Schengen and Non-Schengen Europe costs less than a single airport taxi in London, turning visa compliance into a slow, scenic overland rhythm rather than an expensive logistical headache.
 
 <div class="field-box">
   <p class="field-box-title">4 Rules Before Paying Any Monthly Deposit Abroad</p>
@@ -139,4 +139,4 @@ Keeping those 15 buffer days unspent inside every 180-day cycle is the veteran r
   </ul>
 </div>
 
-Mapping your remote year across Europe? Compare monthly rents and daily café spend side by side in our [trip & nomad budget calculator](/calculator). Staying four to eight full weeks per base instead of hopping cities every five days remains the single highest-leverage financial upgrade in remote work—turning expensive nightly transit stress into calm neighborhood mornings, familiar baristas, and sustainable sub-€1,200 European living all year round.
+Mapping your remote year across Europe? Compare monthly rents and daily café spend side by side in our [trip & nomad budget calculator](/calculator). Staying four to eight full weeks per base instead of hopping cities every five days remains the single highest-leverage financial upgrade in remote work, turning expensive nightly transit stress into calm neighborhood mornings, familiar baristas, and sustainable sub-€1,200 European living all year round.

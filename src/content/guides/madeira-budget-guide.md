@@ -44,7 +44,7 @@ budgetTiers:
     vibe: "Slow mornings surrounded by bougainvillea and cloud-level sunrise hikes."
 faq:
   - q: "Is Madeira cheap or expensive to visit in 2027?"
-    a: "Madeira is remarkably affordable compared to other Western European islands—especially if you skip a €70/day automatic rental car. A realistic 2027 Madeira daily budget runs €40/day on a shoestring, €50/day for a comfortable private room and grilled fish dinners, and €76/day for boutique quinta comfort."
+    a: "Madeira is remarkably affordable compared to other Western European islands, especially if you skip a €70/day automatic rental car. A realistic 2027 Madeira daily budget runs €40/day on a shoestring, €50/day for a comfortable private room and grilled fish dinners, and €76/day for boutique quinta comfort."
   - q: "Can you visit Madeira without a car on a budget?"
     a: "Yes. Base yourself in central Funchal or São Martinho and combine €2.60 SIGA regional buses, €1.45 GIRO-card urban buses, and €22 to €28 shared sunrise hiking transfers to Pico do Arieiro, saving €50+ per day over steep mountain car rentals."
   - q: "How much is the Madeira levada PR trail fee and how do I book it?"
@@ -52,18 +52,18 @@ faq:
   - q: "What is the cheapest way from Madeira Airport (FNC) to Funchal?"
     a: "Public SIGA bus Routes 113 and 208 connect Madeira Airport to central Funchal for €2.60 cash. If you carry larger bags or stay in the Lido hotel zone, the direct Aerobus runs every 30 to 60 minutes for €6.50 one-way or €10 round-trip."
   - q: "Which side of Madeira has the best weather for accommodation?"
-    a: "The south coast—especially Funchal (São Martinho, Santa Luzia, and Sé), Câmara de Lobos, and Ponta do Sol—stays noticeably sunnier and warmer because Madeira's 1,862m central ridge blocks wet north-east Atlantic trade-wind clouds."
+    a: "The south coast, especially Funchal (São Martinho, Santa Luzia, and Sé), Câmara de Lobos, and Ponta do Sol, stays noticeably sunnier and warmer because Madeira's 1,862m central ridge blocks wet north-east Atlantic trade-wind clouds."
   - q: "Why should I check NetMadeira webcams before hiking?"
     a: "Madeira has dramatic microclimates where pouring rain on the north coast happens simultaneously with blazing sunshine 20 minutes away through a mountain tunnel. Checking free NetMadeira live webcams at breakfast guarantees you pick a clear trail."
 ---
 
 People call **Madeira** the Hawaii of Europe, and for once the travel cliché actually undersells it. Floating in the Atlantic closer to Morocco than to mainland Lisbon, this volcanic island stays **19 to 25°C year-round**, drips with prehistoric laurel cloud forest, and still pours you a crisp *bica* espresso for **€1.20** alongside warm garlic *bolo do caco* flatbread for **€3.50**. Pair an island hop with mainland [shoulder-season Portugal](/guides/shoulder-season-portugal) and you unlock dramatic subtropical peaks at neighborhood Portuguese café prices.
 
-The secret to keeping your **cost of travel in Madeira** around **€50 a day**—and proving why the answer to *"is Madeira cheap?"* is still a confident yes—is mastering **Funchal's car-free transit web**, **trail reservation rules**, and **island microclimates**.
+The secret to keeping your **cost of travel in Madeira** around **€50 a day**, and proving why the answer to *"is Madeira cheap?"* is still a confident yes, is mastering **Funchal's car-free transit web**, **trail reservation rules**, and **island microclimates**.
 
 ## Madeira Without a Car: Airport Buses, SIGA Routes & Peak Transfers
 
-Renting an automatic car on Madeira routinely runs €55 to €80 a day once you add steep-grade insurance—and Manual gearboxes take a beating on 25% village inclines while trailhead lots fill by 07:30 AM. Skipping the rental desk slashes your Madeira travel cost immediately.
+Renting an automatic car on Madeira routinely runs €55 to €80 a day once you add steep-grade insurance, and Manual gearboxes take a beating on 25% village inclines while trailhead lots fill by 07:30 AM. Skipping the rental desk slashes your Madeira travel cost immediately.
 
 ### FNC Airport to Funchal: €2.60 Public Bus vs. Aerobus
 
@@ -78,7 +78,7 @@ Madeira consolidated its regional bus operators (formerly SAM, Rodoeste, and EAC
 
 Within Funchal, buy a €0.50 reloadable **GIRO card** at an Avenida do Mar kiosk so yellow **Horários do Funchal** city buses cost **€1.35 to €1.45** instead of €2.00 cash. Ride urban **Bus 20 or 21** uphill to **Monte** for €1.45 instead of paying €14.50 one-way on the tourist cable car!
 
-For high alpine peaks without public buses—like **Pico do Arieiro (1,818m)** or misty **Fanal Forest**—book a **€22 to €28 shared hiker transfer** (*Pico Transfers* or *Bus2Pico*). A van picks you up before dawn, drops you above the clouds for sunrise, and collects you at the finish trailhead.
+For high alpine peaks without public buses, like **Pico do Arieiro (1,818m)** or misty **Fanal Forest**, book a **€22 to €28 shared hiker transfer** (*Pico Transfers* or *Bus2Pico*). A van picks you up before dawn, drops you above the clouds for sunrise, and collects you at the finish trailhead.
 
 ## Best Sunny Bases on Madeira (And the Rainy North-Coast Mistake)
 
@@ -103,11 +103,11 @@ Beginning in the 15th century, Madeirans hand-carved over **2,100 kilometers of 
   </figure>
 </div>
 
-**Crucial 2027 Trail Rule:** Madeira's forestry authority (IFCN, alongside Portugal's ICNF conservation framework) ended unmonitored free entry on official numbered **PR (*Pequena Rota*) trails** to curb overcrowding. Originally rolled out as the well-known **€3 PR levada reservation fee** and subsequently expanded into tiered pricing on the official **SIMplifica portal (`simplifica.madeira.gov.pt`)**, non-residents must now pre-book a **30-minute timed entry slot** online (**€3.00 to €4.50** for standard PR trails like PR8 Ponta de São Lourenço, PR9 Caldeirão Verde, or PR11 Balcões, and **€10.50** for the full alpine PR1 ridge when open; children under 12 walk free). Reserve your slot 3 to 5 days ahead and screenshot the QR code—rangers check passes at trailheads where cell reception drops. Unnumbered local *levadas* and coastal paths like the Lido-to-Câmara de Lobos walkway remain **100% free**.
+**Crucial 2027 Trail Rule:** Madeira's forestry authority (IFCN, alongside Portugal's ICNF conservation framework) ended unmonitored free entry on official numbered **PR (*Pequena Rota*) trails** to curb overcrowding. Originally rolled out as the well-known **€3 PR levada reservation fee** and subsequently expanded into tiered pricing on the official **SIMplifica portal (`simplifica.madeira.gov.pt`)**, non-residents must now pre-book a **30-minute timed entry slot** online (**€3.00 to €4.50** for standard PR trails like PR8 Ponta de São Lourenço, PR9 Caldeirão Verde, or PR11 Balcões, and **€10.50** for the full alpine PR1 ridge when open; children under 12 walk free). Reserve your slot 3 to 5 days ahead and screenshot the QR code, rangers check passes at trailheads where cell reception drops. Unnumbered local *levadas* and coastal paths like the Lido-to-Câmara de Lobos walkway remain **100% free**.
 
 ## Realistic Madeira Travel Cost Breakdown & Food Rules
 
-Inside Funchal's tiled **Mercado dos Lavradores**, admire the orchids downstairs, then politely decline when upstairs fruit sellers hand out passion-fruit spoons before charging **€28/kg** for hybrid fruit. Walk two blocks outside to any neighborhood *frutaria* or Pingo Doce supermarket and buy sweet Madeiran bananas and real *maracujá* for **€2.80 to €3.50/kg**—a classic move straight out of our guide on [eating cheap in expensive European cities](/guides/eat-cheap-expensive-europe-cities).
+Inside Funchal's tiled **Mercado dos Lavradores**, admire the orchids downstairs, then politely decline when upstairs fruit sellers hand out passion-fruit spoons before charging **€28/kg** for hybrid fruit. Walk two blocks outside to any neighborhood *frutaria* or Pingo Doce supermarket and buy sweet Madeiran bananas and real *maracujá* for **€2.80 to €3.50/kg**, a classic move straight out of our guide on [eating cheap in expensive European cities](/guides/eat-cheap-expensive-europe-cities).
 
 For dinner, skip marina tourist menus and step into a local *tasca* for **espada com banana** (tender black scabbardfish with caramelized banana, **€11 to €13**), sizzling garlic limpets (*lapas*, €8), and freshly whipped **poncha regional** (sugarcane rum, honey, and lemon, **€3.00 to €3.50**).
 

@@ -46,11 +46,11 @@ faq:
   - q: "Koliko realno košta putovanje na Maltu po danu u 2027. godini?"
     a: "Van jula i avgusta, budžet od 44 do 50 € dnevno udobno pokriva Maltu: 26 do 30 € po osobi za mirnu kamenu sobu u Birguu, Rabatu ili na Gozu, doručak uz pastizzi od 0,60–0,80 €, hrskav ftira sendvič za ručak (5,50 €), neograničen prevoz autobusima i večernju pastu ili tradicionalni gulaš u lokalnom restoranu."
   - q: "Da li se isplati kartica Tallinja Explore od 25 € u odnosu na pojedinačne karte?"
-    a: "Za boravak od 5 do 7 dana bez automobila — apsolutno da. Pojedinačna dvosatna karta plaćena karticom košta 2,00 € u proleće/zimu i 2,50 € leti (3,00 € na noćnim i TD ekspres linijama), pa se sedmodnevna Explore kartica od 25 € isplati već posle 11 do 13 vožnji na Malti i Gozu. Za kraći put od 3 dana u dvoje, odlična je i deljiva kartica od 12 vožnji za 21 € (1,75 € po vožnji)."
+    a: "Za boravak od 5 do 7 dana bez automobila, apsolutno da. Pojedinačna dvosatna karta plaćena karticom košta 2,00 € u proleće/zimu i 2,50 € leti (3,00 € na noćnim i TD ekspres linijama), pa se sedmodnevna Explore kartica od 25 € isplati već posle 11 do 13 vožnji na Malti i Gozu. Za kraći put od 3 dana u dvoje, odlična je i deljiva kartica od 12 vožnji za 21 € (1,75 € po vožnji)."
   - q: "Može li se cela Malta i ostrvo Gozo obići bez rent-a-cara?"
-    a: "Vrlo lako — i bez nerviranja. Na Malti se vozi levom stranom kroz tesne kamene uličice, a parkiranje oko Valete je prava noćna mora. Mreža Tallinja autobusa stiže do svake plaže i litice na oba ostrva, uz lučke trajekte od 2 € i povoljne Bolt ili eCabs vožnje kasno uveče."
+    a: "Vrlo lako, i bez nerviranja. Na Malti se vozi levom stranom kroz tesne kamene uličice, a parkiranje oko Valete je prava noćna mora. Mreža Tallinja autobusa stiže do svake plaže i litice na oba ostrva, uz lučke trajekte od 2 € i povoljne Bolt ili eCabs vožnje kasno uveče."
   - q: "Kako najjeftinije stići sa aerodroma Malta (MLA) do Valete ili Slijeme?"
-    a: "Odmah ispred dolaznog terminala uhvati redovne autobuse 71, 72, 73 ili 74 direktno do Valete za 25 minuta (2,00–2,50 €), odnosno ekspres linije TD2 i TD3 do Slijeme i Sent Džulijansa (3,00 €) — sve ove linije su besplatne uz Tallinja Explore karticu. Za sletanja posle ponoći naruči Bolt ili eCabs preko aplikacije (12–17 € za ceo auto)."
+    a: "Odmah ispred dolaznog terminala uhvati redovne autobuse 71, 72, 73 ili 74 direktno do Valete za 25 minuta (2,00–2,50 €), odnosno ekspres linije TD2 i TD3 do Slijeme i Sent Džulijansa (3,00 €), sve ove linije su besplatne uz Tallinja Explore karticu. Za sletanja posle ponoći naruči Bolt ili eCabs preko aplikacije (12–17 € za ceo auto)."
   - q: "Gde odsesti na Malti na budžetu, a izbeći noćnu buku klubova?"
     a: "Najbolje baze su Birgu (Tri grada), Rabat tik uz tihu Mdinu, mirne sporedne ulice Slijeme blizu pristaništa trajekta za Valetu ili Viktorija na ostrvu Gozo. Zaobiđi Pačevil (Paceville) i centralni Sent Džulijans, gde neonski klubovi i momačke večeri bruje do pola pet ujutru."
 ---
@@ -65,7 +65,7 @@ Pošto se na Malti vozi levom stranom kroz uske kamene ulice uz stroge zone park
 
 ### Autobus sa aerodroma protiv aplikacija Bolt i eCabs
 - **Javni autobusi ispred terminala (2,00–3,00 €, ili 0 € uz Explore karticu):** Čim izađeš iz zgrade, redovne linije **71, 72, 73 i 74** voze pravo do glavnog terminala kod fontane Triton u Valeti za **25 do 30 minuta**, dok ekspres linije **TD2 i TD3** spajaju aerodrom sa Slijemom i Sent Džulijansom.
-- **Noćni dolazak uz Bolt ili eCabs (12 do 18 € za celo vozilo):** Ako tvoj večernji let sa [rancem ispod sedišta](/sr/guides/underseat-backpack-packing-guide) sleti oko ponoći, otvori aplikaciju **Bolt** ili lokalni **eCabs** umesto šaltera za fiksni taksi (22–28 €) — podeljeno na dvoje putnika, stižeš pred vrata smeštaja za 7 € po osobi.
+- **Noćni dolazak uz Bolt ili eCabs (12 do 18 € za celo vozilo):** Ako tvoj večernji let sa [rancem ispod sedišta](/sr/guides/underseat-backpack-packing-guide) sleti oko ponoći, otvori aplikaciju **Bolt** ili lokalni **eCabs** umesto šaltera za fiksni taksi (22–28 €), podeljeno na dvoje putnika, stižeš pred vrata smeštaja za 7 € po osobi.
 
 ### Poređenje karata za prevoz: Koja opcija najviše štedi?
 
@@ -81,10 +81,10 @@ Pošto se na Malti vozi levom stranom kroz uske kamene ulice uz stroge zone park
 Izbor pravog mesta za spavanje presudan je za miran san i budžet na gusto naseljenom ostrvu. Prati principe iz našeg vodiča za [ušuškan smeštaj ispod 25 €](/sr/guides/budget-stays-under-25) i biraj istorijski kamen umesto betonskih klubova:
 
 - **Birgu (Vitorioza) i Tri grada:** Preko puta Velike luke naspram Valete, kamene stepenaste uličice Birgua bez saobraćaja pune su cveća i zelenih balkona. Sobe u starim kamenim kućama koštaju **26 do 36 € po osobi**, čaša vina na rivi je za trećinu jeftinija nego u centru Valete, a javni trajekt od 2 € prebacuje te pod zidine Valete za deset minuta.
-- **Mirne unutrašnje ulice Slijeme (blizu trajekta):** Ako želiš najbrže veze autobusima i večernju šetnju uz more, traži smeštaj 3 do 4 ulice unutar kvarta (oko ulica *Rudolph* ili *Howard*) blizu pristaništa trajekta za Valetu — daleko od buke gradilišta na samoj obali.
+- **Mirne unutrašnje ulice Slijeme (blizu trajekta):** Ako želiš najbrže veze autobusima i večernju šetnju uz more, traži smeštaj 3 do 4 ulice unutar kvarta (oko ulica *Rudolph* ili *Howard*) blizu pristaništa trajekta za Valetu, daleko od buke gradilišta na samoj obali.
 - **Rabat (odmah ispred kapija Mdine):** Tiha jutra, pekare sa vrućim *pastizzima* za 0,60 €, kameni B&B pansioni za **24 do 32 € po osobi** i direktni autobusi ka zapadnim liticama i severnim plažama.
 - **Viktorija (Rabat), ostrvo Gozo:** Obavezno prespavaj bar dve noći na Gozu umesto užurbanog jednodnevnog izleta! Sve autobuske linije na Gozu kreću iz Viktorije, autentične kamene sobe koštaju **22 do 30 € po osobi**, a uveče šetaš osvetljenom Citadelom potpuno sam.
-- **Gde NE spavati — Pačevil (Paceville) i centralni Sent Džulijans:** Osim ako ciljano ne dolaziš zbog klubova koji rade do 4:30 ujutru i bučnih žurki na ulici, Pačevil nudi najlošiji odnos cene i odmora na celom ostrvu.
+- **Gde NE spavati, Pačevil (Paceville) i centralni Sent Džulijans:** Osim ako ciljano ne dolaziš zbog klubova koji rade do 4:30 ujutru i bučnih žurki na ulici, Pačevil nudi najlošiji odnos cene i odmora na celom ostrvu.
 
 ## Plan za 5 dana na Malti i Gozu bez automobila
 
@@ -109,20 +109,20 @@ Izađi kroz glavnu kapiju u susedni **Rabat** i primeni naše [pravilo ulične h
 </figure>
 
 ### Dan 3: Jutarnje plavetnilo Plave pećine i kupanje u St. Peter's Pool
-Uhvati jutarnji **autobus 74** iz Valete (35 minuta) do uvale **Wied iż-Żurrieq** pre 10:30, kada jutarnje sunce boji svodove **Plave pećine (Blue Grotto)** u kobaltnoplavu boju (~**10 €** ribarskim čamcem). Nastavi istočno do mesta **Marsaxlokk** sa šarenim *luzzu* čamcima — preskoči skupe restorane u prvom redu i uzmi hrskavi malteški hleb **ftira** sa tunjevinom, kaprom, maslinama i paradajz *kunservom* (**4,50 do 6,00 €**), pa prošetaj 25 minuta do belih kamenih ploča uvale **St. Peter's Pool**.
+Uhvati jutarnji **autobus 74** iz Valete (35 minuta) do uvale **Wied iż-Żurrieq** pre 10:30, kada jutarnje sunce boji svodove **Plave pećine (Blue Grotto)** u kobaltnoplavu boju (~**10 €** ribarskim čamcem). Nastavi istočno do mesta **Marsaxlokk** sa šarenim *luzzu* čamcima, preskoči skupe restorane u prvom redu i uzmi hrskavi malteški hleb **ftira** sa tunjevinom, kaprom, maslinama i paradajz *kunservom* (**4,50 do 6,00 €**), pa prošetaj 25 minuta do belih kamenih ploča uvale **St. Peter's Pool**.
 
-### Dani 4–5: Ostrvo Gozo — Hramovi stariji od piramida, solane i kanjon
+### Dani 4–5: Ostrvo Gozo, Hramovi stariji od piramida, solane i kanjon
 Autobusom **41 ili 42** idi do luke **Ċirkewwa** na 25-minutni **[Gozo Channel trajekt](https://www.gozochannel.com)** (u odlasku se ulazi slobodno, a **4,65 € za povratnu kartu** plaća se tek pri povratku sa Goza; brzi **Gozo Fast Ferry** iz Valete vozi 45 minuta za ~7,50 € po pravcu).
 
 Posveti zelenijem **Gozu** dva puna dana:
 - Prošetaj zidinama **Citadele u Viktoriji** pred sumrak uz besplatan pogled na celo ostrvo.
-- Obiđi hramove **Ġgantija** (**3600. g. p.n.e.**) — hiljadu godina starije od Stounhendža i piramida.
+- Obiđi hramove **Ġgantija** (**3600. g. p.n.e.**), hiljadu godina starije od Stounhendža i piramida.
 - Sedni na bus **302** do crvenog peska plaže **Ramla Bay**, pa prošetaj pored rimskih solana (**Xwejni Salt Pans**) kod **Marsalforna** do morskog kanjona **Wied il-Għasri** za kupanje bez gužve.
 
 <div class="field-box">
   <p class="field-box-title">Tri ostrvska trika na Malti koja čuvaju budžet</p>
   <ul>
-    <li><strong>Mahni vozaču autobusa:</strong> Svaka stanica na Malti je na zahtev — podigni ruku čim vidiš svoj broj linije.</li>
+    <li><strong>Mahni vozaču autobusa:</strong> Svaka stanica na Malti je na zahtev, podigni ruku čim vidiš svoj broj linije.</li>
     <li><strong>Izbegni podnevnu gužvu na Kominu:</strong> Kreni prvim čamcem u 08:15 u proleće ili plivaj u uvalama <em>Hondoq ir-Rummien</em> i <em>Wied il-Għasri</em> na Gozu.</li>
     <li><strong>Kupuj vodu u marketu:</strong> Voda sa česme je bezbedna za pranje zuba, ali ima slankast ukus; baloni od 0,75 € u marketu štede mnogo u odnosu na kioske.</li>
   </ul>

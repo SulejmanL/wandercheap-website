@@ -1,7 +1,7 @@
 ---
 title: "Istanbul on €36 a Day in 2027: Bosphorus Ferries, Kadıköy & Real Costs"
 seoTitle: "Istanbul on €36/Day: 2027 Costs, Ferries & Food"
-subtitle: "Why headline palace tickets spiked to €50—and how sleeping on the Asian side, riding €1 public ferries, and eating at esnaf kitchens keeps Istanbul magic."
+subtitle: "Why headline palace tickets spiked to €50: and how sleeping on the Asian side, riding €1 public ferries, and eating at esnaf kitchens keeps Istanbul magic."
 description: "Honest 2027 Istanbul travel cost guide: how to visit Istanbul on €36/day, Kadıköy vs Sultanahmet stays, Istanbulkart ferry prices, IST/SAW metro math, and eSIM tips."
 category: "destination-guides"
 region: "Istanbul · Turkey"
@@ -19,7 +19,7 @@ quickFacts:
   sweetSpot: "€34 to €45 / day"
   currency: "TRY (Turkish Lira)"
   coffeePrice: "€1.40 to €2.40 (tea €0.60)"
-quickJoke: "Tossing half a sesame simit to Bosphorus seagulls off the Kadıköy ferry deck is Istanbul's finest €0.50 theater ticket—and the birds never miss a mid-air catch."
+quickJoke: "Tossing half a sesame simit to Bosphorus seagulls off the Kadıköy ferry deck is Istanbul's finest €0.50 theater ticket, and the birds never miss a mid-air catch."
 budgetTiers:
   - label: "Shoestring"
     total: 27
@@ -44,7 +44,7 @@ budgetTiers:
     vibe: "Feels cinematic from sunrise call to prayer to late-night pistachio baklava."
 faq:
   - q: "Is Istanbul expensive in 2027 for budget travelers?"
-    a: "Istanbul in 2027 is a two-speed city. Foreign-visitor museum tickets pegged in euros (like Topkapı Palace at €45–€52 and Hagia Sophia's gallery at €25) spiked sharply, while everyday local life—€1 public ferries, €5 tradesmen's lunches, and €40 private rooms on the Asian side—keeps a smart daily budget right around €36."
+    a: "Istanbul in 2027 is a two-speed city. Foreign-visitor museum tickets pegged in euros (like Topkapı Palace at €45–€52 and Hagia Sophia's gallery at €25) spiked sharply, while everyday local life, €1 public ferries, €5 tradesmen's lunches, and €40 private rooms on the Asian side, keeps a smart daily budget right around €36."
   - q: "Kadıköy vs Sultanahmet: where is the best area to stay in Istanbul on a budget?"
     a: "Kadıköy on the Asian side (specifically Yeldeğirmeni and Moda) wins hands down for value and atmosphere. Nightly rates run 30 to 40% lower than Sultanahmet, restaurants print real local prices without street touts, and scenic 20-minute ferries connect straight to Eminönü and Karaköy every 15 to 20 minutes."
   - q: "How does the Istanbulkart work for ferries, trams, and metros in 2027?"
@@ -76,7 +76,7 @@ Seeing the side-by-side math explains why neighborhood and ticket choices swing 
 
 Let us be completely transparent about sightseeing first. Official foreign tickets at **Topkapı Palace** (now bundled around €45 to €52), **Galata Tower** (€30), **Basilica Cistern** (€25 to €30), and the **Hagia Sophia upper visitor gallery** (€25) have soared. Trying to check off four ticketed monuments in 48 hours will torch a week's food budget before Wednesday.
 
-Instead, pick **one single paid splurge** for your entire trip—Topkapı's tiled Harem courtyards or the Istanbul Archaeological Museums usually deliver the deepest reward per euro (and if you want historical context without paying €65 for a flag-waving tour group, download an offline self-guided audio walk with ticket options on [WeGoTrip](https://wegotrip.tpo.mx/GbE3cFOk))—and balance the rest of your days around Istanbul's extraordinary free heritage. Active imperial mosques remain **100% free outside prayer windows** (bring a headscarf and modest shoulder/knee coverage):
+Instead, pick **one single paid splurge** for your entire trip, Topkapı's tiled Harem courtyards or the Istanbul Archaeological Museums usually deliver the deepest reward per euro (and if you want historical context without paying €65 for a flag-waving tour group, download an offline self-guided audio walk with ticket options on [WeGoTrip](https://wegotrip.tpo.mx/GbE3cFOk)), and balance the rest of your days around Istanbul's extraordinary free heritage. Active imperial mosques remain **100% free outside prayer windows** (bring a headscarf and modest shoulder/knee coverage):
 
 - **Süleymaniye Mosque:** Mimar Sinan's 16th-century masterpiece crowns Istanbul's Third Hill with zero ticket queues and a breezy courtyard terrace overlooking the Golden Horn and Bosphorus at once.
 - **Rüstem Pasha Mosque:** Tucked above hardware shops near the Spice Bazaar, covered floor-to-dome in jewel-blue Iznik ceramic tiles without the Blue Mosque's tour-bus lines.
@@ -88,7 +88,7 @@ When weighing **Kadıköy vs Sultanahmet where to stay**, remember that Sultanah
 
 - **Yeldeğirmeni (Kadıköy):** Five minutes uphill from the ferry piers and M4 metro, filled with street murals, independent third-wave coffee bars, bakeries, and quiet pre-war apartment guesthouses renting crisp private doubles for **€36 to €48 a night**.
 - **Moda:** Leafy seaside promenades where locals bring folding chairs onto the rocks at sunset; slightly pricier studios (**€46 to €60/night**) with unbeatable neighborhood calm.
-- **European-side backup — Kurtuluş or outer Cihangir:** Prefer staying north of the Golden Horn? Skip noisy Istiklal Street clubs and book three streets down the residential slope of **Çukurcuma** or **Kurtuluş** near Osmanbey Metro for old-Istanbul delis and fair local rents.
+- **European-side backup (Kurtuluş or outer Cihangir):** Prefer staying north of the Golden Horn? Skip noisy Istiklal Street clubs and book three streets down the residential slope of **Çukurcuma** or **Kurtuluş** near Osmanbey Metro for old-Istanbul delis and fair local rents.
 
 <div class="inline-pair">
   <figure class="inline-postcard">
@@ -108,12 +108,12 @@ Your best purchase in Turkey happens at your very first metro station: buy an an
 Apply our [street food budget rule](/guides/street-food-budget-rule) once ashore and €11 to €13 covers three glorious meals:
 
 1. **Breakfast (€2.00):** Warm sesame-crusted *simit* from a red street cart (€0.45), a triangle of Ezine sheep's cheese, olives, and two glasses of tea.
-2. **Lunch at an *esnaf lokantası* (€4.50 to €6.00):** Tradesmen's steam-table canteens (look around Kadıköy Çarşı market or Karaköy's back alleys behind Mumhane Street) cook fresh home dishes daily. Point at velvety red lentil soup (*mercimek*), roasted eggplant with minced lamb (*karnıyarık*), and buttery bulgur pilaf—free basket of crusty bread and tap water included.
+2. **Lunch at an *esnaf lokantası* (€4.50 to €6.00):** Tradesmen's steam-table canteens (look around Kadıköy Çarşı market or Karaköy's back alleys behind Mumhane Street) cook fresh home dishes daily. Point at velvety red lentil soup (*mercimek*), roasted eggplant with minced lamb (*karnıyarık*), and buttery bulgur pilaf, free basket of crusty bread and tap water included.
 3. **Evening bite (€4.00 to €5.50):** Freshly grilled mackerel rolled into lavash flatbread with pomegranate syrup and greens (*balık dürüm*) in Karaköy or Kadıköy market, followed by two pieces of crisp pistachio baklava.
 
 ## IST & SAW Airport Transit Math + Non-EU eSIM Rules
 
-Low-cost flyers carrying a compact [40×30×20 underseat backpack](/guides/underseat-backpack-packing-guide) often land at **Sabiha Gökçen Airport (SAW)** on the Asian side. Walk straight downstairs to the **M4 Metro** and ride end-to-end to **Kadıköy waterfront** in 52 traffic-free minutes for **under €1**—zero taxi stress required. Landing at massive **Istanbul Airport (IST)** on the European side? Hop an air-conditioned **Havaist** coach directly to Kadıköy, Aksaray, or Beşiktaş for **€6 to €8.50** by contactless card, or connect the **M11 Metro** at Gayrettepe into the M2 line. Because Turkey sits outside EU roaming, terminal SIM counters charge €35 to €45, and Turkish networks block downloads from several eSIM apps once inside the country, install and activate a Turkey eSIM via [Yesim](https://yesim.tpo.mx/Oull6TlT) on home Wi-Fi before boarding.
+Low-cost flyers carrying a compact [40×30×20 underseat backpack](/guides/underseat-backpack-packing-guide) often land at **Sabiha Gökçen Airport (SAW)** on the Asian side. Walk straight downstairs to the **M4 Metro** and ride end-to-end to **Kadıköy waterfront** in 52 traffic-free minutes for **under €1**, zero taxi stress required. Landing at massive **Istanbul Airport (IST)** on the European side? Hop an air-conditioned **Havaist** coach directly to Kadıköy, Aksaray, or Beşiktaş for **€6 to €8.50** by contactless card, or connect the **M11 Metro** at Gayrettepe into the M2 line. Because Turkey sits outside EU roaming, terminal SIM counters charge €35 to €45, and Turkish networks block downloads from several eSIM apps once inside the country, install and activate a Turkey eSIM via [Yesim](https://yesim.tpo.mx/Oull6TlT) on home Wi-Fi before boarding.
 
 <div class="field-box">
   <p class="field-box-title">3 Money & Connectivity Traps to Dodge Before Landing</p>

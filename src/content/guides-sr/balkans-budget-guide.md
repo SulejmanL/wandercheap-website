@@ -48,7 +48,7 @@ faq:
   - q: "Koliki je realan dnevni budžet za putovanje Balkanom u 2027. godini?"
     a: "Računaj oko 30 €/dan za skromniji bekpekerski stil, 35 do 42 €/dan za udobnu privatnu sobu u porodičnom pansionu uz pekarski doručak i dobru večeru sa roštilja, dok 60+ €/dan donosi butik apartman sa pogledom na zaliv i morske plodove."
   - q: "Koji aerodromi su najpraktičniji za početak i kraj balkanske rute?"
-    a: "Najbolji potez za putnike koji doleću avionom jeste dolazak u Sarajevo (SJJ) i povratak iz Tirane (TIA) — ili obrnuto — kako se nikada ne bi vraćao istim putem. Aerodrom u Tirani ima najjeftinije Wizz Air i Ryanair linije u regionu, dok su Podgorica (TGD) i Tivat (TIV) odlični za direktan ulazak na more."
+    a: "Najbolji potez za putnike koji doleću avionom jeste dolazak u Sarajevo (SJJ) i povratak iz Tirane (TIA), ili obrnuto, kako se nikada ne bi vraćao istim putem. Aerodrom u Tirani ima najjeftinije Wizz Air i Ryanair linije u regionu, dok su Podgorica (TGD) i Tivat (TIV) odlični za direktan ulazak na more."
   - q: "Kako funkcioniše mobilni internet i roming u Crnoj Gori, BiH i Albaniji?"
     a: "Sve tri zemlje su van EU roming zone, pa kartice iz EU zemalja mogu napraviti ogroman račun. Ako već imaš SIM karticu iz Srbije, Crne Gore, BiH, Severne Makedonije ili Albanije, u celom regionu važi sporazum 'Roming kao kod kuće' za Zapadni Balkan. Putnici van regiona mogu uzeti lokalni turistički SIM za 10 € ili regionalni eSIM."
   - q: "Da li mi na ovoj ruti treba gotovina ili svuda rade platne kartice?"
@@ -61,11 +61,11 @@ Smeštene između Jadranskog mora i strmih Dinarida, **Crna Gora, Bosna i Herceg
 
 ## Pametne ulazne tačke i aerodromi: Kako izbeći vraćanje istim putem
 
-Planinski putevi na Zapadnom Balkanu su prelepi i krivudavi — 180 kilometara preko granice traje četiri do pet sati, pa kružne ture kradu vreme. Ako spajaš letove uz naš vodič za [evropske low-cost avio-kompanije](/sr/guides/europe-budget-airlines-guide) (ili krećeš iz Beograda i Zagreba), putuj u jednoj čistoj liniji od severa ka jugu:
+Planinski putevi na Zapadnom Balkanu su prelepi i krivudavi, 180 kilometara preko granice traje četiri do pet sati, pa kružne ture kradu vreme. Ako spajaš letove uz naš vodič za [evropske low-cost avio-kompanije](/sr/guides/europe-budget-airlines-guide) (ili krećeš iz Beograda i Zagreba), putuj u jednoj čistoj liniji od severa ka jugu:
 
 - **Sarajevo (SJJ):** Savršena severna tačka za početak rute; za pola sata si na Baščaršiji, odakle te čeka čuveni voz kanjonom Neretve pre spuštanja na Jadran.
 - **Podgorica (TGD) i Tivat (TIV):** Glavne vazdušne kapije Crne Gore. Tivat je na svega petnaestak minuta od Kotora, dok je Podgorica odlično povezana autobusima i sa Bokom (2 sata, 7 do 9 €) i sa severom Albanije.
-- **Tirana (TIA):** Apsolutni šampion jeftinih letova u Jugoistočnoj Evropi, sa desetinama Wizz Air i Ryanair linija od 19 do 45 € širom kontinenta — idealna završna ili početna stanica rute.
+- **Tirana (TIA):** Apsolutni šampion jeftinih letova u Jugoistočnoj Evropi, sa desetinama Wizz Air i Ryanair linija od 19 do 45 € širom kontinenta, idealna završna ili početna stanica rute.
 
 ## Tačan 14-dnevni plan puta Balkanom bez auta (Autobus i voz)
 
@@ -84,7 +84,7 @@ Kretanje od severa ka jugu na liniji **Sarajevo – Mostar – Boka – Skadar �
 
 ## Baza 1: Bokokotorski zaliv, Crna Gora (Prošetaj 15 minuta do Dobrote)
 
-Spavanje unutar [srednjovekovnih zidina Kotora](https://whc.unesco.org/en/list/125) usred leta zvuči romantično tačno do trenutka kada u 2:00 ujutru žurka iz obližnjeg paba počne da odjekuje od pet vekova starog kamena, a ti shvatiš da si platio 95 € za mračno potkrovlje. Umesto toga, prošetaj 15 minuta ravnom obalskom ulicom severno u **Dobrotu**. Porodične kamene kuće u maju, junu i septembru izdaju sunčane sobe sa pogledom na zaliv za **22 do 32 €/noć** — školski primer pravila iz našeg vodiča za [ušuškan smeštaj ispod 25 €](/sr/guides/budget-stays-under-25) — sa kamenim pontama za jutarnje kupanje bukvalno ispred kapije.
+Spavanje unutar [srednjovekovnih zidina Kotora](https://whc.unesco.org/en/list/125) usred leta zvuči romantično tačno do trenutka kada u 2:00 ujutru žurka iz obližnjeg paba počne da odjekuje od pet vekova starog kamena, a ti shvatiš da si platio 95 € za mračno potkrovlje. Umesto toga, prošetaj 15 minuta ravnom obalskom ulicom severno u **Dobrotu**. Porodične kamene kuće u maju, junu i septembru izdaju sunčane sobe sa pogledom na zaliv za **22 do 32 €/noć**, školski primer pravila iz našeg vodiča za [ušuškan smeštaj ispod 25 €](/sr/guides/budget-stays-under-25), sa kamenim pontama za jutarnje kupanje bukvalno ispred kapije.
 
 > **Mačke gazde Kotora:** Kreni uz stepenice tvrđave Sveti Ivan (San Giovanni) u 6:45 ujutru pre sunca i gužve sa kruzera. Stazu ćeš deliti sa umiljatim mačkama; Kotor čak ima i zvanični **Muzej mačaka**, posvećen mačkama koje su mletački brodovi doneli pre više vekova da čuvaju skladišta žita.
 
@@ -111,7 +111,7 @@ Ne svodi **Mostar** samo na gužvu između 11:00 i 15:00 časova. Uhvati jutarnj
 
 ## Baza 3: Skadar i Berat, Albanija („Grad hiljadu prozora“)
 
-Prelazak iz Crne Gore u severnu Albaniju preko **Skadra (Shkodër)** čini put prijatnim i nenapornim — iznajmi gradski bicikl za 4 € do obale Skadarskog jezera ili se popni na tvrđavu Rozafa pre nego što nastaviš južno u **[Berat](https://whc.unesco.org/en/list/569)**. Podignut u belim kaskadama uz padinu iznad reke Osum tako da svaka kuća dobija jutarnje sunce bez zaklanjanja komšije iza sebe, Berat odiše mirom nekog prošlog vremena.
+Prelazak iz Crne Gore u severnu Albaniju preko **Skadra (Shkodër)** čini put prijatnim i nenapornim, iznajmi gradski bicikl za 4 € do obale Skadarskog jezera ili se popni na tvrđavu Rozafa pre nego što nastaviš južno u **[Berat](https://whc.unesco.org/en/list/569)**. Podignut u belim kaskadama uz padinu iznad reke Osum tako da svaka kuća dobija jutarnje sunce bez zaklanjanja komšije iza sebe, Berat odiše mirom nekog prošlog vremena.
 
 Porodični pansioni u istorijskim četvrtima **Mangalem** ili tišoj **Gorici** preko pešačkog mosta koštaju **18 do 25 €/noć**, skoro uvek sa bogatim domaćim doručkom na terasi: topli *byrek* sa spanaćem, uštipci (*petulla*), sveže smokve, planinski čaj i domaći med. Večera u porodičnoj konobi uz punjene paprike, zapečenu *fërgesë* u zemljanoj posudi (sir, pečena paprika i beli luk) i bokal domaćeg vina retko prelazi **9 do 12 €**.
 
@@ -123,7 +123,7 @@ Porodični pansioni u istorijskim četvrtima **Mangalem** ili tišoj **Gorici** 
 
 ## Pravila za keš, tri valute i mobilni internet bez zamki
 
-### Tri valute — brza računica u džepu
+### Tri valute: brza računica u džepu
 - **Crna Gora koristi evro (`EUR`)**, pa je računica na obali direktna.
 - **Bosna i Hercegovina koristi konvertibilnu marku (`BAM` / `KM`)**, zakonski fiksiranu na **1 EUR = 1,95583 KM** (podeli cenu sa dva za iznos u evrima).
 - **Albanija koristi albanski lek (`ALL`)**, oko **98 do 100 leka za 1 €** (skini dve nule za evre). U pekarama i autobusima uvek plaćaj u lekima.

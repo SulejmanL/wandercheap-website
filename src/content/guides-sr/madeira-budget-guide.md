@@ -52,14 +52,14 @@ faq:
   - q: "Koji je najjeftiniji prevoz od aerodroma Madeira (FNC) do Funšala?"
     a: "Javni SIGA autobusi na linijama 113 i 208 voze od aerodroma do centra Funšala za svega 2,60 € u gotovini. Ako imaš veći prtljag ili spavaš u zoni Lido, direktni Aerobus polazi na 30 do 60 minuta i košta 6,50 € u jednom pravcu ili 10 € povratno."
   - q: "Koja strana Madeire ima najbolje vreme za smeštaj?"
-    a: "Južna obala — pre svega Funšal (São Martinho, Santa Luzia i Sé), Câmara de Lobos i Ponta do Sol — ima znatno više sunca i toplije večeri jer centralni planinski venac visok 1.862 metra zadržava vlažne oblake sa severa."
+    a: "Južna obala, pre svega Funšal (São Martinho, Santa Luzia i Sé), Câmara de Lobos i Ponta do Sol, ima znatno više sunca i toplije večeri jer centralni planinski venac visok 1.862 metra zadržava vlažne oblake sa severa."
   - q: "Zašto treba proveriti NetMadeira kamere pre polaska na stazu?"
     a: "Madeira ima izražene mikroklime pa na severnoj obali može da pada kiša dok se južna obala kupa u suncu na samo 20 minuta vožnje kroz tunel. Besplatne NetMadeira kamere uživo uz jutarnju kafu pokazuju koji vrh je potpuno vedar."
 ---
 
 Ljudi zovu **Madeiru** evropskim Havajima, i za promenu turistički kliše zapravo ne preteruje. Plutajući u Atlantiku bliže Maroku nego kopnenom Lisabonu, ovo vulkansko ostrvo drži **19 do 25 °C tokom cele godine**, miriše na praistorijske šume lovora u oblacima i dalje služi vrhunski *bica* espreso za **1,20 €** uz toplu pogaču sa belim lukom *bolo do caco* za **3,50 €**. Spoji ostrvo sa kopnenim [Portugalom van glavne sezone](/sr/guides/shoulder-season-portugal) i dobijaš suptropske planinske grebene po iskrenim cenama komšijskih portugalskih kafana.
 
-Tajna prijatnog boravka na Madeiri za **50 €/dan** nije u odricanju od vrhova — već u razumevanju **prevoza bez auta iz Funšala**, **rezervacije PR staza** i **ostrvskih mikroklima**.
+Tajna prijatnog boravka na Madeiri za **50 €/dan** nije u odricanju od vrhova, već u razumevanju **prevoza bez auta iz Funšala**, **rezervacije PR staza** i **ostrvskih mikroklima**.
 
 ## Madeira bez auta: Aerodromski prevoz, SIGA autobusi i kombi za izlazak sunca
 
@@ -86,7 +86,7 @@ Madeira pakuje šest klimatskih zona na ostrvo dugačko jedva 57 kilometara. Vul
 
 - **Najbolja baza bez auta (južne padine Funšala):** Biraj kvartove **Santa Luzia** ili ivicu **Sé / Zona Velha** (peške stižeš do svih SIGA stanica, pekara i taverni, a sobe sa balkonom koštaju **26 do 34 € po osobi**) ili sunčani **São Martinho / Lido** zapadno od luke zbog morskih bazena i šetališta uz okean.
 - **Sunčana alternativa za duži boravak:** **Câmara de Lobos** i **Ponta do Sol** (poznat po selu za rad na daljinu kakvo se uklapa u naš [mesečni budžet za digitalne nomade](/sr/guides/digital-nomad-monthly-budget)) imaju najviše sunčanih sati na ostrvu.
-- **Greška severne obale:** Nikada ne bukiraj smeštaj u mestima **São Vicente**, **Boaventura** ili **Porto Moniz** bez auta — često ćeš se buditi u magli sa samo dva autobusa dnevno. Spavaj u Funšalu, proveri besplatne **NetMadeira kamere uživo** uz jutarnju kafu i kreni tamo gde je vedro.
+- **Greška severne obale:** Nikada ne bukiraj smeštaj u mestima **São Vicente**, **Boaventura** ili **Porto Moniz** bez auta, često ćeš se buditi u magli sa samo dva autobusa dnevno. Spavaj u Funšalu, proveri besplatne **NetMadeira kamere uživo** uz jutarnju kafu i kreni tamo gde je vedro.
 
 ## Šetnja drevnim levadama i pravilo rezervacije PR staza (3 €+)
 
@@ -103,11 +103,11 @@ Još od 15. veka stanovnici Madeire ručno su uklesali više od **2.100 kilometa
   </figure>
 </div>
 
-**Važno pravilo za staze u 2027:** Šumarska služba Madeire (IFCN, u okviru portugalskog ICNF sistema zaštite prirode) ukinula je slobodan ulaz bez kontrole na zvanične numerisane **PR (*Pequena Rota*) staze**. Sistem je prvobitno pokrenut kao poznata **taksa za levade od 3 €**, a danas funkcioniše kroz obaveznu rezervaciju **polučasovnog termina ulaska** na zvaničnom portalu **SIMplifica (`simplifica.madeira.gov.pt`)** — standardne PR rute koštaju **3,00 do 4,50 €** za odrasle nerezidente (poput PR8 Ponta de São Lourenço, PR9 Caldeirão Verde ili PR11 Balcões), dok puna alpska staza **PR1** kada je otvorena košta 10,50 € (deca do 12 godina ulaze besplatno). Rezerviši termin 3 do 5 dana unapred i sačuvaj snimak ekrana QR koda jer rendžeri kontrolišu ulaz tamo gde nema signala. Lokalne nenumerisane staze i priobalna šetališta ostaju **100% besplatni**.
+**Važno pravilo za staze u 2027:** Šumarska služba Madeire (IFCN, u okviru portugalskog ICNF sistema zaštite prirode) ukinula je slobodan ulaz bez kontrole na zvanične numerisane **PR (*Pequena Rota*) staze**. Sistem je prvobitno pokrenut kao poznata **taksa za levade od 3 €**, a danas funkcioniše kroz obaveznu rezervaciju **polučasovnog termina ulaska** na zvaničnom portalu **SIMplifica (`simplifica.madeira.gov.pt`)**, standardne PR rute koštaju **3,00 do 4,50 €** za odrasle nerezidente (poput PR8 Ponta de São Lourenço, PR9 Caldeirão Verde ili PR11 Balcões), dok puna alpska staza **PR1** kada je otvorena košta 10,50 € (deca do 12 godina ulaze besplatno). Rezerviši termin 3 do 5 dana unapred i sačuvaj snimak ekrana QR koda jer rendžeri kontrolišu ulaz tamo gde nema signala. Lokalne nenumerisane staze i priobalna šetališta ostaju **100% besplatni**.
 
 ## Realne cene na Madeiri i kako izbeći pijačnu zamku
 
-Na čuvenoj pijaci **Mercado dos Lavradores** u Funšalu uživaj u cveću u prizemlju, ali se ljubazno zahvali kada prodavci na spratu ponude kašičicu slatkog voća pa zatraže **28 € za kilogram**. Izađi dve ulice dalje u običnu komšijsku piljaru ili Pingo Doce market i kupi slatke ostrvske banane i pravu marakuju za **2,80 do 3,50 €/kg** — klasično pravilo iz našeg vodiča [kako jesti jeftino u skupim evropskim gradovima](/sr/guides/eat-cheap-expensive-europe-cities).
+Na čuvenoj pijaci **Mercado dos Lavradores** u Funšalu uživaj u cveću u prizemlju, ali se ljubazno zahvali kada prodavci na spratu ponude kašičicu slatkog voća pa zatraže **28 € za kilogram**. Izađi dve ulice dalje u običnu komšijsku piljaru ili Pingo Doce market i kupi slatke ostrvske banane i pravu marakuju za **2,80 do 3,50 €/kg**, klasično pravilo iz našeg vodiča [kako jesti jeftino u skupim evropskim gradovima](/sr/guides/eat-cheap-expensive-europe-cities).
 
 Za večeru zaobiđi marinu i uđi u lokalnu *tasku* na **espada com banana** (meka crna sabljarka sa pečenom bananom, **11 do 13 €**), školjke priljepke na žaru (*lapas*, 8 €) i sveže umućenu **ponču regional** (rum od šećerne trske, med i limun, **3,00 do 3,50 €**).
 

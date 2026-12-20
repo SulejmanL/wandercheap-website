@@ -44,35 +44,35 @@ budgetTiers:
     vibe: "Boutique European slow travel at prices Western Europe forgot twenty years ago."
 faq:
   - q: "Is Bulgaria still cheap to visit in 2027?"
-    a: "Yes—Bulgaria remains one of the single most affordable destinations in the European Union. In Plovdiv, a private central studio costs €17 to €25 a night, flaky morning banitsa pastries run under €1.80, and a sit-down tavern dinner with local Thracian wine stays around €9 to €12."
+    a: "Yes, Bulgaria remains one of the single most affordable destinations in the European Union. In Plovdiv, a private central studio costs €17 to €25 a night, flaky morning banitsa pastries run under €1.80, and a sit-down tavern dinner with local Thracian wine stays around €9 to €12."
   - q: "Should I take the Sofia to Plovdiv train or the bus?"
     a: "Both are cheap and depart side-by-side in Sofia. The BDZ Sofia to Plovdiv train costs €5 to €7 and takes roughly 2 hours 30 minutes with generous legroom, while hourly highway coaches from Sofia Central Bus Station cost €9 to €11 and reach Plovdiv South (Yug) Station in flat 2 hours."
   - q: "How many days do you need for a Plovdiv travel guide itinerary?"
     a: "Three full days is the sweet spot: one day for the Roman Stadium, Kapana creative district, and Nebet Tepe sunset; one day for Old Town National Revival mansions and the Roman Theatre; and a third day for a €3 minibus escape into the Rhodope Mountains to see Asen's Fortress and Bachkovo Monastery."
   - q: "Is Plovdiv safe and walkable for solo travelers?"
-    a: "Exceptionally so. Almost every major landmark—Old Town, the Roman Theatre, Kapana, and Tsar Simeon Garden—connects along Europe's longest pedestrian shopping promenade within a relaxed 15-minute walk."
+    a: "Exceptionally so. Almost every major landmark, Old Town, the Roman Theatre, Kapana, and Tsar Simeon Garden, connects along Europe's longest pedestrian shopping promenade within a relaxed 15-minute walk."
   - q: "Do Bulgarians really nod differently for yes and no?"
     a: "Yes, especially among older locals! A soft horizontal head wobble often signals 'yes' and an upward vertical tilt can mean 'no.' Listen for the spoken words 'da' (yes) and 'ne' (no) to stay on the same page."
 ---
 
-Most European cities that advertise "ancient charm" charge €18 just to shuffle across a selfie-stick-clogged square. **[Plovdiv](https://visitplovdiv.com)** has been continuously inhabited for roughly **8,000 years**—making it older than Rome, Athens, and Constantinople—yet it remains a sunlit, unpretentious secret among the [cheapest places to travel in Europe](/guides/cheapest-places-to-travel-europe).
+Most European cities that advertise "ancient charm" charge €18 just to shuffle across a selfie-stick-clogged square. **[Plovdiv](https://visitplovdiv.com)** has been continuously inhabited for roughly **8,000 years**, making it older than Rome, Athens, and Constantinople, yet it remains a sunlit, unpretentious secret among the [cheapest places to travel in Europe](/guides/cheapest-places-to-travel-europe).
 
-If you have been asking yourself **"is Bulgaria cheap to visit in 2027?"**, Plovdiv is your happiest possible answer. Private apartments near ancient marble ruins still rent for **€17 to €24**, artisanal specialty coffee rarely passes **€2.00**, and locals live by one untranslatable word: **aylyak**—the deeply respected Plovdiv art of unhurried, joyful living with zero guilt about stretching a Tuesday espresso across two sunny hours.
+If you have been asking yourself **"is Bulgaria cheap to visit in 2027?"**, Plovdiv is your happiest possible answer. Private apartments near ancient marble ruins still rent for **€17 to €24**, artisanal specialty coffee rarely passes **€2.00**, and locals live by one untranslatable word: **aylyak**, the deeply respected Plovdiv art of unhurried, joyful living with zero guilt about stretching a Tuesday espresso across two sunny hours.
 
 ## Sofia Airport to Plovdiv Step-by-Step: Train vs. Bus
 
 Because ultra-low-cost airlines pour cheap flights into Sofia Airport (SOF) rather than Plovdiv's tiny airfield, almost every budget traveler starts with the quick 145-kilometer hop east across the Thracian Plain. Skip €95 private airport transfers and follow this foolproof **€6 to €12 public transit route**:
 
-1. **Step 1 — Sofia Airport to Central Station (32 minutes, €0.80):** Walk out of Sofia Airport Terminal 2 right into the gleaming metro station (a free shuttle bus links Terminal 1). Tap any contactless bank card at the turnstile—no paper ticket needed—board **Metro Line M4** to *Serdika*, switch down one escalator to **Line M2** for two quick stops, and exit directly inside **Sofia Central Railway Station (*Tsentralna Gara*)**.
-2. **Step 2A — Taking the Sofia to Plovdiv Train (€5.00 to €7.00):** Buy a first- or second-class seat at the [BDZ railway counter](https://www.bdz.bg) (add €0.50 for a guaranteed reserved seat). Fast trains (*barz vlak*) glide across sunflower fields and mountain foothills in **2 hours 25 minutes to 2 hours 40 minutes**, dropping you at **Plovdiv Central Station**, a flat 12-minute stroll from the pedestrian center.
-3. **Step 2B — Taking the Hourly Highway Coach (€9.00 to €11.00):** If you just missed a train departure, walk 100 meters outside to **Sofia Central Bus Station**. Modern air-conditioned coaches run almost every hour down the Trakia motorway in **2 hours flat**, arriving at Plovdiv's **Yug (South) Bus Station** right beside the railway terminal.
+1. **Step 1: Sofia Airport to Central Station (32 minutes, €0.80).** Walk out of Sofia Airport Terminal 2 right into the gleaming metro station (a free shuttle bus links Terminal 1). Tap any contactless bank card at the turnstile, no paper ticket needed, board **Metro Line M4** to *Serdika*, switch down one escalator to **Line M2** for two quick stops, and exit directly inside **Sofia Central Railway Station (*Tsentralna Gara*)**.
+2. **Step 2A: Taking the Sofia to Plovdiv Train (€5.00 to €7.00).** Buy a first- or second-class seat at the [BDZ railway counter](https://www.bdz.bg) (add €0.50 for a guaranteed reserved seat). Fast trains (*barz vlak*) glide across sunflower fields and mountain foothills in **2 hours 25 minutes to 2 hours 40 minutes**, dropping you at **Plovdiv Central Station**, a flat 12-minute stroll from the pedestrian center.
+3. **Step 2B: Taking the Hourly Highway Coach (€9.00 to €11.00).** If you just missed a train departure, walk 100 meters outside to **Sofia Central Bus Station**. Modern air-conditioned coaches run almost every hour down the Trakia motorway in **2 hours flat**, arriving at Plovdiv's **Yug (South) Bus Station** right beside the railway terminal.
 
 ## 3-Day Plovdiv Itinerary: Roman Marble, Kapana & Mountain Monasteries
 
 ### Day 1: The Underground Roman Stadium, Kapana & Nebet Tepe Sunset
 Start on **Knyaz Alexander I Street**, a 1.7-kilometer car-free promenade built directly on top of an ancient arena. Pause beside the 14th-century **Dzhumaya Mosque** (stop at its corner café for rich Turkish coffee brewed in hot sand with rose *lokum* for **€2.20**) and peer down into the excavated marble curve of a **2nd-century Roman Stadium** that once held 30,000 spectators. For Plovdiv's best €0 quirk, walk straight into the neighboring **H&M clothing store**, ride the escalator to the basement level, and inspect the rest of the ancient Roman tiers preserved right behind the winter coats.
 
-Spend late afternoon getting happily lost in **Kapana ("The Trap")**, a dense web of pastel pedestrian lanes once occupied by Ottoman-era leather and goldsmith guilds. Today Kapana powers Plovdiv's creative scene—making the city a rising star among [cheap digital nomad cities in Europe](/guides/cheap-digital-nomad-cities-europe). Grab crispy zucchini ribbons, *shopska* salad buried under grated sirene cheese, and slow-baked clay-pot *kavarma* for **€8 to €10**. Thirty minutes before dusk, climb the worn stone steps up **Nebet Tepe** hill with a €1.50 craft soda or bakery treat to watch golden light wash across six syenite hills for free.
+Spend late afternoon getting happily lost in **Kapana ("The Trap")**, a dense web of pastel pedestrian lanes once occupied by Ottoman-era leather and goldsmith guilds. Today Kapana powers Plovdiv's creative scene, making the city a rising star among [cheap digital nomad cities in Europe](/guides/cheap-digital-nomad-cities-europe). Grab crispy zucchini ribbons, *shopska* salad buried under grated sirene cheese, and slow-baked clay-pot *kavarma* for **€8 to €10**. Thirty minutes before dusk, climb the worn stone steps up **Nebet Tepe** hill with a €1.50 craft soda or bakery treat to watch golden light wash across six syenite hills for free.
 
 <div class="inline-pair">
   <figure class="inline-postcard">
@@ -88,7 +88,7 @@ Spend late afternoon getting happily lost in **Kapana ("The Trap")**, a dense we
 ### Day 2: Painted Revival Mansions, The Roman Theatre & Singing Fountains
 Fuel up at a neighborhood *banicharnitsa* bakery with warm flaky **banitsa** and cold salted **ayran** yogurt (**€1.90 total**), then head uphill into the **Old Town (*Staria Grad*)**. During the 19th-century Bulgarian National Revival, wealthy silk and rose-oil merchants competed to build extraordinary asymmetrical timber-and-plaster mansions whose upper stories cantilever out over narrow cobbled alleys to maximize floor space over tiny ground plots.
 
-Pick up the **Old Town 5-Site Combo Ticket (€8.00)** so you can admire the carved wooden ceilings of **Hindliyan House** (which boasted indoor running rosewater in the 1830s!) and the vibrant blue facade of the **Regional Ethnographic Museum**. Five minutes south stands Emperor Trajan's **Ancient Roman Theatre of Philippopolis** (**€3.60** entry)—still staging live summer opera with the Rhodope peaks as its natural backdrop. Wrap up down in **Tsar Simeon Garden**, where illuminated **Singing Fountains** dance to classical music on warm evenings at 9:30 PM (**€0**).
+Pick up the **Old Town 5-Site Combo Ticket (€8.00)** so you can admire the carved wooden ceilings of **Hindliyan House** (which boasted indoor running rosewater in the 1830s!) and the vibrant blue facade of the **Regional Ethnographic Museum**. Five minutes south stands Emperor Trajan's **Ancient Roman Theatre of Philippopolis** (**€3.60** entry), still staging live summer opera with the Rhodope peaks as its natural backdrop. Wrap up down in **Tsar Simeon Garden**, where illuminated **Singing Fountains** dance to classical music on warm evenings at 9:30 PM (**€0**).
 
 ### Day 3: The €3 Rhodope Mountain Escape (Asen's Fortress & Bachkovo)
 When city cobbles call for cool pine-forest air, walk through the pedestrian underpass behind Plovdiv Central Railway Station to **Rodopi Bus Station**. Hop a local bus or minibus 20 minutes south to **Asenovgrad** (**€1.60**), then walk or grab a €3 taxi up the rocky spur to **Asen's Fortress**, where a 13th-century stone church clings above a sheer mountain drop.
@@ -97,7 +97,7 @@ Continue 15 minutes deeper into the forested Chaya River gorge by local bus (**�
 
 ## Where to Stay in Plovdiv: Neighborhood Comparison
 
-Choosing the right block determines how well you sleep and whether you drag luggage up 2,000-year-old boulders—another reason traveling with an [underseat cabin backpack](/guides/underseat-backpack-packing-guide) shines here:
+Choosing the right block determines how well you sleep and whether you drag luggage up 2,000-year-old boulders, another reason traveling with an [underseat cabin backpack](/guides/underseat-backpack-packing-guide) shines here:
 
 | Neighborhood | Nightly Private Studio | Vibe & Sleep Score | Who It Suits Best |
 | :--- | :--- | :--- | :--- |

@@ -57,7 +57,7 @@ faq:
 
 Stari Tbilisi obično osetiš mirisom još pre nego što spustiš ranac u sobi. Negde ispod nivoa trotoara, niz pet izlizanih kamenih stepenica, pekar vadi vrele polumesece *shoti* hleba sa zida užarene glinene peći (*tone*). Spusti **2 GEL (0,70 €)** na drveni pult, odlomi vreli hrskavi ćošak i gledaj dede preko puta dvorišta kako žustro bacaju kockice za tavlu.
 
-U jednoj desetominutnoj šetnji ovde prođeš pored kamene crkve iz šestog veka, pastelnih izrezbarenih drvenih balkona nad smokvama i modernog staklenog mosta iznad reke Kure. Najlepše od svega: Gruzija je u samom vrhu našeg izbora za [najjeftinija mesta za putovanje u Evropi](/sr/guides/cheapest-places-to-travel-europe) — deluje nestvarno egzotično, a budžet mirno stoji na **32 € dnevno**.
+U jednoj desetominutnoj šetnji ovde prođeš pored kamene crkve iz šestog veka, pastelnih izrezbarenih drvenih balkona nad smokvama i modernog staklenog mosta iznad reke Kure. Najlepše od svega: Gruzija je u samom vrhu našeg izbora za [najjeftinija mesta za putovanje u Evropi](/sr/guides/cheapest-places-to-travel-europe), deluje nestvarno egzotično, a budžet mirno stoji na **32 € dnevno**.
 
 > **8.000 godina vina:** Arheolozi su južno od Tbilisija iskopali glinene amfore (*qvevri*) stare **8.000 godina**, čime je Gruzija zvanična kolevka vinarstva. Čak i reč „vino“ u evropskim jezicima potiče od stare gruzijske reči *ghvino*. Vinari i danas neguju ćilibarno vino pod zemljom u glinenim sudovima premazanim pčelinjim voskom, a puna čaša košta 2,50 €.
 
@@ -107,7 +107,7 @@ Ime Tbilisi potiče od reči *tbili* („toplo“). Legenda iz petog veka kaže 
 Ispod kupola od cigle u četvrti **Abanotubani**, iznajmljivanje **cele privatne sobe sa vrelim sumpornim bazenom** jedan je od najisplativijih malih luksuza u Evropi:
 
 - **Kupatilo br. 5 (autentični klasik):** Istorijske privatne sobe sa prirodnom termalnom vodom koštaju **70 do 150 GEL (24 do 50 € na sat za celu sobu)**, dok ulaz u zajedničko javno kupatilo košta samo 15 do 20 GEL (5 do 7 €).
-- **Gulo's Thermal Spa i Chreli Abano (Orbeliani):** Raskošne plave persijske pločice i kameni svodovi koštaju **150 do 280 GEL (50 do 95 € na sat za celu prostoriju)** — oko 25 € po osobi kada delite udvoje.
+- **Gulo's Thermal Spa i Chreli Abano (Orbeliani):** Raskošne plave persijske pločice i kameni svodovi koštaju **150 do 280 GEL (50 do 95 € na sat za celu prostoriju)**, oko 25 € po osobi kada delite udvoje.
 
 Rezerviši termin onlajn 2 do 4 dana ranije, **ponesi sopstveni peškir i papuče** (iznajmljivanje svakog komada naplaćuju dodatnih 5 do 10 GEL) i doplati **20 do 30 GEL (7 do 10 €)** za tradicionalni *kisi* piling rukavicom i masažu gustom penom.
 
@@ -117,18 +117,18 @@ Tri sata severno od Tbilisija čuveni **Gruzijski vojni put** penje se pored tir
 
 Izaberi prevoz prema broju saputnika:
 
-- **Solo budžet varijanta — Maršrutka sa stanice Didube (5,50 €):** Odvezi se metroom do stanice **Didube** i potraži kombi za Stepantsmindu (**15 do 20 GEL / 5 do 6,80 € po pravcu**, keš). Polaze na svakih sat vremena čim se popune i voze 3,5 sata bez stajanja — najbolje ako ostaješ da prespavaš u Kazbegiju (18 do 26 € planinski pansioni), jer maršrutka ne staje na vidikovcima.
-- **Za 2 do 4 putnika — GoTrip.ge privatni vozač ili auto bez depozita (17 do 24 € po osobi):** Umesto cenkanja na ulici, otvori platformu **GoTrip.ge** gde provereni lokalni vozači nude fiksnu povratnu cenu za ceo dan (**190 do 240 GEL / 65 do 82 € za ceo automobil**) uz **neograničena besplatna stajanja** na svim tvrđavama i vidikovcima. Ako pak voliš sam da voziš par dana kroz vinograde Kahetija i Kavkaz, zaobiđi međunarodne šalter-agencije koje blokiraju 800 € depozita i iznajmi auto direktno od lokalnih gruzijskih vlasnika bez depozita na [Localrent-u](https://localrent.tpo.mx/QJnmxq9h). Podeljeno na troje ili četvoro, sopstvena tura po Kavkazu košta manje od aerodromskog autobusa u Zapadnoj Evropi.
+- **Solo budžet varijanta, Maršrutka sa stanice Didube (5,50 €):** Odvezi se metroom do stanice **Didube** i potraži kombi za Stepantsmindu (**15 do 20 GEL / 5 do 6,80 € po pravcu**, keš). Polaze na svakih sat vremena čim se popune i voze 3,5 sata bez stajanja, najbolje ako ostaješ da prespavaš u Kazbegiju (18 do 26 € planinski pansioni), jer maršrutka ne staje na vidikovcima.
+- **Za 2 do 4 putnika, GoTrip.ge privatni vozač ili auto bez depozita (17 do 24 € po osobi):** Umesto cenkanja na ulici, otvori platformu **GoTrip.ge** gde provereni lokalni vozači nude fiksnu povratnu cenu za ceo dan (**190 do 240 GEL / 65 do 82 € za ceo automobil**) uz **neograničena besplatna stajanja** na svim tvrđavama i vidikovcima. Ako pak voliš sam da voziš par dana kroz vinograde Kahetija i Kavkaz, zaobiđi međunarodne šalter-agencije koje blokiraju 800 € depozita i iznajmi auto direktno od lokalnih gruzijskih vlasnika bez depozita na [Localrent-u](https://localrent.tpo.mx/QJnmxq9h). Podeljeno na troje ili četvoro, sopstvena tura po Kavkazu košta manje od aerodromskog autobusa u Zapadnoj Evropi.
 
 Ako imaš još dva slobodna dana, skokni kombijem od 1,50 € do drevne prestonice **Mchete** ili prespavaj iznad vinograda doline Alazani u utvrđenom **Signagiju** (Kaheti).
 
 ## Kvartovi za smeštaj, gozbe za 10 € i važan eSIM savet van EU
 
-Za bazu biraj zeleni **Sololaki** (građanske kuće iz 19. veka sa drvenim balkonima ispod brda Mtatsminda), boemsku **Veru** ili kreativni **Čugureti** oko nekadašnje fabrike *Fabrika* — upravo zbog tih četvrti Tbilisi blista u našem [planu za digitalne nomade od 1.050 €/mesec](/sr/guides/digital-nomad-monthly-budget). Zaobiđi restorane u neonskoj ulici **Shardeni**, gde jelovnici ciljaju turiste uz skrivenih 18% servisa.
+Za bazu biraj zeleni **Sololaki** (građanske kuće iz 19. veka sa drvenim balkonima ispod brda Mtatsminda), boemsku **Veru** ili kreativni **Čugureti** oko nekadašnje fabrike *Fabrika*, upravo zbog tih četvrti Tbilisi blista u našem [planu za digitalne nomade od 1.050 €/mesec](/sr/guides/digital-nomad-monthly-budget). Zaobiđi restorane u neonskoj ulici **Shardeni**, gde jelovnici ciljaju turiste uz skrivenih 18% servisa.
 
-Jedi kraljevski za **10 € dnevno**: spoji vruć *imeruli hačapuri* iz pekare sa kafom (**3,00 €**), za ručak naruči 8 ručno motanih *khinkali* knedli (**1,50 do 2,00 GEL / 0,55 € po komadu** — drži prstima vrh testa, zagrizi malu rupu, prvo popij začinjenu supu i ostavi vrhove na tanjiru!), a veče završi rolnicama od patlidžana i oraha (*badrijani*) uz bokal domaćeg ćilibarnog vina (**7 do 9 €**). Ako voliš ovakve gradove na raskršću kultura, uporedi Tbilisi sa našim [vodičem za Istanbul za 36 €/dan](/sr/guides/istanbul-budget-guide).
+Jedi kraljevski za **10 € dnevno**: spoji vruć *imeruli hačapuri* iz pekare sa kafom (**3,00 €**), za ručak naruči 8 ručno motanih *khinkali* knedli (**1,50 do 2,00 GEL / 0,55 € po komadu**, drži prstima vrh testa, zagrizi malu rupu, prvo popij začinjenu supu i ostavi vrhove na tanjiru!), a veče završi rolnicama od patlidžana i oraha (*badrijani*) uz bokal domaćeg ćilibarnog vina (**7 do 9 €**). Ako voliš ovakve gradove na raskršću kultura, uporedi Tbilisi sa našim [vodičem za Istanbul za 36 €/dan](/sr/guides/istanbul-budget-guide).
 
-**Važno roming upozorenje:** Gruzija **nije u EU ni regionalnim roming paketima** — par minuta uključenog rominga po sletanju pravi račun od 40 €. Aktiviraj gruzijski eSIM preko [Yesim-a](https://yesim.tpo.mx/Oull6TlT) pre poletanja kako bi ti Bolt radio čim sletiš u 3 ujutru, ili sutradan u gradu uz pasoš kupi **Magti** turistički SIM (**15 do 30 GEL / 5 do 10 €** za 7 do 15 dana neograničenog interneta) sa najboljim signalom na Kavkazu.
+**Važno roming upozorenje:** Gruzija **nije u EU ni regionalnim roming paketima**, par minuta uključenog rominga po sletanju pravi račun od 40 €. Aktiviraj gruzijski eSIM preko [Yesim-a](https://yesim.tpo.mx/Oull6TlT) pre poletanja kako bi ti Bolt radio čim sletiš u 3 ujutru, ili sutradan u gradu uz pasoš kupi **Magti** turistički SIM (**15 do 30 GEL / 5 do 10 €** za 7 do 15 dana neograničenog interneta) sa najboljim signalom na Kavkazu.
 
 <div class="field-box">
   <p class="field-box-title">3 gruzijske reči koje otvaraju sva vrata</p>

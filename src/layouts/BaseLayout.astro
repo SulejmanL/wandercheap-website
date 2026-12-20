@@ -227,7 +227,7 @@ const navCats = CATEGORIES.filter((c) =>
     </a>
 
     <!-- Cozy sticky travel-journal header -->
-    <header class="sticky top-0 z-40 border-b border-sand-200/90 bg-paper/90 backdrop-blur-md">
+    <header class="sticky top-0 z-50 border-b border-sand-200/90 bg-paper/90 backdrop-blur-md">
       <div class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-1.5 px-3 sm:gap-3 sm:px-8">
         <a href={homeHref} class="group inline-flex items-center shrink-0" aria-label={lang === "sr" ? "WanderCheap — Putuj jeftino oko sveta (početna)" : "WanderCheap — Travel cheap around the world (home)"}>
           <Logo lang={lang} inHeader />
@@ -350,44 +350,183 @@ const navCats = CATEGORIES.filter((c) =>
             id="wc-menu-btn"
             aria-label="Toggle navigation menu"
             aria-expanded="false"
-            class="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-sand-200 bg-white text-ink lg:hidden"
+            aria-controls="wc-mobile-nav"
+            class="cursor-pointer inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-sand-200 bg-white text-ink transition hover:border-teal/40 lg:hidden"
           >
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <svg data-menu-icon="open" aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg data-menu-icon="close" aria-hidden="true" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
         </div>
       </div>
+    </header>
 
-      <!-- Mobile menu drawer -->
-      <div id="wc-mobile-nav" class="hidden border-t border-sand-200 bg-paper px-5 pb-6 pt-3 lg:hidden">
-        <div class="grid gap-1">
-          <a href={startHref} class="rounded-2xl px-3.5 py-2.5 text-base font-semibold text-terra hover:bg-cream">
-            {t.startHere}
+    <!-- Floating Mobile Popover Menu + Backdrop -->
+    <div
+      id="wc-mobile-nav"
+      class="fixed inset-x-0 top-[4.5rem] bottom-0 z-50 hidden lg:hidden"
+      aria-hidden="true"
+    >
+      <div
+        data-mobile-backdrop
+        class="absolute inset-0 bg-ink/35 backdrop-blur-[2px]"
+      ></div>
+
+      <nav
+        aria-label={lang === "sr" ? "Mobilna navigacija" : "Mobile navigation"}
+        class="wc-mobile-popover relative mx-3 mt-2.5 max-h-[calc(100dvh-5.75rem)] overflow-y-auto rounded-3xl border border-sand-200 bg-paper p-3.5 shadow-[0_26px_58px_-20px_rgba(27,36,40,0.45)] sm:mx-6 sm:p-4"
+      >
+        <div class="grid grid-cols-2 gap-2">
+          <a
+            href={calcHref}
+            data-mobile-nav-link
+            class="flex items-center gap-2 rounded-2xl bg-teal px-3.5 py-3 text-[13px] font-bold text-white shadow-xs transition active:scale-[0.99] hover:bg-teal-deep"
+          >
+            <svg class="h-4 w-4 shrink-0 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="2" width="16" height="20" rx="2" />
+              <line x1="8" y1="6" x2="16" y2="6" />
+              <line x1="8" y1="10" x2="10" y2="10" />
+              <line x1="14" y1="10" x2="16" y2="10" />
+              <line x1="8" y1="14" x2="10" y2="14" />
+              <line x1="14" y1="14" x2="16" y2="14" />
+              <line x1="8" y1="18" x2="16" y2="18" />
+            </svg>
+            <span class="leading-tight">{t.calculator}</span>
           </a>
-          <a href={calcHref} class="rounded-2xl px-3.5 py-2.5 text-base font-semibold text-teal hover:bg-cream">
-            {t.calculator}
+
+          <a
+            href={startHref}
+            data-mobile-nav-link
+            class="flex items-center gap-2 rounded-2xl border border-sand-300 bg-terra-soft px-3.5 py-3 text-[13px] font-bold text-terra-deep transition active:scale-[0.99] hover:border-terra/50"
+          >
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+            </svg>
+            <span class="leading-tight">{t.startHere}</span>
           </a>
-          <a href={guidesHref} class="rounded-2xl px-3.5 py-2.5 text-base font-medium text-ink/90 hover:bg-cream hover:text-teal">
-            {t.allGuidesSearch}
-          </a>
+        </div>
+
+        <p class="mt-3.5 px-1 font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">
+          {t.exploreGuides}
+        </p>
+
+        <div class="mt-1.5 grid grid-cols-2 gap-1.5">
           {CATEGORIES.map((cat) => {
             const cLabel = getCategoryLabel(cat.slug, lang);
+            const catPath = localizePath(`/category/${cat.slug}`, lang);
+            const isActive = currentPath === catPath;
+            const iconBoxClass =
+              cat.slug === "destination-guides"
+                ? "bg-teal-soft text-teal-deep ring-teal/20"
+                : cat.slug === "flight-hacks"
+                  ? "bg-terra-soft text-terra-deep ring-terra/20"
+                  : cat.slug === "budget-stays"
+                    ? "bg-amber-100/75 text-amber-900 ring-amber-400/30"
+                    : cat.slug === "eat-like-a-local"
+                      ? "bg-emerald-100/70 text-emerald-900 ring-emerald-400/30"
+                      : "bg-sky-100/75 text-sky-900 ring-sky-400/30";
             return (
               <a
-                href={localizePath(`/category/${cat.slug}`, lang)}
-                class="rounded-2xl px-3.5 py-2.5 text-base font-medium text-ink/90 hover:bg-cream hover:text-teal"
+                href={catPath}
+                data-mobile-nav-link
+                class={`flex items-center gap-2.5 rounded-2xl border px-2.5 py-2 text-[13px] font-semibold transition active:scale-[0.99] ${
+                  isActive
+                    ? "border-teal/40 bg-teal-soft/75 text-teal-deep shadow-2xs"
+                    : "border-sand-200/90 bg-white text-ink hover:border-teal/35 hover:text-teal"
+                }`}
               >
-                {cLabel.label}
+                <span
+                  class={`flex h-7 w-7 shrink-0 items-center justify-center rounded-xl ring-1 ${iconBoxClass}`}
+                  aria-hidden="true"
+                >
+                  {cat.slug === "destination-guides" && (
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 10c0 5.5-8 11-8 11s-8-5.5-8-11a8 8 0 1 1 16 0Z" />
+                      <circle cx="12" cy="10" r="2.6" fill="#C4893B" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                  )}
+                  {cat.slug === "flight-hacks" && (
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z" />
+                    </svg>
+                  )}
+                  {cat.slug === "budget-stays" && (
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 10.5 12 3l9 7.5" />
+                      <path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+                      <rect x="9.5" y="13" width="5" height="7" rx="0.8" fill="#C4893B" fill-opacity="0.28" />
+                    </svg>
+                  )}
+                  {cat.slug === "eat-like-a-local" && (
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 8h1a3 3 0 0 1 0 6h-1" />
+                      <path d="M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V8Z" fill="#3E6B5C" fill-opacity="0.14" />
+                      <path d="M7 3v2.5M11 3v2.5" stroke="#945D18" />
+                    </svg>
+                  )}
+                  {cat.slug === "nomad-slow-travel" && (
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="5" width="16" height="11" rx="2" fill="#38BDF8" fill-opacity="0.14" />
+                      <path d="M2 19h20" />
+                      <path d="M10 10.5a2.8 2.8 0 0 1 4 0" stroke="#C4893B" />
+                    </svg>
+                  )}
+                </span>
+                <span class="truncate">{cLabel.shortLabel}</span>
               </a>
             );
           })}
-          <a href={aboutHref} class="rounded-2xl px-3.5 py-2.5 text-base font-medium text-ink/90 hover:bg-cream">
-            {t.aboutContact}
+
+          <a
+            href={guidesHref}
+            data-mobile-nav-link
+            class={`flex items-center gap-2.5 rounded-2xl border px-2.5 py-2 text-[13px] font-semibold transition active:scale-[0.99] ${
+              currentPath === guidesHref
+                ? "border-teal/40 bg-teal-soft text-teal-deep shadow-2xs"
+                : "border-sand-200/90 bg-cream/80 text-teal-deep hover:border-teal/35"
+            }`}
+          >
+            <span
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-terra text-white shadow-2xs"
+              aria-hidden="true"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19v20H6.5a2.5 2.5 0 0 1 0-5H19" />
+                <path d="M9 7h6M9 11h4" />
+              </svg>
+            </span>
+            <span class="truncate">{t.allFieldGuides}</span>
           </a>
         </div>
-      </div>
-    </header>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-sand-200/80 px-1 pt-2.5 text-xs font-semibold">
+          <div class="flex items-center gap-3.5 text-muted">
+            <a href={aboutHref} data-mobile-nav-link class="hover:text-teal">
+              {t.about}
+            </a>
+            <span class="text-sand-300" aria-hidden="true">·</span>
+            <a href={contactHref} data-mobile-nav-link class="hover:text-teal">
+              {t.contact}
+            </a>
+          </div>
+          <a
+            href={`${homeHref}#newsletter`}
+            data-mobile-nav-link
+            class="inline-flex items-center gap-1.5 font-bold text-terra hover:text-teal"
+          >
+            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2.5" />
+              <path d="m22 7-10 6L2 7" />
+            </svg>
+            <span>{t.weeklyPostcards}</span>
+          </a>
+        </div>
+      </nav>
+    </div>
 
     <main id="main-content" class="flex-1">
       <slot />
@@ -487,8 +626,8 @@ const navCats = CATEGORIES.filter((c) =>
 
         <p class="mt-5 text-[11.5px] leading-relaxed text-muted">
           {lang === "sr"
-            ? "Napomena o transparentnosti: Pojedini linkovi za pretragu letova i smeštaja na sajtu su partnerski (affiliate) linkovi — ako rezervišeš preko njih, možemo ostvariti malu proviziju bez ikakvog dodatnog troška za tebe."
-            : "Reader transparency: Some flight and accommodation search links on WanderCheap are affiliate links—if you book through them, we may earn a small commission at zero extra cost to you."}
+            ? "Napomena o transparentnosti: Pojedini linkovi za pretragu letova i smeštaja na sajtu su partnerski (affiliate) linkovi. Ako rezervišeš preko njih, možemo ostvariti malu proviziju bez ikakvog dodatnog troška za tebe."
+            : "Reader transparency: Some flight and accommodation search links on WanderCheap are affiliate links. If you book through them, we may earn a small commission at zero extra cost to you."}
         </p>
 
         <div class="mt-4 flex flex-col items-start justify-between gap-3 text-xs text-muted sm:flex-row sm:items-center">
@@ -510,9 +649,46 @@ const navCats = CATEGORIES.filter((c) =>
       const btn = document.getElementById("wc-menu-btn");
       const menu = document.getElementById("wc-mobile-nav");
       if (btn && menu) {
-        btn.addEventListener("click", () => {
-          const open = menu.classList.toggle("hidden") === false;
+        const iconOpen = btn.querySelector('[data-menu-icon="open"]');
+        const iconClose = btn.querySelector('[data-menu-icon="close"]');
+        const backdrop = menu.querySelector("[data-mobile-backdrop]");
+
+        const setMenuOpen = (open) => {
+          menu.classList.toggle("hidden", !open);
+          menu.setAttribute("aria-hidden", String(!open));
           btn.setAttribute("aria-expanded", String(open));
+          if (iconOpen) iconOpen.classList.toggle("hidden", open);
+          if (iconClose) iconClose.classList.toggle("hidden", !open);
+          btn.classList.toggle("bg-cream", open);
+          btn.classList.toggle("border-teal/40", open);
+          document.documentElement.style.overflow = open ? "hidden" : "";
+          document.body.style.overflow = open ? "hidden" : "";
+        };
+
+        btn.addEventListener("click", () => {
+          const isOpen = btn.getAttribute("aria-expanded") === "true";
+          setMenuOpen(!isOpen);
+        });
+
+        if (backdrop) {
+          backdrop.addEventListener("click", () => setMenuOpen(false));
+        }
+
+        menu.querySelectorAll("[data-mobile-nav-link]").forEach((link) => {
+          link.addEventListener("click", () => setMenuOpen(false));
+        });
+
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+            setMenuOpen(false);
+            btn.focus();
+          }
+        });
+
+        window.addEventListener("resize", () => {
+          if (window.innerWidth >= 1024 && btn.getAttribute("aria-expanded") === "true") {
+            setMenuOpen(false);
+          }
         });
       }
       document.querySelectorAll("[data-lang-switch]").forEach((el) => {

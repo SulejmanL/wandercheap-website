@@ -1,7 +1,7 @@
 ---
 title: "Istanbul za 36 € dnevno u 2027: Bosforski trajekti, Kadikoj i prave cene"
 seoTitle: "Istanbul za 36 €/dan: Cene 2027, trajekti i hrana"
-subtitle: "Zašto su ulaznice za palate skočile na 50 €—i kako spavanje na azijskoj strani, javni trajekti od 1 € i domaći esnaf restorani čuvaju magiju Istanbula."
+subtitle: "Zašto su ulaznice za palate skočile na 50 €: i kako spavanje na azijskoj strani, javni trajekti od 1 € i domaći esnaf restorani čuvaju magiju Istanbula."
 description: "Iskren vodič kroz cene u Istanbulu za 2027: putovanje za 36 €/dan, Kadikoj ili Sultanahmet za smeštaj, Istanbulkart trajekti, prevoz sa IST/SAW i eSIM saveti."
 category: "destination-guides"
 region: "Istanbul · Turska"
@@ -19,7 +19,7 @@ quickFacts:
   sweetSpot: "34 do 45 € / dan"
   currency: "TRY (turska lira)"
   coffeePrice: "1,40 do 2,40 € (čaj 0,60 €)"
-quickJoke: "Bacanje polovine susamovog đevreka bosforskim galebovima sa palube trajekta za Kadikoj najbolja je pozorišna karta u Istanbulu od 0,50 €—i ptice nikad ne promaše u letu."
+quickJoke: "Bacanje polovine susamovog đevreka bosforskim galebovima sa palube trajekta za Kadikoj najbolja je pozorišna karta u Istanbulu od 0,50 €, i ptice nikad ne promaše u letu."
 budgetTiers:
   - label: "Skromno"
     total: 27
@@ -44,7 +44,7 @@ budgetTiers:
     vibe: "Filmski osećaj od jutarnjeg poziva na molitvu do kasne baklave sa pistaćima."
 faq:
   - q: "Da li je Istanbul skup za putovanje u 2027. godini?"
-    a: "Istanbul u 2027. funkcioniše kao grad u dve brzine. Državne ulaznice za strane turiste vezane za evro (poput palate Topkapi od 45–52 € i galerije Aja Sofije od 25 €) oštro su poskupele, dok svakodnevni lokalni život—javni trajekti od 1 €, kuvani ručkovi od 5 € i privatne sobe od 40 € na azijskoj strani—drže pametan dnevni budžet na oko 36 €."
+    a: "Istanbul u 2027. funkcioniše kao grad u dve brzine. Državne ulaznice za strane turiste vezane za evro (poput palate Topkapi od 45–52 € i galerije Aja Sofije od 25 €) oštro su poskupele, dok svakodnevni lokalni život, javni trajekti od 1 €, kuvani ručkovi od 5 € i privatne sobe od 40 € na azijskoj strani, drže pametan dnevni budžet na oko 36 €."
   - q: "Kadikoj ili Sultanahmet: gde je najbolje rezervisati smeštaj u Istanbulu na budžetu?"
     a: "Kadikoj na azijskoj obali (posebno četvrti Jeldeđirmeni i Moda) ubedljivo pobeđuje po ceni i atmosferi. Noćenja su 30 do 40% jeftinija nego na Sultanahmetu, restorani imaju prave lokalne cene bez uličnih navaljivača, a panoramski trajekti voze direktno do Eminonua i Karakoja na svakih 15 do 20 minuta."
   - q: "Kako funkcioniše Istanbulkart za trajekte, tramvaje i metro u 2027?"
@@ -76,7 +76,7 @@ Pogled na paralelnu dnevnu računicu jasno pokazuje zašto izbor četvrti i prev
 
 Budimo potpuno otvoreni oko razgledanja na samom početku. Zvanične ulaznice za strane posetioce u **palati Topkapi** (sada u objedinjenoj karti od 45 do 52 €), na **Galata kuli** (30 €), u **Cisterni Bazilika** (25 do 30 €) i na **gornjoj galeriji Aja Sofije** (25 €) drastično su skočile. Pokušaj da obiđeš četiri ovakva spomenika u 48 sati spržiće ceo nedeljni budžet za hranu već do srede.
 
-Umesto toga, izaberi **samo jednu plaćenu ulaznicu** za celo putovanje—unutrašnja dvorišta Harema u Topkapiju ili Arheološki muzej Istanbula obično daju najviše vrednosti za uloženi novac (a ako želiš zanimljivu priču kroz istoriju bez plaćanja 60 € za grupnu turu sa zastavicom, preuzmi samostalnu audio-turu na telefonu preko [WeGoTrip-a](https://wegotrip.tpo.mx/GbE3cFOk))—a ostatak dana osloni na neverovatno besplatno nasleđe grada. Aktivne carske džamije ostaju **100% besplatne van vremena molitve** (ponesi maramu za glavu i odeću koja pokriva ramena i kolena):
+Umesto toga, izaberi **samo jednu plaćenu ulaznicu** za celo putovanje, unutrašnja dvorišta Harema u Topkapiju ili Arheološki muzej Istanbula obično daju najviše vrednosti za uloženi novac (a ako želiš zanimljivu priču kroz istoriju bez plaćanja 60 € za grupnu turu sa zastavicom, preuzmi samostalnu audio-turu na telefonu preko [WeGoTrip-a](https://wegotrip.tpo.mx/GbE3cFOk)), a ostatak dana osloni na neverovatno besplatno nasleđe grada. Aktivne carske džamije ostaju **100% besplatne van vremena molitve** (ponesi maramu za glavu i odeću koja pokriva ramena i kolena):
 
 - **Sulejmanija džamija:** Remek-delo arhitekte Mimara Sinana iz 16. veka na trećem istanbulskom brdu nema redove za karte, a njena prostrana terasa u dvorištu pruža jedan od najlepših besplatnih pogleda na Zlatni rog i Bosfor.
 - **Rustem-pašina džamija:** Skrivena iznad zanatskih radnji tik uz Egipatski bazar začina, prekrivena od poda do kupole čuvenim plavim izničkim keramičkim pločicama, bez gužve turističkih autobusa.
@@ -88,7 +88,7 @@ Kada vagaš između opcija **Kadikoj ili Sultanahmet za smeštaj**, imaj na umu 
 
 - **Jeldeđirmeni (Yeldeğirmeni, Kadikoj):** Pet minuta uzbrdo od trajektnog pristaništa i M4 metroa, četvrt puna murala, nezavisnih pržionica kafe, pekara i starih zgrada u kojima uredne privatne dvokrevetne sobe koštaju **36 do 48 € za noć**.
 - **Moda:** Zeleno šetalište uz more gde lokalci u sumrak iznose rasklopive stolice na stene; nešto skuplji studiji (**46 do 60 €/noć**), ali sa neprocenjivim komšijskim mirom.
-- **Rezerva na evropskoj strani — Kurtuluš ili obod Džihangira:** Želiš ipak severnu obalu? Zaobiđi bučne klubove oko ulice Istiklal i spusti se tri ulice niže niz padinu **Čukurdžume** ili u **Kurtuluš** blizu metroa Osmanbej, gde rade stare delikatesne radnje po lokalnim cenama.
+- **Rezerva na evropskoj strani (Kurtuluš ili obod Džihangira):** Želiš ipak severnu obalu? Zaobiđi bučne klubove oko ulice Istiklal i spusti se tri ulice niže niz padinu **Čukurdžume** ili u **Kurtuluš** blizu metroa Osmanbej, gde rade stare delikatesne radnje po lokalnim cenama.
 
 <div class="inline-pair">
   <figure class="inline-postcard">
@@ -108,12 +108,12 @@ Tvoja najisplativija investicija u Turskoj dešava se na prvoj metro stanici: ku
 Primeni naše [pravilo ulične hrane za budžet](/sr/guides/street-food-budget-rule) čim pristaneš na obalu i 11 do 13 € pokriće ti tri vrhunska obroka:
 
 1. **Doručak (2,00 €):** Vruć hrskavi *simit* sa susamom sa crvenih uličnih kolica (0,45 €), kriška belog ovčijeg sira Ezine, masline i dve čašice čaja.
-2. **Ručak u *esnaf lokantası* restoranu (4,50 do 6,00 €):** Zanatske narodne kuhinje sa toplim vitrinama (potraži ih oko pijace u Kadikoju ili u sporednim uličicama Karakoja iza ulice Mumhane) svakog jutra kuvaju sveža domaća jela. Pokaži prstom na kremastu čorbu od crvenog sočiva (*merdžimek*), pečeni patlidžan sa mlevenim mesom (*karnijarik*) i pilav od bulgura—korpa svežeg hleba i voda stižu besplatno.
+2. **Ručak u *esnaf lokantası* restoranu (4,50 do 6,00 €):** Zanatske narodne kuhinje sa toplim vitrinama (potraži ih oko pijace u Kadikoju ili u sporednim uličicama Karakoja iza ulice Mumhane) svakog jutra kuvaju sveža domaća jela. Pokaži prstom na kremastu čorbu od crvenog sočiva (*merdžimek*), pečeni patlidžan sa mlevenim mesom (*karnijarik*) i pilav od bulgura, korpa svežeg hleba i voda stižu besplatno.
 3. **Večernji zalogaj (4,00 do 5,50 €):** Sveže grilovana skuša umotana u tanki lavaš hleb sa sosom od nara i začinskim biljem (*balik durum*) u Karakoju ili Kadikoju, uz dva parčeta hrskave baklave sa pistaćima.
 
 ## Matematika prevoza sa aerodroma IST i SAW + pravila za eSIM
 
-Putnici koji lete niskobudžetnim linijama noseći samo [40×30×20 ranac ispod sedišta](/sr/guides/underseat-backpack-packing-guide) najčešće sleću na aerodrom **Sabiha Gokčen (SAW)** na azijskoj strani. Spusti se liftom pravo u podzemnu stanicu **M4 metroa** i vozi se do krajnje stanice na obali **Kadikoja** za 52 minuta bez saobraćajne gužve po ceni **ispod 1 €**. Slećeš na ogromni **Aerodrom Istanbul (IST)** na evropskoj strani? Uhvati udobni **Havaist** autobus direktno do Kadikoja, Aksaraja ili Bešiktaša za **6 do 8,50 €** beskontaktnom karticom, ili poveži brzi **M11 metro** preko stanice Gajretepe. Pošto u Turskoj ne važi ni balkanski ni EU roming, aerodromski kiosci naplaćuju fizičke SIM pakete čak 35 do 45 €, a turski provajderi blokiraju sajtove pojedinih eSIM servisa kad već sletiš — aktiviraj turski eSIM preko [Yesim-a](https://yesim.tpo.mx/Oull6TlT) na kućnom Wi-Fi-ju pre poletanja.
+Putnici koji lete niskobudžetnim linijama noseći samo [40×30×20 ranac ispod sedišta](/sr/guides/underseat-backpack-packing-guide) najčešće sleću na aerodrom **Sabiha Gokčen (SAW)** na azijskoj strani. Spusti se liftom pravo u podzemnu stanicu **M4 metroa** i vozi se do krajnje stanice na obali **Kadikoja** za 52 minuta bez saobraćajne gužve po ceni **ispod 1 €**. Slećeš na ogromni **Aerodrom Istanbul (IST)** na evropskoj strani? Uhvati udobni **Havaist** autobus direktno do Kadikoja, Aksaraja ili Bešiktaša za **6 do 8,50 €** beskontaktnom karticom, ili poveži brzi **M11 metro** preko stanice Gajretepe. Pošto u Turskoj ne važi ni balkanski ni EU roming, aerodromski kiosci naplaćuju fizičke SIM pakete čak 35 do 45 €, a turski provajderi blokiraju sajtove pojedinih eSIM servisa kad već sletiš, aktiviraj turski eSIM preko [Yesim-a](https://yesim.tpo.mx/Oull6TlT) na kućnom Wi-Fi-ju pre poletanja.
 
 <div class="field-box">
   <p class="field-box-title">3 zamke sa novcem i internetom koje treba izbeći pre sletanja</p>

@@ -44,28 +44,28 @@ budgetTiers:
     vibe: "Full Italian coastal magic at half the cost of Amalfi or Cinque Terre."
 faq:
   - q: "Can you travel western Sicily without a car on a budget?"
-    a: "Yes—and skipping a rental car saves €45+ a day in insurance, parking, and Palermo ZTL camera fines. Regional Trenitalia trains reach Cefalù in 50 minutes for €7.10 to €9.00, AMAT city buses climb to Monreale for €1.60, and Segesta coaches connect Palermo with Trapani, Erice, and PMO Airport for €9.50 to €11."
+    a: "Yes, and skipping a rental car saves €45+ a day in insurance, parking, and Palermo ZTL camera fines. Regional Trenitalia trains reach Cefalù in 50 minutes for €7.10 to €9.00, AMAT city buses climb to Monreale for €1.60, and Segesta coaches connect Palermo with Trapani, Erice, and PMO Airport for €9.50 to €11."
   - q: "Should I take the Prestia e Comandè bus or Trinacria Express train from Palermo Airport (PMO)?"
-    a: "Pick based on your hotel neighborhood! The Prestia e Comandè coach (€6.30 online / €6.50 onboard, every 30 minutes) stops right at Via Libertà and Politeama before Palermo Centrale. The Trinacria Express train (€6.80) skips highway traffic and drops you at Palazzo Reale-Orleans or Palermo Centrale—ideal for Kalsa."
+    a: "Pick based on your hotel neighborhood! The Prestia e Comandè coach (€6.30 online / €6.50 onboard, every 30 minutes) stops right at Via Libertà and Politeama before Palermo Centrale. The Trinacria Express train (€6.80) skips highway traffic and drops you at Palazzo Reale-Orleans or Palermo Centrale, ideal for Kalsa."
   - q: "Is Sicily expensive? Realistic daily Palermo & Sicily travel cost in 2027"
     a: "In April–June or September–October, €42 to €48 per day comfortably covers a quiet private B&B share (€25–€28), standing espresso and pastry breakfast (€2.80), €4.50 market street food lunch, regional train/bus hops, and a sit-down trattoria pasta dinner with house wine."
   - q: "What is the best quiet neighborhood to stay in Palermo (and where is too loud)?"
     a: "Stay in Kalsa near the seafront or Politeama/Libertà just north of Teatro Massimo for leafy streets and restful sleep. Avoid booking apartments directly inside Vucciria or inner Ballarò alleys, where outdoor speakers and scooter traffic echo until 3:30 AM on weekends."
   - q: "How does the Italian coperto charge work in Sicilian restaurants?"
-    a: "Coperto is a legal per-person sit-down cover charge (usually €1.50 to €3.00) covering bread, linens, and table setting, printed clearly on the menu footer. Because staff earn salaried wages and coperto covers table service, extra tipping is not required—and takeout bakeries or standing bar counters charge €0 coperto."
+    a: "Coperto is a legal per-person sit-down cover charge (usually €1.50 to €3.00) covering bread, linens, and table setting, printed clearly on the menu footer. Because staff earn salaried wages and coperto covers table service, extra tipping is not required, and takeout bakeries or standing bar counters charge €0 coperto."
 ---
 
 If mainland Italy's hotel rates have you wondering whether Rome and Florence now bill visitors by the breath, point your compass south across the Tyrrhenian Sea to **Palermo**.
 
-Sicily's sun-drenched capital earns its spot near the top of our [cheapest places to travel in Europe](/guides/cheapest-places-to-travel-europe) because real everyday life still runs the historic center. Red Arab domes rise above glittering Norman mosaics, laundry flutters below baroque wrought-iron balconies, and you can easily step past a greengrocer selling blood oranges from a three-wheeled Piaggio Ape while an conservatory student practices Puccini three floors overhead. Better yet, exploring **Sicily on a budget**—and tackling **Sicily without a car**—is actually calmer and vastly cheaper than wrestling a manual Fiat through scooter traffic and €100 restricted-zone (*ZTL*) camera fines.
+Sicily's sun-drenched capital earns its spot near the top of our [cheapest places to travel in Europe](/guides/cheapest-places-to-travel-europe) because real everyday life still runs the historic center. Red Arab domes rise above glittering Norman mosaics, laundry flutters below baroque wrought-iron balconies, and you can easily step past a greengrocer selling blood oranges from a three-wheeled Piaggio Ape while an conservatory student practices Puccini three floors overhead. Better yet, exploring **Sicily on a budget**, and tackling **Sicily without a car**, is actually calmer and vastly cheaper than wrestling a manual Fiat through scooter traffic and €100 restricted-zone (*ZTL*) camera fines.
 
 ## Palermo Airport (PMO) to City Center: Bus vs. Train Math
 
-Falcone–Borsellino Airport (PMO) sits 35 kilometers west along the rocky coastline—and it is heavily served by ultra-cheap Ryanair and EasyJet routes highlighted in our [European budget airlines guide](/guides/europe-budget-airlines-guide). Private airport cabs cost €45 to €55, so pick one of these three €6-to-€8 local winners based on where you sleep:
+Falcone–Borsellino Airport (PMO) sits 35 kilometers west along the rocky coastline, and it is heavily served by ultra-cheap Ryanair and EasyJet routes highlighted in our [European budget airlines guide](/guides/europe-budget-airlines-guide). Private airport cabs cost €45 to €55, so pick one of these three €6-to-€8 local winners based on where you sleep:
 
-- **Prestia e Comandè Coach (€6.30 online / €6.50 onboard):** Departs every 30 minutes right outside arrivals from 05:00 past midnight. Crucially, before finishing at *Palermo Centrale*, it stops along **Via Belgio, Via Libertà, and Piazza Politeama**—making it the hands-down best pick if your guesthouse is north of Teatro Massimo (45 to 55 minutes).
-- **Trinacria Express Train (€6.80 via Trenitalia):** Descend the airport escalator directly onto the underground rail platform. Trains run roughly twice an hour into **Palazzo Reale-Orleans** (beside the Norman Palace and Cathedral) and **Palermo Centrale** in 50 to 60 minutes, completely immune to afternoon motorway traffic jams—ideal for **Kalsa** stays.
-- **Official Shared Taxi (*Taxi Condiviso*, €8 per seat):** Outside arrivals, licensed white shared cabs depart once four passengers fill the vehicle—handy if you land right after a train leaves.
+- **Prestia e Comandè Coach (€6.30 online / €6.50 onboard):** Departs every 30 minutes right outside arrivals from 05:00 past midnight. Crucially, before finishing at *Palermo Centrale*, it stops along **Via Belgio, Via Libertà, and Piazza Politeama**, making it the hands-down best pick if your guesthouse is north of Teatro Massimo (45 to 55 minutes).
+- **Trinacria Express Train (€6.80 via Trenitalia):** Descend the airport escalator directly onto the underground rail platform. Trains run roughly twice an hour into **Palazzo Reale-Orleans** (beside the Norman Palace and Cathedral) and **Palermo Centrale** in 50 to 60 minutes, completely immune to afternoon motorway traffic jams, ideal for **Kalsa** stays.
+- **Official Shared Taxi (*Taxi Condiviso*, €8 per seat):** Outside arrivals, licensed white shared cabs depart once four passengers fill the vehicle, handy if you land right after a train leaves.
 
 ## 5-to-7-Day Western Sicily Without a Car Itinerary (Rail & Bus Loop)
 
@@ -84,7 +84,7 @@ Using Palermo as your first hub and Trapani as an optional western coastal secon
 ### Days 1–2: Thousand-Year Street Markets & The Four-Career Cathedral
 Dive straight into **Mercato di Ballarò** or **Mercato del Capo** before 10:30 AM. Vendors have sung out their prices (*abbanniata*) and fried golden snacks over these exact flagstones for over **1,000 years** since Arab rule. Following our [€10 street food budget rule](/guides/street-food-budget-rule) here feels almost unfair: a saffron-rice **arancina** stuffed with ragù or melted butter-and-ham (*al burro*, **€2.50**), a lemon-squeezed **pane e panelle** chickpea-fritter roll (**€2.00**), and a slice of spongy onion-and-anchovy **sfincione** pizza (**€2.00**) feed you royally for €6.50.
 
-Walk ten minutes west to **[Palermo Cathedral](https://whc.unesco.org/en/list/1487)** (nave entry **€0**; rooftop walk optional). Across twenty centuries this single sanctuary served as a Roman temple, a Byzantine basilica, Friday grand mosque of Arab *Bal'harm*, and Norman coronation cathedral—inspect the far-left marble column of the southern portico and you can still trace an Arabic verse from the Quran carved straight into the stone. Want the backstory connecting Palermo's Arab domes, Norman palaces, and street markets without trailing a €55 group flag? Queue up an offline phone audio walk on [WeGoTrip](https://wegotrip.tpo.mx/GbE3cFOk) and pause for cannoli whenever you please.
+Walk ten minutes west to **[Palermo Cathedral](https://whc.unesco.org/en/list/1487)** (nave entry **€0**; rooftop walk optional). Across twenty centuries this single sanctuary served as a Roman temple, a Byzantine basilica, Friday grand mosque of Arab *Bal'harm*, and Norman coronation cathedral, inspect the far-left marble column of the southern portico and you can still trace an Arabic verse from the Quran carved straight into the stone. Want the backstory connecting Palermo's Arab domes, Norman palaces, and street markets without trailing a €55 group flag? Queue up an offline phone audio walk on [WeGoTrip](https://wegotrip.tpo.mx/GbE3cFOk) and pause for cannoli whenever you please.
 
 <figure class="inline-postcard">
   <img src="/images/inline/palermo-cathedral.webp" alt="Arab-Norman honey-stone facade and domes of Palermo Cathedral under blue Sicilian sky" width="720" height="480" loading="lazy" decoding="async" />
@@ -95,7 +95,7 @@ Walk ten minutes west to **[Palermo Cathedral](https://whc.unesco.org/en/list/14
 Skip €35 sightseeing shuttles to **Monreale**. Buy two **€1.60 [AMAT city bus tickets](https://www.amat.pa.it)** at any corner *tabaccheria* (look for the big blue **"T"** sign) or via the Palermobilita app, and catch **Bus 389** from Piazza Indipendenza behind the Norman Palace. Thirty minutes uphill, 6,400 square meters of 12th-century 24-karat Byzantine gold-glass mosaics shimmer overhead inside Monreale Cathedral. Back down in Palermo after lunch, hop **Bus 806** from Piazza Politeama twenty-five minutes north to **Mondello**, where Art Nouveau villas frame shallow Caribbean-blue water.
 
 ### Day 4: The 50-Minute Coastal Train to Cefalù
-Board an early morning Trenitalia regional train out of Palermo Centrale (**€7.10 to €9.00**, no advance reservation worries—regional prices stay fixed!). Within fifty coastal minutes you step into **Cefalù**, where medieval fishermen's houses hug a sandy crescent beneath the sheer crag of *La Rocca*. Visit in April, May, June, or late September for warm swims and breathing room on the sand while dodging €190/night August hotel bills.
+Board an early morning Trenitalia regional train out of Palermo Centrale (**€7.10 to €9.00**, no advance reservation worries, regional prices stay fixed!). Within fifty coastal minutes you step into **Cefalù**, where medieval fishermen's houses hug a sandy crescent beneath the sheer crag of *La Rocca*. Visit in April, May, June, or late September for warm swims and breathing room on the sand while dodging €190/night August hotel bills.
 
 <figure class="inline-postcard">
   <img src="/images/inline/cefalu-coast.webp" alt="Terracotta rooftops of Cefalù hugging a turquoise Sicilian bay beneath a rocky headland" width="720" height="480" loading="lazy" decoding="async" />
@@ -125,7 +125,7 @@ Two classic Italian pricing rules save **€8 to €12 per person daily** on you
   <ul>
     <li><strong>Say "arancina" (with an -a) in Palermo:</strong> Western Sicily treats the round rice ball as feminine, while Catania says <em>arancino</em>.</li>
     <li><strong>Validate paper tickets:</strong> Stamp paper Trenitalia or AMAT bus slips before boarding (or tap <em>Check-in</em> in the app) to avoid €50 fines.</li>
-    <li><strong>Plan around the 14:30–19:00 pause:</strong> Small shops and family kitchens rest mid-afternoon—ideal beach or train hours.</li>
+    <li><strong>Plan around the 14:30–19:00 pause:</strong> Small shops and family kitchens rest mid-afternoon, ideal beach or train hours.</li>
   </ul>
 </div>
 

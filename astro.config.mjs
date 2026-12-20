@@ -70,6 +70,89 @@ function externalLinks() {
   return (tree) => walk(tree);
 }
 
+function extractText(node) {
+  if (!node) return "";
+  if (node.type === "text") return node.value || "";
+  if (Array.isArray(node.children)) return node.children.map(extractText).join("");
+  return "";
+}
+
+// Wraps markdown tables in .wc-table-wrap, tags column counts, and stamps data-label
+// onto every <td> from <thead> so 4+ column tables morph into stacked cards on mobile.
+function responsiveTables() {
+  const walk = (node) => {
+    if (!Array.isArray(node.children)) return;
+    for (let i = 0; i < node.children.length; i++) {
+      const child = node.children[i];
+      if (child.type === "element" && child.tagName === "table") {
+        const headers = [];
+        const thead = (child.children ?? []).find((c) => c.type === "element" && c.tagName === "thead");
+        if (thead) {
+          for (const row of thead.children ?? []) {
+            if (row.type !== "element" || row.tagName !== "tr") continue;
+            for (const cell of row.children ?? []) {
+              if (cell.type === "element" && (cell.tagName === "th" || cell.tagName === "td")) {
+                headers.push(extractText(cell).replace(/\s+/g, " ").trim());
+              }
+            }
+          }
+        }
+        const tbody = (child.children ?? []).find((c) => c.type === "element" && c.tagName === "tbody");
+        if (tbody && headers.length > 0) {
+          for (const row of tbody.children ?? []) {
+            if (row.type !== "element" || row.tagName !== "tr") continue;
+            let colIdx = 0;
+            for (const cell of row.children ?? []) {
+              if (cell.type === "element" && cell.tagName === "td") {
+                cell.properties = cell.properties || {};
+                if (headers[colIdx]) {
+                  cell.properties["data-label"] = headers[colIdx];
+                }
+                const firstChild = (cell.children ?? [])[0];
+                const alreadyWrapped =
+                  (cell.children ?? []).length === 1 &&
+                  firstChild?.type === "element" &&
+                  firstChild?.tagName === "span" &&
+                  Array.isArray(firstChild?.properties?.className) &&
+                  firstChild.properties.className.includes("wc-td-val");
+                if (!alreadyWrapped) {
+                  cell.children = [
+                    {
+                      type: "element",
+                      tagName: "span",
+                      properties: { className: ["wc-td-val"] },
+                      children: cell.children ?? [],
+                    },
+                  ];
+                }
+                colIdx++;
+              }
+            }
+          }
+        }
+        const colCount = headers.length;
+        child.properties = child.properties || {};
+        if (colCount > 0) {
+          child.properties["data-cols"] = String(colCount);
+        }
+        const wrapperProps = {
+          className: ["wc-table-wrap"],
+          ...(colCount >= 3 ? { "data-wide": "true" } : {}),
+        };
+        node.children[i] = {
+          type: "element",
+          tagName: "div",
+          properties: wrapperProps,
+          children: [child],
+        };
+        continue;
+      }
+      walk(child);
+    }
+  };
+  return (tree) => walk(tree);
+}
+
 export default defineConfig({
   site: "https://wandercheap.com",
   trailingSlash: "never",
@@ -77,7 +160,7 @@ export default defineConfig({
     inlineStylesheets: "always",
   },
   markdown: {
-    rehypePlugins: [externalLinks],
+    rehypePlugins: [externalLinks, responsiveTables],
   },
   integrations: [
     sitemap({

@@ -50,7 +50,7 @@ faq:
   - q: "Da li je za Portugal bolje proleće (april–maj) ili jesen (septembar–oktobar)?"
     a: "Biraj april i maj za zelena brda, ljubičaste drvoreda žakarande u Lisabonu i duge dane. Biraj kraj septembra i oktobar za topliji Atlantik (19 do 21 °C za kupanje u Algarveu) i berbu grožđa u dolini Douro."
   - q: "Šta je 'prato do dia' i kako izbeći skrivenu naplatu predjela u restoranima?"
-    a: "Prato do dia je radni dnevni ručak od 8 do 11 € u porodičnim kafanama (čorba, glavno jelo, hleb i piće ili kafa). Zapamti da hleb, masline, pašteta i sir (couvert) koje konobar spusti na sto nisu besplatni — ljubazno ih vrati ako ne želiš dodatnih 5 do 9 € na računu."
+    a: "Prato do dia je radni dnevni ručak od 8 do 11 € u porodičnim kafanama (čorba, glavno jelo, hleb i piće ili kafa). Zapamti da hleb, masline, pašteta i sir (couvert) koje konobar spusti na sto nisu besplatni, ljubazno ih vrati ako ne želiš dodatnih 5 do 9 € na računu."
   - q: "Da li mi treba rent-a-car za obilazak Porta, Lisabona i obale Algarvea?"
     a: "Ne. Glavna sever–jug železnička kičma CP-a odlično povezuje Porto, Koimbru, Lisabon i čvorište Tunes (sa presedanjem za Lagos) bez elektronskih putarina i skupih gradskih garaža."
 ---
@@ -70,13 +70,13 @@ Obilazak Portugala vozom pobeđuje rent-a-car u svakoj stavci budžeta: portugal
 
 Kupuj karte direktno na sajtu **[Comboios de Portugal (CP)](https://www.cp.pt)** ili u zvaničnoj CP aplikaciji **do 60 dana unapred**, kada ograničene **Promo karte (*Bilhete Promo*)** spuštaju cene za **40 do 65%** na brzim **Alfa Pendular (AP)** i **Intercidades (IC)** linijama (mladi ispod 25 godina dobijaju i automatskih 25% popusta na redovne tarife):
 
-| Deonica vozom / prevoz | Tip linije | Promo cena (60 dana ranije) | Redovna cena | Trajanje |
+| Deonica vozom | Tip linije | Promo (60d) | Redovna cena | Trajanje |
 | :--- | :--- | :--- | :--- | :--- |
-| **Porto Campanhã → Coimbra-B** | CP Intercidades / AP | 6,50 do 11,00 € | 15,60 do 21,50 € | 1 h 08 min |
-| **Coimbra-B → Lisabon Oriente** | CP Intercidades / AP | 9,50 do 14,00 € | 20,50 do 28,00 € | 1 h 45 min |
-| **Porto → Lisabon (direktno)** | CP Intercidades / AP | 11,00 do 15,50 € | 27,00 do 40,00 € | 2 h 45 min – 3 h 10 min |
-| **Lisabon → Lagos (preko Tunes)** | CP IC + Regional (ili bus) | 11,50 do 16,50 € | 24,85 € (bus 9–15 €) | 3 h 45 min |
-| **Lisabon Rossio → Sintra** | CP Urbano prigradski | 2,40 € (fiksno) | 2,40 € (Navegante) | 40 min |
+| **Porto Campanhã → Coimbra-B** | CP IC / AP | 6,50–11,00 € | 15,60–21,50 € | 1 h 08 min |
+| **Coimbra-B → Lisabon Oriente** | CP IC / AP | 9,50–14,00 € | 20,50–28,00 € | 1 h 45 min |
+| **Porto → Lisabon (direktno)** | CP IC / AP | 11,00–15,50 € | 27,00–40,00 € | 2 h 45 m – 3 h 10 m |
+| **Lisabon → Lagos (Tunes)** | CP IC + Reg / bus | 11,50–16,50 € | 24,85 € (bus 9–15 €) | 3 h 45 min |
+| **Lisabon Rossio → Sintra** | CP Urbano | 2,40 € fiksno | 2,40 € (Navegante) | 40 min |
 
 Dva lokalna CP pravila odmah štede novac. Prvo, svaka Alfa Pendular ili Intercidades karta za **Porto Campanhã** uključuje **besplatno presedanje na Urbano voz** do centralne stanice **Porto São Bento**. Drugo, prigradski *Urbano* i *Regional* vozovi nikada ne poskupljuju, pa kartu od stanice Rossio do Sintre (2,40 € uz *Navegante* karticu) kupuješ na licu mesta.
 
@@ -102,12 +102,12 @@ Ukrcaj se na Intercidades voz sa stanice **Lisabon Entrecampos ili Oriente** kro
 
 Izbor kvarta odlučuje da li će te Portugal koštati 48 €/dan ili 95 €/dan. Zaobiđi stroge turističke zone i biraj mirne stambene četvrti zbog kojih su oba grada visoko u našem pregledu za [povoljne gradove u Evropi za digitalne nomade](/sr/guides/cheap-digital-nomad-cities-europe):
 
-- **U Portu — Bonfim i Cedofeita:** Preskoči bučnu i vlažnu Ribeiru uz reku. Istočno od centra, sunčani **Bonfim** nudi građanske kuće sa pločicama za **26 do 36 €/noć**, dok kreativna **Cedofeita** ima male galerije i butik hostele od 20 € kakve izdvajamo u vodiču za [smeštaj ispod 25 €](/sr/guides/budget-stays-under-25) na 12 minuta hoda od centra.
-- **U Lisabonu — Arroios i Campo de Ourique:** Izbegni skupu **Baixu** i **Bairro Alto** (žurke na ulici do 3 ujutru). **Arroios** duž zelene linije metroa krije najbolje komšijske *tasce* od 9 € i svetle pansione, dok **Campo de Ourique** deluje kao miran mali grad za sebe sa sopstvenom pijacom.
+- **U Portu (Bonfim i Cedofeita):** Preskoči bučnu i vlažnu Ribeiru uz reku. Istočno od centra, sunčani **Bonfim** nudi građanske kuće sa pločicama za **26 do 36 €/noć**, dok kreativna **Cedofeita** ima male galerije i butik hostele od 20 € kakve izdvajamo u vodiču za [smeštaj ispod 25 €](/sr/guides/budget-stays-under-25) na 12 minuta hoda od centra.
+- **U Lisabonu (Arroios i Campo de Ourique):** Izbegni skupu **Baixu** i **Bairro Alto** (žurke na ulici do 3 ujutru). **Arroios** duž zelene linije metroa krije najbolje komšijske *tasce* od 9 € i svetle pansione, dok **Campo de Ourique** deluje kao miran mali grad za sebe sa sopstvenom pijacom.
 
 ## Kako jesti jeftino: *Prato do Dia* od 9 € i pravila u pekari
 
-Zaboravi hotelski doručak od 16 €. Stani za metalni šank (*ao balcão* — sedenje u bašti često dodaje 0,50 do 1,50 € po porudžbini!) bilo koje *pastelarije* i naruči **bicu** (espreso, 0,90 do 1,10 €) ili mlečni **galão** (1,30 €) uz topli **pastel de nata** posut cimetom (1,20 €).
+Zaboravi hotelski doručak od 16 €. Stani za metalni šank (*ao balcão*, sedenje u bašti često dodaje 0,50 do 1,50 € po porudžbini!) bilo koje *pastelarije* i naruči **bicu** (espreso, 0,90 do 1,10 €) ili mlečni **galão** (1,30 €) uz topli **pastel de nata** posut cimetom (1,20 €).
 
 > **Kako je pranje veša izmislilo omiljeni portugalski kolač:** U 18. veku monasi lisabonskog manastira Žeronimos trošili su ogromne količine belanaca za štirkanje odora, pa im je svake nedelje ostajalo brdo žumanaca. Umesto da ih bace, ispekli su hrskavu krem-pitu. A dok šetaš četvrti Chiado, uđi u **Livraria Bertrand**, zvanično **najstariju knjižaru na svetu koja neprekidno radi** (od 1732. godine).
 
@@ -122,7 +122,7 @@ Zaboravi hotelski doručak od 16 €. Stani za metalni šank (*ao balcão* — s
   </figure>
 </div>
 
-Neka ti ručak bude glavni obrok dana — provereni trik iz našeg vodiča [kako jesti jeftino u skupim evropskim gradovima](/sr/guides/eat-cheap-expensive-europe-cities). Radnim danima od **12:00 do 14:30** porodične *tasce* ispisuju **Prato do Dia** (jelo dana): čorba *caldo verde*, orada na žaru (*dourada*) ili svinjski odresci, prilog, čaša vina ili vode i espreso za **8,50 do 11 €**. Važno lokalno pravilo: ako konobar bez pitanja spusti na sto hleb, masline, riblju paštetu ili tvrdi sir (**couvert**), **to nije gratis**. Ono što ne dotakneš ne naplaćuje se — samo ljubazno reci *„Não, obrigado“* i uštedi 4 do 9 €. Uveče uzmi topli *bifana* sendvič (3,50 €) i uživaj na vidikovcu (*miradouro*).
+Neka ti ručak bude glavni obrok dana, provereni trik iz našeg vodiča [kako jesti jeftino u skupim evropskim gradovima](/sr/guides/eat-cheap-expensive-europe-cities). Radnim danima od **12:00 do 14:30** porodične *tasce* ispisuju **Prato do Dia** (jelo dana): čorba *caldo verde*, orada na žaru (*dourada*) ili svinjski odresci, prilog, čaša vina ili vode i espreso za **8,50 do 11 €**. Važno lokalno pravilo: ako konobar bez pitanja spusti na sto hleb, masline, riblju paštetu ili tvrdi sir (**couvert**), **to nije gratis**. Ono što ne dotakneš ne naplaćuje se, samo ljubazno reci *„Não, obrigado“* i uštedi 4 do 9 €. Uveče uzmi topli *bifana* sendvič (3,50 €) i uživaj na vidikovcu (*miradouro*).
 
 <div class="field-box">
   <p class="field-box-title">3 portugalske reči za svaku pekaru</p>

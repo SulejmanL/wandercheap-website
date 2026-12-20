@@ -41,7 +41,7 @@ budgetTiers:
     food: "18 € (slobodni izlasci u restorane i zanatske pekare)"
     transport: "5 € (međugradski vozovi i povremeni taksi)"
     fun: "8 € (fiksni sto u coworking prostoru i vikend putovanja)"
-    vibe: "Oko 1.650 € mesečno — i dalje manje nego sama kirija u Amsterdamu ili Dablinu."
+    vibe: "Oko 1.650 € mesečno, i dalje manje nego sama kirija u Amsterdamu ili Dablinu."
 faq:
   - q: "Koji je apsolutno najjeftiniji grad u Evropi za digitalne nomade?"
     a: "Bansko u Bugarskoj i Berat u Albaniji su najpovoljnije evropske baze sa stabilnim optičkim internetom, gde namešteni mesečni studiji kreću od 290 do 390 €, a kompletan prijatan mesečni život iznosi između 880 i 980 €."
@@ -102,9 +102,9 @@ Za pravi gradski ritam i rimske iskopine izaberi **Plovdiv** iz našeg [vodiča 
 
 ### 4. Sarajevo, Bosna i Hercegovina (980–1.110 €/mes · Van Šengena)
 
-Za pauzu od brojanja Šengen dana, **Sarajevo** spaja čaršiju, austrougarske bulevare, Tershouse coworking i opuštene kafeterije. Biraj ravne četvrti u dolini — **Marijin Dvor**, **Grbavicu** ili donji **Mejtaš** (**400 do 520 € mesečno**) — da izbegneš zimske uzbrdice. Putnici sa EU karticama uzimaju **BH Telecom turistički eSIM (~12 €)**, a vikendom čekaju izleti iz našeg [vodiča za Balkan za 35 € dnevno](/sr/guides/balkans-budget-guide).
+Za pauzu od brojanja Šengen dana, **Sarajevo** spaja čaršiju, austrougarske bulevare, Tershouse coworking i opuštene kafeterije. Biraj ravne četvrti u dolini, **Marijin Dvor**, **Grbavicu** ili donji **Mejtaš** (**400 do 520 € mesečno**), da izbegneš zimske uzbrdice. Putnici sa EU karticama uzimaju **BH Telecom turistički eSIM (~12 €)**, a vikendom čekaju izleti iz našeg [vodiča za Balkan za 35 € dnevno](/sr/guides/balkans-budget-guide).
 
-### 5. Solun, Grčka — od oktobra do maja (1.090–1.190 €/mes · Šengen)
+### 5. Solun, Grčka: od oktobra do maja (1.090–1.190 €/mes · Šengen)
 
 Dok ostrva zimi miruju, **Solun** vrvi od 80.000 studenata uz novu metro liniju i pet kilometara šetališta pored mora. Vansezonski studiji u četvrtima **Ano Poli**, **Analipsi** ili mirnim ulicama oko **Valaoritua** koštaju **460 do 560 € mesečno**, uz Coho coworking, *fredo* kafiće i ukuse iz našeg [vodiča za Solun na budžetu](/sr/guides/thessaloniki-greece-budget-guide).
 
@@ -112,7 +112,7 @@ Dok ostrva zimi miruju, **Solun** vrvi od 80.000 studenata uz novu metro liniju 
 
 Albanija donosi sunce i **boravak van Šengena** (90 dana bez vize za većinu; **puna godina za pasoše SAD**). U **Tirani** zaobiđi klubove u Blokiju i biraj **Komuna e Parisit** ili **Pazari i Ri** (**420 do 520 € mesečno**) blizu prostora Coolab. Za potpun mir sedi na autobus od 5 € do UNESCO **Berata**, gde kameni stanovi koštaju **290 do 370 € mesečno**. Za EU kartice uzmi **Vodafone Albania eSIM (~15 €)**.
 
-### 7. Granada i šira Valensija, Španija — granica od 1.180 € (Šengen)
+### 7. Granada i šira Valensija, Španija: granica od 1.180 € (Šengen)
 
 Život u Zapadnoj Evropi ispod 1.200 € traži iskrenost oko stanovanja jer samostalni stanovi u centru Valensije prelaze 1.350 €. Ostani ispod **1.180 € mesečno** uz optiku od 600 Mbps na dva načina:
 
@@ -127,7 +127,7 @@ Putnicima sa limitom od **90 Šengen dana u 180 dana** važna je promena da su *
 2. **90+ dana van Šengena:** Autobusom u **Tiranu/Berat** ili **Sarajevo**, ili letom od 45 € u **Tbilisi** dok se klizni prozor od 180 dana ne resetuje.
 3. **Novih 90 dana:** Povratak u Šengen preko **Brašova** ili **Granade**.
 
-Čuvanje tih 15 neiskorišćenih dana rezerve u svakom ciklusu od 180 dana stari je nomadski trik koji štedi živce na granici ako let zakasni ili poželiš produženi vikend u Beču ili Minhenu. Pošto međugradski autobusi koji povezuju Sofiju, Tiranu i Sarajevo koštaju svega 22 do 38 €, prelazak između Šengena i zemalja van Šengena košta manje od jednog aerodromskog taksija u Zapadnoj Evropi — pretvarajući vizna pravila u lagan, prijatan ritam putovanja.
+Čuvanje tih 15 neiskorišćenih dana rezerve u svakom ciklusu od 180 dana stari je nomadski trik koji štedi živce na granici ako let zakasni ili poželiš produženi vikend u Beču ili Minhenu. Pošto međugradski autobusi koji povezuju Sofiju, Tiranu i Sarajevo koštaju svega 22 do 38 €, prelazak između Šengena i zemalja van Šengena košta manje od jednog aerodromskog taksija u Zapadnoj Evropi, pretvarajući vizna pravila u lagan, prijatan ritam putovanja.
 
 <div class="field-box">
   <p class="field-box-title">4 pravila pre uplate depozita za mesečni stan</p>
@@ -139,4 +139,4 @@ Putnicima sa limitom od **90 Šengen dana u 180 dana** važna je promena da su *
   </ul>
 </div>
 
-Planiraš svoju godinu rada na daljinu? Uporedi mesečne kirije i dnevne troškove u našem [kalkulatoru budžeta za putovanja](/sr/calculator). Boravak od četiri do osam nedelja po jednoj bazi umesto menjanja grada svakog vikenda ostaje najvažnija finansijska odluka svakog nomada — pretvarajući skupe transfere u mirna jutra, poznate komšijske pekare i održiv život ispod 1.200 € mesečno tokom cele godine.
+Planiraš svoju godinu rada na daljinu? Uporedi mesečne kirije i dnevne troškove u našem [kalkulatoru budžeta za putovanja](/sr/calculator). Boravak od četiri do osam nedelja po jednoj bazi umesto menjanja grada svakog vikenda ostaje najvažnija finansijska odluka svakog nomada, pretvarajući skupe transfere u mirna jutra, poznate komšijske pekare i održiv život ispod 1.200 € mesečno tokom cele godine.

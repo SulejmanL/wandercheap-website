@@ -49,14 +49,14 @@ faq:
   - q: "Kako da proverim brzinu Wi-Fi mreže pre iznajmljivanja stana na mesec dana?"
     a: "Uvek zamoli domaćina za svež screenshot sa sajta speedtest.net ili fast.com izmeren direktno za radnim stolom u stanu, a ne u hodniku zgrade. Ciljaj bar 50 Mbps za download, 15 do 20 Mbps za upload i ping ispod 35 ms za video sastanke, uz lokalnu 5G karticu od 10 € kao rezervu."
   - q: "Kako pravilo Šengena 90/180 dana utiče na digitalne nomade u Evropi?"
-    a: "Putnici sa pasošima van EU bez dugoročne vize mogu boraviti najviše 90 dana u bilo kom kliznom periodu od 180 dana unutar celog Šengena — u koji sada spadaju i Bugarska i Rumunija. Kada iskoristiš 75 do 90 dana, rotiraj bazu u zemlje van Šengena poput Bosne i Hercegovine, Crne Gore, Albanije, Srbije ili Gruzije dok se dani ne osveže."
+    a: "Putnici sa pasošima van EU bez dugoročne vize mogu boraviti najviše 90 dana u bilo kom kliznom periodu od 180 dana unutar celog Šengena, u koji sada spadaju i Bugarska i Rumunija. Kada iskoristiš 75 do 90 dana, rotiraj bazu u zemlje van Šengena poput Bosne i Hercegovine, Crne Gore, Albanije, Srbije ili Gruzije dok se dani ne osveže."
   - q: "Da li se više isplati mesečni Airbnb ili direktan lokalni najam stana?"
     a: "Airbnb dodaje oko 14 do 18% provizije platforme na već uvećane turističke cene, čak i kada domaćin uključi mesečni popust. Rezervacija pansiona za prve 3 noći i direktan dogovor za 30 do 90 dana preko lokalnih aparthotela, recepcija ili proverenih nomadskih grupa obično štedi 150 do 260 € mesečno."
 ---
 
-Postoji ogromna finansijska i psihološka razlika između *odmora* na budžetu i *sporog života u inostranstvu* dok radiš puno radno vreme na daljinu. Većina priča o sagorevanju tokom prve godine nomadskog života nema nikakve veze sa samim poslom — dešava se zato što neko pokuša da spoji osmočasovno radno vreme sa bekpekerskim maratonom, menjajući krevet svaka četiri dana i držeći važne sastanke iz bučnih hodnika hostela.
+Postoji ogromna finansijska i psihološka razlika između *odmora* na budžetu i *sporog života u inostranstvu* dok radiš puno radno vreme na daljinu. Većina priča o sagorevanju tokom prve godine nomadskog života nema nikakve veze sa samim poslom, dešava se zato što neko pokuša da spoji osmočasovno radno vreme sa bekpekerskim maratonom, menjajući krevet svaka četiri dana i držeći važne sastanke iz bučnih hodnika hostela.
 
-Kada usporiš tempo i ostaneš u jednom prijatnom, pešačkom gradu **4 do 8 nedelja**, tvoj **mesečni budžet za digitalne nomade** potpuno menja matematiku. Hotelske cene po noći pretvaraju se u sniženu mesečnu kiriju, taksiji do aerodroma nestaju sa izvoda, a ukupni trošak tiho pada na **oko 35 €/dan (1.050 €/mesečno)** — zbog čega ideja da živiš udobno u inostranstvu za oko 1.000 € mesečno postaje mirna, zdrava i dugoročno održiva realnost.
+Kada usporiš tempo i ostaneš u jednom prijatnom, pešačkom gradu **4 do 8 nedelja**, tvoj **mesečni budžet za digitalne nomade** potpuno menja matematiku. Hotelske cene po noći pretvaraju se u sniženu mesečnu kiriju, taksiji do aerodroma nestaju sa izvoda, a ukupni trošak tiho pada na **oko 35 €/dan (1.050 €/mesečno)**, zbog čega ideja da živiš udobno u inostranstvu za oko 1.000 € mesečno postaje mirna, zdrava i dugoročno održiva realnost.
 
 > **Zanimljivost:** Malo **Bansko** u Bugarskoj nekada je skoro potpuno utihnulo čim bi se sneg otopio u aprilu. Onda su ljudi koji rade na daljinu otkrili njegove sunčane planinske stanove za 350 € i munjevitu optiku. Danas ovaj gradić od 9.000 stanovnika svakog juna organizuje **[Bansko Nomad Fest](https://banskonomadfest.com)**, jedan od najvećih evropskih skupova za rad na daljinu, kao dokaz da brz internet i espreso od 1,50 € mogu da ožive celu dolinu.
 
@@ -67,7 +67,7 @@ Kada usporiš tempo i ostaneš u jednom prijatnom, pešačkom gradu **4 do 8 ned
 
 ## Realan mesečni budžet digitalnog nomada (Plan za 1.050 €)
 
-Površni putni budžeti sa društvenih mreža često prećute manje glamurozne stavke — račune za struju, pranje veša, dnevne coworking karte i rezervni mobilni internet — koje isplivaju krajem treće nedelje. Evo kako u praksi izgleda izbalansiran mesečni budžet od **1.050 € bez odricanja** kada u dobro odabranoj bazi boraviš 30 ili više dana:
+Površni putni budžeti sa društvenih mreža često prećute manje glamurozne stavke, račune za struju, pranje veša, dnevne coworking karte i rezervni mobilni internet, koje isplivaju krajem treće nedelje. Evo kako u praksi izgleda izbalansiran mesečni budžet od **1.050 € bez odricanja** kada u dobro odabranoj bazi boraviš 30 ili više dana:
 
 | Mesečna stavka | Realan iznos | Šta tačno pokriva u praksi |
 | :--- | :--- | :--- |
@@ -93,7 +93,7 @@ Ako te čim u Evropi krene novembarska magla privuče toplo zimsko sunce Jugoist
 
 ## Mesečni Airbnb protiv lokalnog najma: Kako smanjiti kiriju za 35%
 
-Smeštaj nosi oko 40% nomadskog budžeta — ili 65% ako rezervišeš u žurbi. Prvi lep Airbnb oglas za 28 noćenja jeste brz, ali provizija platforme od 14 do 18% i turističke cene lako pretvore lokalni stan od 380 € u račun od 720 €.
+Smeštaj nosi oko 40% nomadskog budžeta, ili 65% ako rezervišeš u žurbi. Prvi lep Airbnb oglas za 28 noćenja jeste brz, ali provizija platforme od 14 do 18% i turističke cene lako pretvore lokalni stan od 380 € u račun od 720 €.
 
 ### Pravilo prve 3 noći u pansionu
 Nikada ne šalji mesečni depozit na neviđeno i ne zaključavaj se na 30 dana u ulici koju nisi čuo noću. Rezerviši pansion samo za **prve 3 noći** (20 do 28 €/noć) i prošetaj željenim kvartom u 9:00 *i* u 23:00. Brzo ćeš uočiti eventualna gradilišta i pronaći aparthotele koji na recepciji nude direktne mesečne cene.

@@ -76,7 +76,7 @@ Uz kurs tajlandskog bata od oko `1 EUR ≈ 37 THB`, svakodnevni komfor u Čijang
 
 ## Noćni voz Bangkok – Čijang Maj: Vodič za Special Express #9
 
-Preskoči jurnjavu na domaće letove — posebno ako putuješ lagano po našem [vodiču za pakovanje ranca ispod sedišta](/sr/guides/underseat-backpack-packing-guide) — i doživi jednu od najlepših železničkih ruta u Aziji dok istovremeno štediš jedno noćenje u hotelu.
+Preskoči jurnjavu na domaće letove, posebno ako putuješ lagano po našem [vodiču za pakovanje ranca ispod sedišta](/sr/guides/underseat-backpack-packing-guide), i doživi jednu od najlepših železničkih ruta u Aziji dok istovremeno štediš jedno noćenje u hotelu.
 
 Važna promena stanice: svi brzi i ekspresni vozovi ka severu danas polaze sa modernog terminala **Krung Thep Aphiwat Central Terminal** u Bangkoku (plava linija metroa direktno do stanice **MRT Bang Sue**; stara stanica Hua Lamphong više ne opslužuje ekspresne vozove!). Ciljaj **Special Express #9** (polazak oko 18:40, dolazak u Čijang Maj oko 07:15), koji koristi moderne crveno-bele CNR vagone sa čistom posteljinom, utičnicom pored svakog kreveta i urednim toaletima:
 
@@ -87,11 +87,11 @@ Kupi kartu **30 do 90 dana unapred** direktno na zvaničnom portalu tajlandske �
 
 ## Važno upozorenje na sezonu dima (februar–april) i kada putovati
 
-Izbor meseca potpuno menja utisak na severu Tajlanda — nikada ne rezerviši mart samo zato što su hoteli jeftini:
+Izbor meseca potpuno menja utisak na severu Tajlanda, nikada ne rezerviši mart samo zato što su hoteli jeftini:
 
-- **Sredina februara do sredine aprila (Burning Season — preskoči!):** Poljoprivredno paljenje njiva i sušni šumski požari zaključavaju gust dim (PM2.5 čestice) u planinskim kotlinama Čijang Maja i Paija sve do aprilskih kiša. Indeks kvaliteta vazduha skače u crvenu zonu, a planinski vidici nestaju u sivoj izmaglici.
+- **Sredina februara do sredine aprila (Burning Season, preskoči!):** Poljoprivredno paljenje njiva i sušni šumski požari zaključavaju gust dim (PM2.5 čestice) u planinskim kotlinama Čijang Maja i Paija sve do aprilskih kiša. Indeks kvaliteta vazduha skače u crvenu zonu, a planinski vidici nestaju u sivoj izmaglici.
 - **Novembar do početka februara (idealna suva sezona):** Sunčanih 26 do 28 °C danju, sveža planinska jutra od 14 do 17 °C i kristalno čisto nebo iznad Doi Suthepa. Rezerviši pansion 3 nedelje ranije.
-- **Jun do oktobra (zelena kišna sezona):** Najlepša budžet tajna severa — smaragdna pirinčana polja, nula dima, kratak osvežavajući pljusak od 45 minuta kasno popodne i 30% niže cene butik smeštaja sa bazenom.
+- **Jun do oktobra (zelena kišna sezona):** Najlepša budžet tajna severa, smaragdna pirinčana polja, nula dima, kratak osvežavajući pljusak od 45 minuta kasno popodne i 30% niže cene butik smeštaja sa bazenom.
 
 ## Kvartovi Čijang Maja i jedan savršen dan za 27 €
 
@@ -118,13 +118,13 @@ Prati ovaj ritam za savršen dan od 27 €: uhvati deljeni crveni *songthaew* uz
 
 - **Čijang Maj → Pai (4,10 €):** Kupi kartu od **150 THB** direktno na narandžastom šalteru **Prempracha Transport** na stanici Arcade 2 (izbegni duplo skuplje posrednike). Put od 3 sata vodi kroz čuvene **762 planinske krivine** (popij tabletu protiv mučnine pola sata ranije!) i biraj mirne bungalove pored pirinčanih polja u Paiju za 13 €/noć.
 - **Čijang Maj → Čijang Raj (5,20 do 8,50 €):** Preskoči naporne jednodnevne ture od 45 €. Odvezi se udobnim **Greenbus** autobusom sa terminala Arcade 3 (**190 THB Express / 310 THB VIP**, 3 h 15 min), prespavaj u Čijang Raju (12 € soba) i u 08:00 ujutru lokalnim busom od 0,60 € obiđi nestvarni **Beli hram (Wat Rong Khun, 100 THB)** i **Plavi hram (besplatno)** pre gužve.
-- **Lampang vozom od 2 € (ili organizovani izleti u prirodu):** Ukrcaj se na jutarnji voz 3. klase kroz planinski tunel do **Lampanga** (73 do 100 THB), grada starih kuća od tikovine. Za izlete gde je kombi prevoz zaista praktičniji — poput vrha Doi Inthanon, kulinarskih radionica na farmama ili proverenih etičkih utočišta za slonove (bez jahanja) — vaučeri na [Klook-u](https://klook.tpo.mx/BcN3UlPC) obično su 15 do 25% jeftiniji od hotelskih recepcija u Starom gradu.
+- **Lampang vozom od 2 € (ili organizovani izleti u prirodu):** Ukrcaj se na jutarnji voz 3. klase kroz planinski tunel do **Lampanga** (73 do 100 THB), grada starih kuća od tikovine. Za izlete gde je kombi prevoz zaista praktičniji, poput vrha Doi Inthanon, kulinarskih radionica na farmama ili proverenih etičkih utočišta za slonove (bez jahanja), vaučeri na [Klook-u](https://klook.tpo.mx/BcN3UlPC) obično su 15 do 25% jeftiniji od hotelskih recepcija u Starom gradu.
 
 ## Tajlandski eSIM, provizija bankomata i bezbednost na skuteru
 
-**eSIM i zamka bankomata od 220 THB:** Roming evropskih i domaćih operatera u Tajlandu izuzetno je skup — aktiviraj tajlandski putni eSIM preko [Yesim-a](https://yesim.tpo.mx/Oull6TlT) pre poletanja (ili lokalni AIS/DTAC paket) kako bi ti Bolt i Grab radili čim izađeš sa pasoške kontrole. Pošto svaki tajlandski bankomat naplaćuje fiksnu proviziju od **220 THB (6 €)** po podizanju za strane kartice, podiži veći iznos odjednom (15.000 do 20.000 THB, uvek biraj *„Continue Without Conversion“*) ili ponesi očuvane novčanice od 50 i 100 € za menjačnice SuperRich bez provizije.
+**eSIM i zamka bankomata od 220 THB:** Roming evropskih i domaćih operatera u Tajlandu izuzetno je skup, aktiviraj tajlandski putni eSIM preko [Yesim-a](https://yesim.tpo.mx/Oull6TlT) pre poletanja (ili lokalni AIS/DTAC paket) kako bi ti Bolt i Grab radili čim izađeš sa pasoške kontrole. Pošto svaki tajlandski bankomat naplaćuje fiksnu proviziju od **220 THB (6 €)** po podizanju za strane kartice, podiži veći iznos odjednom (15.000 do 20.000 THB, uvek biraj *„Continue Without Conversion“*) ili ponesi očuvane novčanice od 50 i 100 € za menjačnice SuperRich bez provizije.
 
-**Bolt, Grab i oprez sa skuterima:** Instaliraj i **Bolt** (često 25 do 35% jeftiniji od Graba u Čijang Maju!) i **Grab** za vožnje autom od 2 €, ili koristi crveni *songthaew* za 30 THB. **Ne iznajmljuj skuter od 5 €/dan ako nemaš fizičku Međunarodnu vozačku dozvolu (Konvencija iz 1949) sa pečatom za punu A kategoriju motora.** Policija u Čijang Maju svakog dana kontroliše raskrsnice oko kanala uz kazne od 500 do 1.000 THB, a još važnije — svako putno zdravstveno osiguranje automatski odbija pokriće bolničkih troškova pri padu sa skutera bez validne dozvole za motocikl.
+**Bolt, Grab i oprez sa skuterima:** Instaliraj i **Bolt** (često 25 do 35% jeftiniji od Graba u Čijang Maju!) i **Grab** za vožnje autom od 2 €, ili koristi crveni *songthaew* za 30 THB. **Ne iznajmljuj skuter od 5 €/dan ako nemaš fizičku Međunarodnu vozačku dozvolu (Konvencija iz 1949) sa pečatom za punu A kategoriju motora.** Policija u Čijang Maju svakog dana kontroliše raskrsnice oko kanala uz kazne od 500 do 1.000 THB, a još važnije, svako putno zdravstveno osiguranje automatski odbija pokriće bolničkih troškova pri padu sa skutera bez validne dozvole za motocikl.
 
 <div class="field-box">
   <p class="field-box-title">Šta preskočiti na severu Tajlanda</p>

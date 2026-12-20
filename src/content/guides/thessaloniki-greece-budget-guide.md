@@ -44,9 +44,9 @@ budgetTiers:
     vibe: "All the warmth and flavor of Greece with zero Santorini cruise-ship crowds."
 faq:
   - q: "What is a realistic Thessaloniki travel cost per day in 2027?"
-    a: "Most independent travelers spend €31 to €38 a day in Thessaloniki—roughly 35 to 45% less than summer Greek island prices. That covers a €20–€24 private apartment share or hostel, €2.60 morning bougatsa, a €4.50 pita gyros lunch, €0.60 metro rides, and an evening meze share."
+    a: "Most independent travelers spend €31 to €38 a day in Thessaloniki, roughly 35 to 45% less than summer Greek island prices. That covers a €20–€24 private apartment share or hostel, €2.60 morning bougatsa, a €4.50 pita gyros lunch, €0.60 metro rides, and an evening meze share."
   - q: "How do I get from Thessaloniki Airport (SKG) to downtown and the Metro?"
-    a: "Walk outside SKG arrivals and board the OASTH 01X express bus (or 01N overnight) for €2.00. In about 40 minutes it drops you right along Aristotelous Square, Egnatia Avenue's new €0.60 Metro stations, and the New Railway Station—saving €25 to €30 over a taxi."
+    a: "Walk outside SKG arrivals and board the OASTH 01X express bus (or 01N overnight) for €2.00. In about 40 minutes it drops you right along Aristotelous Square, Egnatia Avenue's new €0.60 Metro stations, and the New Railway Station, saving €25 to €30 over a taxi."
   - q: "Can I visit Halkidiki beaches and Sithonia without a car?"
     a: "Yes. Ride city bus 45A/45B from downtown to the eastern KTEL Chalkidikis terminal, then take a direct numbered-seat coach into Sithonia (Nikiti, Neos Marmaras, Toroni, or Sarti) for €11.50 to €18.50 each way. Pick towns with walkable village beaches like Sarti or Toroni so you never miss having wheels."
   - q: "Are beaches in Halkidiki free or do you have to pay for sunbeds?"
@@ -57,18 +57,18 @@ faq:
 
 While half of Instagram fights over a €260 cliffside plunge pool in Oia, Greeks themselves guard a much happier truth: if you want the richest food culture in the country, late-night student plazas, and turquoise pine-framed bays without paying €55 ferry fares, you head north to **Thessaloniki**.
 
-Even compared to our [Athens and Greek islands budget guide](/guides/athens-greek-islands-budget-guide), experiencing **Thessaloniki on a budget** feels effortlessly generous. Named **Greece's first and only UNESCO City of Gastronomy**, this walkable port city packs a thousand years of Greek, Ottoman, Sephardic Jewish, and Balkan culinary heritage into corner bakeries and shaded courtyards—keeping your realistic **Thessaloniki travel cost** right around **€38 a day**.
+Even compared to our [Athens and Greek islands budget guide](/guides/athens-greek-islands-budget-guide), experiencing **Thessaloniki on a budget** feels effortlessly generous. Named **Greece's first and only UNESCO City of Gastronomy**, this walkable port city packs a thousand years of Greek, Ottoman, Sephardic Jewish, and Balkan culinary heritage into corner bakeries and shaded courtyards, keeping your realistic **Thessaloniki travel cost** right around **€38 a day**.
 
 ## SKG Airport Transit & Riding the New €0.60 Underground Museum
 
-Getting from **Thessaloniki Macedonia Airport (SKG)** into the center is one of Southern Europe's easiest budget wins—provided you walk straight past the €28 taxi queue:
+Getting from **Thessaloniki Macedonia Airport (SKG)** into the center is one of Southern Europe's easiest budget wins, provided you walk straight past the €28 taxi queue:
 
 - **The €2.00 Airport Express (01X / 01N):** Step outside the arrivals doors to the public OASTH bus curb. Express route **01X** runs every 20 to 30 minutes all day (switching to **01N** late at night), following coastal avenues straight past the White Tower, Kamara, Aristotelous Square, and the New Railway Station in **40 to 45 minutes for €2.00**. Buy your ticket at the airport kiosk or onboard machine.
 - **The €0.60 Thessaloniki Metro (& Free Byzantine Ruins):** Moving across downtown along Egnatia Avenue is now fast and traffic-free thanks to the gleaming driverless [Thessaloniki Metro](https://www.thessmetro.gr), where a 70-minute single ticket costs just **€0.60**. Even if you love walking, tap into **Venizelou Station** once: engineers preserved the entire marble-paved 6th-century Byzantine *Decumanus Maximus* avenue and market stalls directly beneath the street, creating a jaw-dropping underground archaeological museum included in your 60-cent fare.
 
 ## UNESCO Street Food: From €2.60 Bougatsa to Late-Night Meze
 
-Start before 10:00 AM near **Kapani Market**—the city's oldest open-air produce and spice bazaar—or inside the restored food halls around **Modiano** and **Athonos Square**, and follow the sound of a heavy baker's cleaver to a traditional *bougatsadiko*. Order a steaming plate of **bougatsa (€2.50 to €3.00)**: hand-spun phyllo dough stretched thinner than tracing paper, folded around warm vanilla semolina custard (dusted with cinnamon and icing sugar) or salty feta cheese.
+Start before 10:00 AM near **Kapani Market**, the city's oldest open-air produce and spice bazaar, or inside the restored food halls around **Modiano** and **Athonos Square**, and follow the sound of a heavy baker's cleaver to a traditional *bougatsadiko*. Order a steaming plate of **bougatsa (€2.50 to €3.00)**: hand-spun phyllo dough stretched thinner than tracing paper, folded around warm vanilla semolina custard (dusted with cinnamon and icing sugar) or salty feta cheese.
 
 <figure class="inline-postcard">
   <img src="/images/inline/bougatsa-food.webp" alt="Golden flaky Greek bougatsa phyllo pastry dusted with powdered sugar and cinnamon" width="720" height="480" loading="lazy" decoding="async" />
@@ -77,7 +77,7 @@ Start before 10:00 AM near **Kapani Market**—the city's oldest open-air produc
 
 Fun local trivia: **Greece's iconic iced frappé coffee was accidentally invented right here in 1957** at the Thessaloniki International Trade Fair, when a Nescafé representative couldn't find boiling water and shook instant coffee with cold tap water in a shaker. Today's local upgrade is the velvety **freddo espresso (€2.00 to €2.40 takeaway)**, best sipped while strolling five breezy kilometers down the **Nea Paralia** seafront promenade past the 15th-century **White Tower** and George Zongolopoulos's famous *Umbrellas* sculpture.
 
-For lunch and dinner, apply our [€10 street food budget rule](/guides/street-food-budget-rule): skip waterfront tourist menus facing the cruise pier and duck three blocks uphill toward **Navarinou Square**, **Bit Pazar**, or **Athonos**. Northern Greek portions are legendary—a stuffed *pita gyros* (**€4.20 to €4.80**) is nearly twice the size of an island wrap, and ordering a small carafe of *tsipouro* in a traditional *ouzeri* brings wave after wave of grilled sardines, charred Florina red peppers, *fava* puree, and fried zucchini for **€11 to €14 per person**.
+For lunch and dinner, apply our [€10 street food budget rule](/guides/street-food-budget-rule): skip waterfront tourist menus facing the cruise pier and duck three blocks uphill toward **Navarinou Square**, **Bit Pazar**, or **Athonos**. Northern Greek portions are legendary, a stuffed *pita gyros* (**€4.20 to €4.80**) is nearly twice the size of an island wrap, and ordering a small carafe of *tsipouro* in a traditional *ouzeri* brings wave after wave of grilled sardines, charred Florina red peppers, *fava* puree, and fried zucchini for **€11 to €14 per person**.
 
 ## Afternoon in Byzantine Ano Poli (Upper Town)
 
@@ -94,7 +94,7 @@ Regional beach buses do **not** leave from Thessaloniki's main western intercity
 Buy a numbered-seat ticket at the counter or online at `ktel-chalkidikis.gr` (**€11.50 to €18.50 one way**). Of Halkidiki's three "fingers," skip party-heavy eastern Kassandra resorts (except cliffside stone **Afytos**, 75 minutes away for €11.50, great for a quick day trip) and head straight for **Sithonia**, the pine-draped middle peninsula:
 
 - **Nikiti & Neos Marmaras (1h 50m to 2h 15m · ~€13.50–€15.50):** Frequent daily buses, lively evening harbors, €25–€35 shoulder-season studios, and easy local stops along **Kalogria**, **Koviou**, and **Lagomandra** pine coves (tell the KTEL driver which beach stop you want before boarding!).
-- **Toroni & Sarti (2h 40m to 3h · ~€17.50–€18.80):** The ultimate 2-to-3-night car-free beach bases. Both villages sit directly behind sweeping two-kilometer crescents of coarse golden sand and glass-clear turquoise water facing Mount Athos—meaning you step out of a €28 family studio straight into the Aegean with supermarkets and €11 calamari tavernas two minutes away on foot. *(Only consider a car if 3 to 4 friends are splitting costs to hop Sithonia's unmarked eastern coves like Kavourotrypes—and if you do, skip €900 airport credit-card deposits via local Greek fleets on [Localrent](https://localrent.tpo.mx/QJnmxq9h).)*
+- **Toroni & Sarti (2h 40m to 3h · ~€17.50–€18.80):** The ultimate 2-to-3-night car-free beach bases. Both villages sit directly behind sweeping two-kilometer crescents of coarse golden sand and glass-clear turquoise water facing Mount Athos, meaning you step out of a €28 family studio straight into the Aegean with supermarkets and €11 calamari tavernas two minutes away on foot. *(Only consider a car if 3 to 4 friends are splitting costs to hop Sithonia's unmarked eastern coves like Kavourotrypes, and if you do, skip €900 airport credit-card deposits via local Greek fleets on [Localrent](https://localrent.tpo.mx/QJnmxq9h).)*
 
 <figure class="inline-postcard">
   <img src="/images/inline/thessaloniki-ano-poli.webp" alt="Small white and blue Greek chapel perched on golden rocks beside crystal turquoise coves in Sithonia, Halkidiki" width="720" height="480" loading="lazy" decoding="async" />

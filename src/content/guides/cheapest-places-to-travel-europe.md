@@ -45,18 +45,18 @@ faq:
   - q: "What are the absolute cheapest countries to visit in Europe in 2027?"
     a: "Bulgaria, Georgia, Albania, Bosnia & Herzegovina, and North Macedonia consistently deliver the lowest ground costs in 2027, with comfortable travelers spending €28 to €35 per day including private guesthouse shares, hearty restaurant meals, and intercity buses."
   - q: "Can you travel Europe on a budget of €40 a day without staying in party hostels?"
-    a: "Yes, easily—if you choose the right geography and walk 12 to 15 minutes outside historic main squares. Family-run pensions in Plovdiv, Berat, Tbilisi, Kadıköy (Istanbul), or Palermo's Kalsa quarter regularly rent clean private doubles for €32 to €48 per night (€16 to €24 per person)."
+    a: "Yes, easily, if you choose the right geography and walk 12 to 15 minutes outside historic main squares. Family-run pensions in Plovdiv, Berat, Tbilisi, Kadıköy (Istanbul), or Palermo's Kalsa quarter regularly rent clean private doubles for €32 to €48 per night (€16 to €24 per person)."
   - q: "Which months offer the best weather-to-price ratio for cheap European destinations?"
     a: "Late April through mid-June and mid-September through late October hit the sweet spot. Sea temperatures in Greece, Sicily, Malta, and Albania stay swimmable in early autumn, while accommodation drops 30 to 45% compared to peak August."
   - q: "Do EU roaming plans cover all of Europe's cheapest travel destinations?"
-    a: "No—and forgetting this causes nasty phone bills. Bulgaria, Greece, Italy, Spain, Portugal, Malta, and Hungary sit inside EU roaming, while Turkey, Georgia, Albania, Montenegro, Bosnia & Herzegovina, and North Macedonia do not. Install a regional or country eSIM before landing outside the EU."
+    a: "No, and forgetting this causes nasty phone bills. Bulgaria, Greece, Italy, Spain, Portugal, Malta, and Hungary sit inside EU roaming, while Turkey, Georgia, Albania, Montenegro, Bosnia & Herzegovina, and North Macedonia do not. Install a regional or country eSIM before landing outside the EU."
   - q: "Are trains or buses cheaper for getting around budget-friendly parts of Europe?"
     a: "In Italy, Spain, Portugal, Hungary, and Bulgaria, state regional trains booked directly with national rail operators are usually cheaper and more comfortable. Across the Western Balkans and parts of Greece, intercity buses remain the primary, affordable network."
 ---
 
 Opening a hotel map for Paris, Amsterdam, or coastal Croatia in July can make anyone wonder if European travel now requires a corporate expense account. When basic three-star rooms push past €210 a night and a lukewarm museum sandwich costs €16, closing the browser tab feels rational.
 
-Thankfully, **Europe on a budget is thriving in 2027**—it has simply shifted southeast and rewarded travelers trading August crowds for May wildflowers or October sun. Every **Cozy Budget** figure below covers your half of a clean private room (or a boutique hostel bed solo), bakery breakfast, a hot local meal, daily coffee, transit, and one sight or ferry, excluding flights. Test your own dates first in our [Europe trip cost calculator](/calculator).
+Thankfully, **Europe on a budget is thriving in 2027**, it has simply shifted southeast and rewarded travelers trading August crowds for May wildflowers or October sun. Every **Cozy Budget** figure below covers your half of a clean private room (or a boutique hostel bed solo), bakery breakfast, a hot local meal, daily coffee, transit, and one sight or ferry, excluding flights. Test your own dates first in our [Europe trip cost calculator](/calculator).
 
 ## Master 2027 Cost Comparison: Cheap European Destinations Ranked
 
@@ -90,7 +90,7 @@ Tbilisi pairs carved wooden balconies and sulfur bathhouses with slow-travel pri
 
 ### 3. The Western Balkans: Ohrid, Sarajevo & Berat (€32 to €35 a Day)
 
-Skip €160 coastal resorts and link **Lake Ohrid**, **Sarajevo**, and **Berat** by mountain bus and regional rail. In Ohrid's **Varoš** quarter, rooms above crystal-clear swimming piers sit near €28 outside August. North in Sarajevo, €1.80 copper-pot coffee and the €7.20 morning train down the emerald Neretva canyon to Mostar remain unbeatable values, while south of Berat the Ionian coast around **Himarë** delivers turquoise swims without resort inflation—see our dedicated [Albania on €34/day budget guide](/guides/albania-budget-guide) alongside our full [Balkans on €35/day route](/guides/balkans-budget-guide).
+Skip €160 coastal resorts and link **Lake Ohrid**, **Sarajevo**, and **Berat** by mountain bus and regional rail. In Ohrid's **Varoš** quarter, rooms above crystal-clear swimming piers sit near €28 outside August. North in Sarajevo, €1.80 copper-pot coffee and the €7.20 morning train down the emerald Neretva canyon to Mostar remain unbeatable values, while south of Berat the Ionian coast around **Himarë** delivers turquoise swims without resort inflation, see our dedicated [Albania on €34/day budget guide](/guides/albania-budget-guide) alongside our full [Balkans on €35/day route](/guides/balkans-budget-guide).
 
 <div class="inline-pair">
   <figure class="inline-postcard">
@@ -103,7 +103,7 @@ Skip €160 coastal resorts and link **Lake Ohrid**, **Sarajevo**, and **Berat**
   </figure>
 </div>
 
-### 4. Istanbul, Turkey (€34 to €36 a Day — Done the Local Way)
+### 4. Istanbul, Turkey (€34 to €36 a Day, Done the Local Way)
 
 Istanbul only feels pricey if you sleep beside the Blue Mosque and buy €50 palace bundles daily. Cross to the Asian side in **Kadıköy (Yeldeğirmeni or Moda)**, where local café streets cut room rates by 35%. Tap an **Istanbulkart** onto public **Şehir Hatları** Bosphorus ferries (~€1.10), eat €5 stewed eggplant lunches at *esnaf lokantası* counters, and install a Turkey eSIM before takeoff. Read our [Istanbul €36/day breakdown](/guides/istanbul-budget-guide).
 
@@ -117,7 +117,7 @@ Greece's second city offers the Aegean's best everyday food without island marku
 
 ### 6. Athens & Slow-Ferry Aegean Islands (€42 a Day)
 
-Pair residential **Koukaki** or **Pangrati** in Athens with deck-class ferries from Piraeus booked directly on Blue Star or Saronic Ferries websites (skipping €6 reseller fees). **Agistri, Aegina, and May/October Naxos** deliver whitewashed harbors without Mykonos shock—mapped in our [Athens & Greek islands budget guide](/guides/athens-greek-islands-budget-guide).
+Pair residential **Koukaki** or **Pangrati** in Athens with deck-class ferries from Piraeus booked directly on Blue Star or Saronic Ferries websites (skipping €6 reseller fees). **Agistri, Aegina, and May/October Naxos** deliver whitewashed harbors without Mykonos shock, mapped in our [Athens & Greek islands budget guide](/guides/athens-greek-islands-budget-guide).
 
 ### 7. Palermo & Western Sicily, Italy (€42 a Day)
 
@@ -125,11 +125,11 @@ Sleep in quiet **Kalsa** or **Politeama** lanes (far from 2 AM Vucciria speakers
 
 ### 8. Budapest, Hungary (€43 a Day)
 
-Trade touristy Váci Street for inner **Újlipótváros (District XIII)** or the **Palace Quarter**. Buy the 15-day pass in the **BudapestGO** app (~€16), soak at **Lukács Thermal Bath** on weekday mornings, and order €7 two-course *napi menü* lunches using our [eating cheap in pricey cities guide](/guides/eat-cheap-expensive-europe-cities)—all mapped step by step in our [Budapest on €44/day budget guide](/guides/budapest-budget-guide).
+Trade touristy Váci Street for inner **Újlipótváros (District XIII)** or the **Palace Quarter**. Buy the 15-day pass in the **BudapestGO** app (~€16), soak at **Lukács Thermal Bath** on weekday mornings, and order €7 two-course *napi menü* lunches using our [eating cheap in pricey cities guide](/guides/eat-cheap-expensive-europe-cities), all mapped step by step in our [Budapest on €44/day budget guide](/guides/budapest-budget-guide).
 
 ### 9. Andalusia, Spain (€45 a Day)
 
-In **Granada's Realejo quarter**, every €2.80 drink still arrives with a free hot tapa. Link Granada, **Córdoba**, and **Seville's Triana** bank in spring or late October on early-booked **Renfe Media Distancia** trains or **ALSA** buses—see our [Andalusia spring budget guide](/guides/andalusia-spring-budget-guide).
+In **Granada's Realejo quarter**, every €2.80 drink still arrives with a free hot tapa. Link Granada, **Córdoba**, and **Seville's Triana** bank in spring or late October on early-booked **Renfe Media Distancia** trains or **ALSA** buses, see our [Andalusia spring budget guide](/guides/andalusia-spring-budget-guide).
 
 ### 10. Malta, Gozo & Shoulder-Season Portugal (€46 to €48 a Day)
 

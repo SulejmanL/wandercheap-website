@@ -28,9 +28,9 @@ faq:
   - q: "Are overnight sleeper trains in Europe actually cheaper than a budget flight plus hotel?"
     a: "Yes, when booked 5 to 10 weeks early directly through national rail operators. A €49 to €64 couchette or Nightjet Mini Cabin replaces both a €55+ city hotel night and €25 in round-trip airport bus transfers, while dropping you downtown at 7:30 AM."
   - q: "Can solo travelers and couples both book convent guesthouses and house sits?"
-    a: "Yes. Most European convents offer dedicated €26 to €35 single rooms for solo travelers as well as twin and double rooms (€38 to €52 total, or €19 to €26 per person) for couples—though unmarried couples may occasionally be assigned twin beds in traditional properties."
+    a: "Yes. Most European convents offer dedicated €26 to €35 single rooms for solo travelers as well as twin and double rooms (€38 to €52 total, or €19 to €26 per person) for couples, though unmarried couples may occasionally be assigned twin beds in traditional properties."
   - q: "When do European university dorms rent cheap rooms to regular travelers?"
-    a: "Between mid-June and mid-September, universities in the UK, Spain, Austria, and Poland rent vacant student single and en-suite rooms to tourists for €22 to €35 a night—right during peak summer hotel inflation."
+    a: "Between mid-June and mid-September, universities in the UK, Spain, Austria, and Poland rent vacant student single and en-suite rooms to tourists for €22 to €35 a night, right during peak summer hotel inflation."
 ---
 
 Everyone already knows how to sort a hotel booking app from lowest to highest price. The trouble is that in Rome, Florence, Vienna, Paris, or Seville, the cheapest standard search result often hands you a damp basement bed forty-five minutes from the historic center.
@@ -39,10 +39,10 @@ Even when you apply every neighborhood filter from our core playbook on [cheap a
 
 ## 1. House Sitting in Europe: €0/Night Plus a Real Home Kitchen
 
-From Easter week through October—and again over Christmas—hundreds of thousands of European homeowners travel for holidays and need a reliable adult to water olive trees, collect mail, and keep a cat or dog company. On vetted platforms like **[TrustedHousesitters](https://www.trustedhousesitters.com)** and France-strong **[Nomador](https://www.nomador.com)**, no money changes hands between host and sitter: you receive an entire home for **€0/night** in exchange for attentive pet care.
+From Easter week through October, and again over Christmas, hundreds of thousands of European homeowners travel for holidays and need a reliable adult to water olive trees, collect mail, and keep a cat or dog company. On vetted platforms like **[TrustedHousesitters](https://www.trustedhousesitters.com)** and France-strong **[Nomador](https://www.nomador.com)**, no money changes hands between host and sitter: you receive an entire home for **€0/night** in exchange for attentive pet care.
 
 - **The membership break-even math:** Annual platform memberships run roughly €129 to €149. Landing just **one 3-night sit** in Amsterdam, Lyon, or Edinburgh already puts you ahead financially; every sit for the next eleven months is pure free lodging.
-- **Hidden daily savings:** Having a stocked kitchen, washing machine, and reliable Wi-Fi easily trims another €15/day off food and laundry bills—a cornerstone strategy for stretching a [digital nomad monthly budget](/guides/digital-nomad-monthly-budget) across high-cost countries.
+- **Hidden daily savings:** Having a stocked kitchen, washing machine, and reliable Wi-Fi easily trims another €15/day off food and laundry bills, a cornerstone strategy for stretching a [digital nomad monthly budget](/guides/digital-nomad-monthly-budget) across high-cost countries.
 
 ### Step-by-Step Playbook to Land Your First Sit
 
@@ -53,7 +53,7 @@ From Easter week through October—and again over Christmas—hundreds of thousa
 
 ## 2. Monastery Stays in Europe: €20–€35 Inside Prime Historic Centers
 
-Across **Italy, Spain, Austria, France, and Poland**, active monasteries, convents, and religious guesthouses rent spare rooms to help preserve centuries-old stone cloisters. Unlike budget chain hotels exiled to highway ring roads, convents sit right inside pedestrian historic centers—often three minutes from the Pantheon, Florence's Duomo, or Granada's Albaicín—where neighboring hotels charge €180+.
+Across **Italy, Spain, Austria, France, and Poland**, active monasteries, convents, and religious guesthouses rent spare rooms to help preserve centuries-old stone cloisters. Unlike budget chain hotels exiled to highway ring roads, convents sit right inside pedestrian historic centers, often three minutes from the Pantheon, Florence's Duomo, or Granada's Albaicín, where neighboring hotels charge €180+.
 
 > **Fun fact:** Welcoming travelers inside European monasteries dates back over **1,500 years** to Chapter 53 of the Rule of Saint Benedict (c. 516 AD), which instructed monks to greet every arriving traveler with warmth and humility. Today, dozens of Renaissance cloisters across Italy and Spain still uphold that hospitality with crisp white cotton sheets, lemon-tree courtyards, and €25 to €35 per-person rates.
 
@@ -64,11 +64,11 @@ Across **Italy, Spain, Austria, France, and Poland**, active monasteries, conven
 | **Austria & Bavaria** (Salzburg, Vienna, Melk) | *Kloster auf Zeit* / *Klosterurlaub* | €28–€42 single; €46–€56 double (**€23–€28/pp**) | Spotless alpine abbey rooms, homemade bread & orchard jam |
 | **Poland** (Kraków, Częstochowa, Gdańsk) | *Dom Pielgrzyma* (Pilgrim Houses) | €16–€24 single; €28–€36 double (**€14–€18/pp**) | Unbeatable central value, hearty €4 canteen lunches |
 
-**How to book without markups:** Aggregator portals like *MonasteryStays* are fantastic for browsing English-language photos and curfew rules in Rome or Venice, though they add a small agency margin. If you speak basic Italian or Spanish—or use browser translation—searching national directories like *Ospitalità Religiosa Italiana* lets you email the convent reception directly at face value, a trick that works wonderfully on an [Andalusia spring budget itinerary](/guides/andalusia-spring-budget-guide).
+**How to book without markups:** Aggregator portals like *MonasteryStays* are fantastic for browsing English-language photos and curfew rules in Rome or Venice, though they add a small agency margin. If you speak basic Italian or Spanish, or use browser translation, searching national directories like *Ospitalità Religiosa Italiana* lets you email the convent reception directly at face value, a trick that works wonderfully on an [Andalusia spring budget itinerary](/guides/andalusia-spring-budget-guide).
 
 ## 3. Overnight Sleeper Trains in Europe: Transport + Bed in One Ticket
 
-Europe's 2027 overnight rail network—led by **[ÖBB Nightjet](https://www.nightjet.com)**, **European Sleeper**, **RegioJet**, **SJ EuroNight**, and Italy's **Intercity Notte**—is expanding faster than at any time in the past forty years. Better yet, ÖBB's newest Nightjet carriages feature individual lockable **Mini Cabins** (private Japanese-style capsule berths with reading lamps, charging sockets, and sliding doors) at couchette prices.
+Europe's 2027 overnight rail network, led by **[ÖBB Nightjet](https://www.nightjet.com)**, **European Sleeper**, **RegioJet**, **SJ EuroNight**, and Italy's **Intercity Notte**, is expanding faster than at any time in the past forty years. Better yet, ÖBB's newest Nightjet carriages feature individual lockable **Mini Cabins** (private Japanese-style capsule berths with reading lamps, charging sockets, and sliding doors) at couchette prices.
 
 <figure class="inline-postcard">
   <img src="/images/inline/nightjet-train.webp" alt="Blue ÖBB Nightjet overnight sleeper train parked at a European platform ready for departure" width="720" height="480" loading="lazy" decoding="async" />
@@ -80,7 +80,7 @@ Europe's 2027 overnight rail network—led by **[ÖBB Nightjet](https://www.nigh
 Suppose you are traveling from **Vienna to Venice**, **Munich to Rome**, **Prague to Budapest/Split**, or riding Trenitalia's iconic Rome-to-Sicily sleeper (where the entire train rolls onto a ferry across the Strait of Messina into our [Palermo and Sicily budget guide](/guides/palermo-sicily-budget-guide) route):
 
 - **Option A (Budget Flight + Hotel):** €34 flight + €22 round-trip airport shuttles + €42 night in a budget guesthouse = **€98 total** plus three hours of daytime security lines.
-- **Option B (Overnight Couchette / Mini Cabin):** Booked 6 to 10 weeks early directly on `oebb.at`, `trenitalia.com`, or `regiojet.com`, a 4-berth couchette or Mini Cabin runs **€49.90 to €64.90** (including sheets, pillow, and a light morning coffee/roll). Subtracting the €40 daytime transit ticket you would have bought anyway, your **net accommodation cost for the night drops to €10 to €25**—and you gain a full sightseeing morning.
+- **Option B (Overnight Couchette / Mini Cabin):** Booked 6 to 10 weeks early directly on `oebb.at`, `trenitalia.com`, or `regiojet.com`, a 4-berth couchette or Mini Cabin runs **€49.90 to €64.90** (including sheets, pillow, and a light morning coffee/roll). Subtracting the €40 daytime transit ticket you would have bought anyway, your **net accommodation cost for the night drops to €10 to €25**, and you gain a full sightseeing morning.
 
 **Pro tip for solo female travelers:** Both ÖBB Nightjet and Trenitalia Intercity Notte let you select **women-only couchette compartments** at no extra cost during online checkout.
 
@@ -89,7 +89,7 @@ Suppose you are traveling from **Vienna to Venice**, **Munich to Rome**, **Pragu
 Two lesser-known timing levers keep accommodation cheap even when July crowds arrive:
 
 - **Book vacant university residences from June to September:** Once final exams wrap up, universities across London, Edinburgh, Madrid, Salamanca, Vienna, and Kraków rent clean student singles (often with private en-suite showers) to regular travelers for **€22 to €35/night** through portals like *UniversityRooms.com* or direct campus housing pages.
-- **Flip your weekend geography:** Across Europe, urban lodging jumps 40 to 70% on Friday and Saturday nights. Spend Fridays and Saturdays in rural wine towns or coastal villages—such as smaller Alentejo towns in our [shoulder-season Portugal guide](/guides/shoulder-season-portugal)—and check into major capitals **Sunday through Thursday** when weekday rates collapse.
+- **Flip your weekend geography:** Across Europe, urban lodging jumps 40 to 70% on Friday and Saturday nights. Spend Fridays and Saturdays in rural wine towns or coastal villages, such as smaller Alentejo towns in our [shoulder-season Portugal guide](/guides/shoulder-season-portugal), and check into major capitals **Sunday through Thursday** when weekday rates collapse.
 
 ## 5. Seasonal 2027 Calendar & Costly Mistakes to Avoid
 
@@ -97,12 +97,12 @@ Before committing to an alternative stay, dodge these common rookie traps:
 
 - **Respect convent gate curfews:** Roughly a third of Italian and Spanish convents lock courtyard doors at **11:00 PM or midnight** (though many now issue keycards). Confirm hours before booking late concerts.
 - **Book sleeper trains direct:** Resellers hide lower *Sparschiene* berths or add €9 fees. Book directly on `nightjet.com`, `europeansleeper.eu`, or `trenitalia.com` 90 to 180 days ahead.
-- **Skip upright overnight seats:** Saving €20 on a €29.90 upright seat ruins the next day in fatigue—pay €20 extra for a flat couchette berth.
+- **Skip upright overnight seats:** Saving €20 on a €29.90 upright seat ruins the next day in fatigue, pay €20 extra for a flat couchette berth.
 - **Use your free house-sit kitchen:** In Amsterdam, Zurich, or Copenhagen, pair free pet-sit stays with our guide on [how to eat cheap in expensive European cities](/guides/eat-cheap-expensive-europe-cities) to keep daily spending under €18.
 
 <div class="field-box">
   <p class="field-box-title">Honest Check: When These Stays Are NOT For You</p>
-  <p>Skip monastery guesthouses if you want nightlife past midnight, and never treat house sitting like a free hotel on a frantic 14-hour sightseeing sprint—homeowners trust you to give their pets calm morning walks, dinner on time, and genuine company.</p>
+  <p>Skip monastery guesthouses if you want nightlife past midnight, and never treat house sitting like a free hotel on a frantic 14-hour sightseeing sprint, homeowners trust you to give their pets calm morning walks, dinner on time, and genuine company.</p>
 </div>
 
 Mix two free house-sit nights or one overnight Nightjet crossing into a 10-day itinerary and watch your average lodging cost plummet inside our [interactive trip budget calculator](/calculator).

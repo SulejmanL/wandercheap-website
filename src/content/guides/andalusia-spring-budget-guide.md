@@ -88,13 +88,13 @@ Driving inside historic Granada or Córdoba is a costly trap: camera-monitored l
 
 ### Free Tapas in Granada (And Avoiding Calle Navas)
 
-Granada remains one of Spain's last strongholds where **every drink ordered at the bar automatically brings a free plate of food**. Order a *caña* (draft beer), *tinto de verano*, house Rioja, or non-alcoholic *mosto* for **€2.60 to €3.20**, and round one arrives automatically—perhaps smoky *migas* or braised pork. Order a second glass and the kitchen upgrades round two to crispy fried eggplant with cane honey (*berenjenas con miel*), followed by a mini *bocadillo* on round three.
+Granada remains one of Spain's last strongholds where **every drink ordered at the bar automatically brings a free plate of food**. Order a *caña* (draft beer), *tinto de verano*, house Rioja, or non-alcoholic *mosto* for **€2.60 to €3.20**, and round one arrives automatically, perhaps smoky *migas* or braised pork. Order a second glass and the kitchen upgrades round two to crispy fried eggplant with cane honey (*berenjenas con miel*), followed by a mini *bocadillo* on round three.
 
 Skip **Calle Navas** and the tourist terraces beside the Cathedral, where touts push €18 paid plates. Instead, graze along **Campo del Príncipe** and **Calle Molinos** in Realejo, classic standing counters on **Calle Virgenes**, or student-packed **Calle Gonzalo Gallas**, where €9 feeds you completely. Start mornings before 11:00 AM at any corner *cafetería* with a *café con leche* and *media tostada con tomate y aceite* for **€2.80**.
 
 ### Booking Official Alhambra Tickets 6 to 8 Weeks Ahead
 
-Never pay €68+ to last-minute street touts. Book your **Alhambra General** ticket (**€21 to €22.27**) **6 to 8 weeks out** on the [official Alhambra Patronato portal](https://tickets.alhambra-patronato.es) and carry the **physical passport or ID** entered at checkout. Your printed 30-minute window applies strictly to the **Nasrid Palaces**—allow 45 minutes to walk uphill from Plaza Nueva beforehand. If official Patronato dates are already sold out for your week, check remaining authorized timed-entry or audio-guide allocations on [Tiqets](https://tiqets.tpo.mx/OcFHsqgA) before giving up, or explore the Renaissance **Palace of Charles V** and **Carmen de los Mártires** gardens completely free.
+Never pay €68+ to last-minute street touts. Book your **Alhambra General** ticket (**€21 to €22.27**) **6 to 8 weeks out** on the [official Alhambra Patronato portal](https://tickets.alhambra-patronato.es) and carry the **physical passport or ID** entered at checkout. Your printed 30-minute window applies strictly to the **Nasrid Palaces**, allow 45 minutes to walk uphill from Plaza Nueva beforehand. If official Patronato dates are already sold out for your week, check remaining authorized timed-entry or audio-guide allocations on [Tiqets](https://tiqets.tpo.mx/OcFHsqgA) before giving up, or explore the Renaissance **Palace of Charles V** and **Carmen de los Mártires** gardens completely free.
 
 ### Best Granada Neighborhoods: Realejo vs. Lower Albaicín
 
@@ -131,7 +131,7 @@ Stroll southwest into **San Basilio**, where whitewashed lanes overflow with hun
 - **Day 4 · Ride to Córdoba:** Morning ALSA bus or Renfe Avant to Córdoba; golden-hour stroll across the Roman Bridge.
 - **Day 5 · Free Mezquita & Patios:** 08:30 AM free Mezquita entry, Calleja de las Flores, San Basilio flower patios, and *salmorejo* lunch.
 - **Day 6 · Medina Azahara Ruins:** Local shuttle out to 10th-century UNESCO palace ruins of **Medina Azahara** (free for EU citizens, €1.50 non-EU).
-- **Day 7 · Fast Rail to Málaga:** 50-minute Renfe Avant back to Málaga for €4.50 beachside *espeto de sardinas*—or continue west into [shoulder-season Portugal](/guides/shoulder-season-portugal).
+- **Day 7 · Fast Rail to Málaga:** 50-minute Renfe Avant back to Málaga for €4.50 beachside *espeto de sardinas*, or continue west into [shoulder-season Portugal](/guides/shoulder-season-portugal).
 
 <div class="field-box">
   <p class="field-box-title">Worth-It Free Moment</p>

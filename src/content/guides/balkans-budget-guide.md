@@ -48,9 +48,9 @@ faq:
   - q: "What is a realistic daily Balkans travel budget in 2027?"
     a: "Expect €30/day on a backpacker shoestring, €35 to €42/day for a cozy private guesthouse room with bakery breakfasts and sit-down grill dinners, and €60+/day for boutique bay-view apartments and seafood."
   - q: "Which airports are best for an open-jaw Balkans itinerary?"
-    a: "Fly into Sarajevo (SJJ) and out of Tirana (TIA)—or reverse—so you travel in one clean north-to-south line without backtracking. Tirana International Airport has the region's cheapest Wizz Air and Ryanair fares, while Podgorica (TGD) and Tivat (TIV) work well for coastal starts."
+    a: "Fly into Sarajevo (SJJ) and out of Tirana (TIA), or reverse, so you travel in one clean north-to-south line without backtracking. Tirana International Airport has the region's cheapest Wizz Air and Ryanair fares, while Podgorica (TGD) and Tivat (TIV) work well for coastal starts."
   - q: "Does EU mobile roaming work in Montenegro, Bosnia, and Albania?"
-    a: "No! All three sit outside the EU 'Roam Like at Home' zone, and standard EU or UK SIM cards can trigger massive per-megabyte charges. Buy a regional Balkans eSIM before landing or pick up a €10 prepaid tourist SIM locally—thanks to the Western Balkans Roaming Agreement, one local SIM includes regional roaming across all three countries."
+    a: "No! All three sit outside the EU 'Roam Like at Home' zone, and standard EU or UK SIM cards can trigger massive per-megabyte charges. Buy a regional Balkans eSIM before landing or pick up a €10 prepaid tourist SIM locally, thanks to the Western Balkans Roaming Agreement, one local SIM includes regional roaming across all three countries."
   - q: "Do I need cash or do cards work across the Western Balkans?"
     a: "Carry cash every day. Supermarkets and larger hotels take Visa and Mastercard, while family guesthouses, corner bakeries (pekare), bus station ticket counters, and Albanian furgon minibuses remain heavily cash-based across EUR, Bosnian Marks (BAM), and Albanian Lek (ALL)."
 ---
@@ -61,11 +61,11 @@ Tucked between the Adriatic Sea and the Dinaric Alps, **Montenegro, Bosnia & Her
 
 ## Smart Airport Gateways: The Open-Jaw Trick That Saves a Full Day
 
-Mountain roads in the Western Balkans are breathtaking and winding—180 kilometers across a border easily takes four to five hours, making round-trip loops tiring. Book **two separate one-way flights** using our [European budget airlines guide](/guides/europe-budget-airlines-guide) to travel in one clean north-to-south line:
+Mountain roads in the Western Balkans are breathtaking and winding, 180 kilometers across a border easily takes four to five hours, making round-trip loops tiring. Book **two separate one-way flights** using our [European budget airlines guide](/guides/europe-budget-airlines-guide) to travel in one clean north-to-south line:
 
 - **Sarajevo (SJJ):** Ideal northern entry point with quick bus access into the Ottoman Baščaršija bazaar; start here to ride the Neretva train south before hitting the coast.
 - **Podgorica (TGD) & Tivat (TIV):** Montenegro's budget hubs. Tivat sits just 15 minutes from Kotor Bay, while Podgorica connects cleanly to both Kotor (2 hours by bus, €7 to €9) and northern Albania.
-- **Tirana (TIA):** The indisputable low-cost champion of Southeastern Europe, packed with €19 to €45 Wizz Air and Ryanair routes across Europe—making it the easiest starting or finishing gateway.
+- **Tirana (TIA):** The indisputable low-cost champion of Southeastern Europe, packed with €19 to €45 Wizz Air and Ryanair routes across Europe, making it the easiest starting or finishing gateway.
 
 ## Exact 14-Day Balkans Itinerary Without a Car (Montenegro, Bosnia & Albania by Bus)
 
@@ -84,7 +84,7 @@ Running north to south from **Sarajevo to Tirana** (or simply flipping the table
 
 ## Base 1: Kotor Bay, Montenegro (Walk 15 Minutes to Dobrota)
 
-Sleeping inside [Kotor's UNESCO medieval walls](https://whc.unesco.org/en/list/125) in peak summer sounds romantic right up until a 2:00 AM pub crawl echoes off 500-year-old limestone and you realize you paid €95 for a windowless attic. Walk 15 minutes north along the flat coastal lane into **Dobrota** instead. Family-owned stone houses rent sunny bay-view rooms for **€22 to €32/night** in May, June, or September—a textbook example of finding [cozy budget stays under €25](/guides/budget-stays-under-25)—with stone swimming piers (*ponte*) right across the water.
+Sleeping inside [Kotor's UNESCO medieval walls](https://whc.unesco.org/en/list/125) in peak summer sounds romantic right up until a 2:00 AM pub crawl echoes off 500-year-old limestone and you realize you paid €95 for a windowless attic. Walk 15 minutes north along the flat coastal lane into **Dobrota** instead. Family-owned stone houses rent sunny bay-view rooms for **€22 to €32/night** in May, June, or September, a textbook example of finding [cozy budget stays under €25](/guides/budget-stays-under-25), with stone swimming piers (*ponte*) right across the water.
 
 > **Cat landlords of Kotor:** Hike Kotor's San Giovanni Fortress steps at 6:45 AM to beat midday sun and cruise-ship groups. You will share the switchbacks with friendly mountain cats; Kotor even maintains an official **Cats Museum** honoring the felines Venetian trading galleys brought centuries ago to guard grain stores.
 
@@ -111,7 +111,7 @@ Do not day-trip **Mostar** strictly between 11:00 AM and 3:00 PM when tour coach
 
 ## Base 3: Shkodër & Berat, Albania ("City of a Thousand Windows")
 
-Crossing from Montenegro into northern Albania at **Shkodër** makes the journey gentle—rent a €4 flat-frame bicycle out to Lake Skadar or hike Rozafa Castle before continuing south into **[Berat](https://whc.unesco.org/en/list/569)**. Built in stacked whitewashed tiers up the Osumi River valley so every home catches morning sun without blocking the neighbor behind, Berat feels wonderfully unhurried.
+Crossing from Montenegro into northern Albania at **Shkodër** makes the journey gentle, rent a €4 flat-frame bicycle out to Lake Skadar or hike Rozafa Castle before continuing south into **[Berat](https://whc.unesco.org/en/list/569)**. Built in stacked whitewashed tiers up the Osumi River valley so every home catches morning sun without blocking the neighbor behind, Berat feels wonderfully unhurried.
 
 Family guesthouses in historic **Mangalem** or quieter **Gorica** across the footbridge cost **€18 to €25/night**, nearly always including a terrace breakfast spread of homemade spinach *byrek*, fried dough (*petulla*), fresh figs, mountain tea, and local honey. Evening tavern dinners of stuffed peppers, clay-baked *fërgesë* (ricotta, roasted red peppers, and garlic), and house red wine rarely pass **€9 to €12**.
 

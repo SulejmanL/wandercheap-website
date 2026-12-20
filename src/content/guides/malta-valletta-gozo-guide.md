@@ -48,9 +48,9 @@ faq:
   - q: "Is the €25 Tallinja Explore card worth it compared to contactless bus taps?"
     a: "If you stay 5 to 7 days and explore without a car, yes. Single 2-hour contactless bus fares cost €2.00 in winter/spring and €2.50 in summer (€3.00 on Night and TD routes), so the €25 7-day Explore Card breaks even at 11 to 13 rides across Malta and Gozo. For shorter 3-day couples trips, the shareable €21 12-Journey card (€1.75/ride) often wins."
   - q: "Can you explore Malta and Gozo without a car?"
-    a: "Easily—and skipping a rental car saves major headaches. Malta drives on the left, historic streets barely fit wing mirrors, and Valletta parking is brutal. Tallinja buses reach every village and cliffhead on both islands, backed by €2 Grand Harbour ferries and affordable Bolt/eCabs rides late at night."
+    a: "Easily, and skipping a rental car saves major headaches. Malta drives on the left, historic streets barely fit wing mirrors, and Valletta parking is brutal. Tallinja buses reach every village and cliffhead on both islands, backed by €2 Grand Harbour ferries and affordable Bolt/eCabs rides late at night."
   - q: "How do I get from Malta Airport (MLA) to Valletta or Sliema cheaply?"
-    a: "Walk outside MLA arrivals and take public bus 71, 72, 73, or 74 to Valletta in 25 minutes (€2.00–€2.50), or express bus TD2/TD3 to Sliema and St. Julian's (€3.00)—all included at €0 extra on the Tallinja Explore card. If you land after midnight, order a Bolt or eCabs app ride (€12–€17) rather than a pricier booth taxi."
+    a: "Walk outside MLA arrivals and take public bus 71, 72, 73, or 74 to Valletta in 25 minutes (€2.00–€2.50), or express bus TD2/TD3 to Sliema and St. Julian's (€3.00), all included at €0 extra on the Tallinja Explore card. If you land after midnight, order a Bolt or eCabs app ride (€12–€17) rather than a pricier booth taxi."
   - q: "Where should I stay in Malta on a budget to avoid nightclub noise?"
     a: "Book in Birgu (Three Cities), Rabat beside Mdina, quiet residential backstreets of Sliema near the Valletta ferry landing, or Victoria on Gozo. Avoid Paceville and central St. Julian's, where neon bars and bachelor-party clubs blast music until 4:30 AM."
 ---
@@ -65,7 +65,7 @@ Because Malta drives on the left along narrow limestone lanes with fierce Vallet
 
 ### MLA Airport Bus vs. Bolt / eCabs
 - **Public Airport Buses (€2.00–€3.00, or included on Explore):** Step outside arrivals to the bus bays. Regular routes **71, 72, 73, and 74** roll straight to Valletta's Triton Fountain terminal in **25 to 30 minutes**, while **TD2 and TD3 Airport Direct** coaches connect Sliema and St. Julian's.
-- **Late-Night Bolt or eCabs Split (€12 to €18 total):** If your budget flight lands at 00:45 with an [underseat cabin backpack](/guides/underseat-backpack-packing-guide), open **Bolt** or Malta's local **eCabs** app rather than paying €22–€28 at the fixed-fare taxi kiosk—split between two travelers, it is €7 each door-to-door.
+- **Late-Night Bolt or eCabs Split (€12 to €18 total):** If your budget flight lands at 00:45 with an [underseat cabin backpack](/guides/underseat-backpack-packing-guide), open **Bolt** or Malta's local **eCabs** app rather than paying €22–€28 at the fixed-fare taxi kiosk, split between two travelers, it is €7 each door-to-door.
 
 ### Tallinja Explore Card vs. Contactless Tap Breakdown
 
@@ -81,7 +81,7 @@ Because Malta drives on the left along narrow limestone lanes with fierce Vallet
 Location makes or breaks your budget and sleep quality on a densely populated island. Follow our [cozy budget stays under €25](/guides/budget-stays-under-25) strategy and choose historic stone over concrete party strips:
 
 - **Birgu (Vittoriosa) & The Three Cities:** Across Grand Harbour from Valletta, Birgu's car-light stepped alleys glow under potted geraniums and honey limestone. Townhouse rooms run **€26 to €36/person**, waterfront wine bars cost 35% less than Valletta's Republic Street, and the €2 public ferry drops you below Valletta's Upper Barrakka lift in ten scenic minutes.
-- **Sliema Quiet Backstreets (Near Ferry Landing):** If you want maximum bus and ferry connections plus evening seafront walks, book 3 to 4 blocks inland around *Rudolph Street* or *Howard Street* near the Sliema–Valletta ferry pier—close to supermarkets, insulated from seafront tower construction.
+- **Sliema Quiet Backstreets (Near Ferry Landing):** If you want maximum bus and ferry connections plus evening seafront walks, book 3 to 4 blocks inland around *Rudolph Street* or *Howard Street* near the Sliema–Valletta ferry pier, close to supermarkets, insulated from seafront tower construction.
 - **Rabat (Outside Mdina's Gates):** Peaceful nights, €0.60 corner *pastizzeriji*, limestone B&Bs for **€24 to €32/person**, and direct buses to western cliffs and northern ferry ports.
 - **Victoria (Rabat), Gozo:** Spend at least two nights sleeping on Gozo rather than rushing a day tour! Every Gozo bus radiates from Victoria's hub, restored stone rooms start around **€22 to €30/person**, and you can walk up into the illuminated Cittadella after tour groups vanish.
 - **Skip Paceville & Central St. Julian's:** Unless you specifically flew in for 4:30 AM neon nightclubs and loud stag-party bars, Paceville offers Malta's worst value-to-sleep ratio.
@@ -109,20 +109,20 @@ Step outside the moat into **Rabat** and apply our [€10 street food budget rul
 </figure>
 
 ### Day 3: Morning Cobalt at Blue Grotto & Marsaxlokk Swims
-Catch morning **Bus 74** from Valletta (35 minutes) to **Wied iż-Żurrieq** before 10:30 AM, when angled sun lights the **Blue Grotto** sea caves in electric cobalt (~**€10** on local wooden skiffs). Continue east to **Marsaxlokk** to admire painted-eye *luzzu* boats—skip pricey quay fish traps for a crusty Maltese **ftira** sourdough sandwich stuffed with tuna, capers, olives, and tomato *kunserva* (**€4.50 to €6.00**)—then walk 25 minutes over the headland to swim off the white limestone ledges of **St. Peter's Pool**.
+Catch morning **Bus 74** from Valletta (35 minutes) to **Wied iż-Żurrieq** before 10:30 AM, when angled sun lights the **Blue Grotto** sea caves in electric cobalt (~**€10** on local wooden skiffs). Continue east to **Marsaxlokk** to admire painted-eye *luzzu* boats, skip pricey quay fish traps for a crusty Maltese **ftira** sourdough sandwich stuffed with tuna, capers, olives, and tomato *kunserva* (**€4.50 to €6.00**), then walk 25 minutes over the headland to swim off the white limestone ledges of **St. Peter's Pool**.
 
-### Days 4–5: Gozo — Prehistoric Temples, Salt Pans & Sea Gorges
+### Days 4–5: Gozo, Prehistoric Temples, Salt Pans & Sea Gorges
 Ride bus **41 or 42** to **Ċirkewwa** for the 25-minute **[Gozo Channel ferry](https://www.gozochannel.com)** (foot passengers board free outbound and pay the **€4.65 round-trip fare** only when returning from Gozo; alternatively, the **Gozo Fast Ferry** runs from Valletta waterfront in 45 minutes for ~€7.50 each way).
 
 Give slower, greener **Gozo** two full days:
 - Walk **Victoria's Cittadella** ramparts at dusk for free 360-degree island views.
-- Visit Xagħra's **Ġgantija Temples** (**3600 BC**)—a thousand years older than Stonehenge and Giza.
+- Visit Xagħra's **Ġgantija Temples** (**3600 BC**), a thousand years older than Stonehenge and Giza.
 - Take bus **302** to red-gold **Ramla Bay**, then hike past the Roman-era **Xwejni Salt Pans** near **Marsalforn** to swim in **Wied il-Għasri's** crystal sea gorge with zero Blue Lagoon speedboat crowds.
 
 <div class="field-box">
   <p class="field-box-title">Three Maltese Island Hacks That Protect Your Wallet</p>
   <ul>
-    <li><strong>Wave clearly at bus stops:</strong> Every bus stop is a request stop—signal the driver visibly from the curb.</li>
+    <li><strong>Wave clearly at bus stops:</strong> Every bus stop is a request stop, signal the driver visibly from the curb.</li>
     <li><strong>Skip midday Comino Blue Lagoon crowds:</strong> Take the first 08:15 spring boat or swim Gozo's <em>Hondoq ir-Rummien</em> and <em>Wied il-Għasri</em> coves instead.</li>
     <li><strong>Buy supermarket water jugs:</strong> Malta's desalinated tap water is safe for brushing teeth yet tastes salty; €0.75 market bottles beat €2.50 kiosks.</li>
   </ul>

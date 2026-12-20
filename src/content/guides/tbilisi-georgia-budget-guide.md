@@ -48,7 +48,7 @@ faq:
   - q: "How do I get from Kutaisi Airport (KUT) or Tbilisi Airport (TBS) to downtown Tbilisi?"
     a: "From Kutaisi Airport (KUT), Georgian Bus and Omnibus shuttles meet every Wizz Air flight and reach Tbilisi Liberty Square in 3.5 hours for 30 to 35 GEL (€10 to €12). From Tbilisi Airport (TBS), municipal Bus 337 costs just 1 GEL (€0.35) by contactless card tap, while Bolt app rides cost 25 to 35 GEL (€8.50 to €12)."
   - q: "How much does a private sulfur bath room cost in Tbilisi?"
-    a: "In Abanotubani, a private tiled hot-spring room for 1 hour starts around 70 to 150 GEL (€24 to €50) at historic Bathhouse No. 5 and runs 150 to 280 GEL (€50 to €95) at Gulo's or Orbeliani Baths—split between 2 to 4 people, with an optional €7 to €10 kisi scrub."
+    a: "In Abanotubani, a private tiled hot-spring room for 1 hour starts around 70 to 150 GEL (€24 to €50) at historic Bathhouse No. 5 and runs 150 to 280 GEL (€50 to €95) at Gulo's or Orbeliani Baths, split between 2 to 4 people, with an optional €7 to €10 kisi scrub."
   - q: "Should I take a marshrutka or GoTrip driver from Tbilisi to Kazbegi?"
     a: "Solo shoestring travelers can take a Didube Metro marshrutka minibus for 15 to 20 GEL (€5 to €6.80) each way nonstop. For 2 to 4 travelers, booking a fixed-price car on GoTrip.ge (190 to 240 GEL / €65 to €82 round-trip total) unlocks unlimited photo stops along the Georgian Military Highway."
   - q: "Does EU mobile roaming work in Georgia?"
@@ -57,7 +57,7 @@ faq:
 
 You usually smell Old Tbilisi before you even drop your backpack. Somewhere below street level, down five worn stone steps, a baker is pulling blistered crescents of *shoti* bread off the inside wall of a roaring clay oven (*tone*). Set **2 GEL (€0.70)** on the wooden ledge, tear off a steaming corner, and watch grandfathers argue cheerfully over backgammon across the courtyard.
 
-In a single ten-minute walk here, you pass a sixth-century stone church, pastel carved wooden balconies leaning over fig trees, and curves of contemporary glass spanning the Kura River. Best of all, Tbilisi anchors one of the highest-value trips in our [cheapest places to travel in Europe](/guides/cheapest-places-to-travel-europe) roundup—feeling wonderfully exotic while hovering comfortably around **€32 a day**.
+In a single ten-minute walk here, you pass a sixth-century stone church, pastel carved wooden balconies leaning over fig trees, and curves of contemporary glass spanning the Kura River. Best of all, Tbilisi anchors one of the highest-value trips in our [cheapest places to travel in Europe](/guides/cheapest-places-to-travel-europe) roundup, feeling wonderfully exotic while hovering comfortably around **€32 a day**.
 
 > **8,000 years of wine:** Archaeologists uncovered clay fermentation jars (*qvevri*) south of Tbilisi dating back **8,000 years**, making Georgia the literal birthplace of wine. Even the English word "wine" traces back to the ancient Georgian *ghvino*. Winemakers still age amber wine underground in beeswax-lined clay vessels, and a generous glass costs €2.50.
 
@@ -83,7 +83,7 @@ While central Tbilisi rents ticked upward over recent years, daily transport, ar
 
 Direct legacy flights into Tbilisi International Airport (TBS) frequently jump past €230. Check **Wizz Air** routes into western Georgia's **Kutaisi International Airport (KUT)** using our [European budget airlines guide](/guides/europe-budget-airlines-guide) and pack light via our [underseat backpack packing guide](/guides/underseat-backpack-packing-guide) to lock in €35 to €80 round-trip tickets from across Europe.
 
-Right inside Kutaisi arrivals, **[Georgian Bus](https://georgianbus.com)** and **Omnibus Express** sync their departures directly to every landing flight—even at 02:30 AM—delivering you straight to Tbilisi's Liberty Square in 3.5 hours for **30 to 35 GEL (€10 to €12)**. Prefer rails? A free 3-minute airport shuttle connects the terminal to **Kopitnari (Kutaisi Airport) Railway Station**, where double-deck Stadler trains glide into Tbilisi Central for **9 to 22 GEL (€3 to €7.50)** when daytime schedules match.
+Right inside Kutaisi arrivals, **[Georgian Bus](https://georgianbus.com)** and **Omnibus Express** sync their departures directly to every landing flight, even at 02:30 AM, delivering you straight to Tbilisi's Liberty Square in 3.5 hours for **30 to 35 GEL (€10 to €12)**. Prefer rails? A free 3-minute airport shuttle connects the terminal to **Kopitnari (Kutaisi Airport) Railway Station**, where double-deck Stadler trains glide into Tbilisi Central for **9 to 22 GEL (€3 to €7.50)** when daytime schedules match.
 
 ### Tbilisi Airport (TBS) Bus 337 (€0.35!) & Avoiding Taxi Touts
 
@@ -107,7 +107,7 @@ Tbilisi takes its name from *tbili* ("warm"). Fifth-century legend claims King V
 Beneath the brick domes of **Abanotubani**, booking an entire **private tiled hot-spring suite** split with a friend is one of Europe's finest budget luxuries:
 
 - **Bathhouse No. 5 (Budget Classic):** Unpretentious, authentic rooms with steaming natural sulfur taps start at **70 to 150 GEL (€24 to €50 per hour per room)**, while public pools cost just 15 to 20 GEL (€5 to €7).
-- **Gulo's Thermal Spa & Chreli Abano (Orbeliani):** Intricate blue Persian-style tilework and vaulted stone chambers run **150 to 280 GEL (€50 to €95 per hour per room)**—just €25 each split two ways.
+- **Gulo's Thermal Spa & Chreli Abano (Orbeliani):** Intricate blue Persian-style tilework and vaulted stone chambers run **150 to 280 GEL (€50 to €95 per hour per room)**, just €25 each split two ways.
 
 Book your 1-hour slot online 2 to 4 days ahead, **pack your own towel and flip-flops** to skip 10 GEL rental extras, and add **20 to 30 GEL (€7 to €10)** for a traditional *kisi* exfoliating scrub and soap massage.
 
@@ -117,18 +117,18 @@ Three hours north of Tbilisi, the legendary **Georgian Military Highway** climbs
 
 Choose between two smart transport strategies depending on group size:
 
-- **Solo Shoestring — Didube Marshrutka (€5.50):** Ride Tbilisi's metro to **Didube**, walk into the chaotic northern minibus yard, and board the Stepantsminda *marshrutka* (**15 to 20 GEL / €5 to €6.80 one-way**, cash). Vans depart hourly once full and take 3.5 hours nonstop—best if you stay overnight in Kazbegi (€18 to €26 mountain guesthouses), since minibuses do not pause at highway viewpoints.
-- **2 to 4 Travelers — GoTrip.ge Private Driver or Local No-Deposit Car (€17 to €24 each):** Instead of haggling with street drivers, open **GoTrip.ge**, where vetted local drivers list fixed round-trip day rates (**190 to 240 GEL / €65 to €82 for the whole car**) with **unlimited free sightseeing stops** along the pass. Prefer driving your own loop across Kakheti's vineyards and Kazbegi for a few days? Skip airport chains freezing €800 deposits and book directly from vetted Georgian owners with zero deposit on [Localrent](https://localrent.tpo.mx/QJnmxq9h). Split three or four ways, a bespoke Caucasus road trip costs less than a Western European airport bus.
+- **Solo Shoestring, Didube Marshrutka (€5.50):** Ride Tbilisi's metro to **Didube**, walk into the chaotic northern minibus yard, and board the Stepantsminda *marshrutka* (**15 to 20 GEL / €5 to €6.80 one-way**, cash). Vans depart hourly once full and take 3.5 hours nonstop, best if you stay overnight in Kazbegi (€18 to €26 mountain guesthouses), since minibuses do not pause at highway viewpoints.
+- **2 to 4 Travelers, GoTrip.ge Private Driver or Local No-Deposit Car (€17 to €24 each):** Instead of haggling with street drivers, open **GoTrip.ge**, where vetted local drivers list fixed round-trip day rates (**190 to 240 GEL / €65 to €82 for the whole car**) with **unlimited free sightseeing stops** along the pass. Prefer driving your own loop across Kakheti's vineyards and Kazbegi for a few days? Skip airport chains freezing €800 deposits and book directly from vetted Georgian owners with zero deposit on [Localrent](https://localrent.tpo.mx/QJnmxq9h). Split three or four ways, a bespoke Caucasus road trip costs less than a Western European airport bus.
 
 Have an extra two days? Ride a €1.50 minibus 25 minutes to ancient river-confluence **Mtskheta**, or spend a night overlooking the Alazani Valley vineyards in walled **Signagi** (Kakheti).
 
 ## Neighborhoods, €10 Supra Feasts & Non-EU eSIM Advice
 
-Base yourself in leafy **Sololaki** (faded nineteenth-century mansions with carved courtyards just below Mtatsminda hill), wine-bar-lined **Vera**, or creative **Chugureti** around Fabrika on the left bank—the exact neighborhoods that power Tbilisi's popularity in our [€1,050/month digital nomad budget blueprint](/guides/digital-nomad-monthly-budget). Skip sit-down restaurants along neon-lit **Shardeni Street**, where tourist menus inflate prices and slip in 18% service fees.
+Base yourself in leafy **Sololaki** (faded nineteenth-century mansions with carved courtyards just below Mtatsminda hill), wine-bar-lined **Vera**, or creative **Chugureti** around Fabrika on the left bank, the exact neighborhoods that power Tbilisi's popularity in our [€1,050/month digital nomad budget blueprint](/guides/digital-nomad-monthly-budget). Skip sit-down restaurants along neon-lit **Shardeni Street**, where tourist menus inflate prices and slip in 18% service fees.
 
-Eat like royalty for **€10 a day**: pair warm cheese-filled *imeruli khachapuri* from a neighborhood bakery with coffee (**€3.00**), order 8 hand-pleated *khinkali* soup dumplings for lunch (**1.50 to 2.00 GEL / €0.55 each**—hold the top dough knot with your fingers, bite a small hole, sip the spiced broth first, and leave the boiled knots on your plate!), and finish dinner with walnut-garlic *badrijani* eggplant rolls and a carafe of house amber wine (**€7 to €9**). If you love crossroads food capitals like this, pair Georgia with our [Istanbul €36/day budget guide](/guides/istanbul-budget-guide).
+Eat like royalty for **€10 a day**: pair warm cheese-filled *imeruli khachapuri* from a neighborhood bakery with coffee (**€3.00**), order 8 hand-pleated *khinkali* soup dumplings for lunch (**1.50 to 2.00 GEL / €0.55 each**, hold the top dough knot with your fingers, bite a small hole, sip the spiced broth first, and leave the boiled knots on your plate!), and finish dinner with walnut-garlic *badrijani* eggplant rolls and a carafe of house amber wine (**€7 to €9**). If you love crossroads food capitals like this, pair Georgia with our [Istanbul €36/day budget guide](/guides/istanbul-budget-guide).
 
-**Crucial Non-EU Roaming Warning:** Georgia is **outside EU roaming plans**—five minutes of home roaming at arrivals can trigger a €40 carrier charge. Preload a Georgia eSIM on [Yesim](https://yesim.tpo.mx/Oull6TlT) before takeoff so Bolt works the moment your 3:00 AM Wizz Air flight touches down, or visit a **Magti** shop in town the next morning with your passport for a **15 to 30 GEL (€5 to €10) unlimited-data tourist SIM**, offering Georgia's strongest mountain signal up to Kazbegi.
+**Crucial Non-EU Roaming Warning:** Georgia is **outside EU roaming plans**, five minutes of home roaming at arrivals can trigger a €40 carrier charge. Preload a Georgia eSIM on [Yesim](https://yesim.tpo.mx/Oull6TlT) before takeoff so Bolt works the moment your 3:00 AM Wizz Air flight touches down, or visit a **Magti** shop in town the next morning with your passport for a **15 to 30 GEL (€5 to €10) unlimited-data tourist SIM**, offering Georgia's strongest mountain signal up to Kazbegi.
 
 <div class="field-box">
   <p class="field-box-title">3 Georgian Words That Open Every Door</p>

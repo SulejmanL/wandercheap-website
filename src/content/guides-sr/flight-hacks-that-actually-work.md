@@ -36,7 +36,7 @@ Svakih nekoliko meseci na mrežama se pojavi viralan snimak koji tvrdi da avio k
 
 Sačuvaj svoj san. Avio kompanije formiraju cene pomoću automatizovanog softvera za upravljanje kapacitetom poznatim kao **sistem tarifnih klasa (fare buckets)**, i njihove servere uopšte ne zanima tvoja Chrome istorija. Ako želiš da znaš **kako naći jeftine avionske karte** u 2027. godini, tajna leži u pet ponovljivih pravila planiranja rute koja redovno štede od 180 do 450 € po putovanju bez ikakvog praznoverja.
 
-> **Zanimljivost:** Unutar iste ekonomske kabine avio kompanija deli identična sedišta u **10 do 20 nevidljivih „tarifnih kofa“** (Q, K, L, Y). Zato putnik na 14A legalno plati 190 €, a osoba na 14B 610 € za isti prostor za kolena. Čim se najjeftinija kofa rasproda — ili tražiš četiri karte dok su u kofi Q ostale dve — sistem prebacuje celu korpu na skuplji nivo.
+> **Zanimljivost:** Unutar iste ekonomske kabine avio kompanija deli identična sedišta u **10 do 20 nevidljivih „tarifnih kofa“** (Q, K, L, Y). Zato putnik na 14A legalno plati 190 €, a osoba na 14B 610 € za isti prostor za kolena. Čim se najjeftinija kofa rasproda, ili tražiš četiri karte dok su u kofi Q ostale dve, sistem prebacuje celu korpu na skuplji nivo.
 
 <figure class="inline-postcard">
   <img src="/images/inline/wing-clouds.webp" alt="Putnički avion Airbus A320 u penjanju kroz sunčane evropske oblake" width="720" height="480" loading="lazy" decoding="async" />
@@ -51,12 +51,12 @@ Kreni od toga **gde su avionska sedišta zaista jeftina** u tvom okvirnom termin
 
 ### Korak po korak: Pretraga kroz fleksibilni kalendar
 
-1. Otvori **[Google Flights Explore](https://www.google.com/travel/explore)** (ili Skyscanner *Everywhere* — pogledaj naše [veliko poređenje Skyscanner, Google Flights, Kiwi i eSky](/sr/guides/cheapest-flight-search-engines-compared)) i unesi matični aerodrom uz do tri obližnja čvorišta odvojena zarezom (npr. Beograd, Budimpešta, Temišvar).
+1. Otvori **[Google Flights Explore](https://www.google.com/travel/explore)** (ili Skyscanner *Everywhere*, pogledaj naše [veliko poređenje Skyscanner, Google Flights, Kiwi i eSky](/sr/guides/cheapest-flight-search-engines-compared)) i unesi matični aerodrom uz do tri obližnja čvorišta odvojena zarezom (npr. Beograd, Budimpešta, Temišvar).
 2. Prebaci datume na **„Fleksibilni datumi“**, izaberi **„1 nedelja“** u maju ili oktobru, a destinaciju postavi na „Evropa“ ili „Jugoistočna Azija“.
 3. Pregledaj mapu cena: redovno ćeš videti povratni let od 275 € za Milano, Atinu ili Madrid pored karte od 720 € za Amsterdam u istoj sedmici.
 4. Otvori dva najjeftinija grada, proveri **Date Grid** i **Price Graph** i uključi **„Track prices“** alarm za pad tarifnih klasa.
 
-> **Trik pretrage za 1 osobu:** Putuješ u paru ili grupi? Prvo traži **1 putnika** da otkriješ najnižu tarifnu kofu. Ako za 1 osobu stoji 85 €, a za 2 skoči na 135 € po karti, kupi tu jednu po 85 €, a drugu odvojeno — 50 € uštede za minut.
+> **Trik pretrage za 1 osobu:** Putuješ u paru ili grupi? Prvo traži **1 putnika** da otkriješ najnižu tarifnu kofu. Ako za 1 osobu stoji 85 €, a za 2 skoči na 135 € po karti, kupi tu jednu po 85 €, a drugu odvojeno, 50 € uštede za minut.
 
 ## 2. Prepolovi cenu dugih letova uz pozicioni aerodrom
 
@@ -72,7 +72,7 @@ Pošto dve odvojene karte **nisu** međusobno zaštićene ako prvi let zakasni, 
 - Ostavi ranac koristeći naš vodič za [miran jeftin smeštaj ispod 25 €](/sr/guides/budget-stays-under-25) blizu železničke linije ka aerodromu i uživaj u lokalnoj večeri.
 - Sledećeg jutra odmoran se ukrcaj na svoj dugi let od 310 € bez trčanja kroz pasošku kontrolu.
 
-**Matematika za solo putnike i parove:** Solo putnik koji uloži 35 € u pozicioni let i 28 € u prenoćište da uštedi 240 € na letu za [severni Tajland](/sr/guides/northern-thailand-budget-guide) zadržava **177 € čiste uštede**. Parovi dupliraju uštedu na dugim letovima (480 € manje) dok dele jednu sobu od 34 € — ostajući **376 € u plusu** uz bonus veče u Beču ili Milanu.
+**Matematika za solo putnike i parove:** Solo putnik koji uloži 35 € u pozicioni let i 28 € u prenoćište da uštedi 240 € na letu za [severni Tajland](/sr/guides/northern-thailand-budget-guide) zadržava **177 € čiste uštede**. Parovi dupliraju uštedu na dugim letovima (480 € manje) dok dele jednu sobu od 34 €, ostajući **376 € u plusu** uz bonus veče u Beču ili Milanu.
 
 ## 3. Koristi Open-Jaw (Multi-City) karte i izbegni vraćanje unazad
 
@@ -102,7 +102,7 @@ Reklamirana osnovna cena je samo mamac. Jedina cifra koja zaista izlazi iz tvog 
 
 ### Matematika prtljaga za solo putnike i parove
 
-Treba vam dodatna zimska ili planinarska oprema? Nikada ne kupujte „Regular“ ili „Plus“ paket za *oba* putnika. Uzmite **dve osnovne Basic karte**, pa na ekranu sa dodacima dokupite **jednu zajedničku torbu od 10 ili 20 kg samo za jednog putnika** — trošak od 32 € pada na 16 € po osobi.
+Treba vam dodatna zimska ili planinarska oprema? Nikada ne kupujte „Regular“ ili „Plus“ paket za *oba* putnika. Uzmite **dve osnovne Basic karte**, pa na ekranu sa dodacima dokupite **jednu zajedničku torbu od 10 ili 20 kg samo za jednog putnika**, trošak od 32 € pada na 16 € po osobi.
 
 ## Sezonski prozori za rezervaciju u 2027. i skupe greške
 
@@ -110,7 +110,7 @@ Zapamti ova pravila za sezonu 2027:
 
 - **Sezonski prozori u 2027:** Proleće (april–maj) i jesen (septembar–oktobar) kupuj **6 do 10 nedelja unapred**. Za jul, avgust i decembarske praznike zaključaj karte **16 do 22 nedelje ranije**.
 - **Leti utorkom, sredom ili subotom:** Poslovni letovi poskupljuju ponedeljak i petak, a vikend turisti nedelju uveče. Ritam **utorak–utorak** ili **sreda–subota** skida 25 do 40% cene.
-- **Preskoči nepoznate posrednike za sitnu uštedu:** Razlika od 8 € na opskurnom portalu ne vredi stresa ako se promeni red letenja — kupuj direktno kod avio kompanije.
+- **Preskoči nepoznate posrednike za sitnu uštedu:** Razlika od 8 € na opskurnom portalu ne vredi stresa ako se promeni red letenja, kupuj direktno kod avio kompanije.
 - **Plaćaj u valuti polaska:** Odbij preračunavanje kursa (PLN, GBP, HUF) na naplati da izbegneš 6 do 9% provizije.
 
 <div class="field-box">

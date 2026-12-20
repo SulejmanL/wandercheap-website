@@ -50,7 +50,7 @@ faq:
   - q: "Is spring (April–May) or autumn (Sept–Oct) the best time to visit Portugal?"
     a: "Choose April to May for lush green hills, blooming jacaranda trees, and long daylight hours. Choose late September to October for warmer 19 to 21°C Atlantic swimming water in the Algarve and Douro wine harvest season."
   - q: "What is a 'prato do dia' and how do I avoid restaurant tourist traps?"
-    a: "Prato do dia is the €8 to €11 weekday lunch special at neighborhood tascas (soup, main dish, bread, and drink or espresso). Always remember that unrequested bread, olives, or cheese (couvert) placed on tourist tables is not free—politely send it back if you don't want €5 to €9 added."
+    a: "Prato do dia is the €8 to €11 weekday lunch special at neighborhood tascas (soup, main dish, bread, and drink or espresso). Always remember that unrequested bread, olives, or cheese (couvert) placed on tourist tables is not free, politely send it back if you don't want €5 to €9 added."
   - q: "Do I need a car to visit Porto, Lisbon, and the Algarve?"
     a: "No. Portugal's north-south CP rail spine connects Porto, Coimbra, Lisbon, and Tunes (connecting to Lagos) cleanly without highway toll transponders or city parking fees."
 ---
@@ -61,7 +61,7 @@ If you glanced at Lisbon hotel rates for July and quietly shut your laptop, you 
 
 Picking between Portugal's two shoulder windows comes down to whether you prefer wildflowers or warm ocean swims:
 
-- **April & May (Spring Bloom):** Expect crisp 19 to 24°C afternoons, emerald hillsides, purple jacaranda trees blooming across Lisbon avenues in May, and guesthouse rooms running **€26 to €35 per person** (or €18 to €22 for boutique hostels). The Atlantic Ocean stays brisk around 15 to 17°C—ideal for cliff hikes and sunny bakery terraces rather than long swims.
+- **April & May (Spring Bloom):** Expect crisp 19 to 24°C afternoons, emerald hillsides, purple jacaranda trees blooming across Lisbon avenues in May, and guesthouse rooms running **€26 to €35 per person** (or €18 to €22 for boutique hostels). The Atlantic Ocean stays brisk around 15 to 17°C, ideal for cliff hikes and sunny bakery terraces rather than long swims.
 - **Late September & October (Warm Sea & Harvest):** Mid-September still carries lingering summer hotel rates in Lisbon, so aim from **September 25 through early November**. Air temperatures hover at 21 to 25°C, Algarve sea water holds summer warmth at **19 to 21°C**, and Douro Valley vineyards buzz with autumn harvest colors while room rates drop nearly in half compared with August.
 
 ## Comboios de Portugal (CP) Hacks: 60-Day Advance Promo Fares
@@ -70,13 +70,13 @@ Traveling Portugal by train beats renting a car on every budget metric: Portugue
 
 Instead, book directly on **[Comboios de Portugal (CP)](https://www.cp.pt)** or the official CP app **up to 60 days in advance**, when limited **Promo Tickets (*Bilhete Promo*)** slash **up to 65% off** high-speed **Alfa Pendular (AP)** and express **Intercidades (IC)** fares (travelers aged under 25 also get an automatic 25% youth discount on standard fares):
 
-| Rail / Transit Leg | Service Type | 60-Day Promo Fare | Walk-Up Fare | Travel Time |
+| Rail / Transit Leg | Service | 60-Day Promo | Walk-Up | Time |
 | :--- | :--- | :--- | :--- | :--- |
-| **Porto Campanhã → Coimbra-B** | CP Intercidades / AP | €6.50 to €11.00 | €15.60 to €21.50 | 1h 08m |
-| **Coimbra-B → Lisbon Oriente** | CP Intercidades / AP | €9.50 to €14.00 | €20.50 to €28.00 | 1h 45m |
-| **Porto → Lisbon (Direct)** | CP Intercidades / AP | €11.00 to €15.50 | €27.00 to €40.00 | 2h 45m to 3h 10m |
-| **Lisbon → Lagos (via Tunes)** | CP IC + Regional (or Bus) | €11.50 to €16.50 | €24.85 (Bus €9–€15) | 3h 45m |
-| **Lisbon Rossio → Sintra** | CP Urbano Commuter | €2.40 (flat fare) | €2.40 (Navegante) | 40m |
+| **Porto Campanhã → Coimbra-B** | CP IC / AP | €6.50–€11.00 | €15.60–€21.50 | 1h 08m |
+| **Coimbra-B → Lisbon Oriente** | CP IC / AP | €9.50–€14.00 | €20.50–€28.00 | 1h 45m |
+| **Porto → Lisbon (Direct)** | CP IC / AP | €11.00–€15.50 | €27.00–€40.00 | 2h 45m–3h 10m |
+| **Lisbon → Lagos (via Tunes)** | CP IC + Reg / Bus | €11.50–€16.50 | €24.85 (Bus €9–€15) | 3h 45m |
+| **Lisbon Rossio → Sintra** | CP Urbano | €2.40 flat | €2.40 (Navegante) | 40m |
 
 Two insider CP rules save extra euros immediately. First, every Alfa Pendular or Intercidades ticket into **Porto Campanhã** includes a **free connecting hop on CP Urbano trains** to central **Porto São Bento** station. Second, *Urbano* and *Regional* trains never surge in price, so rides like Lisbon Rossio to Sintra (€2.40 on a €0.50 *Navegante* card) can always be bought at the station.
 
@@ -102,12 +102,12 @@ Ride an Intercidades train from **Lisbon Entrecampos or Oriente** across cork-oa
 
 Where you sleep determines whether Portugal feels like €48/day or €95/day. Skip central tourist zones and pick quiet residential districts with bakeries downstairs, a core reason both cities feature in our [cheap European digital nomad cities ranking](/guides/cheap-digital-nomad-cities-europe):
 
-- **In Porto — Bonfim & Cedofeita:** Skip noisy, damp riverfront rooms in Ribeira. East of downtown, sunny **Bonfim** offers tiled nineteenth-century guesthouses for **€26 to €36/night**, while artsy **Cedofeita** puts independent galleries and €20 social hostels from our [budget stays under €25 guide](/guides/budget-stays-under-25) within a 12-minute walk of São Bento.
-- **In Lisbon — Arroios & Campo de Ourique:** Avoid flat-grid **Baixa** (overpriced) and **Bairro Alto** (street parties until 3 AM). **Arroios** along the green metro line delivers Lisbon's best €9 family *tascas* and sunny private guesthouse rooms, while leafy **Campo de Ourique** feels like a calm neighborhood village with its own historic market.
+- **In Porto (Bonfim & Cedofeita):** Skip noisy, damp riverfront rooms in Ribeira. East of downtown, sunny **Bonfim** offers tiled nineteenth-century guesthouses for **€26 to €36/night**, while artsy **Cedofeita** puts independent galleries and €20 social hostels from our [budget stays under €25 guide](/guides/budget-stays-under-25) within a 12-minute walk of São Bento.
+- **In Lisbon (Arroios & Campo de Ourique):** Avoid flat-grid **Baixa** (overpriced) and **Bairro Alto** (street parties until 3 AM). **Arroios** along the green metro line delivers Lisbon's best €9 family *tascas* and sunny private guesthouse rooms, while leafy **Campo de Ourique** feels like a calm neighborhood village with its own historic market.
 
 ## Eating Cheap in Portugal: €9 *Prato do Dia* & *Pastelaria* Rules
 
-Never pay €16 for a hotel breakfast buffet. Stand at the stainless-steel counter (*ao balcão*—sitting at an outdoor sidewalk table often adds €0.50 to €1.50 per item!) of any neighborhood *pastelaria* and order a **bica** espresso (€0.90 to €1.10) or tall milky **galão** (€1.30) alongside a warm, cinnamon-dusted **pastel de nata** (€1.20).
+Never pay €16 for a hotel breakfast buffet. Stand at the stainless-steel counter (*ao balcão*, sitting at an outdoor sidewalk table often adds €0.50 to €1.50 per item!) of any neighborhood *pastelaria* and order a **bica** espresso (€0.90 to €1.10) or tall milky **galão** (€1.30) alongside a warm, cinnamon-dusted **pastel de nata** (€1.20).
 
 > **How laundry invented Portugal's favorite tart:** Back in the 18th century, monks at Lisbon's Jerónimos Monastery used massive quantities of egg whites to starch religious habits, leaving mountains of leftover yolks every week. Rather than waste them, they baked crispy custard tarts. And while strolling Lisbon's Chiado quarter, step inside **Livraria Bertrand**, recognized by Guinness as the **oldest continuously operating bookstore in the world** (open since 1732).
 

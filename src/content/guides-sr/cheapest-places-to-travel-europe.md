@@ -45,18 +45,18 @@ faq:
   - q: "Koje su apsolutno najjeftinije države za putovanje u Evropi u 2027. godini?"
     a: "Bugarska, Gruzija, Albanija, Bosna i Hercegovina i Severna Makedonija donose najniže realne troškove na terenu u 2027. godini, gde udobno putovanje izlazi 28 do 35 € dnevno uključujući udeo u privatnom pansionu, kuvane obroke u restoranima i međugradski prevoz."
   - q: "Da li može da se putuje po Evropi za 40 € dnevno bez spavanja u bučnim hostelima?"
-    a: "Da, veoma lako—ako biraš pametnu geografiju i pomeriš se 12 do 15 minuta hoda od glavnih istorijskih trgova. Porodični pansioni u Plovdivu, Beratu, Tbilisiju, Kadikoju (Istanbul) ili četvrti Kalsa u Palermu redovno izdaju uredne dvokrevetne sobe za 32 do 48 € po noći (16 do 24 € po osobi)."
+    a: "Da, veoma lako, ako biraš pametnu geografiju i pomeriš se 12 do 15 minuta hoda od glavnih istorijskih trgova. Porodični pansioni u Plovdivu, Beratu, Tbilisiju, Kadikoju (Istanbul) ili četvrti Kalsa u Palermu redovno izdaju uredne dvokrevetne sobe za 32 do 48 € po noći (16 do 24 € po osobi)."
   - q: "Koji meseci nude najbolji odnos lepog vremena i niskih cena u Evropi?"
     a: "Od kraja aprila do sredine juna i od sredine septembra do kraja oktobra. More u Grčkoj, na Siciliji, Malti i u Albaniji ostaje toplo za kupanje tokom rane jeseni, dok cene smeštaja padaju za 30 do 45% u odnosu na avgustovski špic."
   - q: "Da li isti roming paketi pokrivaju sve najjeftinije evropske destinacije?"
-    a: "Ne—i taj previd često pravi ogromne račune za telefon. Bugarska, Grčka, Italija, Španija, Portugal, Malta i Mađarska su u EU zoni, dok Turska, Gruzija, te zemlje Zapadnog Balkana imaju posebna pravila u zavisnosti od tvog operatera. Za Tursku i Gruziju obavezno aktiviraj eSIM pre sletanja."
+    a: "Ne, i taj previd često pravi ogromne račune za telefon. Bugarska, Grčka, Italija, Španija, Portugal, Malta i Mađarska su u EU zoni, dok Turska, Gruzija, te zemlje Zapadnog Balkana imaju posebna pravila u zavisnosti od tvog operatera. Za Tursku i Gruziju obavezno aktiviraj eSIM pre sletanja."
   - q: "Da li su vozovi ili autobusi isplativiji za jeftino putovanje kroz Evropu?"
     a: "U Italiji, Španiji, Portugalu, Mađarskoj i Bugarskoj državni regionalni vozovi kupljeni direktno kod nacionalnih železnica obično su jeftiniji i znatno udobniji. Širom Zapadnog Balkana i u delovima kontinentalne Grčke međugradski autobusi ostaju glavna i najpovoljnija mreža."
 ---
 
 Otvaranje mape hotela za Pariz, Amsterdam ili razvikana letovališta usred jula lako natera putnika da pomisli kako za odmor u Evropi danas treba korporativna kartica. Kada obične sobe sa tri zvezdice pređu 210 € za noć, a mlak sendvič u muzeju košta 16 €, zaklapanje laptopa deluje sasvim razumno.
 
-Srećom, **jeftino putovanje Evropom u 2027. godini uopšte nije nestalo**—samo se pomerilo ka jugoistoku i nagrađuje putnike koji avgustovsku gužvu zamene majskim suncem ili toplim oktobrom. Svaki **Prijatan budžet** u nastavku pokriva polovinu čiste dvokrevetne sobe u pansionu (ili krevet u butik hostelu solo), doručak iz pekare, topao lokalni obrok, kafu, prevoz i jednu ulaznicu ili trajekt dnevno, bez leta. Proveri svoje datume u našem [kalkulatoru troškova putovanja po Evropi](/sr/calculator).
+Srećom, **jeftino putovanje Evropom u 2027. godini uopšte nije nestalo**, samo se pomerilo ka jugoistoku i nagrađuje putnike koji avgustovsku gužvu zamene majskim suncem ili toplim oktobrom. Svaki **Prijatan budžet** u nastavku pokriva polovinu čiste dvokrevetne sobe u pansionu (ili krevet u butik hostelu solo), doručak iz pekare, topao lokalni obrok, kafu, prevoz i jednu ulaznicu ili trajekt dnevno, bez leta. Proveri svoje datume u našem [kalkulatoru troškova putovanja po Evropi](/sr/calculator).
 
 ## Glavna tabela cena za 2027: Najjeftinije evropske destinacije
 
@@ -90,7 +90,7 @@ Tbilisi spaja drvene balkone i sumporna kupatila sa cenama za dugi ostanak. Slet
 
 ### 3. Zapadni Balkan: Ohrid, Sarajevo i Berat (32 do 35 € dnevno)
 
-Zaobiđi letovališta od 160 € i poveži **Ohridsko jezero**, **Sarajevo** i **Berat** autobusom i vozom. U ohridskoj **Varoši** sobe iznad kristalnih drvenih ponta koštaju oko 28 € van avgusta. U Sarajevu kafa iz džezve (1,80 €) i jutarnji voz za 7,20 € kroz kanjon Neretve do Mostara ostaju nepobediva klasika, dok južnije od Berata uvale oko **Himare** nude tirkizno Jonsko more bez skupih ležaljki — pročitaj naš poseban [vodič i cene u Albaniji za 34 €/dan](/sr/guides/albania-budget-guide) kao i kompletan [vodič za Balkan za 35 € dnevno](/sr/guides/balkans-budget-guide).
+Zaobiđi letovališta od 160 € i poveži **Ohridsko jezero**, **Sarajevo** i **Berat** autobusom i vozom. U ohridskoj **Varoši** sobe iznad kristalnih drvenih ponta koštaju oko 28 € van avgusta. U Sarajevu kafa iz džezve (1,80 €) i jutarnji voz za 7,20 € kroz kanjon Neretve do Mostara ostaju nepobediva klasika, dok južnije od Berata uvale oko **Himare** nude tirkizno Jonsko more bez skupih ležaljki, pročitaj naš poseban [vodič i cene u Albaniji za 34 €/dan](/sr/guides/albania-budget-guide) kao i kompletan [vodič za Balkan za 35 € dnevno](/sr/guides/balkans-budget-guide).
 
 <div class="inline-pair">
   <figure class="inline-postcard">
@@ -103,7 +103,7 @@ Zaobiđi letovališta od 160 € i poveži **Ohridsko jezero**, **Sarajevo** i *
   </figure>
 </div>
 
-### 4. Istanbul, Turska (34 do 36 € dnevno — u lokalnom ritmu)
+### 4. Istanbul, Turska (34 do 36 € dnevno, u lokalnom ritmu)
 
 Istanbul je skup samo ako spavaš kraj Plave džamije i kupuješ ulaznice od 50 € svakog dana. Pređi na azijsku stranu u **Kadikoj (Jeldeđirmeni ili Moda)** gde su sobe 35% povoljnije. Prisloni **Istanbulkart** na javne **Şehir Hatları** trajekte (~1,10 €), ručaj kuvana jela u *esnaf lokantası* restoranima za 5 € i instaliraj turski eSIM kod kuće. Ceo plan je u našem [vodiču za Istanbul za 36 € dnevno](/sr/guides/istanbul-budget-guide).
 
@@ -117,7 +117,7 @@ Drugi grad Grčke nudi najbolju svakodnevnu hranu na Egeju bez ostrvskih marži.
 
 ### 6. Atina i egejska ostrva sporim trajektom (42 € dnevno)
 
-Spoji mirni **Kukaki** ili **Pangrati** u Atini sa palubnom kartom iz Pireja kupljenom direktno kod Blue Star ili Saronic Ferries prevoznika (bez provizije posrednika od 6 €). **Agistri, Egina i Naksos u maju ili oktobru** nude bele luke bez šoka sa Mikonosa—detalji u našem [vodiču za Atinu i grčka ostrva](/sr/guides/athens-greek-islands-budget-guide).
+Spoji mirni **Kukaki** ili **Pangrati** u Atini sa palubnom kartom iz Pireja kupljenom direktno kod Blue Star ili Saronic Ferries prevoznika (bez provizije posrednika od 6 €). **Agistri, Egina i Naksos u maju ili oktobru** nude bele luke bez šoka sa Mikonosa, detalji u našem [vodiču za Atinu i grčka ostrva](/sr/guides/athens-greek-islands-budget-guide).
 
 ### 7. Palermo i zapadna Sicilija, Italija (42 € dnevno)
 
@@ -125,11 +125,11 @@ Spavaj u mirnoj **Kalsi** ili oko **Politeame** (daleko od noćne buke Vučirije
 
 ### 8. Budimpešta, Mađarska (43 € dnevno)
 
-Zameni Vaci ulicu dvorišnim stanovima u **Ujlipotvarošu (XIII okrug)** ili **Palata četvrti**. Uzmi petnaestodnevnu kartu u aplikaciji **BudapestGO** (~16 €), kupaj se radnim jutrom u **banji Lukač** i traži dvodelni *napi menü* ručak od 7 € uz trikove iz [vodiča za jeftinu hranu u skupim gradovima](/sr/guides/eat-cheap-expensive-europe-cities) — ceo plan čeka te u našem [vodiču za Budimpeštu za 44 €/dan](/sr/guides/budapest-budget-guide).
+Zameni Vaci ulicu dvorišnim stanovima u **Ujlipotvarošu (XIII okrug)** ili **Palata četvrti**. Uzmi petnaestodnevnu kartu u aplikaciji **BudapestGO** (~16 €), kupaj se radnim jutrom u **banji Lukač** i traži dvodelni *napi menü* ručak od 7 € uz trikove iz [vodiča za jeftinu hranu u skupim gradovima](/sr/guides/eat-cheap-expensive-europe-cities), ceo plan čeka te u našem [vodiču za Budimpeštu za 44 €/dan](/sr/guides/budapest-budget-guide).
 
 ### 9. Andaluzija, Španija (45 € dnevno)
 
-U četvrti **Realeho u Granadi** piće od 2,80 € i dalje donosi besplatan topao tapas. Poveži Granadu, **Kordobu** i seviljsku **Trijanu** u proleće ili kasnu jesen ranim kartama za **Renfe Media Distancia** vozove ili **ALSA** autobuse—čitaj naš [prolećni vodič za Andaluziju](/sr/guides/andalusia-spring-budget-guide).
+U četvrti **Realeho u Granadi** piće od 2,80 € i dalje donosi besplatan topao tapas. Poveži Granadu, **Kordobu** i seviljsku **Trijanu** u proleće ili kasnu jesen ranim kartama za **Renfe Media Distancia** vozove ili **ALSA** autobuse, čitaj naš [prolećni vodič za Andaluziju](/sr/guides/andalusia-spring-budget-guide).
 
 ### 10. Malta, Gozo i Portugal van špica sezone (46 do 48 € dnevno)
 

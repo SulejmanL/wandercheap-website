@@ -34,7 +34,7 @@ faq:
 
 Neki od najtužnijih obroka na svetu koštaju 38 € i dolaze sa direktnim pogledom na čuvenu fontanu, izbledelim plastificiranim menijem prevedenim na šest jezika i konobarom na ulazu koji prolaznicima maše tabletom kao kontrolor leta.
 
-Skreni samo dve ulice niže u miran stambeni sokak i videćeš mali pult sa četiri rasparene stolice gde kuvarica iz velikog lonca sipa vrelu mirisnu čorbu za 4 € ili vadi tek pečenu lepinju sa žara — obrok toliko dobar da ćeš ga prepričavati još tri zime kasnije.
+Skreni samo dve ulice niže u miran stambeni sokak i videćeš mali pult sa četiri rasparene stolice gde kuvarica iz velikog lonca sipa vrelu mirisnu čorbu za 4 € ili vadi tek pečenu lepinju sa žara, obrok toliko dobar da ćeš ga prepričavati još tri zime kasnije.
 
 Znati **kako jesti jeftino na putu** nikada ne znači gladovati uz suvi keks na krevetu u hostelu. Bilo da obilaziš noćne bazare Azije, balkanske pekare ili prilagođavaš ova pravila uz naš vodič [kako jesti jeftino u skupim evropskim gradovima](/sr/guides/eat-cheap-expensive-europe-cities), **pravilo ulične hrane od 10 €** omogućava ti da jedeš svežije, bezbednije i neuporedivo ukusnije od turista koji troše četiri puta više.
 
@@ -46,14 +46,14 @@ Zameni turističke navike ovim trodelnim lokalnim ritmom:
 
 1. **Jutarnji start iz pekare i sa pijace za 2,50 €:** Preskoči skupe „brunch“ kafiće. Prošetaj kroz jutarnju gradsku pijacu po kesicu zrelih breskvi ili smokava (1,00 €), uzmi vruće lisnato pecivo iz komšijske pekare (1,20 €) i popij espreso s nogu za šankom kao lokalac (1,10 €).
 2. **Podnevni ulični specijalista ili radnička menza za 3,50 do 4,50 €:** Prati zanatlije, studente i taksiste oko 12:30 do prozorčića sa brzim prometom, turskih *esnaf lokantası* domaćih kuhinja ili poljskih *bar mleczny* mlečnih barova.
-3. **Večernja šetnja kroz ulični market za 3,50 do 4,50 €:** Pretvori večeru u opuštenu šetnju od dve ili tri tezge — jedan vreo ražnjić ili činija supe, jedna hrskava punjena lepinja i svež lokalni kolač.
+3. **Večernja šetnja kroz ulični market za 3,50 do 4,50 €:** Pretvori večeru u opuštenu šetnju od dve ili tri tezge, jedan vreo ražnjić ili činija supe, jedna hrskava punjena lepinja i svež lokalni kolač.
 
-| Region i primer grada | Jutro (~2,50 €) | Ručak (3,50–4,50 €) | Večera (3,50–4,50 €) | Stvarni dnevni zbir u 2027. |
+| Region i grad | Jutro | Ručak | Večera | Dnevni zbir |
 | :--- | :--- | :--- | :--- | :--- |
-| **Severni Tajland** (Čijang Maj) | Sojino mleko, uštipci i mango (1,60 €) | Činija *Khao Soi* kari nudli (1,80 €) | Noćni bazar: grilovano meso, lepljivi pirinač i šejk (3,20 €) | **6,60 € / dan** |
-| **Turska i Balkan** (Istanbul / Sarajevo) | Susam *simit*, sir i čaj u čašici (1,90 €) | *Esnaf lokantası* čorba od sočiva i đuveč (4,20 €) | Svež *balik ekmek* riblji sendvič sa žara (4,10 €) | **10,20 € / dan** |
-| **Južna Evropa** (Sicilija / Grčka) | Topla *bugaca* ili kroasan + espreso (2,80 €) | Dva *suvlakija* u piti ili punjena *arancina* (4,20 €) | Večernji ulični *pane e panelle* + kanoli (4,50 €) | **11,50 € / dan** |
-| **Centralna Evropa** (Krakov / Varšava) | Pekarsko pecivo *drożdżówka* + kafa (2,60 €) | Mlečni bar: čorba od paradajza + *pierogi* (4,40 €) | Hrskava zapečena *zapiekanka* u Kazimježu (3,80 €) | **10,80 € / dan** |
+| **Severni Tajland** (Čijang Maj) | Sojino mleko i mango (1,60 €) | *Khao Soi* kari nudle (1,80 €) | Noćni bazar: roštilj i šejk (3,20 €) | **6,60 € / dan** |
+| **Turska i Balkan** (Istanbul) | *Simit*, sir i čaj (1,90 €) | *Esnaf* čorba i đuveč (4,20 €) | *Balik ekmek* sa žara (4,10 €) | **10,20 € / dan** |
+| **Južna Evropa** (Sicilija / Grčka) | *Bugaca* + espreso (2,80 €) | 2 *suvlakija* ili *arancina* (4,20 €) | *Pane e panelle* + kanoli (4,50 €) | **11,50 € / dan** |
+| **Centralna Evropa** (Krakov) | Pecivo + kafa (2,60 €) | Mlečni bar: čorba + *pierogi* (4,40 €) | Hrskava *zapiekanka* (3,80 €) | **10,80 € / dan** |
 
 Svako jelo iz drugog reda tabele možeš isprobati uživo prateći naš [budžet vodič za Istanbul](/sr/guides/istanbul-budget-guide), gde skromne zanatske lokante u sporednim ulicama redovno nadmašuju skupe restorane sa pogledom na Bosfor.
 
@@ -64,9 +64,9 @@ Pre nego što sedneš u bilo koji nepoznat lokal, uradi petosekundnu proveru sa 
 - **Crvene zastavice (produži dalje):** Izbledele slike 45 jela na izlogu, promotor koji vuče prolaznike za rukav, *„Paelja + Pad Thai + Burgeri + Suši“* iz iste kuhinje ili riba bez jasne cene („na 100 grama“).
 - **Zelene zastavice (privuci stolicu):** Jelovnik od **3 do 6 jela** usavršavan decenijama, kredom ispisana tabla na lokalnom jeziku, vidljive sveže namirnice i stolovi puni lokalnih porodica i dostavljača.
 
-U Čijang Maju, Sarajevu, Lisabonu i Meksiko Sitiju **specijalisti uvek pobeđuju svaštare**. Radnja koja kuva samo jednu supu ili peče dve pite nema stare zalihe u zamrzivaču — sve ide sa jutarnje pijace u lonac pa u tanjir za par sati, na čemu počiva i naš [budžet vodič za severni Tajland](/sr/guides/northern-thailand-budget-guide).
+U Čijang Maju, Sarajevu, Lisabonu i Meksiko Sitiju **specijalisti uvek pobeđuju svaštare**. Radnja koja kuva samo jednu supu ili peče dve pite nema stare zalihe u zamrzivaču, sve ide sa jutarnje pijace u lonac pa u tanjir za par sati, na čemu počiva i naš [budžet vodič za severni Tajland](/sr/guides/northern-thailand-budget-guide).
 
-> **Zanimljivost:** [Mišlenov vodič](https://guide.michelin.com) okončao je raspravu o belim stolnjacima kada je dodelio Mišlenove zvezdice uličnim tezgama u Bangkoku i Singapuru — uključujući **ulični vok Jay Fai** i **Hill Street Tai Hwa Pork Noodle**, gde činija sa zvezdicom kreće od 8 SGD (~5,50 €). Majstorstvo je u ponavljanju, ne u kristalnim čašama.
+> **Zanimljivost:** [Mišlenov vodič](https://guide.michelin.com) okončao je raspravu o belim stolnjacima kada je dodelio Mišlenove zvezdice uličnim tezgama u Bangkoku i Singapuru, uključujući **ulični vok Jay Fai** i **Hill Street Tai Hwa Pork Noodle**, gde činija sa zvezdicom kreće od 8 SGD (~5,50 €). Majstorstvo je u ponavljanju, ne u kristalnim čašama.
 
 <figure class="inline-postcard">
   <img src="/images/inline/street-market.webp" alt="Večernje tezge uličnog marketa pod šarenim tendama sa lokalcima okupljenim oko malih stolova" width="720" height="480" loading="lazy" decoding="async" />
@@ -80,13 +80,13 @@ Koliko god zvučalo paradoksalno, putnici mnogo češće pokvare stomak na hotel
 Prati ove proverene **savete za bezbednost ulične hrane** bilo gde u svetu:
 
 1. **Veruj visokoj temperaturi (>75°C), preskoči mlake vitrine:** Užaren vok, ključala čorba i vreo žar uništavaju bakterije u sekundi. Ne uzimaj pržena peciva koja satima stoje mlaka.
-2. **Prati ko dira novac, a ko hranu:** Najčistije tezge dele posao — jedan peče, drugi vraća kusur. Zaobiđi prodavca koji istom rukavicom broji keš i slaže hladan sendvič.
+2. **Prati ko dira novac, a ko hranu:** Najčistije tezge dele posao, jedan peče, drugi vraća kusur. Zaobiđi prodavca koji istom rukavicom broji keš i slaže hladan sendvič.
 3. **Oljušti voće i proveri led:** Tamo gde česmovača nije za piće biraj celo voće oljušteno pred tobom, a u piću traži valjkasti fabrički led sa rupom u sredini od prečišćene vode.
 4. **Jedi po lokalnom satu:** Praćenje lokalnog špica garantuje sveže ture hrane, što najbolje pokazuju naš [budžet vodič za Solun](/sr/guides/thessaloniki-greece-budget-guide) i [ulične pijace Palerma stare hiljadu godina](/sr/guides/palermo-sicily-budget-guide).
 
 | Doba dana | Šta se dešava iza pulta | Bezbednost i budžet presuda |
 | :--- | :--- | :--- |
-| **12:00 do 13:45 (Lokalni špic ručka)** | Gorionici rade na maksimumu, nove šerpe izlaze na 10 minuta | **Najbezbednije i najukusnije** — stani u najduži lokalni red |
+| **12:00 do 13:45 (Lokalni špic ručka)** | Gorionici rade na maksimumu, nove šerpe izlaze na 10 minuta | **Najbezbednije i najukusnije:** stani u najduži lokalni red |
 | **15:30 do 17:00 (Mrtvo popodne)** | Ostaci od ručka hlade se u rizičnoj temperaturnoj zoni | **Preskoči gotove vitrine**; naruči samo ono što se peče sad za tebe |
 | **18:30 do 21:30 (Večernji talas bazara)** | Sveža večernja priprema, užaren roštilj, ogroman obrt | **Čista magija ulične hrane** |
 
@@ -95,14 +95,14 @@ Prati ove proverene **savete za bezbednost ulične hrane** bilo gde u svetu:
 Ne moraš dve nedelje da jedeš isključivo s nogu da bi sačuvao budžet. Iskusni putnici spajaju ulične zalogaje sa dve pametne restoranske poluge:
 
 - **Prebaci odlazak u restoran na ručak od utorka do petka:** Širom Španije (*menú del día*, 11–14 €), Portugala (*prato do dia*, 8,50–11 €), Italije (*menù fisso*, 10–13 €) i Francuske (*formule midi*), porodični bistroi služe obilan ručak od dva ili tri jela sa hlebom i pićem u pola cene koju taj isti restoran naplaćuje u 20:30 uveče.
-- **Matematika porcija za parove i solo putnike:** Putovanje udvoje otključava sjajno deljenje porcija — u Portugalu naručivanje jedne *meia dose* (pola porcije) grilovane ribe ili svinjetine *alentejana* redovno stiže na ovalnom tanjiru dovoljnom da nahrani dve gladne odrasle osobe za ukupno 11 €. Solo putnici pobeđuju tako što bez čekanja sednu za šank u barovima sa nudlama i koriste frižider u smeštaju iz našeg [vodiča za jeftin smeštaj ispod 25 €](/sr/guides/budget-stays-under-25) za pijačni doručak od 2 €.
+- **Matematika porcija za parove i solo putnike:** Putovanje udvoje otključava sjajno deljenje porcija, u Portugalu naručivanje jedne *meia dose* (pola porcije) grilovane ribe ili svinjetine *alentejana* redovno stiže na ovalnom tanjiru dovoljnom da nahrani dve gladne odrasle osobe za ukupno 11 €. Solo putnici pobeđuju tako što bez čekanja sednu za šank u barovima sa nudlama i koriste frižider u smeštaju iz našeg [vodiča za jeftin smeštaj ispod 25 €](/sr/guides/budget-stays-under-25) za pijačni doručak od 2 €.
 
 ## 5. Skupe greške sa hranom na putovanju koje treba izbeći u 2027.
 
 Sačuvaj svoj dnevni prosek od 10 do 12 € tako što ćeš izbeći ove klasične naduvavače računa:
 
 - **Izbegni „porez na baštensku stolicu“ za kafu:** U Italiji, Francuskoj i Španiji espreso za šankom (*al banco*) košta **1,20 do 1,50 €**, dok sto na trgu diže cenu na **4,50 €+**.
-- **Vrati nenaručen hleb i masline:** U Portugalu (*couvert*) i delovima južne Evrope predjela na stolu dodaju 3 do 6 € na račun ako ih otvoriš — ljubazno reci *„Não, obrigado“*.
+- **Vrati nenaručen hleb i masline:** U Portugalu (*couvert*) i delovima južne Evrope predjela na stolu dodaju 3 do 6 € na račun ako ih otvoriš, ljubazno reci *„Não, obrigado“*.
 - **Nosi sitan keš:** Usitni novčanice od 50 € u supermarketu pre jutarnje pijace.
 
 <div class="field-box">

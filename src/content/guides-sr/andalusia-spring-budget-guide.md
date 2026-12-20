@@ -88,7 +88,7 @@ Vožnja kroz staru Granadu ili Kordobu skupa je zamka: kamere u zonama niskih em
 
 ### Gde jesti besplatne tapase (i zašto zaobići Calle Navas)
 
-Granada je jedan od poslednjih gradova Španije gde **uz svako piće za šankom automatski stiže besplatan tanjir tople hrane**. Naruči točeno pivo (*caña*), *tinto de verano*, čašu Rioje ili bezalkoholni *mosto* za **2,60 do 3,20 €**, i stiže prva runda — dimljene *migas* mrvice ili dinstana svinjetina. Uz drugo piće kuhinja pojačava drugu rundu na prženi patlidžan sa medom od šećerne trske (*berenjenas con miel*), a uz treće stiže topli mini *bocadillo*.
+Granada je jedan od poslednjih gradova Španije gde **uz svako piće za šankom automatski stiže besplatan tanjir tople hrane**. Naruči točeno pivo (*caña*), *tinto de verano*, čašu Rioje ili bezalkoholni *mosto* za **2,60 do 3,20 €**, i stiže prva runda, dimljene *migas* mrvice ili dinstana svinjetina. Uz drugo piće kuhinja pojačava drugu rundu na prženi patlidžan sa medom od šećerne trske (*berenjenas con miel*), a uz treće stiže topli mini *bocadillo*.
 
 Zaobiđi **Calle Navas** i bašte tik uz Katedralu gde konobari guraju plaćene tanjire od 18 €. Umesto toga obiđi **Campo del Príncipe** i **Calle Molinos** u Realeju, stare šankove u **Calle Virgenes** ili studentsku **Calle Gonzalo Gallas**, gde si sa 9 € potpuno sit. Jutra započni pre 11:00 u komšijskoj *kafeteriji* uz *café con leche* i *media tostada con tomate y aceite* za **2,80 €**.
 
@@ -131,7 +131,7 @@ Produži u kvart **San Basilio**, gde beli zidovi nose stotine plavih saksija sa
 - **4. dan · Put za Kordobu:** Jutarnji ALSA bus ili Renfe Avant voz za Kordobu; šetnja preko Rimskog mosta u zlatni sat.
 - **5. dan · Besplatna Meskita i dvorišta:** Ulaz u Meskitu u 08:30 gratis, Calleja de las Flores, cvetni San Basilio i *salmorejo* za ručak.
 - **6. dan · Ruševine Medina Azahara:** Lokalni autobus do iskopanog kalifatskog grada **Medina Azahara** (besplatno za EU građane, 1,50 € za ostale).
-- **7. dan · Brzi voz nazad u Malagu:** 50 minuta Renfe Avant vozom do Malage na *espeto de sardinas* (4,50 €) na plaži — ili produži zapadno u [Portugal van sezone](/sr/guides/shoulder-season-portugal).
+- **7. dan · Brzi voz nazad u Malagu:** 50 minuta Renfe Avant vozom do Malage na *espeto de sardinas* (4,50 €) na plaži, ili produži zapadno u [Portugal van sezone](/sr/guides/shoulder-season-portugal).
 
 <div class="field-box">
   <p class="field-box-title">Besplatan trenutak koji vredi</p>

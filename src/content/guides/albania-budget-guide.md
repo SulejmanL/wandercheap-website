@@ -44,7 +44,7 @@ budgetTiers:
     vibe: "Amalfi-grade water clarity and mountain-village hospitality without Western resort bills."
 faq:
   - q: "Is Albania still cheap to visit in 2027, or has it gotten expensive?"
-    a: "Albania remains one of Europe's best-value destinations at €32 to €40 per day—provided you avoid peak-August beach clubs in Ksamil and Dhërmi, where mandatory sunbed sets now cost €25 to €40. Visit in May, June, September, or early October and base yourself in Himarë, Qeparo, Berat, and Gjirokastër for €36 to €48 private double rooms (€18 to €24 per person) and €9 seafood dinners."
+    a: "Albania remains one of Europe's best-value destinations at €32 to €40 per day, provided you avoid peak-August beach clubs in Ksamil and Dhërmi, where mandatory sunbed sets now cost €25 to €40. Visit in May, June, September, or early October and base yourself in Himarë, Qeparo, Berat, and Gjirokastër for €36 to €48 private double rooms (€18 to €24 per person) and €9 seafood dinners."
   - q: "Can you travel Albania and the Albanian Riviera without a car?"
     a: "Yes. Frequent intercity coaches connect Tirana's South & North Bus Terminal with Berat (€5–€6), Gjirokastër (€12), Himarë (€12–€14), and Sarandë (€15–€17), and the Llogara Tunnel has cut coastal travel times noticeably. Check schedules on Gjirafa Travel and carry cash in Albanian Lek (ALL) to pay the conductor onboard."
   - q: "Which airport is best for the Albanian Riviera: Tirana (TIA) or Corfu (CFU)?"
@@ -59,15 +59,15 @@ faq:
 
 Every summer, viral short-form videos dub the **Albanian Riviera** "the Maldives of Europe," showing wooden piers over neon-turquoise water alongside captions claiming a full luxury vacation costs twelve dollars. Then July travelers step off the ferry into **Ksamil**, get quoted €35 for two wooden sunbeds wedged elbow-to-elbow under loud club speakers, and wonder if the whole **Albania on a budget** story expired years ago.
 
-Here is the honest 2027 ground truth: **is Albania cheap?** Yes—overwhelmingly so, earning a top podium spot in our ranking of [the cheapest places to travel in Europe](/guides/cheapest-places-to-travel-europe)—as long as you skip two overhyped August resort pockets and time your trip for **May, June, September, or early October**. Step one bay north to **Himarë**, pair the Ionian coast with the thousand white Ottoman windows of **Berat** and slate-roofed **Gjirokastër**, and your realistic **Albania travel cost** lands right around **€34 a day** per person without renting a car. Run your exact dates and departure airport in our [trip cost calculator](/calculator?dest=albania) before locking in flights.
+Here is the honest 2027 ground truth: **is Albania cheap?** Yes, overwhelmingly so, earning a top podium spot in our ranking of [the cheapest places to travel in Europe](/guides/cheapest-places-to-travel-europe), as long as you skip two overhyped August resort pockets and time your trip for **May, June, September, or early October**. Step one bay north to **Himarë**, pair the Ionian coast with the thousand white Ottoman windows of **Berat** and slate-roofed **Gjirokastër**, and your realistic **Albania travel cost** lands right around **€34 a day** per person without renting a car. Run your exact dates and departure airport in our [trip cost calculator](/calculator?dest=albania) before locking in flights.
 
 ## Two Cheap Airport Gateways: Tirana (TIA) vs. The Corfu Ferry Shortcut
 
 Because Albania stretches north-to-south along mountain ridges, picking the right landing strip saves five hours on a bus:
 
-1. **Tirana International Airport (TIA) — Ultra-Low-Cost Hub:** Wizz Air and Ryanair treat Tirana like Southeastern Europe's bargain mega-hub, routinely dropping round-trip fares under €45 when booked with our [European budget airlines guide](/guides/europe-budget-airlines-guide). Walk outside arrivals to the **Luna Travel Airport Shuttle** (runs 24/7 every hour on the hour to Skanderbeg Square / National Opera in **30 minutes for `400 ALL` / `€4.00`**), skipping the €22–€25 airport taxi.
-2. **Corfu Airport, Greece (CFU) + Sarandë Ferry — The Riviera Shortcut:** Heading straight for the southern beaches, Butrint ruins, and Gjirokastër? Check seasonal low-cost flights into **Corfu (`CFU`)**. From Corfu's New Port, **[Finikas Lines](https://www.finikas-lines.com)** and **Ionian Seaways** hydrofoils and ferries cross the narrow strait into **Sarandë** in **35 to 70 minutes for `€19 to €25`** (*remember Albania sits one hour behind Greek time and requires a passport or eligible national ID check at the pier!*).
-3. **Best of Both Worlds (Open-Jaw):** Fly into **Tirana (`TIA`)**, travel south overland through Berat and Himarë with an [underseat cabin backpack](/guides/underseat-backpack-packing-guide), and fly home out of **Corfu (`CFU`)**—zero backtracking.
+1. **Tirana International Airport (TIA) (Ultra-Low-Cost Hub):** Wizz Air and Ryanair treat Tirana like Southeastern Europe's bargain mega-hub, routinely dropping round-trip fares under €45 when booked with our [European budget airlines guide](/guides/europe-budget-airlines-guide). Walk outside arrivals to the **Luna Travel Airport Shuttle** (runs 24/7 every hour on the hour to Skanderbeg Square / National Opera in **30 minutes for `400 ALL` / `€4.00`**), skipping the €22–€25 airport taxi.
+2. **Corfu Airport, Greece (CFU) + Sarandë Ferry (The Riviera Shortcut):** Heading straight for the southern beaches, Butrint ruins, and Gjirokastër? Check seasonal low-cost flights into **Corfu (`CFU`)**. From Corfu's New Port, **[Finikas Lines](https://www.finikas-lines.com)** and **Ionian Seaways** hydrofoils and ferries cross the narrow strait into **Sarandë** in **35 to 70 minutes for `€19 to €25`** (*remember Albania sits one hour behind Greek time and requires a passport or eligible national ID check at the pier!*).
+3. **Best of Both Worlds (Open-Jaw):** Fly into **Tirana (`TIA`)**, travel south overland through Berat and Himarë with an [underseat cabin backpack](/guides/underseat-backpack-packing-guide), and fly home out of **Corfu (`CFU`)**, zero backtracking.
 
 ## Himarë vs. Sarandë vs. Ksamil: Where Your Euros Actually Go Further
 
@@ -75,18 +75,18 @@ Choosing the wrong Riviera base is the number-one reason visitors overspend on t
 
 | Coastal Base | Cozy Private Room (May/Jun/Sept) | Free Towel-Space Beaches? | Vibe & Budget Verdict |
 | :--- | :--- | :--- | :--- |
-| **Himarë** *(Our #1 Pick)* | **€34–€48** double (€17–€24/pp) | **Yes — plenty** at Spile, Potam & wide Livadhi Beach | Laid-back Greek-Albanian village promenade, €2 gyros, crystal pebble coves, easy buses. |
-| **Qeparo & Borsh** | **€30–€42** double (€15–€21/pp) | **Yes — 7 km** of uncrowded Ionian shingle | Ultra-quiet slow-travel bays 15–25 min south of Himarë; fewer buses, maximum peace. |
+| **Himarë** *(Our #1 Pick)* | **€34–€48** double (€17–€24/pp) | **Yes, plenty** at Spile, Potam & wide Livadhi Beach | Laid-back Greek-Albanian village promenade, €2 gyros, crystal pebble coves, easy buses. |
+| **Qeparo & Borsh** | **€30–€42** double (€15–€21/pp) | **Yes, 7 km** of uncrowded Ionian shingle | Ultra-quiet slow-travel bays 15–25 min south of Himarë; fewer buses, maximum peace. |
 | **Sarandë** | **€36–€52** double (€18–€26/pp) | Limited narrow town strips | High-rise harbor city; practical 1-night transit hub for Corfu ferries & Blue Eye buses, less cozy. |
 | **Ksamil** | **€55–€110+** double | **Almost none** in summer (€20–€40 sunbed sets) | Stunning pale-sand islets *only* in early May or October; overcrowded & overpriced June–August. |
 
 ## Albania Without a Car: How Buses & *Furgons* Really Work in 2027
 
-Renting a car in Albania adds €30 to €45/day plus spirited roundabout improvisation—worth considering only if three or four of you are splitting costs to hop hidden Riviera coves (in which case, skip airport desks that freeze €1,000 credit-card holds and compare local no-deposit fleets on [Localrent](https://localrent.tpo.mx/QJnmxq9h)). For solo travelers and couples, traveling **Albania by bus** is cheap, safe, and social once you know three local mechanics:
+Renting a car in Albania adds €30 to €45/day plus spirited roundabout improvisation, worth considering only if three or four of you are splitting costs to hop hidden Riviera coves (in which case, skip airport desks that freeze €1,000 credit-card holds and compare local no-deposit fleets on [Localrent](https://localrent.tpo.mx/QJnmxq9h)). For solo travelers and couples, traveling **Albania by bus** is cheap, safe, and social once you know three local mechanics:
 
-- **Use [Gjirafa Travel](https://travel.gjirafa.com) for Timetables, Pay Cash Onboard:** Gjirafa aggregates up-to-date departure times across Albania. Even if a route displays an online ticket option, 95% of domestic drivers expect **cash in Albanian Lek (`ALL`)** collected mid-ride by the assistant—no printing drama.
+- **Use [Gjirafa Travel](https://travel.gjirafa.com) for Timetables, Pay Cash Onboard:** Gjirafa aggregates up-to-date departure times across Albania. Even if a route displays an online ticket option, 95% of domestic drivers expect **cash in Albanian Lek (`ALL`)** collected mid-ride by the assistant, no printing drama.
 - **Tirana's South & North Bus Terminal (*Terminali Jug-Veri*):** Intercity buses to Berat, Himarë, Sarandë, Gjirokastër, and Shkodër depart from this open-air hub near the Kamëz turnoff, 5 km northwest of Skanderbeg Square. Hop the green **Instituti / Kamëz city bus** near the National Museum (`40 ALL` / `€0.40`, cash to the roaming conductor) and hop off right across from the rows of coaches with destination placards in their windshields.
-- **Faster Riviera Rides via the Llogara Tunnel:** Coaches from Tirana and Vlorë down to Drymades and Himarë now zip through the **6-kilometer Llogara Tunnel** instead of grinding over the 1,027m mountain pass in summer traffic—trimming coastal bus journeys to roughly **4 to 4.5 hours (`1,200–1,400 ALL` / `€12–€14`)**.
+- **Faster Riviera Rides via the Llogara Tunnel:** Coaches from Tirana and Vlorë down to Drymades and Himarë now zip through the **6-kilometer Llogara Tunnel** instead of grinding over the 1,027m mountain pass in summer traffic, trimming coastal bus journeys to roughly **4 to 4.5 hours (`1,200–1,400 ALL` / `€12–€14`)**.
 
 ## 8-Day Car-Free Albania Itinerary (Tirana → Berat → Gjirokastër → Himarë)
 
@@ -102,14 +102,14 @@ Ride a morning coach south from Tirana (`500–600 ALL` / `€5–€6`, 2 hours
 
 <figure class="inline-postcard">
   <img src="/images/inline/berat-windows.webp" alt="Historic white Ottoman stone houses with rows of wooden windows climbing the hillside of Mangalem in Berat, Albania" width="720" height="480" loading="lazy" decoding="async" />
-  <figcaption>Sleeping in a restored family stone house in Berat's Gorica or Mangalem quarter costs €18 to €24 per person—homemade breakfast included.</figcaption>
+  <figcaption>Sleeping in a restored family stone house in Berat's Gorica or Mangalem quarter costs €18 to €24 per person, homemade breakfast included.</figcaption>
 </figure>
 
 - **Where to Sleep:** Cross the pedestrian footbridge into quieter **Gorica** (facing Mangalem's glowing windows at dusk) or climb halfway up **Mangalem**. Family-run stone guesthouses routinely include huge courtyard breakfasts of warm *petulla* (fried dough), local white cheese, boiled eggs, and homemade fig jam inside a **`€36–€46` double room**.
 - **Berat Castle (*Kalaja*) Sunset:** Unlike frozen museum fortresses, families still live and run lace stalls and tiny cafés inside Berat's hilltop citadel (`400 ALL` / `€4` daytime entry; the main gate stays open free in the evening for golden-hour walks over the valley). Join locals along Bulevardi Republika at 7:00 PM for the nightly *xhiro* evening promenade.
 
 ### Day 5: Gjirokastër's Silver Slate Roofs (Optional Inland Gem)
-Catch the direct midday bus from Berat to **Gjirokastër** (`900–1,000 ALL` / `€9–€10`, ~3 hours). Perched high above the Drino Valley, Gjirokastër swaps Berat's white walls for fortress-like stone tower houses (*kullë*) topped with heavy grey limestone slates. Try Gjirokastër's signature *qifqi* (crispy herb-and-rice balls baked in a dimpled iron pan, `400 ALL` / `€4`) before riding the 75-minute mountain bus over to Sarandë and up the coast—or straight onward to Himarë.
+Catch the direct midday bus from Berat to **Gjirokastër** (`900–1,000 ALL` / `€9–€10`, ~3 hours). Perched high above the Drino Valley, Gjirokastër swaps Berat's white walls for fortress-like stone tower houses (*kullë*) topped with heavy grey limestone slates. Try Gjirokastër's signature *qifqi* (crispy herb-and-rice balls baked in a dimpled iron pan, `400 ALL` / `€4`) before riding the 75-minute mountain bus over to Sarandë and up the coast, or straight onward to Himarë.
 
 ### Days 6–8: Himarë & Free Ionian Pebble Coves
 Settle along **Himarë's** palm-lined bay for three unhurried days of sea swims without beach-club extortion:
@@ -118,7 +118,7 @@ Settle along **Himarë's** palm-lined bay for three unhurried days of sea swims 
 
 ## Money, Cash & ATM Rules That Save €30 Per Trip
 
-1. **Always Carry `ALL` Cash:** Roughly **80% of daily budget travel purchases in Albania**—buses, bakeries, small tavernas, produce markets, and family guesthouses—run strictly on cash.
+1. **Always Carry `ALL` Cash:** Roughly **80% of daily budget travel purchases in Albania**, buses, bakeries, small tavernas, produce markets, and family guesthouses, run strictly on cash.
 2. **Dodge ATM Withdrawal Fees:** Blue-and-yellow standalone tourist ATMs and many international bank machines charge a flat **`600 to 800 ALL` (`€6–€8`) withdrawal fee** per transaction plus a 10% currency-conversion markup. Withdraw larger chunks less often, look for **Credins Bank** terminals (historically lowest/zero local fee depending on card issuer), and **always press "Continue Without Conversion" (charge in `ALL`)**.
 3. **Tap Water Note:** Locals in mountain towns often drink spring water, but in Tirana and coastal Riviera towns **stick to filtered or bottled water** (`50–70 ALL` / `€0.60` for 1.5L at any market) to keep your stomach happy.
 4. **Non-EU Roaming Alert:** Albania sits outside the EU/UK roaming zone, so standard European plans bill steep per-megabyte rates the second your plane touches down. Preload an Albania or Balkans data eSIM via [Yesim](https://yesim.tpo.mx/Oull6TlT) on home Wi-Fi before takeoff so airport maps and bus timetables work immediately.

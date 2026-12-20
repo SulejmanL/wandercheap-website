@@ -48,7 +48,7 @@ faq:
   - q: "Is €45 a day realistic for Greece on a budget in 2027?"
     a: "Yes, provided you travel in May, early June, September, or early October, skip Santorini and Mykonos, ride conventional open-deck ferries instead of high-speed catamarans, and eat at neighborhood bakeries, souvlaki grills, and traditional lunchtime mageireia cookshops."
   - q: "What is the cheapest way from Athens Airport (ATH) to the city center and Piraeus port?"
-    a: "Take Metro Line 3 (Blue Line) directly from Athens Airport to Syntagma, Monastiraki, or all the way to Piraeus Port for a €9 flat airport ticket in 40 to 55 minutes, or ride the 24-hour X95 express bus to Syntagma Square for €5.50—saving over €35 compared to the €42 to €48 airport taxi flat fare."
+    a: "Take Metro Line 3 (Blue Line) directly from Athens Airport to Syntagma, Monastiraki, or all the way to Piraeus Port for a €9 flat airport ticket in 40 to 55 minutes, or ride the 24-hour X95 express bus to Syntagma Square for €5.50, saving over €35 compared to the €42 to €48 airport taxi flat fare."
   - q: "Should I book Greek ferry tickets in advance or at Piraeus Port?"
     a: "For conventional Blue Star or Saronic open-deck foot-passenger tickets in May, June, or September, booking 2 to 4 days ahead directly on the ferry operator's website locks in the lowest Economy Deck fare (€11 to €43) with mobile QR boarding and zero third-party service fees."
   - q: "Which Athens neighborhoods are best and safest for budget travelers?"
@@ -65,7 +65,7 @@ Most island hoppers treat Athens like a concrete layover to escape by dawn. Give
 
 ### Getting In: The €9 Airport Metro vs. €45 Taxis
 
-Land at Athens International Airport (ATH)—ideally on a €29 fare from our [European budget airlines guide](/guides/europe-budget-airlines-guide) carrying only an [underseat backpack](/guides/underseat-backpack-packing-guide)—and walk straight past the taxi stand, where daytime flat fares start at €45 and jump past €55 after midnight.
+Land at Athens International Airport (ATH), ideally on a €29 fare from our [European budget airlines guide](/guides/europe-budget-airlines-guide) carrying only an [underseat backpack](/guides/underseat-backpack-packing-guide), and walk straight past the taxi stand, where daytime flat fares start at €45 and jump past €55 after midnight.
 
 Take **Metro Line 3 (Blue Line)** directly into **Syntagma**, **Monastiraki**, or **Piraeus Port** for **€9 one-way** (40 minutes to Syntagma). Landing late? The 24/7 **X95 express bus** reaches Syntagma for **€5.50**. In town, grab a **5-day ATH.ENA transit pass (€8.20)** covering unlimited metro, bus, and tram rides down to Piraeus ferry gates.
 
@@ -78,7 +78,7 @@ Sleeping in **Plaka** sounds romantic until you pay €125 for a tiny room above
 
 ### The 8:00 AM Acropolis Slot & Free Sunset Hills
 
-Reserve timed **Acropolis** entry directly on the official state portal (`hhticket.gr`)—never through "skip-the-line" resellers charging double. Lock the **8:00 AM opening slot** to beat tour buses and marble heat, and if you want rich historical storytelling without paying €60 for a guided crowd walk, pair your morning climb with a €9–€12 offline self-guided audio tour on [WeGoTrip](https://wegotrip.tpo.mx/GbE3cFOk). At golden hour, climb **Philopappos Hill** or **Areopagus Rock** with a bakery pie for a €0 Parthenon sunset.
+Reserve timed **Acropolis** entry directly on the official state portal (`hhticket.gr`), never through "skip-the-line" resellers charging double. Lock the **8:00 AM opening slot** to beat tour buses and marble heat, and if you want rich historical storytelling without paying €60 for a guided crowd walk, pair your morning climb with a €9–€12 offline self-guided audio tour on [WeGoTrip](https://wegotrip.tpo.mx/GbE3cFOk). At golden hour, climb **Philopappos Hill** or **Areopagus Rock** with a bakery pie for a €0 Parthenon sunset.
 
 ### €3.50 Souvlaki & Neighborhood *Mageireia*
 
@@ -101,7 +101,7 @@ Better yet, borrow a move from [how to eat well in Europe on €12 a day](/guide
 
 **Greek island hopping on a budget** hinges on one rule: **skip €85 high-speed catamarans and book conventional open-deck ferries**. Fast vessels trap you indoors and bounce in *meltemi* winds, whereas **Blue Star Ferries** and conventional Saronic ships cost **45 to 60% less**.
 
-Check schedules on Ferryhopper or OpenSeas, then book **Economy / Deck (*Katastroma*)** tickets directly on the operator's site at zero markup. Bring bakery pastries onboard, grab a shaded aft-deck bench, and enjoy a sunlit Aegean cruise. Unlike airlines, Greek conventional ferries rarely surge in price two days before sailing—an Economy Deck ticket from Piraeus to Naxos costs the same €41 to €43 whether you buy it six weeks ahead or forty-eight hours out, giving slow budget travelers total weather flexibility. Luggage storage racks sit right inside the lower car deck as you walk up the stern ramp, so you never pay extra cabin-bag fees before heading upstairs for fresh sea air.
+Check schedules on Ferryhopper or OpenSeas, then book **Economy / Deck (*Katastroma*)** tickets directly on the operator's site at zero markup. Bring bakery pastries onboard, grab a shaded aft-deck bench, and enjoy a sunlit Aegean cruise. Unlike airlines, Greek conventional ferries rarely surge in price two days before sailing, an Economy Deck ticket from Piraeus to Naxos costs the same €41 to €43 whether you buy it six weeks ahead or forty-eight hours out, giving slow budget travelers total weather flexibility. Luggage storage racks sit right inside the lower car deck as you walk up the stern ramp, so you never pay extra cabin-bag fees before heading upstairs for fresh sea air.
 
 ## Cheapest Greek Islands Without a Car: 2 High-Value Routes
 
@@ -133,7 +133,7 @@ With three extra days, hop 90 minutes on a **€10 Blue Star leg to Syros**. Wor
   <ul>
     <li><strong>Arrive 45 minutes early at Piraeus:</strong> Cyclades gates (E6/E7) sit beside the Metro bridge, while Saronic Gate E8 is a 10-minute walk along the harbor.</li>
     <li><strong>EU roaming & non-EU eSIMs:</strong> EU SIMs roam free across Greek islands; travelers arriving from outside the EU or non-EU Balkan hubs should activate a Greek eSIM before sailing.</li>
-    <li><strong>Buy KTEL tickets before boarding:</strong> On Naxos and Syros, purchase paper bus tickets at harbor kiosks or village mini-markets—drivers rarely sell them onboard.</li>
+    <li><strong>Buy KTEL tickets before boarding:</strong> On Naxos and Syros, purchase paper bus tickets at harbor kiosks or village mini-markets, drivers rarely sell them onboard.</li>
     <li><strong>Aim for shoulder season:</strong> May to mid-June and September to mid-October deliver warm swimming water, half-price studios, and calmer <em>meltemi</em> winds.</li>
   </ul>
 </div>

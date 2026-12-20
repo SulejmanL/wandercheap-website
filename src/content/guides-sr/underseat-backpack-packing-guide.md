@@ -24,7 +24,7 @@ faq:
   - q: "Da li ranac dimenzija 40x30x20 cm ulazi u Ryanair metalni kavez za lični prtljag?"
     a: "Da, pod uslovom da je ranac od mekog materijala i napunjen na oko 85% kapaciteta. Zvanična besplatna dimenzija kod Ryanaira iznosi 40 x 20 x 25 cm (dok sam metalni okvir na gejtu meri oko 42 x 20 x 30 cm). Meki ranac od 40 x 30 x 20 cm lako se stisne za 2 do 4 cm i klizi unutra, dok tvrdi koferčići ostaju zaglavljeni."
   - q: "Kako stvarno spakovati stvari za 2 nedelje samo u besplatni ranac ispod sedišta?"
-    a: "Nikada ne pakuješ 14 odevnih kombinacija—pakuješ brzosušeću kapsula garderobu za 5 dana i opereš veš svake pete večeri. Uz listiće deterdženta u lavabou pansiona ili brzu uslugu lokalne perionice, ceo proces traje 20 minuta, a tvoj ranac ostaje lakši od 6,5 kg."
+    a: "Nikada ne pakuješ 14 odevnih kombinacija, pakuješ brzosušeću kapsula garderobu za 5 dana i opereš veš svake pete večeri. Uz listiće deterdženta u lavabou pansiona ili brzu uslugu lokalne perionice, ceo proces traje 20 minuta, a tvoj ranac ostaje lakši od 6,5 kg."
   - q: "Da li smem pored ranca da nosim posebnu torbicu preko ramena, futrolu za laptop ili duty-free kesu?"
     a: "Besplatni lični prtljag strogo podrazumeva samo jedan komad, što znači da mala torbica za dokumenta ili futrola za laptop moraju stati unutar glavnog ranca dok prolaziš skener na gejtu. Zapečaćene kese iz aerodromskog free-shopa kupljene posle pasoške kontrole po pravilu prolaze odvojeno."
   - q: "Šta se dešava ako moj ranac ne može da stane u metalni okvir na gejtu?"
@@ -41,20 +41,20 @@ Kod evropskih niskobudžetnih prevoznika u 2027. godini čekirani koferi i dopla
 
 Svaka niskobudžetna kompanija ispisuje malo drugačije brojeve na stranici za kupovinu karte, što stvara nepotrebnu paniku kada na istom putovanju kombinuješ dva prevoznika. Uporedi zvanična pravila za besplatan prtljag ispod sedišta u 2027. godini:
 
-| Avio-kompanija | Zvanična besplatna dimenzija | Zapremina | Ograničenje težine | Kazna na gejtu (2027) | Strogoća kontrole |
+| Kompanija | Besplatna mera | Zapremina | Težina | Kazna | Kontrola na gejtu |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Ryanair** | `40 × 20 × 25 cm` | 20 L (okvir prima ~24 L) | Nema fiksnog kg limita | 60–75 € na gejtu | Visoka za tvrde i nabijene torbe |
-| **Wizz Air** | `40 × 30 × 20 cm` | 24 L | 10 kg | 60–70 € na gejtu | Visoka za male kofere sa točkićima |
-| **easyJet** | `45 × 36 × 20 cm` | 32 L | 15 kg | ~58 € na gejtu | Stroga za tvrde školjke |
-| **Vueling** | `40 × 20 × 30 cm` | 24 L | 10 kg | 50–65 € na gejtu | Umerena; paze na debljinu |
-| **Transavia** | `40 × 30 × 20 cm` | 24 L | 10 kg | 55–65 € na gejtu | Umerena; proveravaju pune letove |
-| **Eurowings** | `40 × 30 × 25 cm` | 30 L | 8 kg | 50–60 € na gejtu | Opuštena za meke rančeve |
+| **Ryanair** | `40 × 20 × 25 cm` | 20 L (~24 L kavez) | Bez kg limita | 60–75 € | Stroga za tvrde i nabijene |
+| **Wizz Air** | `40 × 30 × 20 cm` | 24 L | 10 kg | 60–70 € | Stroga za točkiće |
+| **easyJet** | `45 × 36 × 20 cm` | 32 L | 15 kg | ~58 € | Stroga za tvrde kofere |
+| **Vueling** | `40 × 20 × 30 cm` | 24 L | 10 kg | 50–65 € | Umerena (paze debljinu) |
+| **Transavia** | `40 × 30 × 20 cm` | 24 L | 10 kg | 55–65 € | Umerena na punim letovima |
+| **Eurowings** | `40 × 30 × 25 cm` | 30 L | 8 kg | 50–60 € | Opuštena za meke rance |
 
 Obrati pažnju na zajednički imenitelj u tabeli: **dubina od 20 cm je univerzalno usko grlo**. Bilo da koristiš **Wizz Air ranac ispod sedišta** (`40 × 30 × 20 cm`) ili se uklapaš u **Ryanair lični prtljag** (`40 × 20 × 25 cm`, čiji otvoreni metalni kavez u praksi meri oko `42 × 20 × 30 cm`), meki pravougaoni ranac spakovan na **ravnu debljinu od 20 cm** prolazi kod svakog evropskog prevoznika bez kupovine posebnih torbi. Kada ovo pravilo spojiš sa koracima kupovine iz našeg [vodiča za evropske low-cost avio-kompanije](/sr/guides/europe-budget-airlines-guide), doplate za prtljag trajno padaju na nulu.
 
 ## Zašto meki ranac od 24 do 28 L uvek pobeđuje mali tvrdi kofer
 
-Nikada ne kupuj mali plastični kofer sa točkićima za „ispod sedišta“. Točkići i teleskopska ručka pojedu **4 do 5 cm korisne visine** i dodaju **1,9 kg mrtve plastike** pre četkice za zube. Uz to, tvrda školjka nema nimalo elastičnosti—ako ivica zapne za metalni kavez za tri milimetra, plaćaš kaznu.
+Nikada ne kupuj mali plastični kofer sa točkićima za „ispod sedišta“. Točkići i teleskopska ručka pojedu **4 do 5 cm korisne visine** i dodaju **1,9 kg mrtve plastike** pre četkice za zube. Uz to, tvrda školjka nema nimalo elastičnosti, ako ivica zapne za metalni kavez za tri milimetra, plaćaš kaznu.
 
 Kod izbora ranca traži četiri konkretne karakteristike:
 
@@ -93,9 +93,9 @@ Putnici koji prvi put lete samo sa jednim rancem često pitaju kako odeća za 14
 
 ## Tečnosti, čvrsta kozmetika i Tetris za elektroniku
 
-Kese sa tečnostima za aerodromsku kontrolu i glomazni punjači kvare raspored u malom rancu češće nego sama garderoba. Čak i ako radiš na daljinu sa puta—pogledaj naš [mesečni budžet za digitalne nomade](/sr/guides/digital-nomad-monthly-budget) za kompletnu opremu—primeni strogu Tetris disciplinu u gornjoj trećini torbe:
+Kese sa tečnostima za aerodromsku kontrolu i glomazni punjači kvare raspored u malom rancu češće nego sama garderoba. Čak i ako radiš na daljinu sa puta, pogledaj naš [mesečni budžet za digitalne nomade](/sr/guides/digital-nomad-monthly-budget) za kompletnu opremu, primeni strogu Tetris disciplinu u gornjoj trećini torbe:
 
-- **Zameni polovinu tečnosti čvrstim varijantama:** Umesto bočica od 100 ml koje uvek mogu da procure, spakuj **polovinu čvrstog šampona u sapunu**, **dezodorans u stiku**, balzam za usne i suve listiće deterdženta za veš. Tako obavezna providna kesica od 1 litra ostaje poluprazna samo za pastu za zube, kremu sa SPF faktorom i hidratantnu kremu—odmah ispod gornjeg rajsferšlusa za vađenje od tri sekunde na skeneru.
+- **Zameni polovinu tečnosti čvrstim varijantama:** Umesto bočica od 100 ml koje uvek mogu da procure, spakuj **polovinu čvrstog šampona u sapunu**, **dezodorans u stiku**, balzam za usne i suve listiće deterdženta za veš. Tako obavezna providna kesica od 1 litra ostaje poluprazna samo za pastu za zube, kremu sa SPF faktorom i hidratantnu kremu, odmah ispod gornjeg rajsferšlusa za vađenje od tri sekunde na skeneru.
 - **Nosi jedan GaN punjač od 65 W:** Minijaturni zidni adapter sa dva USB-C izlaza zamenjuje i tešku ciglu za laptop i poseban punjač za telefon. Dodaj jedan pleteni USB-C kabl od dva metra i tanku eksternu bateriju od 10.000 mAh.
 - **Teško uz kičmu, meko ka napred:** Prvo položi laptop uz leđni sunđer, u sredinu vodoravno složi dve pravougaone kocke sa odećom, čarapama popuni prazne uglove, a pljosnatu kesicu sa tečnostima stavi na sam vrh.
 

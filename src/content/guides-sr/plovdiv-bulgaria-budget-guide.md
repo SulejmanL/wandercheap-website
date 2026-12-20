@@ -44,28 +44,28 @@ budgetTiers:
     vibe: "Evropski lagani ritam po cenama koje je Zapadna Evropa zaboravila pre dvadeset godina."
 faq:
   - q: "Da li je Bugarska i dalje jeftina za putovanje u 2027. godini?"
-    a: "Jeste — Bugarska je i dalje jedna od najpovoljnijih zemalja u celoj Evropskoj uniji. U Plovdivu svetao privatni studio u centru košta 17 do 25 € po noći, jutarnja banica je ispod 1,80 €, a obilna večera u tradicionalnoj mehani uz čašu trakijskog vina iznosi 9 do 12 €."
+    a: "Jeste, Bugarska je i dalje jedna od najpovoljnijih zemalja u celoj Evropskoj uniji. U Plovdivu svetao privatni studio u centru košta 17 do 25 € po noći, jutarnja banica je ispod 1,80 €, a obilna večera u tradicionalnoj mehani uz čašu trakijskog vina iznosi 9 do 12 €."
   - q: "Da li je bolji voz ili autobus na relaciji Sofija – Plovdiv?"
     a: "Obe opcije su veoma povoljne i polaze sa susednih stanica u Sofiji. BDZ voz Sofija–Plovdiv košta 5 do 7 € i putuje oko 2 sata i 30 minuta uz mnogo prostora za noge, dok klimatizovani autobusi kreću skoro svakog sata, koštaju 9 do 11 € i stižu na stanicu Plovdiv Jug za tačno 2 sata."
   - q: "Koliko dana je idealno za obilazak Plovdiva?"
     a: "Tri puna dana su savršena mera: prvi dan za Rimski stadion, četvrt Kapana i zalazak na brdu Nebet Tepe, drugi dan za oslikane vile Starog grada, Rimsko pozorište i Pevajuće fontane, a treći dan za izlet minibusom od 3 € u Rodope do Asenove tvrđave i manastira Bačkovo."
   - q: "Da li je Plovdiv bezbedan i pogodan za obilazak peške?"
-    a: "Izuzetno. Gotovo sve glavne znamenitosti — Stari grad, Rimsko pozorište, kreativna zona Kapana i park Cara Simeona — povezane su najdužom pešačkom ulicom u Evropi u krugu lagane šetnje od 15 minuta."
+    a: "Izuzetno. Gotovo sve glavne znamenitosti, Stari grad, Rimsko pozorište, kreativna zona Kapana i park Cara Simeona, povezane su najdužom pešačkom ulicom u Evropi u krugu lagane šetnje od 15 minuta."
   - q: "Da li Bugari stvarno drugačije klimaju glavom za da i ne?"
     a: "Da, naročito starije generacije! Blago njihanje glavom levo-desno često znači potvrdno 'da', dok podizanje glave gore-dole može značiti 'ne'. Uvek osluškuj izgovorene reči 'da' i 'ne' kako ne bi došlo do simpatičnog nesporazuma."
 ---
 
-Većina evropskih gradova koji se reklamiraju „drevnim šarmom“ naplatiće ti 18 € samo da se proguraš preko trga punog selfi-štapova. **[Plovdiv](https://visitplovdiv.com)** je neprekidno naseljen oko **8.000 godina** — stariji je od Rima, Atine i Carigrada — a ipak ostaje osunčana, nenametljiva tajna na samom vrhu liste za [najpovoljnija mesta za putovanje u Evropi](/sr/guides/cheapest-places-to-travel-europe).
+Većina evropskih gradova koji se reklamiraju „drevnim šarmom“ naplatiće ti 18 € samo da se proguraš preko trga punog selfi-štapova. **[Plovdiv](https://visitplovdiv.com)** je neprekidno naseljen oko **8.000 godina**, stariji je od Rima, Atine i Carigrada, a ipak ostaje osunčana, nenametljiva tajna na samom vrhu liste za [najpovoljnija mesta za putovanje u Evropi](/sr/guides/cheapest-places-to-travel-europe).
 
-Ako se pitaš **da li je Bugarska i dalje jeftina za posetu u 2027. godini**, Plovdiv daje najlepši mogući odgovor. Privatni apartmani na par koraka od antičkog mermera i dalje koštaju **17 do 24 €**, vrhunska kafa iz malih pržionica retko prelazi **2,00 €**, a ceo grad živi po jednoj neprevodivoj reči: **ajljak** — duboko poštovanoj plovdivskoj veštini laganog, radosnog uživanja bez trunke griže savesti što si utorak popodne posvetio dvočasovnom espresu pod platanima.
+Ako se pitaš **da li je Bugarska i dalje jeftina za posetu u 2027. godini**, Plovdiv daje najlepši mogući odgovor. Privatni apartmani na par koraka od antičkog mermera i dalje koštaju **17 do 24 €**, vrhunska kafa iz malih pržionica retko prelazi **2,00 €**, a ceo grad živi po jednoj neprevodivoj reči: **ajljak**, duboko poštovanoj plovdivskoj veštini laganog, radosnog uživanja bez trunke griže savesti što si utorak popodne posvetio dvočasovnom espresu pod platanima.
 
 ## Od aerodroma u Sofiji (ili iz Srbije) do Plovdiva: Voz protiv autobusa
 
 Bilo da slećeš low-cost letom na aerodrom u Sofiji (SOF) ili stižeš kopnom iz pravca Niša i Beograda preko Sofije, čeka te laganih 145 kilometara ravnicom Trakije. Preskoči privatne transfere od 95 € i prati ovu jednostavnu rutu javnim prevozom za **6 do 12 € ukupno**:
 
-1. **Korak 1 — Aerodrom Sofija do Glavne stanice (32 minuta, 0,80 €):** Odmah na izlazu iz Terminala 2 aerodroma u Sofiji nalazi se ulaz u metro (besplatan šatl bus povezuje Terminal 1). Prisloni bilo koju beskontaktnu Visa ili Mastercard karticu na rampu — bez kupovine papirnih žetona — uđi na **liniju M4** do stanice *Serdika*, spusti se pokretnim stepenicama na **liniju M2** za još dve kratke stanice i izlaziš direktno u hol **Glavne železničke stanice Sofija (*Centralna gara*)**.
-2. **Korak 2A — Voz Sofija – Plovdiv (5,00 do 7,00 €):** Na šalteru [Bugarskih železnica (BDZ)](https://www.bdz.bg) uzmi kartu za brzi voz (*bărz vlak*) uz doplatu od 0,50 € za rezervaciju sedišta. Voz klizi kroz polja suncokreta u podnožju planina **2 sata i 25 minuta do 2 sata i 40 minuta** i staje na **Glavnoj stanici u Plovdivu**, odakle te deli 12 minuta ravne šetnje drvoredom do samog centra.
-3. **Korak 2B — Autobus autoputem na svakih sat vremena (9,00 do 11,00 €):** Ako ti voz ne odgovara po satnici, pređi stotinak metara do **Centralne autobuske stanice Sofija**. Udobni autobusi polaze skoro svakog punog sata autoputem Trakija i za **tačno 2 sata** stižu na stanicu **Plovdiv Jug (*Jug*)**, tik pored železničke stanice.
+1. **Korak 1: Aerodrom Sofija do Glavne stanice (32 minuta, 0,80 €).** Odmah na izlazu iz Terminala 2 aerodroma u Sofiji nalazi se ulaz u metro (besplatan šatl bus povezuje Terminal 1). Prisloni bilo koju beskontaktnu Visa ili Mastercard karticu na rampu, bez kupovine papirnih žetona, uđi na **liniju M4** do stanice *Serdika*, spusti se pokretnim stepenicama na **liniju M2** za još dve kratke stanice i izlaziš direktno u hol **Glavne železničke stanice Sofija (*Centralna gara*)**.
+2. **Korak 2A: Voz Sofija – Plovdiv (5,00 do 7,00 €).** Na šalteru [Bugarskih železnica (BDZ)](https://www.bdz.bg) uzmi kartu za brzi voz (*bărz vlak*) uz doplatu od 0,50 € za rezervaciju sedišta. Voz klizi kroz polja suncokreta u podnožju planina **2 sata i 25 minuta do 2 sata i 40 minuta** i staje na **Glavnoj stanici u Plovdivu**, odakle te deli 12 minuta ravne šetnje drvoredom do samog centra.
+3. **Korak 2B: Autobus autoputem na svakih sat vremena (9,00 do 11,00 €).** Ako ti voz ne odgovara po satnici, pređi stotinak metara do **Centralne autobuske stanice Sofija**. Udobni autobusi polaze skoro svakog punog sata autoputem Trakija i za **tačno 2 sata** stižu na stanicu **Plovdiv Jug (*Jug*)**, tik pored železničke stanice.
 
 ## Plan za 3 dana u Plovdivu: Rimski mermer, Kapana i manastiri u Rodopima
 
@@ -88,7 +88,7 @@ Kasno popodne rezerviši za **Kapanu („Zamka“)**, gust splet pastelnih peša
 ### Dan 2: Oslikane vile preporoda, Rimsko pozorište i Pevajuće fontane
 Doručkuj u lokalnoj *baničarnici* vruću lisnatu **banicu** sa sirom uz hladan slani **ajran** (**1,90 € ukupno**), pa kreni kaldrmom u **Stari grad (*Starija grad*)**. Tokom bugarskog nacionalnog preporoda u 19. veku, bogati trgovci svilom i ružinim uljem nadmetali su se gradeći raskošne asimetrične vile čiji se gornji spratovi konzolno nadvijaju nad uskim ulicama kako bi dobili prostrane salone na malim kamenim parcelama.
 
-Kupi **kombinovanu kartu za 5 objekata Starog grada (8,00 €)** i obiđi duborezne tavanice **Hindlijanove kuće** (koja je još 1830-ih imala česmu sa mirisnom ružinom vodom!) kao i kraljevski plavu fasadu **Etnografskog muzeja**. Pet minuta više uz padinu čeka te **Antičko rimsko pozorište Filipopolja** iz doba cara Trajana (**3,60 €** ulaz) — pozornica na kojoj se i danas leti izvode opere sa obrisima Rodopa u pozadini. Veče završi u zelenom parku **Cara Simeona**, gde osvetljene **Pevajuće fontane** oko 21:30 plešu uz muziku potpuno besplatno.
+Kupi **kombinovanu kartu za 5 objekata Starog grada (8,00 €)** i obiđi duborezne tavanice **Hindlijanove kuće** (koja je još 1830-ih imala česmu sa mirisnom ružinom vodom!) kao i kraljevski plavu fasadu **Etnografskog muzeja**. Pet minuta više uz padinu čeka te **Antičko rimsko pozorište Filipopolja** iz doba cara Trajana (**3,60 €** ulaz), pozornica na kojoj se i danas leti izvode opere sa obrisima Rodopa u pozadini. Veče završi u zelenom parku **Cara Simeona**, gde osvetljene **Pevajuće fontane** oko 21:30 plešu uz muziku potpuno besplatno.
 
 ### Dan 3: Izlet u Rodopske planine za 3 € (Asenova tvrđava i Bačkovo)
 Kada poželiš hladovinu borove šume, prođi kroz podzemni prolaz iza Glavne železničke stanice do autobuske stanice **Rodopi**. Sedni na lokalni bus 20 minuta južno do **Asenovgrada** (**1,60 €**), odakle peške ili taksijem za 3 € izlaziš na strmi greben **Asenove tvrđave**, čija kamena crkva iz 13. veka bdi pravo iznad dubokog kanjona.
@@ -97,7 +97,7 @@ Nastavi lokalnim autobusom još petnaestak minuta kroz šumovitu klisuru reke Č
 
 ## Gde spavati u Plovdivu: Poređenje kvartova po budžetu
 
-Izbor prave ulice odlučuje da li ćeš spavati u tišini i hoćeš li vući kofer uz antičku kaldrmu — zbog čega pakovanje u [ranac koji staje ispod sedišta u avionu](/sr/guides/underseat-backpack-packing-guide) ovde vredi zlata:
+Izbor prave ulice odlučuje da li ćeš spavati u tišini i hoćeš li vući kofer uz antičku kaldrmu, zbog čega pakovanje u [ranac koji staje ispod sedišta u avionu](/sr/guides/underseat-backpack-packing-guide) ovde vredi zlata:
 
 | Kvart u Plovdivu | Privatni studio po noći | Atmosfera i miran san | Kome najviše odgovara |
 | :--- | :--- | :--- | :--- |

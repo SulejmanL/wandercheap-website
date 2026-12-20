@@ -82,7 +82,7 @@ export const UI = {
     heroLine1: "See the world.",
     heroLine2: "Keep your rent money.",
     heroSub:
-      "Honest €27–€50/day Europe and Asia travel guides, local street-food rules that beat €40 tourist traps, and underseat flight hacks that actually work—with researched 2027 prices and zero party-dorm burnout.",
+      "Honest €27–€50/day Europe and Asia travel guides, local street-food rules that beat €40 tourist traps, and underseat flight hacks that actually work, with researched 2027 prices and zero party-dorm burnout.",
     vibePrompt: "What's your vibe today? Filter the field notes ↓",
     filterAll: "All Guides",
     filterUnder40: "Under €35/day",
@@ -224,7 +224,7 @@ export const UI = {
     heroLine1: "Obiđi svet.",
     heroLine2: "Sačuvaj kiriju.",
     heroSub:
-      "Iskreni vodiči za Evropu i Aziju od 27 do 50 €/dan, lokalna ulična hrana bolja od turističkih zamki od 40 € i trikovi za letove sa ručnim prtljagom koji stvarno rade — uz istražene cene za 2027.",
+      "Iskreni vodiči za Evropu i Aziju od 27 do 50 €/dan, lokalna ulična hrana bolja od turističkih zamki od 40 € i trikovi za letove sa ručnim prtljagom koji stvarno rade, uz istražene cene za 2027.",
     vibePrompt: "Kakav ti je plan danas? Filtriraj vodiče ↓",
     filterAll: "Svi vodiči",
     filterUnder40: "Ispod 35 €/dan",

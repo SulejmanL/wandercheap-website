@@ -25,7 +25,7 @@ faq:
   - q: "How far in advance should I book flights for the cheapest price in 2027?"
     a: "For intra-Europe and short-haul regional flights, the sweet spot is 5 to 9 weeks before departure. For long-haul flights to Asia or across the Atlantic in shoulder season, aim for 2 to 4 months out, and stretch to 5 months out for July, August, or Christmas."
   - q: "What is a positioning flight and is it risky to book on separate tickets?"
-    a: "A positioning flight is a cheap separate ticket to a major hub where long-haul fares are dramatically lower, such as flying to Milan, Vienna, or Madrid before crossing to Asia. Keep it stress-free by leaving at least 5 to 6 hours between flights—or spending one relaxed night in the hub city."
+    a: "A positioning flight is a cheap separate ticket to a major hub where long-haul fares are dramatically lower, such as flying to Milan, Vienna, or Madrid before crossing to Asia. Keep it stress-free by leaving at least 5 to 6 hours between flights, or spending one relaxed night in the hub city."
   - q: "Should I book through a cheap third-party OTA or directly with the airline?"
     a: "Use aggregators like Google Flights or Skyscanner for discovery, then click through to book directly on the airline's website whenever the price difference is under €20. If a flight gets delayed or rescheduled, direct bookings get instant app rebooking instead of third-party call-center limbo."
   - q: "When do budget airlines stop being cheaper than full-service airlines?"
@@ -36,7 +36,7 @@ Every few months, a viral video claims airlines secretly double your ticket pric
 
 Save yourself the lost sleep. Airlines price seats using automated revenue-management software called **fare-bucket inventory**, and their servers do not care about your Chrome history. Learning **how to find cheap flights** in 2027 comes down to five repeatable routing habits that consistently trim €180 to €450 off your airfare without a single superstition.
 
-> **Fun fact:** Inside the exact same economy cabin, airlines split identical seats into **10 to 20 invisible "fare buckets"** labeled by letters like Q, K, L, and Y. That is why 14A can pay €190 while 14B paid €610 for the same knee room and pretzel bag. Once the cheapest bucket sells out—or you search four seats when only two remain in bucket Q—every ticket in your cart jumps to the next price tier.
+> **Fun fact:** Inside the exact same economy cabin, airlines split identical seats into **10 to 20 invisible "fare buckets"** labeled by letters like Q, K, L, and Y. That is why 14A can pay €190 while 14B paid €610 for the same knee room and pretzel bag. Once the cheapest bucket sells out, or you search four seats when only two remain in bucket Q, every ticket in your cart jumps to the next price tier.
 
 <figure class="inline-postcard">
   <img src="/images/inline/wing-clouds.webp" alt="Commercial Airbus A320 passenger jet climbing cleanly through sunlit European clouds" width="720" height="480" loading="lazy" decoding="async" />
@@ -51,12 +51,12 @@ Start with **where the cheap seats actually are** during your rough travel windo
 
 ### Step-by-Step Flexible Calendar Workflow
 
-1. Open **[Google Flights Explore](https://www.google.com/travel/explore)** (or Skyscanner *Everywhere*—see our full [Skyscanner vs. Google Flights vs. Kiwi vs. eSky test](/guides/cheapest-flight-search-engines-compared)) and enter your home airport plus up to three nearby hubs separated by commas.
+1. Open **[Google Flights Explore](https://www.google.com/travel/explore)** (or Skyscanner *Everywhere*, see our full [Skyscanner vs. Google Flights vs. Kiwi vs. eSky test](/guides/cheapest-flight-search-engines-compared)) and enter your home airport plus up to three nearby hubs separated by commas.
 2. Switch to **"Flexible dates"**, select **"1 week"** in a shoulder month like May or October, and set destination to "Europe" or "Southeast Asia."
-3. Scan the live price map—you will regularly spot €275 round-trips to Milan, Athens, or Madrid beside €720 fares to Amsterdam on the same week.
+3. Scan the live price map, you will regularly spot €275 round-trips to Milan, Athens, or Madrid beside €720 fares to Amsterdam on the same week.
 4. Pick your cheapest gateways, inspect the **Date Grid** and **Price Graph**, and toggle **"Track prices"** alerts to catch fare-bucket drops.
 
-> **Two-ticket search trick:** Traveling as a couple or group? Search **1 passenger first** to uncover the lowest remaining fare bucket. If 1 seat costs €85 while 2 seats jump to €135 each, buy the single €85 seat first and book the second separately—instant €50 savings.
+> **Two-ticket search trick:** Traveling as a couple or group? Search **1 passenger first** to uncover the lowest remaining fare bucket. If 1 seat costs €85 while 2 seats jump to €135 each, buy the single €85 seat first and book the second separately, instant €50 savings.
 
 ## 2. Cut Long-Haul Airfare With Positioning Flights
 
@@ -72,7 +72,7 @@ Because two separate tickets are *not* protected if your first flight runs late,
 - Drop your bag at one of our favorite [quiet budget stays under €25](/guides/budget-stays-under-25) near the city's airport train line and enjoy a local neighborhood dinner.
 - Board your €310 intercontinental flight the next morning rested and stress-free.
 
-**Solo vs. couple math:** Solo travelers spending €35 on a positioning hop and €28 on a room to save €240 flying to [Northern Thailand](/guides/northern-thailand-budget-guide) keep **€177 net**. Couples double the long-haul savings (€480 across two seats) while splitting one €34 private room—coming out **€376 ahead** plus a bonus night in Vienna or Milan.
+**Solo vs. couple math:** Solo travelers spending €35 on a positioning hop and €28 on a room to save €240 flying to [Northern Thailand](/guides/northern-thailand-budget-guide) keep **€177 net**. Couples double the long-haul savings (€480 across two seats) while splitting one €34 private room, coming out **€376 ahead** plus a bonus night in Vienna or Milan.
 
 ## 3. Book Open-Jaw (Multi-City) Flights to Stop Backtracking
 
@@ -85,7 +85,7 @@ Switch from *Round trip* to **Multi-city** (an **open-jaw ticket**):
 
 ## 4. Master Underseat Carry-On Math and Beat Gate Fees
 
-In 2027, both low-cost and legacy airlines unbundle their entry economy fares. Tempting €39 European hops or €360 transatlantic "Light" tickets exclude overhead rollers—and rolling an oversized bag to the gate triggers a €60 to €75 penalty.
+In 2027, both low-cost and legacy airlines unbundle their entry economy fares. Tempting €39 European hops or €360 transatlantic "Light" tickets exclude overhead rollers, and rolling an oversized bag to the gate triggers a €60 to €75 penalty.
 
 Pack into a soft-sided **26L to 32L clamshell backpack** using our [underseat backpack packing guide](/guides/underseat-backpack-packing-guide). Soft packs compress into metal sizers, skip carousel waits, and prevent lost bags. Pack five days of layers regardless of trip length; a €3.50 weekly laundromat wash beats €110 in round-trip bag fees every time.
 
@@ -110,7 +110,7 @@ Keep these 2027 checkout rules locked in:
 
 - **Hit 2027 booking windows:** Book spring (April–May) and autumn (late September–October) trips **6 to 10 weeks out**. For July–August beaches or December holidays, lock cheap fare buckets **16 to 22 weeks ahead**.
 - **Fly Tuesday, Wednesday, or Saturday:** Corporate flyers inflate Mondays and Fridays, while weekenders spike Sundays. Shifting to **Tuesday-to-Tuesday** or **Wednesday-to-Saturday** trims 25 to 40%.
-- **Skip obscure OTAs for tiny savings:** Saving €8 on a shaky portal is never worth call-center chaos during schedule changes—book direct with the airline.
+- **Skip obscure OTAs for tiny savings:** Saving €8 on a shaky portal is never worth call-center chaos during schedule changes, book direct with the airline.
 - **Pay in departure currency:** Decline airline Dynamic Currency Conversion (PLN, GBP, HUF) to dodge hidden 6 to 9% exchange markups.
 
 <div class="field-box">

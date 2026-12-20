@@ -76,7 +76,7 @@ With the Thai Baht trading around `1 EUR ≈ 37 THB`, everyday luxury in Chiang 
 
 ## Bangkok to Chiang Mai Sleeper Train: Special Express #9 Guide
 
-Skip the rushed domestic airport transfer—especially if you packed light via our [underseat backpack packing guide](/guides/underseat-backpack-packing-guide)—and ride one of Asia's great rail journeys overnight while saving a hotel bill.
+Skip the rushed domestic airport transfer, especially if you packed light via our [underseat backpack packing guide](/guides/underseat-backpack-packing-guide), and ride one of Asia's great rail journeys overnight while saving a hotel bill.
 
 Crucial station rule: all rapid and express northern trains now depart from Bangkok's gleaming **Krung Thep Aphiwat Central Terminal** (ride the Blue Line metro directly to **MRT Bang Sue**; historic Hua Lamphong no longer handles Express #9!). Target **Special Express #9** (departing around 18:40, arriving in Chiang Mai around 07:15), which uses modern red-and-white CNR sleeper carriages with crisp freshly laundered sheets, power sockets at every bunk, and spotless washrooms:
 
@@ -89,7 +89,7 @@ Book **30 to 90 days ahead** directly on the State Railway of Thailand's officia
 
 Timing makes or breaks Northern Thailand. Do **not** book Chiang Mai or Pai simply because rooms look cheap in March:
 
-- **Mid-February to Mid-April (Burning Season — Avoid!):** Seasonal crop clearing and dry forest fires across northern mountain basins trap thick PM2.5 smoke until April rains arrive. Air quality indices routinely spike into unhealthy red/purple zones and mountain views vanish behind gray haze.
+- **Mid-February to Mid-April (Burning Season, Avoid!):** Seasonal crop clearing and dry forest fires across northern mountain basins trap thick PM2.5 smoke until April rains arrive. Air quality indices routinely spike into unhealthy red/purple zones and mountain views vanish behind gray haze.
 - **November to Early February (Cool Dry Peak):** Glorious 26 to 28°C sunny afternoons, crisp 14 to 17°C mountain mornings, and crystal-clear Doi Suthep views. Book favorite stays 3 weeks ahead.
 - **June to October (Lush Green Shoulder):** Thailand's best-kept budget secret. Expect vibrant emerald rice paddies, zero smoke, predictable 45-minute afternoon rain bursts that cool the streets, and boutique garden rooms dropping 30% below winter rates.
 
@@ -112,19 +112,19 @@ Picking the right base keeps Chiang Mai peaceful, which is why the city anchors 
   </figure>
 </div>
 
-Follow this effortless rhythm for an unforgettable €27 day: catch a shared red *songthaew* up to **Wat Phra That Doi Suthep** by **07:00 AM** before tour buses arrive; return to Santitham at **09:30 AM** for iced hill-tribe pour-over and mango sticky rice (€2.80); pull up a metal stool at **01:00 PM** for a €1.65 bowl of rich coconut **khao soi** with pickled mustard greens and roasted chili oil; and graze **Chang Phueak Gate Night Market** at **07:00 PM** using [the €10 street food rule](/guides/street-food-budget-rule)—ordering slow-braised *khao kha moo* pork leg (€1.70), wok-charred morning glory, and a €1 crispy banana roti.
+Follow this effortless rhythm for an unforgettable €27 day: catch a shared red *songthaew* up to **Wat Phra That Doi Suthep** by **07:00 AM** before tour buses arrive; return to Santitham at **09:30 AM** for iced hill-tribe pour-over and mango sticky rice (€2.80); pull up a metal stool at **01:00 PM** for a €1.65 bowl of rich coconut **khao soi** with pickled mustard greens and roasted chili oil; and graze **Chang Phueak Gate Night Market** at **07:00 PM** using [the €10 street food rule](/guides/street-food-budget-rule), ordering slow-braised *khao kha moo* pork leg (€1.70), wok-charred morning glory, and a €1 crispy banana roti.
 
 ## Side-Trip Bus Math: Pai, Chiang Rai & Lampang
 
 - **Chiang Mai to Pai (€4.10):** Buy your **150 THB** ticket directly at the orange **Prempracha Transport** counter at Arcade Bus Terminal 2 (skip 2x hostel markups). The 3-hour mountain climb winds through **762 curves**, so take motion-sickness tablets 30 minutes early, and book a €13 bamboo bungalow along Pai's quiet rice-paddy fields rather than loud Walking Street.
 - **Chiang Mai to Chiang Rai (€5.20 to €8.50):** Skip exhausting 12-hour day tours. Ride a roomy **Greenbus** coach from Arcade Terminal 3 (**190 THB Express / 310 THB VIP**, 3h 15m), stay one night in Chiang Rai (€12 room), and hop the €0.60 local bus at 08:00 AM to admire the surreal **White Temple (Wat Rong Khun, 100 THB)** and **Blue Temple (free)** in peace.
-- **Lampang by €2 Train (or Ethical Sanctuary Day Trips):** Board the breezy 3rd-class morning train through Thailand's longest mountain rail tunnel to riverside **Lampang** (73 to 100 THB) for century-old Lanna teak houses and zero tourist crowds. For organized northern outings that actually require minivan logistics—such as Doi Inthanon summit trails, Thai farm cooking classes, or vetted no-riding elephant sanctuaries—comparing operator vouchers on [Klook](https://klook.tpo.mx/BcN3UlPC) usually trims 15 to 25% off Old City hotel tour-desk quotes.
+- **Lampang by €2 Train (or Ethical Sanctuary Day Trips):** Board the breezy 3rd-class morning train through Thailand's longest mountain rail tunnel to riverside **Lampang** (73 to 100 THB) for century-old Lanna teak houses and zero tourist crowds. For organized northern outings that actually require minivan logistics, such as Doi Inthanon summit trails, Thai farm cooking classes, or vetted no-riding elephant sanctuaries, comparing operator vouchers on [Klook](https://klook.tpo.mx/BcN3UlPC) usually trims 15 to 25% off Old City hotel tour-desk quotes.
 
 ## Thai eSIM, ATM Fees & Grab / Bolt Scooter Safety Tips
 
 **eSIM & The 220 THB ATM Trap:** Foreign SIM cards incur steep roaming charges in Thailand. Preload a Thailand data eSIM via [Yesim](https://yesim.tpo.mx/Oull6TlT) before takeoff (or grab a local AIS/DTAC package) so Bolt and Grab work the minute you clear arrivals. Because every Thai ATM charges a flat **220 THB (€6) foreign withdrawal fee**, withdraw 15,000 to 20,000 THB at once (always tap *"Continue Without Conversion"*) or swap crisp €50/€100 notes fee-free at downtown exchange booths like SuperRich.
 
-**Bolt, Grab & Scooter Safety Reality Check:** Download both **Bolt** (often 25 to 35% cheaper than Grab in Chiang Mai!) and **Grab** for effortless €2 car rides, or hop red *songthaews* for 30 THB. **Do not rent a €5/day scooter unless you carry a physical 1949 International Driving Permit stamped with a full motorcycle license.** Chiang Mai police run daily checkpoints around the moat fining unlicensed riders 500 to 1,000 THB—and far worse, travel medical insurers automatically deny hospital claims from unlicensed scooter crashes on slick mountain bends.
+**Bolt, Grab & Scooter Safety Reality Check:** Download both **Bolt** (often 25 to 35% cheaper than Grab in Chiang Mai!) and **Grab** for effortless €2 car rides, or hop red *songthaews* for 30 THB. **Do not rent a €5/day scooter unless you carry a physical 1949 International Driving Permit stamped with a full motorcycle license.** Chiang Mai police run daily checkpoints around the moat fining unlicensed riders 500 to 1,000 THB, and far worse, travel medical insurers automatically deny hospital claims from unlicensed scooter crashes on slick mountain bends.
 
 <div class="field-box">
   <p class="field-box-title">What to Skip in Northern Thailand</p>

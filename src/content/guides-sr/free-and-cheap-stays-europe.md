@@ -30,7 +30,7 @@ faq:
   - q: "Mogu li i solo putnici i parovi da odsedaju u samostanskim konacima?"
     a: "Naravno. Većina evropskih konaka ima posebne jednokrevetne sobe za solo putnike (26 do 35 €), kao i dvokrevetne sobe za parove i prijatelje (38 do 52 € ukupno, odnosno 19 do 26 € po osobi), uz napomenu da tradicionalniji objekti ponekad imaju dva odvojena kreveta."
   - q: "Kada evropski studentski domovi izdaju jeftine sobe običnim putnicima?"
-    a: "Od sredine juna do sredine septembra univerziteti u Velikoj Britaniji, Španiji, Austriji i Poljskoj izdaju prazne jednokrevetne i dvokrevetne studentske sobe sa kupatilom turistima po ceni od 22 do 35 € za noć — baš u jeku najskuplje letnje sezone."
+    a: "Od sredine juna do sredine septembra univerziteti u Velikoj Britaniji, Španiji, Austriji i Poljskoj izdaju prazne jednokrevetne i dvokrevetne studentske sobe sa kupatilom turistima po ceni od 22 do 35 € za noć, baš u jeku najskuplje letnje sezone."
 ---
 
 Svako već ume da sortira rezultate na aplikacijama za smeštaj od najniže ka najvišoj ceni. Problem nastaje u Rimu, Firenci, Beču, Parizu ili Sevilji, gde ti najjeftiniji rezultat na standardnim portalima obično ponudi vlažnu sobu bez prozora na četrdeset pet minuta od istorijskog jezgra.
@@ -39,10 +39,10 @@ Svako već ume da sortira rezultate na aplikacijama za smeštaj od najniže ka n
 
 ## 1. House sitting u Evropi: 0 € za noć plus prava kućna kuhinja
 
-Od uskršnjih praznika pa sve do oktobra — kao i tokom decembarskih praznika — stotine hiljada vlasnika kuća i stanova širom Evrope putuju na odmor i traže odgovornu odraslu osobu koja će zaliti cveće, pokupiti poštu i praviti društvo njihovoj mački ili psu. Preko proverenih platformi kao što su **[TrustedHousesitters](https://www.trustedhousesitters.com)** i u Francuskoj veoma popularni **[Nomador](https://www.nomador.com)**, novac ne prelazi iz ruke u ruku: dobijaš ceo opremljen dom za **0 € po noći** u zamenu za pažljivu brigu o ljubimcu.
+Od uskršnjih praznika pa sve do oktobra, kao i tokom decembarskih praznika, stotine hiljada vlasnika kuća i stanova širom Evrope putuju na odmor i traže odgovornu odraslu osobu koja će zaliti cveće, pokupiti poštu i praviti društvo njihovoj mački ili psu. Preko proverenih platformi kao što su **[TrustedHousesitters](https://www.trustedhousesitters.com)** i u Francuskoj veoma popularni **[Nomador](https://www.nomador.com)**, novac ne prelazi iz ruke u ruku: dobijaš ceo opremljen dom za **0 € po noći** u zamenu za pažljivu brigu o ljubimcu.
 
 - **Računica isplativosti članarine:** Godišnja članarina na platformi iznosi oko 129 do 149 €. Dovoljno je da dobiješ **samo jedan boravak od tri noći** u Amsterdamu, Lionu ili Edinburgu i članarina se već u potpunosti isplatila; svako sledeće noćenje u narednih jedanaest meseci je potpuno besplatno.
-- **Skrivena svakodnevna ušteda:** Pristup pravom šporetu, veš mašini i brzom kućnom internetu lako skida još 15 € dnevno sa troškova ishrane i pranja veša — što je jedan od omiljenih trikova kada planiraš održiv [mesečni budžet digitalnog nomada](/sr/guides/digital-nomad-monthly-budget) u skupljim državama.
+- **Skrivena svakodnevna ušteda:** Pristup pravom šporetu, veš mašini i brzom kućnom internetu lako skida još 15 € dnevno sa troškova ishrane i pranja veša, što je jedan od omiljenih trikova kada planiraš održiv [mesečni budžet digitalnog nomada](/sr/guides/digital-nomad-monthly-budget) u skupljim državama.
 
 ### Korak po korak: Kako dobiti prvi boravak bez iskustva na sajtu
 
@@ -53,7 +53,7 @@ Od uskršnjih praznika pa sve do oktobra — kao i tokom decembarskih praznika �
 
 ## 2. Samostanski konaci u Evropi: 20–35 € u srcu istorijskih gradova
 
-Širom **Italije, Španije, Austrije, Francuske i Poljske**, aktivni manastiri i samostani izdaju gostinjske sobe za održavanje istorijskih zgrada. Za razliku od jeftinih hotela pored autoputa, konaci leže u samim pešačkim zonama — tri minuta od Panteona, katedrale u Firenci ili Albayzína u Granadi — gde okolni hoteli koštaju 180 €+.
+Širom **Italije, Španije, Austrije, Francuske i Poljske**, aktivni manastiri i samostani izdaju gostinjske sobe za održavanje istorijskih zgrada. Za razliku od jeftinih hotela pored autoputa, konaci leže u samim pešačkim zonama, tri minuta od Panteona, katedrale u Firenci ili Albayzína u Granadi, gde okolni hoteli koštaju 180 €+.
 
 > **Zanimljivost:** Primanje putnika u evropskim manastirima traje više od **1.500 godina**, od Pravila Svetog Benedikta (oko 516. godine). Danas desetine renesansnih samostana u Italiji i Španiji neguju to gostoprimstvo uz belu pamučnu posteljinu, tiha dvorišta sa limunovima i noćenja od 25 do 35 €.
 
@@ -64,11 +64,11 @@ Od uskršnjih praznika pa sve do oktobra — kao i tokom decembarskih praznika �
 | **Austrija i Bavarska** (Salcburg, Beč, Melk) | *Kloster auf Zeit* / *Klosterurlaub* | 28–42 € jednokrevetna; 46–56 € za dvoje (**23–28 €/os**) | Besprekorne alpske sobe, domaći hleb i džem iz voćnjaka |
 | **Poljska** (Krakov, Čenstohova, Gdanjsk) | *Dom Pielgrzyma* (hodočasničke kuće) | 16–24 € jednokrevetna; 28–36 € za dvoje (**14–18 €/os**) | Nepobediva vrednost u centru, obilan ručak u menzi za 4 € |
 
-**Kako rezervisati bez posredničke marže:** Portali na engleskom jeziku kao što je *MonasteryStays* odlični su da brzo pregledaš fotografije i pravila kućnog reda u Rimu ili Veneciji, ali u cenu ugrađuju manju agencijsku proviziju. Ako uz pomoć prevodioca u pregledaču otvoriš nacionalni imenik *Ospitalità Religiosa Italiana*, možeš poslati direktan mejl recepciji samostana po osnovnoj ceni — trik koji fantastično radi i u Španiji uz naš [prolećni budžet vodič za Andaluziju](/sr/guides/andalusia-spring-budget-guide).
+**Kako rezervisati bez posredničke marže:** Portali na engleskom jeziku kao što je *MonasteryStays* odlični su da brzo pregledaš fotografije i pravila kućnog reda u Rimu ili Veneciji, ali u cenu ugrađuju manju agencijsku proviziju. Ako uz pomoć prevodioca u pregledaču otvoriš nacionalni imenik *Ospitalità Religiosa Italiana*, možeš poslati direktan mejl recepciji samostana po osnovnoj ceni, trik koji fantastično radi i u Španiji uz naš [prolećni budžet vodič za Andaluziju](/sr/guides/andalusia-spring-budget-guide).
 
 ## 3. Evropski noćni vozovi: Prevoz i hotelski krevet u jednoj karti
 
-Mreža noćnih vozova u Evropi u 2027. godini — predvođena linijama **[ÖBB Nightjet](https://www.nightjet.com)**, **European Sleeper**, **RegioJet**, **SJ EuroNight** i italijanskim **Intercity Notte** — širi se najbrže u poslednje četiri decenije. Još bolja vest za solo putnike: nove generacije ÖBB Nightjet vagona imaju pojedinačne **Mini kabine (Mini Cabins)** na zaključavanje — privatne kapsule sa sopstvenom lampom, utičnicama, stočićem i kliznim vratima po ceni običnog kušeta.
+Mreža noćnih vozova u Evropi u 2027. godini, predvođena linijama **[ÖBB Nightjet](https://www.nightjet.com)**, **European Sleeper**, **RegioJet**, **SJ EuroNight** i italijanskim **Intercity Notte**, širi se najbrže u poslednje četiri decenije. Još bolja vest za solo putnike: nove generacije ÖBB Nightjet vagona imaju pojedinačne **Mini kabine (Mini Cabins)** na zaključavanje, privatne kapsule sa sopstvenom lampom, utičnicama, stočićem i kliznim vratima po ceni običnog kušeta.
 
 <figure class="inline-postcard">
   <img src="/images/inline/nightjet-train.webp" alt="Plavi noćni voz ÖBB Nightjet na evropskoj stanici spreman za polazak" width="720" height="480" loading="lazy" decoding="async" />
@@ -80,7 +80,7 @@ Mreža noćnih vozova u Evropi u 2027. godini — predvođena linijama **[ÖBB N
 Zamisli da putuješ na relaciji **Beč–Venecija**, **Minhen–Rim**, **Budimpešta/Prag–Split** ili čuvenim italijanskim noćnim vozom Rim–Sicilija (gde ceo voz ulazi direktno na brod preko Mesinskog moreuza pravo u naš [budžet vodič za Palermo i Siciliju](/sr/guides/palermo-sicily-budget-guide)):
 
 - **Opcija A (Jeftin let + hotel):** 34 € avionska karta + 22 € povratni šatl autobusi do aerodroma + 42 € noćenje u skromnom pansionu = **98 € ukupno**, uz tri izgubljena dnevna sata u redovima na terminalu.
-- **Opcija B (Noćni ležaj u kušetu ili Mini kabini):** Kupljen 6 do 10 nedelja ranije direktno na sajtovima `oebb.at`, `trenitalia.com` ili `regiojet.com`, ležaj u četvorokrevetnom kušetu ili Mini kabini košta **49,90 do 64,90 €** (sa čistom posteljinom, jastukom i jutarnjom kafom uz pecivo). Kada od te cifre oduzmeš 40 € koliko bi svakako platio dnevni prevoz između dve države, **tvoj stvarni trošak noćenja pada na svega 10 do 25 €** — i budiš se u centru novog grada u pola osam ujutru.
+- **Opcija B (Noćni ležaj u kušetu ili Mini kabini):** Kupljen 6 do 10 nedelja ranije direktno na sajtovima `oebb.at`, `trenitalia.com` ili `regiojet.com`, ležaj u četvorokrevetnom kušetu ili Mini kabini košta **49,90 do 64,90 €** (sa čistom posteljinom, jastukom i jutarnjom kafom uz pecivo). Kada od te cifre oduzmeš 40 € koliko bi svakako platio dnevni prevoz između dve države, **tvoj stvarni trošak noćenja pada na svega 10 do 25 €**, i budiš se u centru novog grada u pola osam ujutru.
 
 **Važan savet za putnice koje putuju same:** I austrijski ÖBB Nightjet i italijanski Intercity Notte prilikom online kupovine nude besplatan izbor **ženskog kušet kupea** bez ikakve doplate.
 
@@ -89,7 +89,7 @@ Zamisli da putuješ na relaciji **Beč–Venecija**, **Minhen–Rim**, **Budimpe
 Još dve pametne poluge drže cenu smeštaja nisko čak i kada stignu letnje gužve:
 
 - **Iskoristi prazne studentske kampuse od juna do septembra:** Čim se završi junski ispitni rok, univerziteti u Londonu, Edinburgu, Madridu, Salamanki, Beču i Krakovu izdaju uredne jednokrevetne studentske sobe (često sa sopstvenim kupatilom) turistima za **22 do 35 € po noći** preko portala *UniversityRooms.com* ili direktno na sajtovima domova.
-- **Obrni geografiju vikenda:** Širom Evrope gradski smeštaj skače za 40 do 70% petkom i subotom uveče. Provedi petak i subotu u manjim vinskim mestima ili obalskim gradićima — recimo u mirnijim mestima Alenteža iz našeg [vodiča za Portugal van špica sezone](/sr/guides/shoulder-season-portugal) — a u velike prestonice uđi **od nedelje do četvrtka**, kada cene radnim danima naglo padnu.
+- **Obrni geografiju vikenda:** Širom Evrope gradski smeštaj skače za 40 do 70% petkom i subotom uveče. Provedi petak i subotu u manjim vinskim mestima ili obalskim gradićima, recimo u mirnijim mestima Alenteža iz našeg [vodiča za Portugal van špica sezone](/sr/guides/shoulder-season-portugal), a u velike prestonice uđi **od nedelje do četvrtka**, kada cene radnim danima naglo padnu.
 
 ## 5. Sezonski kalendar za 2027. i greške koje treba izbeći
 
@@ -97,12 +97,12 @@ Pre nego što potvrdiš alternativni smeštaj, izbegni ove četiri tipične poč
 
 - **Proveri satnicu kapije u konaku:** Trećina italijanskih i španskih konaka zaključava kapiju u **23:00 ili u ponoć** (iako mnogi sada daju kartice). Proveri kućni red u potvrdi rezervacije.
 - **Kupuj noćne vozove direktno:** Posrednici kriju najniže *Sparschiene* tarife ili dodaju 9 € naknade. Kupuj na `nightjet.com`, `europeansleeper.eu` ili `trenitalia.com` 90 do 180 dana ranije.
-- **Preskoči obična sedišta preko noći:** Ušteda od 20 € na uspravnom sedištu od 29,90 € pokvariće ti sutrašnji dan zbog neispavanosti — uzmi ravan kušet ležaj.
+- **Preskoči obična sedišta preko noći:** Ušteda od 20 € na uspravnom sedištu od 29,90 € pokvariće ti sutrašnji dan zbog neispavanosti, uzmi ravan kušet ležaj.
 - **Iskoristi kuhinju na house sittingu:** U Amsterdamu, Cirihu ili Kopenhagenu spoji besplatan stan uz naš vodič [kako jesti jeftino u skupim evropskim gradovima](/sr/guides/eat-cheap-expensive-europe-cities) i drži dnevni trošak ispod 18 €.
 
 <div class="field-box">
   <p class="field-box-title">Iskrena provera: Kada ove opcije NISU za tebe</p>
-  <p>Preskoči samostanske konake ako planiraš noćni provod posle ponoći, i nikada ne posmatraj house sitting kao besplatan hotel tokom jurcanja po gradu od 14 sati dnevno — vlasnici ti poveravaju dom da bi njihovi ljubimci dobili mirne šetnje, obrok na vreme i pravo društvo.</p>
+  <p>Preskoči samostanske konake ako planiraš noćni provod posle ponoći, i nikada ne posmatraj house sitting kao besplatan hotel tokom jurcanja po gradu od 14 sati dnevno, vlasnici ti poveravaju dom da bi njihovi ljubimci dobili mirne šetnje, obrok na vreme i pravo društvo.</p>
 </div>
 
 Ubaci samo dve besplatne noći uz čuvanje kuće ili jednu vožnju Nightjet noćnim vozom u desetodnevni plan puta i pogledaj u našem [interaktivnom kalkulatoru putnog budžeta](/sr/calculator) koliko dramatično pada tvoj prosečan dnevni trošak.
