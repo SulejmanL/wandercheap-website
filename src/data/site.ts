@@ -14,7 +14,7 @@ export const SITE = {
   // Real profile URLs only. An empty string hides the link everywhere (footer, schema sameAs).
   social: {
     pinterest: "https://www.pinterest.com/wandercheaptravel/",
-    instagram: "",
+    instagram: "https://www.instagram.com/wandercheap.blog",
     facebook: "https://www.facebook.com/wandercheap",
   },
 };
