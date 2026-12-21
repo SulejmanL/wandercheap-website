@@ -101,3 +101,15 @@ Before **every** push that touches UI components, articles, tables, or Interacti
 3. **Zero Horizontal Scroll & Editorial Cleanliness:**
    - Tables must render full-width without horizontal scroll on desktop and as clean stacked comparison cards on mobile (no stray list bullets, no em-dashes `—` in prose/headings).
    - Whenever `/playbox-client.js` (`src/scripts/playboxClient.ts`) changes, bump the `?v=N` cache-buster query in `TravelPlaybox.astro`.
+
+## 10. Instagram & Facebook Distribution (Travel-Journal Style & Zapier)
+- **Language & Accounts:** Global English audience — Instagram Business (`WanderCheap` / `@wandercheap.blog`) and Facebook Page (`WanderCheap - Travel Cheap Around the World`) connected via Zapier MCP.
+- **Visual Design Standard (Always Preserve):**
+  - Match `src/styles/global.css` tokens verbatim: `paper` (`#faf7f2`) with `journal-dots` subtle teal dot pattern, `airmail-rule` dashed dividers (`#d6cab6`), rounded white `postcard` frames (`#ffffff`, `#e7dfd1` border, soft shadow), `teal` (`#3e6b5c` / `#2f5548` / `#eaf1ed`), `terra` (`#945d18` / `#f8f0e2`), `honey` (`#c4893b`), `ink` (`#1b2428`), rotated passport-stamp circle badge, carousel progress dots, and compass logo next to `wandercheap.com`.
+  - Always use **real destination photos** from `public/images/` (strictly no AI-generated destination images) and **no Unicode emojis inside SVG text** (they render inconsistently on Windows; put emojis only in post captions).
+- **Generators & Commands:**
+  - Carousels (`01-cover.jpg` → `04-cta.jpg`) + `guess-budget.jpg` (1080×1350, 4:5): `npm run social` (or `npm run social -- <slug>` / `npm run social -- --all`) → outputs to gitignored `social-out/<slug>/`.
+  - Reels (`1080×1920`, 9:16, 30fps H.264 MP4 via sharp + FFmpeg): `npm run reels` (or `npm run reels -- <slug>`) → outputs to `social-out/reels/`.
+- **Publishing via Zapier:**
+  - Zapier requires public `https://` URLs: stage only the active post's assets into `public/social/<slug>/`, run `npm run build`, commit & push (never staging `AGENTS.md` or `.antigravity/`), verify HTTP 200, preview to the user, and wait for explicit approval before calling Zapier write actions.
+  - Keep external links **out** of Instagram and Facebook main post captions to protect organic reach; use comment-trigger CTAs (`Comment BUDGET / <CITY>`) and put direct guide links in the **first comment** on Facebook (or automate via ManyChat / first-comment automation).
