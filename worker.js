@@ -673,7 +673,14 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    if (url.hostname === "www.wandercheap.com") {
+    const isApexOrWww = url.hostname === "wandercheap.com" || url.hostname === "www.wandercheap.com";
+    const needsCanonicalRedirect =
+      isApexOrWww &&
+      (url.hostname === "www.wandercheap.com" ||
+        url.protocol === "http:" ||
+        (url.pathname.length > 1 && url.pathname.endsWith("/") && url.pathname !== "/mcp/"));
+
+    if (needsCanonicalRedirect) {
       const target = new URL(request.url);
       target.protocol = "https:";
       target.hostname = "wandercheap.com";

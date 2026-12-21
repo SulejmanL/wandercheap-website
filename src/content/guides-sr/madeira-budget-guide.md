@@ -10,7 +10,7 @@ budgetBadge: "50 € / DAN"
 dailyBudgetNum: 50
 readTime: "7 min čitanja"
 pubDate: 2026-04-18
-updatedDate: 2026-12-19
+updatedDate: 2026-12-22
 heroImage: "/images/madeira.webp"
 heroAlt: "Dramatični vulkanski grebeni vrha Pico do Arieiro na Madeiri iznad belog mora atlantskih oblaka"
 featured: false
@@ -45,6 +45,8 @@ budgetTiers:
 faq:
   - q: "Da li je Madeira skupa za putovanje u 2027. godini?"
     a: "Madeira je iznenađujuće povoljna u poređenju sa ostalim ostrvima Zapadne Evrope, naročito kada preskočiš rent-a-car od 70 €/dan. Realan dnevni budžet na Madeiri u 2027. iznosi 40 €/dan za skromniji stil, 50 €/dan za privatnu sobu i večeru u lokalnoj taski, odnosno 76 €/dan za lagani komfor."
+  - q: "Koliko ukupno košta 7 dana na Madeiri u 2027. godini?"
+    a: "Bez avionske karte, nedelju dana na Madeiri košta oko 280 € po osobi na skromnom budžetu (40 €/dan), 350 € za prijatan budžet (50 €/dan uz privatnu sobu u Funšalu, SIGA autobuse od 2,60 €, ulaznice za PR levade i večere u lokalnim taskama), odnosno oko 530 € za lagani komfor (76 €/dan), plus povratni let od 70 do 160 €."
   - q: "Da li se Madeira može obići bez automobila na budžetu?"
     a: "Da, i to veoma lako. Smesti se u centru Funšala ili kvartu São Martinho i kombinuj regionalne SIGA autobuse (2,60 € fiksno), gradske linije uz GIRO karticu (1,45 €) i deljene jutarnje kombi transfere za Pico do Arieiro (22 do 28 €), čime štediš preko 50 € dnevno u odnosu na rent-a-car."
   - q: "Koliko košta taksa za levada PR staze na Madeiri i kako se rezerviše?"

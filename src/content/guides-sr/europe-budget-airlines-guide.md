@@ -10,7 +10,7 @@ budgetBadge: "LETOVI OD 25 €"
 dailyBudgetNum: 22
 readTime: "7 min čitanja"
 pubDate: 2026-04-13
-updatedDate: 2026-12-19
+updatedDate: 2026-12-22
 heroImage: "/images/euflights.webp"
 heroAlt: "Jutarnji polazak u Evropi sa kompaktnim maslinastim rancem, šoljom espresa i kožnom putnom sveskom kraj sunčanog prozora kafića"
 featured: false
@@ -33,6 +33,8 @@ faq:
     a: "Dinamička konverzija valute (DCC) na sajtu avio kompanije krije tihu maržu od 6 do 10% upakovanu pod nazivom 'garantovani kurs'. Uvek prebaci naplatu na izvornu valutu zemlje polaska (EUR, HUF, PLN, GBP) i pusti svoju banku ili multi-valutnu karticu da obračuna srednji kurs."
   - q: "Da li se Wizz Discount Club članstvo isplati u 2027. godini?"
     a: "Ako putujete u paru makar na jedno povratno putovanje Wizz Airom (ukupno četiri pojedinačne karte) gde osnovna cena prelazi 29,99 €, standardno Wizz Discount Club članstvo za dve osobe isplaćuje se već na toj prvoj kupovini kroz popust od 10 € po letu i 5 € popusta na dokup prtljaga."
+  - q: "Koje su najbolje niskotarifne avio-kompanije za letove iz Nemačke i Centralne Evrope?"
+    a: "Za letove iz Nemačke i ka njoj, Eurowings nudi odličan odnos cene i prtljaga (besplatan ranac 40 × 30 × 25 cm / 30 L i glavni aerodromi poput Berlina BER, Diseldorfa, Kelna i Hamburga), dok Condor pokriva sezonske mediteranske rute. Za najniže osnovne karte od 19 do 39 € iz regiona i Nemačke prednjače Wizz Air i Ryanair."
 ---
 
 Let preko pola Evrope za 29 € zvuči kao čista magija sve do trenutka kada se na koracima naplate tih 29 € neprimetno pretvori u 148 € zbog paketa za prioritetno ukrcavanje, crvenih upozorenja oko izbora sedišta, kazni za prtljag i šatl autobusa sa bivše vojne piste udaljene 85 kilometara od grada.
@@ -44,6 +46,8 @@ Kada ih koristiš pametno, **low-cost letovi u Evropi**, koje predvode **[Ryanai
 ## 1. Besplatne dimenzije ličnog prtljaga ispod sedišta i kazne u 2027.
 
 Najskuplja greška na evropskim low-cost letovima jeste uverenje da osnovna karta uključuje kofer na točkiće. U 2027. **besplatan je samo jedan mali lični prtljag ispod sedišta**, a kontrolori na gejtu dobijaju bonuse za svaki preveliki kofer.
+
+**Brza presuda za odnos cene i vrednosti:** Za put od 5 do 7 dana bez doplate za prtljag, **easyJet** (32 L besplatan ranac, glavni aerodromi) i **Eurowings** (30 L za nemačke baze) daju najbolji zbirni odnos cene i komfora; za najniže osnovne karte ispod 35 € uz meki ranac od 20–24 L, **Wizz Air** i **Ryanair** su i dalje najpovoljniji.
 
 Uporedi dimenzije za **Ryanair i Wizz Air** uz ostale četiri velike evropske budžet kompanije:
 

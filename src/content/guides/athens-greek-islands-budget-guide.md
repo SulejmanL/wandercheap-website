@@ -10,7 +10,7 @@ budgetBadge: "€45 / DAY"
 dailyBudgetNum: 45
 readTime: "8 min read"
 pubDate: 2026-12-18
-updatedDate: 2026-12-19
+updatedDate: 2026-12-22
 heroImage: "/images/athens.webp"
 heroAlt: "Golden-hour sunlight over the Parthenon and terracotta rooftops of Athens framed by olive trees and distant Aegean water"
 featured: false
@@ -43,6 +43,10 @@ budgetTiers:
     fun: "€4 (Acropolis Museum, Byzantine chapels & monastery buses)"
     vibe: "Feels like a €220/day Cycladic postcard trip for less than a third of the cost."
 faq:
+  - q: "What is the cheapest island to get to from Athens?"
+    a: "Aegina is the cheapest Greek island to reach from Athens, costing just €11 to €12 one-way on a conventional 65-minute ferry from Piraeus Gate E8, followed closely by pine-covered Agistri (€13.50 to €15, 75 minutes). If you want the whitewashed Cyclades, Syros (€36 to €39) and Naxos (€41 to €43) are the best-value conventional ferry routes."
+  - q: "What is the cheapest way to travel between Greek islands?"
+    a: "Book Economy Deck (Katastroma) tickets on conventional ferries like Blue Star Ferries, Hellenic Seaways, and local Cycladic inter-island vessels directly on the operator's website. Short island-to-island hops such as Naxos to Syros or Paros cost €7 to €15 on slow ferries, saving 45% to 60% compared to high-speed catamarans."
   - q: "What are the cheapest Greek islands to visit without a car?"
     a: "Aegina and tiny Agistri in the Saronic Gulf (€11 to €15 ferry, 1 hour from Piraeus) are the easiest ultra-budget hops, while Naxos and Syros are the best-value Cycladic islands thanks to €32 to €45 shoulder-season studios and reliable €2 to €3.20 KTEL island buses connecting ports, villages, and sandy beaches."
   - q: "Is €45 a day realistic for Greece on a budget in 2027?"

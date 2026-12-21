@@ -92,13 +92,17 @@ const initialSecondaryAltName = eskyActive ? "Aviasales" : "eSky";
 
 const pageTitle = isSr
   ? `Kalkulator troškova putovanja (Online izračun) | ${SITE.name}`
-  : `Trip Cost & Travel Budget Calculator Online | ${SITE.name}`;
+  : `Trip Expense & Travel Budget Calculator Online | ${SITE.name}`;
 const pageDesc = isSr
-  ? "Besplatan online kalkulator troškova putovanja (2027): brz izračun troška putovanja, letova, smeštaja i dnevnog budžeta u evrima za bilo koji grad sveta."
-  : "Free online trip cost and travel budget calculator (2027): estimate flights, daily hotel, food, and transport costs in EUR for any destination worldwide.";
+  ? "Besplatan online kalkulator troškova putovanja (2027): precizan izračun troška putovanja za letove, smeštaj, hranu i dnevni budžet u evrima širom sveta."
+  : "Free online trip expense & travel budget calculator (2027): estimate how much an average trip costs in EUR with flights, hotels, food, and transit worldwide.";
 
 const calcFaqs = isSr
   ? [
+      {
+        q: "Kako napraviti tačan izračun troška putovanja pre rezervacije?",
+        a: "Najpouzdaniji izračun troška putovanja deli se na četiri stavke: povratni prevoz ili let, smeštaj po noćenju (umanjen za 25% do 35% kada delite sobu), dnevni trošak hrane i kafe i lokalni prevoz sa ulaznicama. U našem online kalkulatoru dovoljno je da izabereš polazište, destinaciju, datume i broj putnika kako bi odmah dobio realan zbir u evrima prilagođen sezoni.",
+      },
       {
         q: "Koliko novca dnevno je realno potrebno za putovanje po Evropi u 2027?",
         a: "Za povoljnije delove Evrope (Balkan, Bugarska, Rumunija, Poljska, Gruzija) prijatan budžet sa privatnom sobom iznosi 30 do 42 € dnevno po osobi. U južnoj i srednjoj Evropi (Portugal, Andaluzija, Sicilija, Grčka, Malta, Budimpešta) realan prosek je 44 do 58 € dnevno, dok u najskupljim prestonicama Zapadne i Severne Evrope (Pariz, London, Amsterdam, Cirih) treba računati 85 do 135 € dnevno.",
@@ -121,6 +125,10 @@ const calcFaqs = isSr
       },
     ]
   : [
+      {
+        q: "How much does an average trip cost in 2027?",
+        a: "Excluding flights, an average 3-day European city break costs €130 to €210 per person on a Cozy Budget, while a 7-day trip runs €260 to €380 in budget-friendly regions (the Balkans, Bulgaria, Georgia, Istanbul) or €320 to €450 in Southern and Central Europe (Portugal, Greece, Sicily, Malta, Budapest). Add €50 to €160 for a return intra-European flight to get your full door-to-door total.",
+      },
       {
         q: "How much money do I realistically need per day to travel in Europe in 2027?",
         a: "In budget-friendly European regions (the Balkans, Bulgaria, Romania, Poland, and Georgia), a comfortable Cozy Budget with a private guesthouse room averages €30 to €42 per person per day. Across Southern and Central Europe (Portugal, Andalusia, Sicily, Greece, Malta, Budapest), expect €44 to €58/day. In high-cost Western and Northern capitals (London, Paris, Amsterdam, Zurich), budget €85 to €135/day.",

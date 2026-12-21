@@ -10,7 +10,7 @@ budgetBadge: "€50 / DAY"
 dailyBudgetNum: 50
 readTime: "7 min read"
 pubDate: 2026-04-18
-updatedDate: 2026-12-19
+updatedDate: 2026-12-22
 heroImage: "/images/madeira.webp"
 heroAlt: "Dramatic volcanic mountain ridges of Pico do Arieiro in Madeira rising above a bright white sea of Atlantic clouds"
 featured: false
@@ -45,6 +45,8 @@ budgetTiers:
 faq:
   - q: "Is Madeira cheap or expensive to visit in 2027?"
     a: "Madeira is remarkably affordable compared to other Western European islands, especially if you skip a €70/day automatic rental car. A realistic 2027 Madeira daily budget runs €40/day on a shoestring, €50/day for a comfortable private room and grilled fish dinners, and €76/day for boutique quinta comfort."
+  - q: "How much does a 1-week Madeira travel budget cost in total?"
+    a: "Excluding flights, a 7-day Madeira travel budget totals around €280 per person on a shoestring (€40/day), €350 on a Cozy Budget (€50/day with a private Funchal room, €2.60 SIGA buses, PR levada passes, and local tasca meals), or €530 for Slow Comfort (€76/day). Add €70 to €160 for a return European flight."
   - q: "Can you visit Madeira without a car on a budget?"
     a: "Yes. Base yourself in central Funchal or São Martinho and combine €2.60 SIGA regional buses, €1.45 GIRO-card urban buses, and €22 to €28 shared sunrise hiking transfers to Pico do Arieiro, saving €50+ per day over steep mountain car rentals."
   - q: "How much is the Madeira levada PR trail fee and how do I book it?"

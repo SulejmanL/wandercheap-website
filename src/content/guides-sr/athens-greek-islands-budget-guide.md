@@ -10,7 +10,7 @@ budgetBadge: "45 € / DAN"
 dailyBudgetNum: 45
 readTime: "8 min čitanja"
 pubDate: 2026-12-18
-updatedDate: 2026-12-19
+updatedDate: 2026-12-22
 heroImage: "/images/athens.webp"
 heroAlt: "Zlatni sat iznad Partenona i krovova od terakote u Atini uokviren stablima maslina i Egejskim morem u daljini"
 featured: false
@@ -43,6 +43,10 @@ budgetTiers:
     fun: "4 € (Muzej Akropolja, vizantijske crkve i izleti do planinskih sela)"
     vibe: "Osećaj kikladskog letovanja od 220 €/dan za manje od trećine tog računa."
 faq:
+  - q: "Koje je najjeftinije grčko ostrvo za odlazak iz Atine?"
+    a: "Egina je najjeftinije grčko ostrvo za odlazak iz Atine: klasičan trajekt sa kapije E8 u luci Pirej košta svega 11 do 12 € u jednom pravcu i plovi 65 minuta, dok borovima pokriveni Agistri košta 13,50 do 15 € (75 minuta). Za Kiklada ostrva najbolji odnos cene i udaljenosti nude Siros (36 do 39 €) i Naksos (41 do 43 €)."
+  - q: "Koji je najjeftiniji način za putovanje između grčkih ostrva?"
+    a: "Najjeftiniji način za obilazak više grčkih ostrva jesu palubne karte (Economy Deck / Katastroma) na klasičnim brodovima kao što su Blue Star Ferries i lokalne međuostrvke linije kupljene direktno na sajtu prevoznika. Kratke relacije poput Naksos–Siros ili Naksos–Paros koštaju 7 do 15 €, što je 45% do 60% jeftinije od brzih katamarana."
   - q: "Koja su najjeftinija grčka ostrva za posetu bez automobila?"
     a: "Egina i mali Agistri u Saronskom zalivu (trajekt 11 do 15 €, 1 sat iz Pireja) najlakši su i najjeftiniji izbor, dok su Naksos i Siros ubedljivo najisplativija ostrva Kiklada zahvaljujući studijima od 32 do 45 € u maju, junu i septembru i redovnim KTEL autobusima od 2 do 3,20 € do plaža i sela."
   - q: "Da li je budžet od 45 € dnevno realan za Grčku u 2027. godini?"
