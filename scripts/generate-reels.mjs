@@ -1,7 +1,7 @@
 // Generates 1080x1920 (9:16) H.264 MP4 Reels from English guide frontmatter and real photos in public/images/.
 // Uses sharp for crisp transparent text overlays + FFmpeg for smooth Ken Burns zoompan & MP4 encoding.
 // Run: node scripts/generate-reels.mjs [--all | slug1 slug2 ...]
-import { readFileSync, readdirSync, mkdirSync, existsSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -9,12 +9,29 @@ import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const guidesDir = path.join(root, "src/content/guides");
+const musicDir = path.join(root, "social-assets/music");
 const outDir = path.join(root, "social-out/reels");
 const tmpDir = path.join(outDir, ".tmp");
 
 const W = 1080;
 const H = 1920;
 const FPS = 30;
+
+const C = {
+  paper: "#faf7f2",
+  cream: "#f3ece1",
+  sand200: "#e7dfd1",
+  sand300: "#d6cab6",
+  ink: "#1b2428",
+  muted: "#58656b",
+  teal: "#3e6b5c",
+  tealDeep: "#2f5548",
+  tealSoft: "#eaf1ed",
+  terra: "#945d18",
+  terraSoft: "#f8f0e2",
+  honey: "#c4893b",
+  white: "#ffffff",
+};
 
 const DEFAULT_SLUGS = [
   "budapest-budget-guide",
@@ -143,9 +160,169 @@ async function svgToPng(svg, outPath) {
   await sharp(Buffer.from(svg)).png().toFile(outPath);
 }
 
-function encodeReel(ffmpeg, scenes, outMp4) {
+function generateCozyTravelWav(outWavPath, durationSec = 16) {
+  const sr = 44100;
+  const totalSamples = Math.ceil(sr * durationSec);
+  const left = new Float32Array(totalSamples);
+  const right = new Float32Array(totalSamples);
+
+  const bpm = 82;
+  const beatSec = 60 / bpm;
+  const barSec = beatSec * 4;
+
+  // Warm maj9 / m9 travel-journal chord progression (Fmaj9 -> Em7 -> Dm9 -> Cmaj9)
+  const chords = [
+    { bass: 87.31, notes: [174.61, 220.0, 261.63, 329.63, 392.0], top: 523.25 },
+    { bass: 82.41, notes: [164.81, 196.0, 246.94, 293.66, 392.0], top: 493.88 },
+    { bass: 73.42, notes: [146.83, 174.61, 220.0, 261.63, 329.63], top: 440.0 },
+    { bass: 65.41, notes: [130.81, 164.81, 196.0, 246.94, 293.66], top: 392.0 },
+  ];
+
+  // Add a warm Rhodes-like note
+  function addRhodes(startSec, lenSec, freq, amp, pan = 0) {
+    const i0 = Math.max(0, Math.floor(startSec * sr));
+    const i1 = Math.min(totalSamples, Math.floor((startSec + lenSec) * sr));
+    const attack = 0.035;
+    const gL = amp * Math.cos(((pan + 1) * Math.PI) / 4);
+    const gR = amp * Math.sin(((pan + 1) * Math.PI) / 4);
+    for (let i = i0; i < i1; i++) {
+      const t = (i - i0) / sr;
+      const env =
+        t < attack
+          ? 0.5 * (1 - Math.cos((Math.PI * t) / attack))
+          : Math.exp(-(t - attack) * 0.95);
+      // Slight chorus detune between L and R
+      const sigL =
+        Math.sin(2 * Math.PI * freq * t) +
+        0.18 * Math.exp(-t * 4.5) * Math.sin(2 * Math.PI * freq * 2 * t) +
+        0.04 * Math.exp(-t * 10) * Math.sin(2 * Math.PI * freq * 3 * t);
+      const sigR =
+        Math.sin(2 * Math.PI * (freq * 1.0015) * t) +
+        0.18 * Math.exp(-t * 4.5) * Math.sin(2 * Math.PI * (freq * 2.001) * t) +
+        0.04 * Math.exp(-t * 10) * Math.sin(2 * Math.PI * freq * 3 * t);
+      left[i] += sigL * env * gL;
+      right[i] += sigR * env * gR;
+    }
+  }
+
+  // Soft muted lo-fi kick
+  function addKick(startSec, amp = 0.22) {
+    const len = 0.14;
+    const i0 = Math.max(0, Math.floor(startSec * sr));
+    const i1 = Math.min(totalSamples, Math.floor((startSec + len) * sr));
+    let phase = 0;
+    for (let i = i0; i < i1; i++) {
+      const t = (i - i0) / sr;
+      const f = 46 + 75 * Math.exp(-t * 34);
+      phase += (2 * Math.PI * f) / sr;
+      const env = Math.sin(Math.min(1, t / 0.008) * (Math.PI / 2)) * Math.exp(-t * 20);
+      const s = Math.sin(phase) * env * amp;
+      left[i] += s;
+      right[i] += s;
+    }
+  }
+
+  // Gentle brushed shaker
+  let seed = 1337;
+  function rand() {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1073741823) / 1073741823;
+  }
+  function addShaker(startSec, amp = 0.028, decay = 42) {
+    const len = 0.07;
+    const i0 = Math.max(0, Math.floor(startSec * sr));
+    const i1 = Math.min(totalSamples, Math.floor((startSec + len) * sr));
+    let prev = 0;
+    for (let i = i0; i < i1; i++) {
+      const t = (i - i0) / sr;
+      const n = rand();
+      const hp = n - prev * 0.72;
+      prev = n;
+      const env = Math.sin(Math.min(1, t / 0.006) * (Math.PI / 2)) * Math.exp(-t * decay);
+      left[i] += hp * env * amp * 0.92;
+      right[i] += hp * env * amp * 1.08;
+    }
+  }
+
+  const numBars = Math.ceil(durationSec / barSec) + 1;
+  for (let b = 0; b < numBars; b++) {
+    const barStart = b * barSec;
+    const ch = chords[b % chords.length];
+
+    // Warm sub-bass on beat 1 and gentle pickup on beat 3.5
+    addRhodes(barStart, beatSec * 2.4, ch.bass, 0.16, 0);
+    addRhodes(barStart + beatSec * 2.5, beatSec * 1.4, ch.bass, 0.11, 0);
+
+    // Rolled chord strum on beat 1
+    ch.notes.forEach((f, idx) => {
+      const pan = (idx - 2) * 0.18;
+      addRhodes(barStart + idx * 0.024, barSec * 0.96, f, 0.085, pan);
+    });
+
+    // Gentle melodic bell note on beat 2.5 & beat 3.5
+    addRhodes(barStart + beatSec * 1.5, beatSec * 1.3, ch.top, 0.052, 0.25);
+    addRhodes(barStart + beatSec * 3.0, beatSec * 1.1, ch.notes[3] * 2, 0.038, -0.25);
+
+    // Chill lo-fi groove
+    addKick(barStart, 0.21);
+    addKick(barStart + beatSec * 1.55, 0.14);
+    addKick(barStart + beatSec * 2.0, 0.18);
+
+    for (let eighth = 0; eighth < 8; eighth++) {
+      const swing = eighth % 2 === 1 ? 0.035 * beatSec : 0;
+      const accent = eighth === 2 || eighth === 6 ? 0.042 : 0.019;
+      addShaker(barStart + eighth * (beatSec / 2) + swing, accent, eighth === 2 || eighth === 6 ? 30 : 52);
+    }
+  }
+
+  // Write 16-bit stereo WAV
+  const dataBytes = totalSamples * 4;
+  const buf = Buffer.alloc(44 + dataBytes);
+  buf.write("RIFF", 0);
+  buf.writeUInt32LE(36 + dataBytes, 4);
+  buf.write("WAVE", 8);
+  buf.write("fmt ", 12);
+  buf.writeUInt32LE(16, 16);
+  buf.writeUInt16LE(1, 20); // PCM
+  buf.writeUInt16LE(2, 22); // Stereo
+  buf.writeUInt32LE(sr, 24);
+  buf.writeUInt32LE(sr * 4, 28);
+  buf.writeUInt16LE(4, 32);
+  buf.writeUInt16LE(16, 34);
+  buf.write("data", 36);
+  buf.writeUInt32LE(dataBytes, 40);
+
+  let offset = 44;
+  for (let i = 0; i < totalSamples; i++) {
+    const sL = Math.max(-0.95, Math.min(0.95, Math.tanh(left[i])));
+    const sR = Math.max(-0.95, Math.min(0.95, Math.tanh(right[i])));
+    buf.writeInt16LE(Math.round(sL * 32767), offset);
+    buf.writeInt16LE(Math.round(sR * 32767), offset + 2);
+    offset += 4;
+  }
+  writeFileSync(outWavPath, buf);
+  return outWavPath;
+}
+
+function resolveAudioTrack(seedKey, totalDuration) {
+  if (existsSync(musicDir)) {
+    const tracks = readdirSync(musicDir)
+      .filter((f) => /\.(mp3|wav|m4a|ogg)$/i.test(f))
+      .sort();
+    if (tracks.length > 0) {
+      const idx = seedKey.length % tracks.length;
+      return { path: path.join(musicDir, tracks[idx]), custom: true };
+    }
+  }
+  const synthWav = path.join(tmpDir, "cozy-travel-lofi.wav");
+  generateCozyTravelWav(synthWav, totalDuration + 2);
+  return { path: synthWav, custom: false };
+}
+
+function encodeReel(ffmpeg, scenes, outMp4, seedKey = "reel") {
   const inputs = [];
   const filters = [];
+  const totalDuration = scenes.reduce((sum, s) => sum + s.duration, 0);
 
   scenes.forEach((s, idx) => {
     inputs.push("-loop", "1", "-t", String(s.duration), "-i", s.bg);
@@ -160,8 +337,18 @@ function encodeReel(ffmpeg, scenes, outMp4) {
     );
   });
 
+  const audio = resolveAudioTrack(seedKey, totalDuration);
+  const audioIdx = scenes.length * 2;
+  inputs.push("-stream_loop", "-1", "-t", String(totalDuration), "-i", audio.path);
+
   const concatInputs = scenes.map((_, i) => `[v${i}]`).join("");
   filters.push(`${concatInputs}concat=n=${scenes.length}:v=1:a=0,format=yuv420p[outv]`);
+
+  const fadeOutStart = Math.max(0, totalDuration - 1.2).toFixed(2);
+  const audioFilter = audio.custom
+    ? `[${audioIdx}:a]afade=t=in:st=0:d=0.5,afade=t=out:st=${fadeOutStart}:d=1.2,volume=0.75[outa]`
+    : `[${audioIdx}:a]lowpass=f=3400,aecho=0.8:0.86:48:0.16,afade=t=in:st=0:d=0.5,afade=t=out:st=${fadeOutStart}:d=1.2,volume=0.85[outa]`;
+  filters.push(audioFilter);
 
   execFileSync(
     ffmpeg,
@@ -172,12 +359,19 @@ function encodeReel(ffmpeg, scenes, outMp4) {
       filters.join(";"),
       "-map",
       "[outv]",
+      "-map",
+      "[outa]",
       "-c:v",
       "libx264",
       "-preset",
       "fast",
       "-crf",
       "20",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "192k",
+      "-shortest",
       "-movflags",
       "+faststart",
       outMp4,
@@ -285,7 +479,8 @@ async function buildDestinationReel(ffmpeg, slug, fm, heroPath) {
       { bg: bgPath, overlay: ov3, duration: 2.6 },
       { bg: bgPath, overlay: ov4, duration: 2.2 },
     ],
-    outMp4
+    outMp4,
+    slug
   );
   return outMp4;
 }
@@ -314,11 +509,12 @@ async function buildTop3Reel(ffmpeg) {
       const ovHook = path.join(work, "ov-hook.png");
       await svgToPng(
         `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-          <rect width="${W}" height="${H}" fill="#1F2A28" fill-opacity="0.45"/>
-          <rect x="80" y="520" rx="28" ry="28" width="380" height="62" fill="#C4623F"/>
-          <text x="270" y="562" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">2027 REAL EURO MATH</text>
-          <text x="80" y="690" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" fill="#FFFFFF">3 European cities</text>
-          <text x="80" y="780" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" fill="#FFFFFF">STILL under €45/day</text>
+          <rect width="${W}" height="${H}" fill="${C.ink}" fill-opacity="0.46"/>
+          <rect x="80" y="510" rx="28" ry="28" width="380" height="60" fill="${C.terra}"/>
+          <text x="270" y="550" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing="1.4" fill="${C.white}">2027 REAL EURO MATH</text>
+          <text x="80" y="680" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" fill="${C.paper}">3 European cities</text>
+          <text x="80" y="772" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" fill="${C.paper}">STILL under €45/day</text>
+          <text x="80" y="850" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="${C.honey}">wandercheap.com</text>
         </svg>`,
         ovHook
       );
@@ -330,16 +526,18 @@ async function buildTop3Reel(ffmpeg) {
       `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="gc" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1F2A28" stop-opacity="0.55"/>
-            <stop offset="100%" stop-color="#1F2A28" stop-opacity="0.72"/>
+            <stop offset="0%" stop-color="${C.ink}" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="${C.ink}" stop-opacity="0.68"/>
           </linearGradient>
         </defs>
         <rect width="${W}" height="${H}" fill="url(#gc)"/>
-        <rect x="80" y="560" rx="32" ry="32" width="${W - 160}" height="340" fill="#F6EFE3" fill-opacity="0.95"/>
-        <text x="128" y="660" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" fill="#1F2A28">${esc(p.label)}</text>
-        <rect x="128" y="695" rx="28" ry="28" width="240" height="64" fill="#C4623F"/>
-        <text x="248" y="738" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#FFFFFF">${esc(p.price)}</text>
-        <text x="128" y="832" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#3E6B5C">${esc(p.note)}</text>
+        <rect x="76" y="548" rx="34" ry="34" width="${W - 144}" height="360" fill="${C.ink}" fill-opacity="0.16"/>
+        <rect x="72" y="540" rx="34" ry="34" width="${W - 144}" height="360" fill="${C.paper}" stroke="${C.sand200}" stroke-width="3"/>
+        <text x="120" y="638" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="700" fill="${C.ink}">${esc(p.label)}</text>
+        <rect x="120" y="672" rx="28" ry="28" width="240" height="60" fill="${C.terra}"/>
+        <text x="240" y="713" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="${C.white}">${esc(p.price)}</text>
+        <line x1="120" y1="768" x2="${W - 120}" y2="768" stroke="${C.sand300}" stroke-width="2" stroke-dasharray="7,7"/>
+        <text x="120" y="828" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" fill="${C.tealDeep}">${esc(p.note)}</text>
       </svg>`,
       ovCity
     );
@@ -351,18 +549,20 @@ async function buildTop3Reel(ffmpeg) {
     const ovCta = path.join(work, "ov-cta.png");
     await svgToPng(
       `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-        <rect width="${W}" height="${H}" fill="#1F2A28" fill-opacity="0.78"/>
-        <text x="${W / 2}" y="760" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#FFFFFF">Want all 3 guides +</text>
-        <text x="${W / 2}" y="840" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#FFFFFF">free Trip Calculator?</text>
-        <rect x="130" y="920" rx="48" ry="48" width="${W - 260}" height="104" fill="#C4623F"/>
-        <text x="${W / 2}" y="984" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#FFFFFF">Comment EUROPE below</text>
+        <rect width="${W}" height="${H}" fill="${C.ink}" fill-opacity="0.82"/>
+        <rect x="76" y="630" rx="36" ry="36" width="${W - 152}" height="520" fill="#233035" stroke="${C.teal}" stroke-width="3"/>
+        <text x="${W / 2}" y="745" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" fill="${C.paper}">Want all 3 guides +</text>
+        <text x="${W / 2}" y="822" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" fill="${C.paper}">free Trip Calculator?</text>
+        <rect x="130" y="895" rx="48" ry="48" width="${W - 260}" height="100" fill="${C.honey}"/>
+        <text x="${W / 2}" y="958" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="${C.ink}">Comment EUROPE below</text>
+        <text x="${W / 2}" y="1070" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="1" fill="${C.honey}">wandercheap.com/calculator</text>
       </svg>`,
       ovCta
     );
     scenes.push({ bg: lastBg, overlay: ovCta, duration: 2.2 });
 
     const outMp4 = path.join(outDir, "top-3-under-45-europe.mp4");
-    encodeReel(ffmpeg, scenes, outMp4);
+    encodeReel(ffmpeg, scenes, outMp4, "top-3-under-45-europe");
     console.log("✓ top-3-under-45-europe.mp4");
   }
 }
@@ -373,7 +573,10 @@ mkdirSync(tmpDir, { recursive: true });
 
 const args = process.argv.slice(2);
 const useAll = args.includes("--all");
-const targetSlugs = useAll
+const onlyTop3 = args.includes("--top3");
+const targetSlugs = onlyTop3
+  ? []
+  : useAll
   ? readdirSync(guidesDir)
       .filter((f) => f.endsWith(".md"))
       .map((f) => f.replace(/\.md$/, ""))
@@ -381,7 +584,7 @@ const targetSlugs = useAll
   ? args
   : DEFAULT_SLUGS;
 
-if (!args.length || useAll) {
+if (!args.length || useAll || onlyTop3) {
   await buildTop3Reel(ffmpeg);
 }
 
