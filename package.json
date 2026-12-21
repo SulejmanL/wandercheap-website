@@ -10,6 +10,8 @@
     "pins": "node scripts/generate-pins.mjs",
     "pins:csv": "node scripts/generate-pinterest-csv.mjs",
     "pins:extras": "node scripts/generate-extra-pins.mjs",
+    "social": "node scripts/generate-social.mjs",
+    "reels": "node scripts/generate-reels.mjs",
     "astro": "astro"
   },
   "dependencies": {

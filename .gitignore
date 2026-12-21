@@ -1,6 +1,7 @@
 # Build & Astro
 dist/
 .astro/
+social-out/
 
 # Dependencies
 node_modules/
