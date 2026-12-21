@@ -15,7 +15,7 @@ export const SITE = {
   social: {
     pinterest: "https://www.pinterest.com/wandercheaptravel/",
     instagram: "",
-    facebook: "",
+    facebook: "https://www.facebook.com/wandercheap",
   },
 };
 
