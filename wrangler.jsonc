@@ -35,6 +35,11 @@
       "/sr/privacy",
       "/terms",
       "/sr/terms",
+      "/rss",
+      "/sr/rss",
+      "/robots.txt",
+      "/sitemap-index.xml",
+      "/sitemap-*.xml",
       "/category/*",
       "/sr/category/*"
     ]

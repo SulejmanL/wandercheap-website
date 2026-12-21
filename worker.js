@@ -673,6 +673,22 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    if (url.hostname === "www.wandercheap.com") {
+      const target = new URL(request.url);
+      target.protocol = "https:";
+      target.hostname = "wandercheap.com";
+      if (target.pathname === "/contacts" || target.pathname === "/contacts/") {
+        target.pathname = "/contact";
+      } else if (target.pathname === "/sr/contacts" || target.pathname === "/sr/contacts/") {
+        target.pathname = "/sr/contact";
+      } else if (target.pathname.length > 1 && target.pathname.endsWith("/")) {
+        target.pathname = target.pathname.replace(/\/+$/, "");
+      }
+      const headers = new Headers({ Location: target.toString() });
+      applySecurityHeaders(headers);
+      return new Response(null, { status: 301, headers });
+    }
+
     if (url.pathname === "/contacts" || url.pathname === "/contacts/") {
       const headers = new Headers({ Location: `${url.origin}/contact` });
       applySecurityHeaders(headers);
