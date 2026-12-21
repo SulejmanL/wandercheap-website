@@ -342,7 +342,9 @@ function encodeReel(ffmpeg, scenes, outMp4, seedKey = "reel") {
   inputs.push("-stream_loop", "-1", "-t", String(totalDuration), "-i", audio.path);
 
   const concatInputs = scenes.map((_, i) => `[v${i}]`).join("");
-  filters.push(`${concatInputs}concat=n=${scenes.length}:v=1:a=0,format=yuv420p[outv]`);
+  filters.push(
+    `${concatInputs}concat=n=${scenes.length}:v=1:a=0,scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p[outv]`
+  );
 
   const fadeOutStart = Math.max(0, totalDuration - 1.2).toFixed(2);
   const audioFilter = audio.custom
@@ -363,14 +365,36 @@ function encodeReel(ffmpeg, scenes, outMp4, seedKey = "reel") {
       "[outa]",
       "-c:v",
       "libx264",
+      "-profile:v",
+      "main",
+      "-level:v",
+      "4.0",
+      "-pix_fmt",
+      "yuv420p",
+      "-color_range",
+      "tv",
+      "-colorspace",
+      "bt709",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-g",
+      "60",
+      "-sc_threshold",
+      "0",
       "-preset",
       "fast",
       "-crf",
-      "20",
+      "21",
       "-c:a",
       "aac",
+      "-ar",
+      "48000",
+      "-ac",
+      "2",
       "-b:a",
-      "192k",
+      "128k",
       "-shortest",
       "-movflags",
       "+faststart",
