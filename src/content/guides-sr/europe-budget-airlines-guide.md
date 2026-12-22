@@ -49,7 +49,7 @@ Najskuplja greška na evropskim low-cost letovima jeste uverenje da osnovna kart
 
 **Brza presuda za odnos cene i vrednosti:** Za put od 5 do 7 dana bez doplate za prtljag, **easyJet** (32 L besplatan ranac, glavni aerodromi) i **Eurowings** (30 L za nemačke baze) daju najbolji zbirni odnos cene i komfora; za najniže osnovne karte ispod 35 € uz meki ranac od 20–24 L, **Wizz Air** i **Ryanair** su i dalje najpovoljniji.
 
-Uporedi dimenzije za **Ryanair i Wizz Air** uz ostale četiri velike evropske budžet kompanije:
+Uporedi detaljno [Ryanair vs Wizz Air prtljag i doplate za sedišta](/sr/guides/ryanair-vs-wizz-air-baggage-fees) uz ostale četiri velike evropske budžet kompanije:
 
 | Kompanija | Besplatna mera | Limit | Kazna | Pametna strategija |
 | :--- | :--- | :--- | :--- | :--- |

@@ -50,7 +50,7 @@ Every budget airline prints slightly different numbers on its booking page, whic
 | **Transavia** | `40 × 30 × 20 cm` | 24 L | 10 kg | €55–€65 | Moderate on full flights |
 | **Eurowings** | `40 × 30 × 25 cm` | 30 L | 8 kg | €50–€60 | Relaxed on soft packs |
 
-Look closely at the pattern: **20 cm depth is the universal bottleneck**. Whether you are flying a **Wizz Air underseat bag** allowance (`40 × 30 × 20 cm`) or squeezing into the **Ryanair personal item size** (`40 × 20 × 25 cm`, whose open-top metal sizer box actually measures `42 × 20 × 30 cm`), a soft rectangular backpack packed to **20 cm flat thickness** clears every major European carrier without buying a separate bag for each airline. Pair this rule with the booking checkout steps in our [European budget airlines guide](/guides/europe-budget-airlines-guide) and baggage fees drop permanently to zero.
+Look closely at the pattern: **20 cm depth is the universal bottleneck**. Whether you are flying a **Wizz Air underseat bag** allowance (`40 × 30 × 20 cm`) or squeezing into the **Ryanair personal item size** (`40 × 20 × 25 cm`, whose open-top metal sizer box actually measures `42 × 20 × 30 cm`), a soft rectangular backpack packed to **20 cm flat thickness** clears every major European carrier without buying a separate bag for each airline. Pair this rule with our [Ryanair vs Wizz Air baggage and seat fees comparison](/guides/ryanair-vs-wizz-air-baggage-fees) and the booking checkout steps in our [European budget airlines guide](/guides/europe-budget-airlines-guide), and baggage fees drop permanently to zero.
 
 ## Why Soft-Shell 24L–28L Backpacks Beat Rigid Mini-Suitcases
 

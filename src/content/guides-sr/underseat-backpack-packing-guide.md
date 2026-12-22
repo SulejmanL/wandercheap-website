@@ -50,7 +50,7 @@ Svaka niskobudžetna kompanija ispisuje malo drugačije brojeve na stranici za k
 | **Transavia** | `40 × 30 × 20 cm` | 24 L | 10 kg | 55–65 € | Umerena na punim letovima |
 | **Eurowings** | `40 × 30 × 25 cm` | 30 L | 8 kg | 50–60 € | Opuštena za meke rance |
 
-Obrati pažnju na zajednički imenitelj u tabeli: **dubina od 20 cm je univerzalno usko grlo**. Bilo da koristiš **Wizz Air ranac ispod sedišta** (`40 × 30 × 20 cm`) ili se uklapaš u **Ryanair lični prtljag** (`40 × 20 × 25 cm`, čiji otvoreni metalni kavez u praksi meri oko `42 × 20 × 30 cm`), meki pravougaoni ranac spakovan na **ravnu debljinu od 20 cm** prolazi kod svakog evropskog prevoznika bez kupovine posebnih torbi. Kada ovo pravilo spojiš sa koracima kupovine iz našeg [vodiča za evropske low-cost avio-kompanije](/sr/guides/europe-budget-airlines-guide), doplate za prtljag trajno padaju na nulu.
+Obrati pažnju na zajednički imenitelj u tabeli: **dubina od 20 cm je univerzalno usko grlo**. Bilo da koristiš **Wizz Air ranac ispod sedišta** (`40 × 30 × 20 cm`) ili se uklapaš u **Ryanair lični prtljag** (`40 × 20 × 25 cm`, čiji otvoreni metalni kavez u praksi meri oko `42 × 20 × 30 cm`), meki pravougaoni ranac spakovan na **ravnu debljinu od 20 cm** prolazi kod svakog evropskog prevoznika bez kupovine posebnih torbi. Kada ovo pravilo spojiš sa našim [detaljnim poređenjem Ryanair vs Wizz Air prtljaga i doplata](/sr/guides/ryanair-vs-wizz-air-baggage-fees) i koracima kupovine iz [vodiča za evropske low-cost avio-kompanije](/sr/guides/europe-budget-airlines-guide), doplate za prtljag trajno padaju na nulu.
 
 ## Zašto meki ranac od 24 do 28 L uvek pobeđuje mali tvrdi kofer
 

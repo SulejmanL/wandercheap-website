@@ -49,7 +49,7 @@ The costliest mistake on European budget airlines is assuming "free cabin bag" m
 
 **Quick value verdict:** If you want the best all-around value for a 5-to-7 day trip without paying bag fees, **easyJet** (32L free underseat bag, primary airports) and **Eurowings** (30L free bag for German hubs) win on total door-to-door cost; for pure sub-€35 fares with a 20–24L soft pack, **Ryanair** and **Wizz Air** remain cheapest.
 
-Compare the **Ryanair vs Wizz Air baggage size** alongside Europe's other major low-cost carriers:
+Compare the [Ryanair vs Wizz Air baggage and seat fees breakdown](/guides/ryanair-vs-wizz-air-baggage-fees) alongside Europe's other major low-cost carriers:
 
 | Airline | Free Size (2027) | Limit | Gate Fine | Smart Strategy |
 | :--- | :--- | :--- | :--- | :--- |
