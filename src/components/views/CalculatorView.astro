@@ -91,11 +91,11 @@ const initialSecondaryAltPartner = eskyActive ? "aviasales" : "esky";
 const initialSecondaryAltName = eskyActive ? "Aviasales" : "eSky";
 
 const pageTitle = isSr
-  ? `Kalkulator troškova putovanja (Online izračun) | ${SITE.name}`
-  : `Trip Expense & Travel Budget Calculator Online | ${SITE.name}`;
+  ? `Kalkulator troškova putovanja (Online 2027) | ${SITE.name}`
+  : `Free Trip Budget Calculator Online (2027) | ${SITE.name}`;
 const pageDesc = isSr
-  ? "Besplatan online kalkulator troškova putovanja (2027): precizan izračun troška putovanja za letove, smeštaj, hranu i dnevni budžet u evrima širom sveta."
-  : "Free online trip expense & travel budget calculator (2027): estimate how much an average trip costs in EUR with flights, hotels, food, and transit worldwide.";
+  ? "Besplatan online kalkulator troškova putovanja (2027). Izračun troška putovanja za 30 sekundi: povratni let, smeštaj, hrana i dnevni budžet u evrima."
+  : "Free online trip expense & travel budget calculator (2027). See how much an average trip costs in EUR, from €30/day stays to return flights, in 30 seconds.";
 
 const calcFaqs = isSr
   ? [
@@ -123,11 +123,19 @@ const calcFaqs = isSr
         q: "Koliko putovanje van špica sezone (proleće i jesen) smanjuje ukupnu cenu?",
         a: "Putovanje u aprilu–maju ili krajem septembra i u oktobru spušta cene privatnog smeštaja i letova na Mediteranu za 30% do 45% u odnosu na jul i avgust, dok cene hrane i gradskog prevoza ostaju iste tokom cele godine.",
       },
+      {
+        q: "Da li mogu da izračunam trošak putovanja za 3, 5 ili 7 dana bez aviona?",
+        a: "Da. Ako putuješ kolima, vozom ili autobusom (na primer na vikend u Budimpeštu, Solun ili po Balkanu), klikni dugme za isključivanje leta iznad rute. Kalkulator će tada prikazati čist izračun troška putovanja na destinaciji za tačan broj dana i putnika.",
+      },
     ]
   : [
       {
         q: "How much does an average trip cost in 2027?",
         a: "Excluding flights, an average 3-day European city break costs €130 to €210 per person on a Cozy Budget, while a 7-day trip runs €260 to €380 in budget-friendly regions (the Balkans, Bulgaria, Georgia, Istanbul) or €320 to €450 in Southern and Central Europe (Portugal, Greece, Sicily, Malta, Budapest). Add €50 to €160 for a return intra-European flight to get your full door-to-door total.",
+      },
+      {
+        q: "How does this online trip expense calculator estimate flights and daily costs?",
+        a: "Pick your departure airport, destination, trip length (2 to 30 days), and travel style. The calculator combines real 2027 local price benchmarks for stays, food, public transit, and sights with seasonal multipliers and live route flight estimates, and lets you override any number if you already booked your ticket or hotel.",
       },
       {
         q: "How much money do I realistically need per day to travel in Europe in 2027?",
@@ -213,7 +221,7 @@ const allGuidesHref = localizePath("/guides", lang);
     <div class="mx-auto max-w-6xl px-5 sm:px-8">
       <div class="max-w-2xl">
         <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
-          {isSr ? "Planer putovanja i budžeta · Besplatno" : "Trip Route & Budget Planner · Free"}
+          {isSr ? "Besplatan online kalkulator troškova putovanja" : "Free Online Trip Expense & Budget Calculator"}
         </p>
         <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl">
           {isSr ? "Koliko stvarno košta tvoje putovanje?" : "How much does your trip actually cost?"}

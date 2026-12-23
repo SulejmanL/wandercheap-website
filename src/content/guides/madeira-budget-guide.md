@@ -10,7 +10,7 @@ budgetBadge: "€50 / DAY"
 dailyBudgetNum: 50
 readTime: "7 min read"
 pubDate: 2026-04-18
-updatedDate: 2026-12-22
+updatedDate: 2026-12-23
 heroImage: "/images/madeira.webp"
 heroAlt: "Dramatic volcanic mountain ridges of Pico do Arieiro in Madeira rising above a bright white sea of Atlantic clouds"
 featured: false
@@ -62,6 +62,16 @@ faq:
 People call **Madeira** the Hawaii of Europe, and for once the travel cliché actually undersells it. Floating in the Atlantic closer to Morocco than to mainland Lisbon, this volcanic island stays **19 to 25°C year-round**, drips with prehistoric laurel cloud forest, and still pours you a crisp *bica* espresso for **€1.20** alongside warm garlic *bolo do caco* flatbread for **€3.50**. Pair an island hop with mainland [shoulder-season Portugal](/guides/shoulder-season-portugal) and you unlock dramatic subtropical peaks at neighborhood Portuguese café prices.
 
 The secret to keeping your **cost of travel in Madeira** around **€50 a day**, and proving why the answer to *"is Madeira cheap?"* is still a confident yes, is mastering **Funchal's car-free transit web**, **trail reservation rules**, and **island microclimates**.
+
+## Is Madeira Cheap? 2027 Daily Budget Breakdown at a Glance
+
+**Short answer: yes, Madeira is one of the best-value islands in Western Europe**, as long as you avoid renting a €60 to €80/day automatic car. Food, coffee (€1.20), and regional buses (€2.60) still follow honest Portuguese local pricing rather than resort markups:
+
+- **Shoestring Madeira daily budget (€40/day · €280/week):** Funchal guesthouse or shared studio (€21), bakery *bolo do caco* & *tasca* soup (€11), SIGA buses (€5), and free coastal walks or 1 PR levada pass (€3).
+- **Cozy Budget Madeira daily budget (€50/day · €350/week):** Private south-coast balcony room in Funchal (€29), espresso + grilled scabbardfish dinner (€13), buses + shared sunrise shuttle averaged (€5), and trail fees + *poncha* (€3).
+- **Slow Comfort Madeira daily budget (€76/day · €530/week):** Garden *quinta* room (€46), *espetada* dinners & Madeira wine (€20), split car for remote peaks (€6), and gardens or cable car (€4).
+
+*(Totals above are per person excluding return European flights, which usually run €70 to €160 when booked midweek.)*
 
 ## Madeira Without a Car: Airport Buses, SIGA Routes & Peak Transfers
 

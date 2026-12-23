@@ -10,7 +10,7 @@ budgetBadge: "44 € / DAN"
 dailyBudgetNum: 44
 readTime: "8 min čitanja"
 pubDate: 2026-12-19
-updatedDate: 2026-12-22
+updatedDate: 2026-12-23
 heroImage: "/images/budapest.webp"
 heroAlt: "Raskošne neogotičke kule i kupola zgrade mađarskog Parlamenta iznad mirnog Dunava u Budimpešti"
 featured: false
@@ -60,6 +60,18 @@ faq:
 Kada dvadeset minuta posle zalaska sunca staneš na Margitin most i pogledaš zlatno osvetljene neogotičke kule Parlamenta na peštanskoj obali i Budimski zamak na brdu prekoputa, Budimpešta deluje podjednako carski kao Beč ili Pariz. Kada, međutim, pogledaš račun posle večere i trosatnog kupanja u toploj mineralnoj vodi, odmah ti je jasno zašto ovaj grad drži počasno mesto u našem pregledu za [najjeftinije destinacije za putovanje u Evropi](/sr/guides/cheapest-places-to-travel-europe).
 
 Ipak, inflacija u Mađarskoj poslednjih godina stvorila je **grad sa dva potpuno različita cenovnika**. Putnici koji plate 34 € za vikend ulaz u banju Sečenji, jedu gulaš od 22 € u pešačkoj Vaci ulici i kupe krstarenje Dunavom od 38 € vraćaju se kući ubeđeni da je Budimpešta postala preskupa. Zameni te turističke zamke lokalnim adresama dve tramvajske stanice dalje i tvoj realan budžet i **cene u Budimpešti** ostaju na prijatnih **44 € dnevno** po osobi (oko **130 do 145 € po osobi za 3 dana u Budimpešti**, bez prevoza do grada). Bez obzira na to da li stižeš brzim vozom, autobusom, kolima ili low-cost letom (jer je aerodrom `BUD` jedna od najvećih baza u Evropi), tačan zbir za svoj broj dana možeš izračunati u našem [kalkulatoru troškova putovanja](/sr/calculator?dest=budapest).
+
+## Koliko novca poneti u Budimpeštu za 3 dana (Vikend budžet 2027)
+
+Ako planiraš klasičan produženi vikend i pitaš se **koliko novca poneti u Budimpeštu za 3 dana**, evo realnog zbira po osobi (bez prevoza do Budimpešte):
+
+| Stil za 3 dana u Budimpešti | Ukupno za 3 dana | Šta ulazi u ovu cenu |
+| :--- | :--- | :--- |
+| **Skromno** | **100 do 110 €** | Miran kapsula hostel (48 €), pekare i pijaca (30 €), gradski prevoz (14 €), 1 lokalna banja (13 €) |
+| **Prijatan budžet** | **130 do 145 €** | Deo privatnog dvorišnog stana (72 €), kafa + *napi menü* ručkovi (39 €), prevoz (14 €), banja Lukač ili Veli Bej (14 €) |
+| **Lagani komfor** | **210 do 230 €** | Butik studio (126 €), večere u restoranima (63 €), prevoz (16 €), banja Rudaš ili Parlament (20 €) |
+
+Pošto u Mađarskoj skoro svuda rade platne kartice, **ne moraš da menjaš gotovinu unapred**: koristi beskontaktnu karticu bez provizije za inostranstvo, na terminalu uvek biraj **`HUF`** (forinte) i ponesi eventualno 20 € samo za rezervu.
 
 ## Gradski prevoz, dolazak i *BudapestGO* trik za koji turisti retko znaju
 

@@ -10,7 +10,7 @@ budgetBadge: "50 € / DAN"
 dailyBudgetNum: 50
 readTime: "7 min čitanja"
 pubDate: 2026-04-18
-updatedDate: 2026-12-22
+updatedDate: 2026-12-23
 heroImage: "/images/madeira.webp"
 heroAlt: "Dramatični vulkanski grebeni vrha Pico do Arieiro na Madeiri iznad belog mora atlantskih oblaka"
 featured: false
@@ -62,6 +62,16 @@ faq:
 Ljudi zovu **Madeiru** evropskim Havajima, i za promenu turistički kliše zapravo ne preteruje. Plutajući u Atlantiku bliže Maroku nego kopnenom Lisabonu, ovo vulkansko ostrvo drži **19 do 25 °C tokom cele godine**, miriše na praistorijske šume lovora u oblacima i dalje služi vrhunski *bica* espreso za **1,20 €** uz toplu pogaču sa belim lukom *bolo do caco* za **3,50 €**. Spoji ostrvo sa kopnenim [Portugalom van glavne sezone](/sr/guides/shoulder-season-portugal) i dobijaš suptropske planinske grebene po iskrenim cenama komšijskih portugalskih kafana.
 
 Tajna prijatnog boravka na Madeiri za **50 €/dan** nije u odricanju od vrhova, već u razumevanju **prevoza bez auta iz Funšala**, **rezervacije PR staza** i **ostrvskih mikroklima**.
+
+## Da li je Madeira jeftina? Dnevni budžet ukratko (2027)
+
+**Kratak odgovor: da, Madeira je jedno od najisplativijih ostrva u Zapadnoj Evropi**, pod uslovom da preskočiš rent-a-car od 60 do 80 €/dan. Kafa (1,20 €), hrana u lokalnim tavernama i regionalni autobusi (2,60 €) i dalje drže normalne portugalske cene:
+
+- **Skromni dnevni budžet (40 €/dan · 280 € za 7 dana):** Pansion ili deljeni studio u Funšalu (21 €), *bolo do caco* i čorba u taski (11 €), SIGA autobusi (5 €) i besplatne šetnje ili PR taksa (3 €).
+- **Prijatan dnevni budžet (50 €/dan · 350 € za 7 dana):** Privatna soba sa balkonom na južnoj strani Funšala (29 €), pekara + grilovana sabljarka za večeru (13 €), autobusi + deljeni šatl za vrhove u proseku (5 €) i staze + *ponča* (3 €).
+- **Lagani komfor (76 €/dan · 530 € za 7 dana):** Soba u cvetnoj *quinta* vili (46 €), *espetada* večere i vino (20 €), podeljen rent-a-car za daleke vrhove (6 €) i bašte ili žičara (4 €).
+
+*(Iznosi su po osobi bez povratne avionske karte, koja radnim danima preko Lisabona ili Porta obično košta 70 do 160 €.)*
 
 ## Madeira bez auta: Aerodromski prevoz, SIGA autobusi i kombi za izlazak sunca
 

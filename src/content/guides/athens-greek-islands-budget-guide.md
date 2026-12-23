@@ -10,7 +10,7 @@ budgetBadge: "€45 / DAY"
 dailyBudgetNum: 45
 readTime: "8 min read"
 pubDate: 2026-12-18
-updatedDate: 2026-12-22
+updatedDate: 2026-12-23
 heroImage: "/images/athens.webp"
 heroAlt: "Golden-hour sunlight over the Parthenon and terracotta rooftops of Athens framed by olive trees and distant Aegean water"
 featured: false
@@ -106,6 +106,17 @@ Better yet, borrow a move from [how to eat well in Europe on €12 a day](/guide
 **Greek island hopping on a budget** hinges on one rule: **skip €85 high-speed catamarans and book conventional open-deck ferries**. Fast vessels trap you indoors and bounce in *meltemi* winds, whereas **Blue Star Ferries** and conventional Saronic ships cost **45 to 60% less**.
 
 Check schedules on Ferryhopper or OpenSeas, then book **Economy / Deck (*Katastroma*)** tickets directly on the operator's site at zero markup. Bring bakery pastries onboard, grab a shaded aft-deck bench, and enjoy a sunlit Aegean cruise. Unlike airlines, Greek conventional ferries rarely surge in price two days before sailing, an Economy Deck ticket from Piraeus to Naxos costs the same €41 to €43 whether you buy it six weeks ahead or forty-eight hours out, giving slow budget travelers total weather flexibility. Luggage storage racks sit right inside the lower car deck as you walk up the stern ramp, so you never pay extra cabin-bag fees before heading upstairs for fresh sea air.
+
+### Cheapest Island to Get to From Athens & Inter-Island Ferry Prices
+
+If you want the **cheapest island to get to from Athens**, **Aegina** wins every time at €11 to €12 one-way from Piraeus Gate E8, followed by pine-covered **Agistri** (€13.50 to €15). For the **cheapest way to travel between Greek islands**, stick to short conventional Blue Star or local Cycladic deck hops (saving 45% to 60% over fast catamarans):
+
+| Ferry Route | Slow Deck Ferry | Fast Catamaran | Why It Wins |
+| :--- | :--- | :--- | :--- |
+| **Piraeus (Athens) → Aegina** | **€11 to €12** (65m) | €19 to €21 (40m) | Cheapest island from Athens |
+| **Piraeus (Athens) → Agistri** | **€13.50 to €15** (75m) | €20 to €24 (55m) | Cheapest pine-cove escape |
+| **Piraeus (Athens) → Syros** | **€36 to €39** (3h 40m) | €60 to €68 (2h 15m) | Cheapest Cycladic hub |
+| **Naxos → Paros / Syros** | **€7 to €15** (45–90m) | €25 to €42 (25–50m) | Cheapest inter-island hop |
 
 ## Cheapest Greek Islands Without a Car: 2 High-Value Routes
 

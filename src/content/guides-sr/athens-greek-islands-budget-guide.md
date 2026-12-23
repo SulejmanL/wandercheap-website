@@ -10,7 +10,7 @@ budgetBadge: "45 € / DAN"
 dailyBudgetNum: 45
 readTime: "8 min čitanja"
 pubDate: 2026-12-18
-updatedDate: 2026-12-22
+updatedDate: 2026-12-23
 heroImage: "/images/athens.webp"
 heroAlt: "Zlatni sat iznad Partenona i krovova od terakote u Atini uokviren stablima maslina i Egejskim morem u daljini"
 featured: false
@@ -106,6 +106,17 @@ Još bolji trik, pravo iz vodiča [kako jesti u skupim gradovima Evrope za 12 �
 Obilazak grčkih ostrva na budžetu počiva na jednom pravilu: **preskoči brze katamarane od 85 € i biraj otvorenu palubu klasičnih trajekata**. Brzi brodovi zatvaraju putnike u kabinu i ljuljaju se na vetru *meltemi*, dok **Blue Star Ferries** i saronski brodovi koštaju **45 do 60% manje**.
 
 Red vožnje proveri na sajtovima Ferryhopper ili OpenSeas, a kartu **Economy / Deck (*Katastroma*)** kupi direktno kod brodara bez provizije. Ponesi pecivo i voće u rancu, sedi na zadnju otvorenu palubu i uživaj u plovidbi. Za razliku od avio-kompanija, klasični grčki trajekti gotovo nikada ne poskupljuju u poslednjem trenutku, palubna karta od Pireja do Naksosa košta istih 41 do 43 € bilo da je kupiš mesec dana unapred ili dva dana pred put, što ti daje potpunu slobodu da pratiš vremensku prognozu. Velike police za prtljag čekaju te odmah pri ulasku na donjoj palubi za vozila, bez ikakve doplate za torbe, pa na gornju palubu izlaziš potpuno rasterećen.
+
+### Najjeftinije ostrvo iz Atine i cene trajekata između grčkih ostrva
+
+Ako tražiš **najjeftinije ostrvo za odlazak iz Atine**, ubedljivo pobeđuje **Egina** za 11 do 12 € u jednom pravcu sa kapije E8 u Pireju, a odmah iza nje je borovima pokriveni **Agistri** (13,50 do 15 €). Za **najjeftinije putovanje između grčkih ostrva** biraj kratke palubne linije klasičnih brodova (ušteda 45% do 60% u odnosu na brze katamarane):
+
+| Relacija trajekta | Spori palubni trajekt | Brzi katamaran | Zašto se isplati |
+| :--- | :--- | :--- | :--- |
+| **Pirej (Atina) → Egina** | **11 do 12 €** (65 min) | 19 do 21 € (40 min) | Najjeftinije ostrvo iz Atine |
+| **Pirej (Atina) → Agistri** | **13,50 do 15 €** (75 min) | 20 do 24 € (55 min) | Najjeftinije uvale u borovini |
+| **Pirej (Atina) → Siros** | **36 do 39 €** (3h 40m) | 60 do 68 € (2h 15m) | Najpovoljnija baza na Kikladima |
+| **Naksos → Paros / Siros** | **7 do 15 €** (45–90 min) | 25 do 42 € (25–50 min) | Najjeftiniji skok između ostrva |
 
 ## Najjeftinija grčka ostrva bez automobila: 2 proverene rute
 
