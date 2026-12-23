@@ -310,16 +310,31 @@ function resolveAudioTrack(seedKey, totalDuration) {
       .filter((f) => /\.(mp3|wav|m4a|ogg)$/i.test(f))
       .sort();
     if (tracks.length > 0) {
-      const idx = seedKey.length % tracks.length;
-      return { path: path.join(musicDir, tracks[idx]), custom: true };
+      const key = String(seedKey || "").toLowerCase();
+      const pickByPrefix = (prefix) => tracks.find((f) => f.toLowerCase().startsWith(prefix));
+      let chosen = null;
+      if (key.startsWith("vs-")) {
+        chosen = pickByPrefix("01-vs-duel");
+      } else if (/(albania|athens|greece|malta|madeira|palermo|sicily|portugal|andalusia)/.test(key)) {
+        chosen = pickByPrefix("02-mediterranean");
+      } else if (/(istanbul|tbilisi|georgia|balkan|thessaloniki|plovdiv)/.test(key)) {
+        chosen = pickByPrefix("03-bazaar");
+      } else if (/(top-3|budapest|prague|europe|flight|nomad|stays|eat)/.test(key)) {
+        chosen = pickByPrefix("04-city-break");
+      }
+      if (!chosen) {
+        const idx = key.length % tracks.length;
+        chosen = tracks[idx];
+      }
+      return { path: path.join(musicDir, chosen), name: chosen, custom: true };
     }
   }
   const synthWav = path.join(tmpDir, "cozy-travel-lofi.wav");
   generateCozyTravelWav(synthWav, totalDuration + 2);
-  return { path: synthWav, custom: false };
+  return { path: synthWav, name: "cozy-travel-lofi.wav", custom: false };
 }
 
-function encodeReel(ffmpeg, scenes, outMp4, seedKey = "reel") {
+function encodeReel(ffmpeg, scenes, outMp4, seedKey = "reel", audioStartSec = 0) {
   const inputs = [];
   const filters = [];
   const totalDuration = scenes.reduce((sum, s) => sum + s.duration, 0);
@@ -339,7 +354,11 @@ function encodeReel(ffmpeg, scenes, outMp4, seedKey = "reel") {
 
   const audio = resolveAudioTrack(seedKey, totalDuration);
   const audioIdx = scenes.length * 2;
-  inputs.push("-stream_loop", "-1", "-t", String(totalDuration), "-i", audio.path);
+  if (audio.custom && audioStartSec > 0) {
+    inputs.push("-ss", String(audioStartSec), "-t", String(totalDuration), "-i", audio.path);
+  } else {
+    inputs.push("-stream_loop", "-1", "-t", String(totalDuration), "-i", audio.path);
+  }
 
   const concatInputs = scenes.map((_, i) => `[v${i}]`).join("");
   filters.push(
@@ -591,40 +610,252 @@ async function buildTop3Reel(ffmpeg) {
   }
 }
 
+function shortCityName(slug, fm) {
+  const map = {
+    "albania-budget-guide": "Albania",
+    "athens-greek-islands-budget-guide": "Greece",
+    "istanbul-budget-guide": "Istanbul",
+    "tbilisi-georgia-budget-guide": "Tbilisi",
+    "budapest-budget-guide": "Budapest",
+    "palermo-sicily-budget-guide": "Palermo",
+    "madeira-budget-guide": "Madeira",
+    "malta-valletta-gozo-guide": "Malta",
+  };
+  return map[slug] || shortRegionCity(fm.region);
+}
+
+function extractEuroAmount(str = "") {
+  const m = String(str).match(/€\s*([0-9]+(?:\.[0-9]+)?)/);
+  return m ? `€${m[1]}` : "Low";
+}
+
+async function buildVsReel(ffmpeg, slugA, slugB, audioStartSec = 0) {
+  const mdA = path.join(guidesDir, `${slugA}.md`);
+  const mdB = path.join(guidesDir, `${slugB}.md`);
+  if (!existsSync(mdA) || !existsSync(mdB)) {
+    throw new Error(`Missing guide(s) for VS reel: ${slugA}, ${slugB}`);
+  }
+  const fmA = parseFrontmatter(readFileSync(mdA, "utf8"));
+  const fmB = parseFrontmatter(readFileSync(mdB, "utf8"));
+  const heroA = path.join(root, "public", (fmA.heroImage || "").replace(/^\//, ""));
+  const heroB = path.join(root, "public", (fmB.heroImage || "").replace(/^\//, ""));
+
+  const cityA = shortCityName(slugA, fmA);
+  const cityB = shortCityName(slugB, fmB);
+  const dailyA = Number(fmA.dailyBudgetNum) || 35;
+  const dailyB = Number(fmB.dailyBudgetNum) || 45;
+  const daysA = (100 / dailyA).toFixed(1);
+  const daysB = (100 / dailyB).toFixed(1);
+  const cozyA = fmA.budgetTiers[1] || fmA.budgetTiers[0] || {};
+  const cozyB = fmB.budgetTiers[1] || fmB.budgetTiers[0] || {};
+
+  const pairKey = `vs-${cityA.toLowerCase()}-vs-${cityB.toLowerCase()}`;
+  const work = path.join(tmpDir, pairKey);
+  mkdirSync(work, { recursive: true });
+
+  const bgA = path.join(work, "bgA.jpg");
+  const bgB = path.join(work, "bgB.jpg");
+  const bgSplit = path.join(work, "bgSplit.jpg");
+  await prepBg(heroA, bgA);
+  await prepBg(heroB, bgB);
+
+  // Split background (top half A, bottom half B) for Scene 1 & Scene 4
+  const sw = Math.round(W * 1.15);
+  const sh = Math.round(H * 1.15);
+  const halfH = Math.floor(sh / 2);
+  const topBuf = await sharp(heroA).resize(sw, halfH, { fit: "cover", position: "centre" }).toBuffer();
+  const botBuf = await sharp(heroB).resize(sw, sh - halfH, { fit: "cover", position: "centre" }).toBuffer();
+  await sharp({
+    create: { width: sw, height: sh, channels: 3, background: { r: 27, g: 36, b: 40 } },
+  })
+    .composite([
+      { input: topBuf, top: 0, left: 0 },
+      { input: botBuf, top: halfH, left: 0 },
+    ])
+    .jpeg({ quality: 92 })
+    .toFile(bgSplit);
+
+  // Scene 1: Hook (2.4s) — all content strictly in y: 280-1420 safe zone
+  const ov1 = path.join(work, "ov1.png");
+  await svgToPng(
+    `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="${C.ink}" fill-opacity="0.54"/>
+      <rect x="76" y="470" rx="34" ry="34" width="${W - 152}" height="520" fill="${C.paper}" fill-opacity="0.96" stroke="${C.sand200}" stroke-width="3"/>
+      <rect x="124" y="518" rx="22" ry="22" width="440" height="48" fill="${C.terraSoft}"/>
+      <text x="344" y="550" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="1.8" fill="${C.terra}">SAME €100, TWO COUNTRIES</text>
+      <text x="124" y="662" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" fill="${C.ink}">${esc(cityA)} vs. ${esc(cityB)}</text>
+      <text x="124" y="734" font-family="Arial, Helvetica, sans-serif" font-size="33" fill="${C.muted}">Where does €100 stretch further</text>
+      <text x="124" y="778" font-family="Arial, Helvetica, sans-serif" font-size="33" fill="${C.muted}">in 2027? Real daily math.</text>
+      <line x1="124" y1="836" x2="${W - 124}" y2="836" stroke="${C.sand300}" stroke-width="2" stroke-dasharray="7,7"/>
+      <text x="124" y="902" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="${C.tealDeep}">A) ${esc(cityA)}   vs   B) ${esc(cityB)}</text>
+      <text x="${W - 124}" y="902" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="${C.terra}">wandercheap.com</text>
+    </svg>`,
+    ov1
+  );
+
+  // Scene 2: City A Card (2.8s)
+  const ov2 = path.join(work, "ov2.png");
+  await svgToPng(
+    `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="${C.ink}" fill-opacity="0.46"/>
+      <rect x="76" y="480" rx="34" ry="34" width="${W - 152}" height="600" fill="${C.paper}" fill-opacity="0.96" stroke="${C.sand200}" stroke-width="3"/>
+      <rect x="120" y="528" rx="20" ry="20" width="230" height="48" fill="${C.tealDeep}"/>
+      <text x="235" y="560" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="${C.white}">OPTION A</text>
+      <rect x="${W - 350}" y="522" rx="28" ry="28" width="230" height="60" fill="${C.terra}"/>
+      <text x="${W - 235}" y="562" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="${C.white}">€${dailyA} / day</text>
+
+      <text x="120" y="668" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="700" fill="${C.ink}">${esc(cityA)}</text>
+      <line x1="120" y1="708" x2="${W - 120}" y2="708" stroke="${C.sand300}" stroke-width="2" stroke-dasharray="7,7"/>
+
+      <text x="120" y="776" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="${C.ink}">Stay: ${esc(extractEuroAmount(cozyA.stay))} / night (private share)</text>
+      <text x="120" y="838" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="${C.muted}">Food: ${esc(extractEuroAmount(cozyA.food))} / day · Coffee: ${esc(fmA.quickFacts?.coffeePrice || "€1.20")}</text>
+      <text x="120" y="900" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="${C.muted}">Transit: ${esc(extractEuroAmount(cozyA.transport))} / day</text>
+
+      <rect x="120" y="948" rx="22" ry="22" width="${W - 240}" height="84" fill="${C.tealSoft}"/>
+      <text x="${W / 2}" y="1002" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="700" fill="${C.tealDeep}">€100 lasts ~${daysA} days here</text>
+    </svg>`,
+    ov2
+  );
+
+  // Scene 3: City B Card (2.8s)
+  const ov3 = path.join(work, "ov3.png");
+  await svgToPng(
+    `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="${C.ink}" fill-opacity="0.46"/>
+      <rect x="76" y="480" rx="34" ry="34" width="${W - 152}" height="600" fill="${C.paper}" fill-opacity="0.96" stroke="${C.sand200}" stroke-width="3"/>
+      <rect x="120" y="528" rx="20" ry="20" width="230" height="48" fill="${C.terra}"/>
+      <text x="235" y="560" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="${C.white}">OPTION B</text>
+      <rect x="${W - 350}" y="522" rx="28" ry="28" width="230" height="60" fill="${C.ink}"/>
+      <text x="${W - 235}" y="562" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="${C.white}">€${dailyB} / day</text>
+
+      <text x="120" y="668" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="700" fill="${C.ink}">${esc(cityB)}</text>
+      <line x1="120" y1="708" x2="${W - 120}" y2="708" stroke="${C.sand300}" stroke-width="2" stroke-dasharray="7,7"/>
+
+      <text x="120" y="776" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="${C.ink}">Stay: ${esc(extractEuroAmount(cozyB.stay))} / night (private share)</text>
+      <text x="120" y="838" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="${C.muted}">Food: ${esc(extractEuroAmount(cozyB.food))} / day · Coffee: ${esc(fmB.quickFacts?.coffeePrice || "€2.00")}</text>
+      <text x="120" y="900" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="${C.muted}">Transit: ${esc(extractEuroAmount(cozyB.transport))} / day (slow ferries)</text>
+
+      <rect x="120" y="948" rx="22" ry="22" width="${W - 240}" height="84" fill="${C.terraSoft}"/>
+      <text x="${W / 2}" y="1002" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="700" fill="${C.terra}">€100 lasts ~${daysB} days here</text>
+    </svg>`,
+    ov3
+  );
+
+  // Scene 4: Head-to-Head Scorecard (2.8s)
+  const ov4 = path.join(work, "ov4.png");
+  await svgToPng(
+    `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="${C.ink}" fill-opacity="0.62"/>
+      <rect x="76" y="450" rx="34" ry="34" width="${W - 152}" height="680" fill="${C.paper}" fill-opacity="0.97" stroke="${C.sand200}" stroke-width="3"/>
+      <text x="124" y="534" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="1.8" fill="${C.terra}">2027 SCORECARD</text>
+      <text x="124" y="610" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" fill="${C.ink}">${esc(cityA)} vs. ${esc(cityB)}</text>
+      <line x1="124" y1="648" x2="${W - 124}" y2="648" stroke="${C.sand300}" stroke-width="2" stroke-dasharray="7,7"/>
+
+      <rect x="124" y="684" rx="22" ry="22" width="${W - 248}" height="116" fill="${C.tealSoft}"/>
+      <text x="156" y="732" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="${C.tealDeep}">CHEAPER DAILY COST</text>
+      <text x="156" y="778" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="700" fill="${C.ink}">${esc(cityA)} (€${dailyA} vs €${dailyB}/day)</text>
+
+      <rect x="124" y="824" rx="22" ry="22" width="${W - 248}" height="116" fill="${C.terraSoft}"/>
+      <text x="156" y="872" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="${C.terra}">EASIER ISLAND HOPPING</text>
+      <text x="156" y="918" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="700" fill="${C.ink}">${esc(cityB)} (€11–€39 deck ferries)</text>
+
+      <rect x="124" y="964" rx="22" ry="22" width="${W - 248}" height="116" fill="${C.cream}"/>
+      <text x="156" y="1012" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="${C.muted}">BEST SEASON FOR BOTH</text>
+      <text x="156" y="1058" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="${C.ink}">May, June, Sept &amp; early Oct</text>
+    </svg>`,
+    ov4
+  );
+
+  // Scene 5: Comment Debate CTA (2.4s)
+  const ov5 = path.join(work, "ov5.png");
+  await svgToPng(
+    `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="${C.ink}" fill-opacity="0.82"/>
+      <rect x="76" y="500" rx="36" ry="36" width="${W - 152}" height="620" fill="#233035" stroke="${C.teal}" stroke-width="3"/>
+      <text x="${W / 2}" y="608" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="2" fill="${C.honey}">SETTLE THE DEBATE</text>
+      <text x="${W / 2}" y="700" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="${C.paper}">Team ${esc(cityA)} or</text>
+      <text x="${W / 2}" y="772" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="${C.paper}">Team ${esc(cityB)}?</text>
+      <text x="${W / 2}" y="846" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#d4ddd9">Drop A or B in the comments</text>
+      <rect x="130" y="902" rx="48" ry="48" width="${W - 260}" height="96" fill="${C.honey}"/>
+      <text x="${W / 2}" y="962" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" fill="${C.ink}">Comment EUROPE for both guides</text>
+      <text x="${W / 2}" y="1068" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="1" fill="${C.honey}">wandercheap.com/calculator</text>
+    </svg>`,
+    ov5
+  );
+
+  const outMp4 = path.join(outDir, `${pairKey}.mp4`);
+  encodeReel(
+    ffmpeg,
+    [
+      { bg: bgSplit, overlay: ov1, duration: 2.4 },
+      { bg: bgA, overlay: ov2, duration: 2.8 },
+      { bg: bgB, overlay: ov3, duration: 2.8 },
+      { bg: bgSplit, overlay: ov4, duration: 2.8 },
+      { bg: bgSplit, overlay: ov5, duration: 2.4 },
+    ],
+    outMp4,
+    pairKey,
+    audioStartSec
+  );
+  console.log(`✓ ${pairKey}.mp4 (audio start: ${audioStartSec}s)`);
+  return outMp4;
+}
+
 const ffmpeg = findFfmpeg();
 mkdirSync(outDir, { recursive: true });
 mkdirSync(tmpDir, { recursive: true });
 
-const args = process.argv.slice(2);
+const rawArgs = process.argv.slice(2);
+let audioStartSec = 0;
+const args = [];
+for (let i = 0; i < rawArgs.length; i++) {
+  if (rawArgs[i] === "--audio-start" && rawArgs[i + 1]) {
+    audioStartSec = Math.max(0, Number(rawArgs[i + 1]) || 0);
+    i++;
+  } else {
+    args.push(rawArgs[i]);
+  }
+}
+
+const isVs = args[0] === "--vs";
 const useAll = args.includes("--all");
 const onlyTop3 = args.includes("--top3");
-const targetSlugs = onlyTop3
-  ? []
-  : useAll
-  ? readdirSync(guidesDir)
-      .filter((f) => f.endsWith(".md"))
-      .map((f) => f.replace(/\.md$/, ""))
-  : args.length > 0
-  ? args
-  : DEFAULT_SLUGS;
 
-if (!args.length || useAll || onlyTop3) {
-  await buildTop3Reel(ffmpeg);
+if (isVs) {
+  const slugA = args[1] || "albania-budget-guide";
+  const slugB = args[2] || "athens-greek-islands-budget-guide";
+  await buildVsReel(ffmpeg, slugA, slugB, audioStartSec);
+  rmSync(tmpDir, { recursive: true, force: true });
+  console.log("Done. Generated VS Duel Reel in social-out/reels/");
+} else {
+  const targetSlugs = onlyTop3
+    ? []
+    : useAll
+    ? readdirSync(guidesDir)
+        .filter((f) => f.endsWith(".md"))
+        .map((f) => f.replace(/\.md$/, ""))
+    : args.length > 0
+    ? args
+    : DEFAULT_SLUGS;
+
+  if (!args.length || useAll || onlyTop3) {
+    await buildTop3Reel(ffmpeg);
+  }
+
+  let count = 0;
+  for (const slug of targetSlugs) {
+    const mdPath = path.join(guidesDir, `${slug}.md`);
+    if (!existsSync(mdPath)) continue;
+    const fm = parseFrontmatter(readFileSync(mdPath, "utf8"));
+    if (!fm.budgetTiers || fm.budgetTiers.length === 0) continue;
+    const heroPath = path.join(root, "public", (fm.heroImage || "").replace(/^\//, ""));
+    if (!existsSync(heroPath)) continue;
+
+    await buildDestinationReel(ffmpeg, slug, fm, heroPath);
+    count += 1;
+    console.log(`✓ ${slug}.mp4`);
+  }
+
+  rmSync(tmpDir, { recursive: true, force: true });
+  console.log(`Done. Generated ${count} destination Reels + roundup in social-out/reels/`);
 }
-
-let count = 0;
-for (const slug of targetSlugs) {
-  const mdPath = path.join(guidesDir, `${slug}.md`);
-  if (!existsSync(mdPath)) continue;
-  const fm = parseFrontmatter(readFileSync(mdPath, "utf8"));
-  if (!fm.budgetTiers || fm.budgetTiers.length === 0) continue;
-  const heroPath = path.join(root, "public", (fm.heroImage || "").replace(/^\//, ""));
-  if (!existsSync(heroPath)) continue;
-
-  await buildDestinationReel(ffmpeg, slug, fm, heroPath);
-  count += 1;
-  console.log(`✓ ${slug}.mp4`);
-}
-
-rmSync(tmpDir, { recursive: true, force: true });
-console.log(`Done. Generated ${count} destination Reels + roundup in social-out/reels/`);
