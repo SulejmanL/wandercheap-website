@@ -140,6 +140,17 @@ const RAW_DESTINATIONS: RawDest[] = [
 
   // Additional guide-linked destinations (searchable)
   {
+    id: "montenegro",
+    en: "Montenegro (Kotor Bay & Durmitor)",
+    sr: "Crna Gora (Boka Kotorska i Durmitor)",
+    countryEn: "Montenegro",
+    countrySr: "Crna Gora",
+    aliases: "montenegro crna gora kotor boka perast dobrota herceg novi budva tivat zabljak durmitor adriatic jadran",
+    slug: "montenegro-budget-guide",
+    flight: 110,
+    t: [[14, 9, 3, 2], [20, 12, 4, 2], [36, 19, 6, 3]],
+  },
+  {
     id: "albania",
     en: "Albania (Tirana, Berat & Riviera)",
     sr: "Albanija (Tirana, Berat i Rivijera)",
@@ -363,9 +374,10 @@ const RAW_DESTINATIONS: RawDest[] = [
     sr: "Prag",
     countryEn: "Czechia",
     countrySr: "Češka",
-    aliases: "prague prag praha czechia ceska",
-    flight: 120,
-    t: [[21, 13, 4, 5], [34, 19, 5, 7], [56, 28, 6, 10]],
+    aliases: "prague prag praha czechia ceska vinohrady karlin charles bridge",
+    slug: "prague-budget-guide",
+    flight: 110,
+    t: [[17, 11, 3, 4], [27, 14, 3, 4], [45, 22, 4, 7]],
   },
   {
     id: "vienna",
@@ -674,6 +686,7 @@ const RAW_DESTINATIONS: RawDest[] = [
 
 const DEST_BOOKING_ROUTING: Record<string, [string, string, DestMacroRegion, SeasonProfile, string]> = {
   balkans: ["TIV", "Kotor, Montenegro", "balkans", "mediterranean", "ME"],
+  montenegro: ["TGD", "Kotor, Montenegro", "balkans", "mediterranean", "ME"],
   albania: ["TIA", "Himare, Albania", "balkans", "mediterranean", "AL"],
   malta: ["MLA", "Valletta, Malta", "med", "mediterranean", "MT"],
   thessaloniki: ["SKG", "Thessaloniki, Greece", "med", "mediterranean", "GR"],

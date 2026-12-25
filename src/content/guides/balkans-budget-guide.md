@@ -88,7 +88,7 @@ Sleeping inside [Kotor's UNESCO medieval walls](https://whc.unesco.org/en/list/1
 
 > **Cat landlords of Kotor:** Hike Kotor's San Giovanni Fortress steps at 6:45 AM to beat midday sun and cruise-ship groups. You will share the switchbacks with friendly mountain cats; Kotor even maintains an official **Cats Museum** honoring the felines Venetian trading galleys brought centuries ago to guard grain stores.
 
-For an easy €1.50 afternoon bus ride, head 20 minutes up the bay to baroque **Perast**, where wooden skiffs cross to *Our Lady of the Rocks* for €5 round-trip. *(Planning a 2-day mountain detour up to Durmitor National Park with two or three friends? Skip international airport chains that lock €900–€1,200 deposits on a credit card and book a local Montenegrin hatchback with zero deposit via [Localrent](https://localrent.tpo.mx/QJnmxq9h).)*
+For an easy €1.50 afternoon bus ride, head 20 minutes up the bay to baroque **Perast**, where wooden skiffs cross to *Our Lady of the Rocks* for €5 round-trip; see our dedicated [Montenegro on €38/day Kotor Bay & Durmitor guide](/guides/montenegro-budget-guide) for full bus rules and 24-hour tourist tax registration. *(Planning a 2-day mountain detour up to Durmitor National Park with two or three friends? Skip international airport chains that lock €900–€1,200 deposits on a credit card and book a local Montenegrin hatchback with zero deposit via [Localrent](https://localrent.tpo.mx/QJnmxq9h).)*
 
 ## Base 2: Sarajevo & Mostar, Bosnia & Herzegovina
 

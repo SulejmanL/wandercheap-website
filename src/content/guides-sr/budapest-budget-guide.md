@@ -121,3 +121,5 @@ Budimpešta leži na preko 120 prirodnih termalnih izvora, pa bi preskakanje ban
 1. **Uvek biraj `HUF` na POS terminalu, nikada `EUR`:** Kada ti konobar ili terminal ponudi preračunavanje u evre, u taj kurs je ugrađena marža od **10 do 15%** (računaju ti `340 HUF = 1 €` umesto realnih `~400 HUF = 1 €`). Uvek pritisni **`HUF` (Forint)**.
 2. **Proveri stavku *Szervizdíj* (`12–15%`) na računu:** Većina restorana u Budimpešti već automatski uračunava servis (*szervizdíj*) od 12 do 15% na dnu fiskalnog računa. Kada to piše na računu, **bakšiš je već plaćen**, nemoj slučajno dodavati još 15% na aparatu za kartice!
 3. **Bez stresa oko menjačnica:** Zahvaljujući zakonu o obaveznom elektronskom plaćanju, čak i za toplu pogačicu sa sirom (*pogácsa*) od `550 HUF` (`1,40 €`) u maloj pekari najnormalnije prislanjaš karticu ili telefon.
+
+Imaš još dva ili tri slobodna dana? Spoji Budimpeštu direktnim EuroCity ili RegioJet vozom sa našim [vodičem za Prag za 48 €/dan](/sr/guides/prague-budget-guide) za najlepšu srednjoevropsku turu kroz dve prestonice bez dodatnih letova.

@@ -9,7 +9,7 @@ budgetBadge: "€30–€48 / DAY"
 dailyBudgetNum: 35
 readTime: "8 min read"
 pubDate: 2026-12-18
-updatedDate: 2026-12-18
+updatedDate: 2026-12-25
 heroImage: "/images/europe-cheap.webp"
 heroAlt: "Sunlit European cobblestone lane overlooking terracotta rooftops, mountain peaks, and calm blue water at golden hour"
 featured: true
@@ -133,13 +133,13 @@ In **Granada's Realejo quarter**, every €2.80 drink still arrives with a free 
 
 ### 10. Malta, Gozo & Shoulder-Season Portugal (€46 to €48 a Day)
 
-Chasing winter-edge sun? Sleep in **Victoria on Gozo** or **Gzira** using Malta's Tallinja bus card and €4.65 Gozo Channel ferry in our [Malta & Gozo guide](/guides/malta-valletta-gozo-guide). Prefer Atlantic tiles? Ride **Comboios de Portugal** regional rail between **Porto's Bonfim quarter** and **Coimbra** in March or November for €8 *prato do dia* lunches via our [shoulder-season Portugal guide](/guides/shoulder-season-portugal).
+Chasing winter-edge sun? Sleep in **Victoria on Gozo** or **Gzira** using Malta's Tallinja bus card and €4.65 Gozo Channel ferry in our [Malta & Gozo guide](/guides/malta-valletta-gozo-guide). Prefer Atlantic tiles or volcanic peaks? Ride **Comboios de Portugal** regional rail between **Porto's Bonfim quarter** and **Coimbra** in March or November for €8 *prato do dia* lunches via our [shoulder-season Portugal guide](/guides/shoulder-season-portugal), or hop out to eternal-spring levada trails without a rental car in our [Madeira on €50/day budget guide](/guides/madeira-budget-guide).
 
 <div class="field-box">
   <p class="field-box-title">4 Booking Mechanics That Cut European Trip Costs by 35%</p>
   <ul>
     <li><strong>Walk 15 minutes out:</strong> Rooms one metro stop outside medieval squares cost 25 to 40% less and sleep far quieter.</li>
-    <li><strong>Fly `40×30×20 cm` underseat-only:</strong> Skipping cabin trolleys on Wizz Air and Ryanair saves €50 to €90 round-trip.</li>
+    <li><strong>Fly `40×30×20 cm` underseat-only:</strong> Skipping cabin trolleys via our <a href="/guides/ryanair-vs-wizz-air-baggage-fees">Ryanair vs Wizz Air baggage guide</a> saves €50 to €90 round-trip.</li>
     <li><strong>Book rail and ferries direct:</strong> Buy straight from Trenitalia, Renfe, BDŽ, CP, or Blue Star to skip aggregator markups.</li>
     <li><strong>Preload non-EU eSIMs at home:</strong> Activate data before landing in Turkey, Georgia, or the non-EU Balkans.</li>
   </ul>

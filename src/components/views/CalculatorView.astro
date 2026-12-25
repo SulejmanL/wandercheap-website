@@ -102,11 +102,11 @@ const initialSecondaryAltPartner = eskyActive ? "aviasales" : "esky";
 const initialSecondaryAltName = eskyActive ? "Aviasales" : "eSky";
 
 const pageTitle = isSr
-  ? `Kalkulator troškova putovanja: koliko para poneti (2027) | ${SITE.name}`
-  : `Travel Budget Calculator: Trip Cost in EUR (2027) | ${SITE.name}`;
+  ? `Kalkulator troškova putovanja (2027) | ${SITE.name}`
+  : `Free Trip Cost & Travel Budget Calculator | ${SITE.name}`;
 const pageDesc = isSr
-  ? "Besplatan online kalkulator troškova putovanja (2027). Izračun troška putovanja za 30 sekundi: povratni let, smeštaj, hrana i dnevni budžet u evrima."
-  : "Free travel budget calculator: estimate your trip money in EUR in 30 seconds. Return flights, stays, food and daily budget for 100+ destinations (2027).";
+  ? "Besplatan online kalkulator troškova putovanja za 2027: brz izračun troška putovanja, letova, smeštaja, hrane i dnevnog budžeta u EUR, USD ili GBP."
+  : "Free online trip cost & travel budget calculator (2027). Estimate flights, hotels, food, and daily trip expenses in EUR, USD, or GBP for 100+ destinations.";
 
 const calcFaqs = isSr
   ? [
@@ -206,11 +206,13 @@ const benchmarkIds = [
   "albania",
   "balkans",
   "istanbul",
+  "montenegro",
   "thessaloniki",
   "budapest",
   "andalusia",
   "palermo",
   "malta",
+  "prague",
   "athens",
   "portugal",
   "madeira",
@@ -231,18 +233,56 @@ const durationPresets = [3, 5, 7, 10, 14];
 <BaseLayout lang={lang} title={pageTitle} description={pageDesc} jsonLd={appSchema}>
   <section class="py-7 sm:py-10">
     <div class="mx-auto max-w-6xl px-4 sm:px-8">
-      <div class="max-w-5xl">
-        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-terra">
-          {isSr ? "Besplatan online kalkulator troškova putovanja" : "Free Online Trip Expense & Budget Calculator"}
-        </p>
-        <h1 class="mt-1.5 font-serif text-3xl font-semibold leading-tight text-ink sm:text-[2.35rem] lg:text-[2.65rem]">
-          {isSr ? "Koliko stvarno košta tvoje putovanje?" : "How much does your trip actually cost?"}
-        </h1>
-        <p class="mt-1.5 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
-          {isSr
-            ? "Podesi rutu, trajanje i stil putovanja u tri brza koraka i odmah pogledaj kompletan putni račun u evrima."
-            : "Set your route, trip length, and travel style in three quick steps to get an instant, realistic euro breakdown."}
-        </p>
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-3xl">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-terra">
+            {isSr ? "Kalkulator troškova putovanja · Izračun budžeta 2027" : "Free Online Trip Cost & Travel Budget Calculator"}
+          </p>
+          <h1 class="mt-1.5 font-serif text-3xl font-semibold leading-tight text-ink sm:text-[2.35rem] lg:text-[2.65rem]">
+            {isSr ? "Koliko stvarno košta tvoje putovanje?" : "How much does your trip actually cost?"}
+          </h1>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+            {isSr
+              ? "Napravi tačan izračun troška putovanja u tri brza koraka: povratni let, smeštaj, hrana i dnevni budžet."
+              : "Set your route, trip length, and travel style in three quick steps for an instant flight, stay, food, and daily cost breakdown."}
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 self-start sm:self-end shrink-0">
+          <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-muted">
+            {isSr ? "Valuta:" : "Currency:"}
+          </span>
+          <div
+            role="group"
+            aria-label={isSr ? "Izbor valute" : "Display currency"}
+            class="inline-flex rounded-full border border-sand-200 bg-white p-0.5 font-mono text-[11px] font-bold shadow-2xs"
+          >
+            <button
+              type="button"
+              data-calc-currency="EUR"
+              aria-pressed="true"
+              class="cursor-pointer rounded-full bg-teal px-2.5 py-1 text-white transition"
+            >
+              € EUR
+            </button>
+            <button
+              type="button"
+              data-calc-currency="USD"
+              aria-pressed="false"
+              class="cursor-pointer rounded-full px-2.5 py-1 text-muted transition hover:text-ink"
+            >
+              $ USD
+            </button>
+            <button
+              type="button"
+              data-calc-currency="GBP"
+              aria-pressed="false"
+              class="cursor-pointer rounded-full px-2.5 py-1 text-muted transition hover:text-ink"
+            >
+              £ GBP
+            </button>
+          </div>
+        </div>
       </div>
 
       <div
@@ -845,15 +885,47 @@ const durationPresets = [3, 5, 7, 10, 14];
               <!-- Hero Figure Block -->
               <div class="bg-[linear-gradient(180deg,#ffffff_0%,#faf7f2_100%)] p-5">
                 <div class="flex items-center justify-between gap-2">
-                  <p id="wc-rec-hero-label" class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-muted">
+                  <p id="wc-rec-hero-label" class="truncate font-mono text-[10.5px] font-semibold uppercase tracking-wider text-muted">
                     {isSr ? "Ukupan budžet (2 putnika)" : "Estimated Total (2 travelers)"}
                   </p>
-                  <span
-                    id="wc-edited-badge"
-                    class="hidden rounded-full bg-terra-soft px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase text-terra-deep"
-                  >
-                    {isSr ? "Prilagođeno" : "Custom"}
-                  </span>
+                  <div class="flex shrink-0 items-center gap-1.5">
+                    <span
+                      id="wc-edited-badge"
+                      class="hidden rounded-full bg-terra-soft px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase text-terra-deep"
+                    >
+                      {isSr ? "Prilagođeno" : "Custom"}
+                    </span>
+                    <div
+                      role="group"
+                      aria-label={isSr ? "Valuta računa" : "Receipt currency"}
+                      class="inline-flex rounded-full border border-sand-200 bg-white p-0.5 font-mono text-[10px] font-bold"
+                    >
+                      <button
+                        type="button"
+                        data-calc-currency="EUR"
+                        aria-pressed="true"
+                        class="cursor-pointer rounded-full bg-teal px-1.5 py-0.5 text-white transition"
+                      >
+                        €
+                      </button>
+                      <button
+                        type="button"
+                        data-calc-currency="USD"
+                        aria-pressed="false"
+                        class="cursor-pointer rounded-full px-1.5 py-0.5 text-muted transition hover:text-ink"
+                      >
+                        $
+                      </button>
+                      <button
+                        type="button"
+                        data-calc-currency="GBP"
+                        aria-pressed="false"
+                        class="cursor-pointer rounded-full px-1.5 py-0.5 text-muted transition hover:text-ink"
+                      >
+                        £
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
                 <p id="wc-rec-grand" class="mt-1 font-serif text-4xl font-bold tracking-tight text-teal-deep sm:text-5xl">
@@ -927,13 +999,13 @@ const durationPresets = [3, 5, 7, 10, 14];
                       type="number"
                       inputmode="numeric"
                       min="0"
-                      max="3000"
+                      max="4000"
                       step="5"
                       value="130"
-                      aria-label={isSr ? "Povratni let po osobi u EUR" : "Return flight per person in EUR"}
+                      aria-label={isSr ? "Povratni let po osobi" : "Return flight per person"}
                       class="w-16 rounded-lg border border-terra/50 bg-terra-soft/40 px-2 py-1 text-right font-mono text-xs font-bold text-terra focus:border-terra focus:bg-white focus:outline-none"
                     />
-                    <span class="font-mono text-[10px] font-semibold text-muted">{isSr ? "€/os" : "€/pp"}</span>
+                    <span data-unit-pp class="font-mono text-[10px] font-semibold text-muted">{isSr ? "€/os" : "€/pp"}</span>
                   </label>
                 </div>
 
@@ -971,12 +1043,12 @@ const durationPresets = [3, 5, 7, 10, 14];
                       type="number"
                       inputmode="numeric"
                       min="0"
-                      max="2000"
+                      max="2500"
                       step="1"
-                      aria-label={isSr ? "Smeštaj po osobi dnevno u EUR" : "Stay per person per day in EUR"}
+                      aria-label={isSr ? "Smeštaj po osobi dnevno" : "Stay per person per day"}
                       class="w-16 rounded-lg border border-sand-300 bg-paper px-2 py-1 text-right font-mono text-xs font-bold text-ink focus:border-teal focus:bg-white focus:outline-none"
                     />
-                    <span class="font-mono text-[10px] font-semibold text-muted">{isSr ? "€/dan" : "€/d"}</span>
+                    <span data-unit-day class="font-mono text-[10px] font-semibold text-muted">{isSr ? "€/dan" : "€/d"}</span>
                   </label>
                 </div>
 
@@ -1012,12 +1084,12 @@ const durationPresets = [3, 5, 7, 10, 14];
                       type="number"
                       inputmode="numeric"
                       min="0"
-                      max="1000"
+                      max="1500"
                       step="1"
-                      aria-label={isSr ? "Hrana po osobi dnevno u EUR" : "Food per person per day in EUR"}
+                      aria-label={isSr ? "Hrana po osobi dnevno" : "Food per person per day"}
                       class="w-16 rounded-lg border border-sand-300 bg-paper px-2 py-1 text-right font-mono text-xs font-bold text-ink focus:border-teal focus:bg-white focus:outline-none"
                     />
-                    <span class="font-mono text-[10px] font-semibold text-muted">{isSr ? "€/dan" : "€/d"}</span>
+                    <span data-unit-day class="font-mono text-[10px] font-semibold text-muted">{isSr ? "€/dan" : "€/d"}</span>
                   </label>
                 </div>
 
@@ -1056,12 +1128,12 @@ const durationPresets = [3, 5, 7, 10, 14];
                       type="number"
                       inputmode="numeric"
                       min="0"
-                      max="1000"
+                      max="1500"
                       step="1"
-                      aria-label={isSr ? "Prevoz po osobi dnevno u EUR" : "Transit per person per day in EUR"}
+                      aria-label={isSr ? "Prevoz po osobi dnevno" : "Transit per person per day"}
                       class="w-16 rounded-lg border border-sand-300 bg-paper px-2 py-1 text-right font-mono text-xs font-bold text-ink focus:border-teal focus:bg-white focus:outline-none"
                     />
-                    <span class="font-mono text-[10px] font-semibold text-muted">{isSr ? "€/dan" : "€/d"}</span>
+                    <span data-unit-day class="font-mono text-[10px] font-semibold text-muted">{isSr ? "€/dan" : "€/d"}</span>
                   </label>
                 </div>
 
@@ -1099,12 +1171,12 @@ const durationPresets = [3, 5, 7, 10, 14];
                       type="number"
                       inputmode="numeric"
                       min="0"
-                      max="1000"
+                      max="1500"
                       step="1"
-                      aria-label={isSr ? "Izleti po osobi dnevno u EUR" : "Extras per person per day in EUR"}
+                      aria-label={isSr ? "Izleti po osobi dnevno" : "Extras per person per day"}
                       class="w-16 rounded-lg border border-sand-300 bg-paper px-2 py-1 text-right font-mono text-xs font-bold text-ink focus:border-teal focus:bg-white focus:outline-none"
                     />
-                    <span class="font-mono text-[10px] font-semibold text-muted">{isSr ? "€/dan" : "€/d"}</span>
+                    <span data-unit-day class="font-mono text-[10px] font-semibold text-muted">{isSr ? "€/dan" : "€/d"}</span>
                   </label>
                 </div>
               </div>
@@ -1191,7 +1263,7 @@ const durationPresets = [3, 5, 7, 10, 14];
               </a>
 
               <div class="flex items-center justify-between gap-2 pt-1 text-[11px] text-muted">
-                <span>{isSr ? "Partnerski linkovi · 0 € doplate" : "Partner links · €0 extra"}</span>
+                <span>{isSr ? "Partnerski linkovi · bez doplate" : "Partner links · zero extra cost"}</span>
                 <a
                   id="wc-rec-guide-link"
                   href={`${guidePrefix}${initialDest.slug}`}
@@ -1207,8 +1279,8 @@ const durationPresets = [3, 5, 7, 10, 14];
 
       <!-- Crawlable SEO Daily Travel Cost Benchmark Table -->
       <section class="mt-16 rounded-[2rem] border border-sand-200 bg-white p-6 sm:p-8 shadow-[0_18px_46px_-30px_rgba(31,42,40,0.18)]">
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-terra">
-          {isSr ? "Referentna tabela cena · 2027" : "2027 Daily Cost Benchmarks · EUR"}
+        <p id="wc-bench-kicker" class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-terra">
+          {isSr ? "Referentna tabela cena · 2027 · EUR" : "2027 Daily Cost Benchmarks · EUR"}
         </p>
         <h2 class="mt-1 font-serif text-2xl font-semibold text-ink sm:text-3xl">
           {isSr
@@ -1249,18 +1321,21 @@ const durationPresets = [3, 5, 7, 10, 14];
                       </button>
                     </td>
                     <td
+                      data-bench-eur={t0}
                       data-tier-label={isSr ? "Skromno" : "Shoestring"}
                       class="wc-bench-tier max-sm:order-3 max-sm:rounded-xl max-sm:border max-sm:border-sand-200/80 max-sm:bg-white max-sm:px-2 max-sm:py-1.5 py-3 px-3 font-mono text-xs text-muted"
                     >
                       {isSr ? `${t0} €/dan` : `€${t0}/day`}
                     </td>
                     <td
+                      data-bench-eur={t1}
                       data-tier-label={isSr ? "Prijatan" : "Cozy"}
                       class="wc-bench-tier max-sm:order-4 max-sm:rounded-xl max-sm:border max-sm:border-teal/30 max-sm:bg-teal-soft/75 max-sm:px-2 max-sm:py-1.5 py-3 px-3 font-mono text-xs font-bold text-teal-deep"
                     >
                       {isSr ? `${t1} €/dan` : `€${t1}/day`}
                     </td>
                     <td
+                      data-bench-eur={t2}
                       data-tier-label={isSr ? "Komfor" : "Comfort"}
                       class="wc-bench-tier max-sm:order-5 max-sm:rounded-xl max-sm:border max-sm:border-sand-200/80 max-sm:bg-white max-sm:px-2 max-sm:py-1.5 py-3 px-3 font-mono text-xs text-muted"
                     >
@@ -1400,6 +1475,22 @@ const durationPresets = [3, 5, 7, 10, 14];
       const params = new URLSearchParams(window.location.search);
       const paramDest = params.get("dest");
       const paramDays = Number(params.get("days") || "0");
+      const paramCurrency = String(params.get("currency") || "").toUpperCase();
+      const CURRENCIES = {
+        EUR: { rate: 1, sym: "€", code: "EUR", lc: "eur" },
+        USD: { rate: 1.08, sym: "$", code: "USD", lc: "usd" },
+        GBP: { rate: 0.85, sym: "£", code: "GBP", lc: "gbp" },
+      };
+      let savedCur = "";
+      try {
+        savedCur = String(localStorage.getItem("wc_calc_currency") || "").toUpperCase();
+      } catch {}
+      let currency = CURRENCIES[paramCurrency]
+        ? paramCurrency
+        : CURRENCIES[savedCur]
+          ? savedCur
+          : "EUR";
+
       const initialDest =
         (paramDest && allDests.find((d) => d.id === paramDest || d.slug === paramDest)) ||
         allDests.find((d) => d.id === defaultDestId) ||
@@ -1555,6 +1646,11 @@ const durationPresets = [3, 5, 7, 10, 14];
       const mobMeta = document.getElementById("wc-mob-meta");
       const mobGrand = document.getElementById("wc-mob-grand");
       const mobPp = document.getElementById("wc-mob-pp");
+      const currencyBtns = document.querySelectorAll("[data-calc-currency]");
+      const unitPpEls = root.querySelectorAll("[data-unit-pp]");
+      const unitDayEls = root.querySelectorAll("[data-unit-day]");
+      const benchKickerEl = document.getElementById("wc-bench-kicker");
+      const benchCells = document.querySelectorAll("[data-bench-eur]");
 
       const SR_MONTHS = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "avg", "sep", "okt", "nov", "dec"];
       const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -1601,9 +1697,13 @@ const durationPresets = [3, 5, 7, 10, 14];
           .replace(/[\u0300-\u036f]/g, "")
           .replace(/đ/g, "d");
 
+      const getCur = () => CURRENCIES[currency] || CURRENCIES.EUR;
+
       const fmt = (val) => {
-        const rounded = Math.round(val).toLocaleString(lang === "sr" ? "de-DE" : "en-US");
-        return lang === "sr" ? `${rounded} €` : `€${rounded}`;
+        const c = getCur();
+        const converted = Math.round(val * c.rate);
+        const rounded = converted.toLocaleString(lang === "sr" ? "de-DE" : "en-US");
+        return lang === "sr" ? `${rounded} ${c.sym}` : `${c.sym}${rounded}`;
       };
 
       const shortName = (s) => String(s || "").split("(")[0].split("·")[0].split(",")[0].split(" & ")[0].trim();
@@ -1816,7 +1916,7 @@ const durationPresets = [3, 5, 7, 10, 14];
               if (!manualFlightOverride && depAirport.iata === orig && arrAirport.iata === dst) {
                 flightPerPerson = data.offer.price;
                 usingLiveFare = true;
-                if (flightInput) flightInput.value = String(flightPerPerson);
+                syncPriceInputs();
                 render();
               }
               return;
@@ -1825,7 +1925,7 @@ const durationPresets = [3, 5, 7, 10, 14];
               liveFareCache[orig] = data.fares;
               if (!manualFlightOverride && depAirport.iata === orig) {
                 flightPerPerson = computeSuggestedFlight(dest);
-                if (flightInput) flightInput.value = String(flightPerPerson);
+                syncPriceInputs();
                 render();
               }
               return;
@@ -1851,7 +1951,7 @@ const durationPresets = [3, 5, 7, 10, 14];
               liveFareCache[iata] = payload.fares;
               if (!manualFlightOverride && depAirport.iata === iata) {
                 flightPerPerson = computeSuggestedFlight(dest);
-                if (flightInput) flightInput.value = String(flightPerPerson);
+                syncPriceInputs();
                 render();
               }
               return;
@@ -1878,11 +1978,12 @@ const durationPresets = [3, 5, 7, 10, 14];
 
       const syncPriceInputs = () => {
         const p = getActivePrices();
-        if (editStay) editStay.value = String(p.stay);
-        if (editFood) editFood.value = String(p.food);
-        if (editTransport) editTransport.value = String(p.transport);
-        if (editFun) editFun.value = String(p.fun);
-        if (flightInput) flightInput.value = String(noFlightMode ? 0 : flightPerPerson);
+        const r = getCur().rate;
+        if (editStay) editStay.value = String(Math.round(p.stay * r));
+        if (editFood) editFood.value = String(Math.round(p.food * r));
+        if (editTransport) editTransport.value = String(Math.round(p.transport * r));
+        if (editFun) editFun.value = String(Math.round(p.fun * r));
+        if (flightInput) flightInput.value = String(noFlightMode ? 0 : Math.round(flightPerPerson * r));
       };
 
       const setLedgerEditOpen = (open, focusKey) => {
@@ -1903,10 +2004,11 @@ const durationPresets = [3, 5, 7, 10, 14];
               : "✎ Edit";
         }
         if (ledgerHintEl) {
+          const cCode = getCur().code;
           ledgerHintEl.textContent = open
             ? lang === "sr"
-              ? "Cene po osobi (EUR):"
-              : "Per-person rates (EUR):"
+              ? `Cene po osobi (${cCode}):`
+              : `Per-person rates (${cCode}):`
             : lang === "sr"
               ? "Klikni stavku za izmenu"
               : "Tap any item to edit";
@@ -2061,7 +2163,7 @@ const durationPresets = [3, 5, 7, 10, 14];
           const cozy = d.tiers[1];
           const cozyDaily = cozy.stay + cozy.food + cozy.transport + cozy.fun;
           const isSelected = d.id === dest.id;
-          const dailyTxt = lang === "sr" ? `~${cozyDaily} €/dan` : `~€${cozyDaily}/d`;
+          const dailyTxt = lang === "sr" ? `~${fmt(cozyDaily)}/dan` : `~${fmt(cozyDaily)}/d`;
           const iataBadge = d.iata ? ` · ${d.iata}` : "";
           const guideTag = d.slug ? (lang === "sr" ? " · Vodič" : " · Guide") : "";
           return `<button type="button" data-pick-dest="${escHtml(d.id)}" class="flex min-w-0 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition ${
@@ -2084,7 +2186,7 @@ const durationPresets = [3, 5, 7, 10, 14];
           const tempDest = buildDestFromWorldPlace(w);
           const cozy = tempDest.tiers[1];
           const cozyDaily = cozy.stay + cozy.food + cozy.transport + cozy.fun;
-          const dailyTxt = lang === "sr" ? `~${cozyDaily} €/dan` : `~€${cozyDaily}/d`;
+          const dailyTxt = lang === "sr" ? `~${fmt(cozyDaily)}/dan` : `~${fmt(cozyDaily)}/d`;
           return `<button type="button" data-pick-world="${idx}" class="flex min-w-0 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-sand-200 bg-paper/70 px-3 py-2 text-left text-ink transition hover:border-teal/60 hover:bg-white">
             <span class="flex min-w-0 items-center gap-2">
               ${flagHtml(w.countryCode, "h-4 w-4")}
@@ -2394,7 +2496,7 @@ const durationPresets = [3, 5, 7, 10, 14];
           const popEl = btn.querySelector("[data-tier-popular]");
           if (nameEl) nameEl.textContent = tData.label;
           if (priceEl) {
-            priceEl.textContent = lang === "sr" ? `${daily} €/dan` : `€${daily}/day`;
+            priceEl.textContent = lang === "sr" ? `${fmt(daily)}/dan` : `${fmt(daily)}/day`;
             priceEl.className = `shrink-0 font-mono text-sm font-bold sm:mt-2 ${active ? "text-white" : "text-teal-deep"}`;
           }
           if (descEl) {
@@ -2563,7 +2665,40 @@ const durationPresets = [3, 5, 7, 10, 14];
         }
 
         // Build exact date-matched Aviasales, eSky, Kiwi & Booking URLs
-        const aviasalesQp = new URLSearchParams({ currency: "eur" });
+        const curObj = getCur();
+        currencyBtns.forEach((btn) => {
+          const code = btn.getAttribute("data-calc-currency");
+          const active = code === curObj.code;
+          btn.setAttribute("aria-pressed", String(active));
+          const isCompact = btn.textContent.trim().length <= 2;
+          btn.className = active
+            ? `cursor-pointer rounded-full bg-teal ${isCompact ? "px-1.5 py-0.5" : "px-2.5 py-1"} text-white transition`
+            : `cursor-pointer rounded-full ${isCompact ? "px-1.5 py-0.5" : "px-2.5 py-1"} text-muted transition hover:text-ink`;
+        });
+        unitPpEls.forEach((el) => {
+          el.textContent = lang === "sr" ? `${curObj.sym}/os` : `${curObj.sym}/pp`;
+        });
+        unitDayEls.forEach((el) => {
+          el.textContent = lang === "sr" ? `${curObj.sym}/dan` : `${curObj.sym}/d`;
+        });
+        if (ledgerEditOpen && ledgerHintEl) {
+          ledgerHintEl.textContent =
+            lang === "sr" ? `Cene po osobi (${curObj.code}):` : `Per-person rates (${curObj.code}):`;
+        }
+        if (benchKickerEl) {
+          benchKickerEl.textContent =
+            lang === "sr"
+              ? `Referentna tabela cena · 2027 · ${curObj.code}`
+              : `2027 Daily Cost Benchmarks · ${curObj.code}`;
+        }
+        benchCells.forEach((cell) => {
+          const baseEur = Number(cell.getAttribute("data-bench-eur") || "0");
+          if (baseEur > 0) {
+            cell.textContent = lang === "sr" ? `${fmt(baseEur)}/dan` : `${fmt(baseEur)}/day`;
+          }
+        });
+
+        const aviasalesQp = new URLSearchParams({ currency: curObj.lc });
         if (affConfig.travelpayoutsMarker) aviasalesQp.set("marker", affConfig.travelpayoutsMarker);
         const aviasalesHref =
           /^[A-Z]{3}$/.test(origCode) && /^[A-Z]{3}$/.test(destCode) && !sameAirport
@@ -2603,7 +2738,7 @@ const durationPresets = [3, 5, 7, 10, 14];
           departure: dates.checkin,
           return: dates.checkout,
           adults: String(people),
-          currency: "eur",
+          currency: curObj.lc,
         });
         if (affConfig.kiwiAffilId) kiwiParams.set("affilid", affConfig.kiwiAffilId);
         const kiwiHref = `https://www.kiwi.com/deep?${kiwiParams.toString()}`;
@@ -2621,7 +2756,7 @@ const durationPresets = [3, 5, 7, 10, 14];
           checkout: dates.checkout,
           group_adults: String(people),
           no_rooms: String(rooms),
-          selected_currency: "EUR",
+          selected_currency: curObj.code,
           lang: lang === "sr" ? "sr" : "en-us",
           nflt: "review_score=80",
           order: "review_score_and_price",
@@ -2635,8 +2770,8 @@ const durationPresets = [3, 5, 7, 10, 14];
         if (affBookingLabel) {
           affBookingLabel.textContent =
             lang === "sr"
-              ? `Smeštaj · Booking.com (~${nightlyRoomTarget} €/noć)`
-              : `Stays · Booking.com (~€${nightlyRoomTarget}/night)`;
+              ? `Smeštaj · Booking.com (~${fmt(nightlyRoomTarget)}/noć)`
+              : `Stays · Booking.com (~${fmt(nightlyRoomTarget)}/night)`;
         }
 
         if (affFlightsWrap) {
@@ -2936,13 +3071,28 @@ const durationPresets = [3, 5, 7, 10, 14];
         });
       }
 
+      currencyBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextCur = btn.getAttribute("data-calc-currency") || "EUR";
+          if (!CURRENCIES[nextCur] || nextCur === currency) return;
+          currency = nextCur;
+          try {
+            localStorage.setItem("wc_calc_currency", currency);
+          } catch {}
+          syncPriceInputs();
+          if (drawerMode && routeSearchInput) renderDrawerResults(routeSearchInput.value);
+          render();
+        });
+      });
+
       const handleManualEdit = () => {
-        const clamp = (el) => Math.max(0, Math.min(2000, Number(el?.value || "0") || 0));
+        const r = getCur().rate;
+        const clampEur = (el) => Math.max(0, Math.min(2500, Math.round(((Number(el?.value || "0") || 0) / r) * 100) / 100));
         manualPrices = {
-          stay: clamp(editStay),
-          food: clamp(editFood),
-          transport: clamp(editTransport),
-          fun: clamp(editFun),
+          stay: clampEur(editStay),
+          food: clampEur(editFood),
+          transport: clampEur(editTransport),
+          fun: clampEur(editFun),
         };
         render();
       };
@@ -2959,9 +3109,11 @@ const durationPresets = [3, 5, 7, 10, 14];
         flightInput.addEventListener("input", () => {
           usingLiveFare = false;
           manualFlightOverride = true;
-          const val = Math.max(0, Math.min(3000, Number(flightInput.value || "0") || 0));
-          flightPerPerson = val;
-          noFlightMode = val === 0;
+          const r = getCur().rate;
+          const rawVal = Math.max(0, Math.min(4000, Number(flightInput.value || "0") || 0));
+          const valEur = Math.round((rawVal / r) * 100) / 100;
+          flightPerPerson = valEur;
+          noFlightMode = rawVal === 0;
           render();
         });
         flightInput.addEventListener("keydown", (e) => {

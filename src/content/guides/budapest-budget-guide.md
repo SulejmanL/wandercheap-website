@@ -119,3 +119,5 @@ Budapest sits atop more than 120 natural hot springs, so skipping a thermal bath
 1. **Always Pay in `HUF`, Never `EUR`:** Menus or card terminals offering to bill you in euros bake in an ugly **10 to 15% exchange-rate penalty** (seeing `340 HUF = €1` instead of `~400 HUF = €1`). Tap your card and always press **`HUF` (Forint)**.
 2. **Check the `12–15%` Service Fee (*Szervizdíj*) on Receipts:** Most sit-down Budapest restaurants automatically include a `12%` to `15%` *szervizdíj* line item on the bill. When *szervizdíj* is already printed, **no additional tip is expected**, don't accidentally tip twice on the card terminal!
 3. **Zero Cash Stress:** Unlike cash-heavy Adriatic destinations, Hungary's mandatory electronic-payment rule means even tiny bakery counters for a `550 HUF` (`€1.40`) cheesy *pogácsa* scone happily take Apple Pay or Google Pay.
+
+Have two or three extra vacation days? Pair Budapest by direct EuroCity or RegioJet train with our [Prague on €48/day budget guide](/guides/prague-budget-guide) for a classic two-capital Central European loop without paying a single extra airport transfer.
