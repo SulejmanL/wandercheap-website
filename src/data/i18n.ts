@@ -188,7 +188,7 @@ export const UI = {
     latestEntries: "Latest entries in this feed",
   },
   sr: {
-    siteTitle: "Putuj jeftino | Vodiči za jeftina putovanja, dnevni budžeti i letovi | WanderCheap",
+    siteTitle: "Putuj jeftino | Vodiči za jeftina putovanja | WanderCheap",
     siteTagline: "Obiđi svet. Sačuvaj kiriju.",
     siteDesc:
       "Praktični vodiči za jeftina putovanja kroz Evropu i Aziju za 2027, realni dnevni troškovi u evrima, trikovi za jeftine letove, smeštaj ispod 25 € i besplatan kalkulator budžeta.",
