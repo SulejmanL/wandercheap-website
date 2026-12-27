@@ -678,6 +678,7 @@ async function handleUnsubscribe(request) {
   const url = new URL(request.url);
   let token = (url.searchParams.get("token") || "").trim();
   let rawLang = url.searchParams.get("lang") || "";
+  let isPreview = url.searchParams.get("preview") === "1";
 
   if (request.method === "POST") {
     const ct = (request.headers.get("content-type") || "").toLowerCase();
@@ -687,11 +688,13 @@ async function handleUnsubscribe(request) {
         const params = new URLSearchParams(formText);
         token = (params.get("token") || token).trim();
         rawLang = params.get("lang") || rawLang;
+        if (params.get("preview") === "1") isPreview = true;
       } else if (ct.includes("application/json")) {
         const raw = (await request.text()).slice(0, 2048);
         const parsed = JSON.parse(raw);
         if (typeof parsed?.token === "string") token = parsed.token.trim();
         if (typeof parsed?.lang === "string") rawLang = parsed.lang;
+        if (parsed?.preview === "1" || parsed?.preview === true) isPreview = true;
       }
     } catch {
       // Ignore malformed body and fall back to URL query
@@ -715,7 +718,7 @@ async function handleUnsubscribe(request) {
 
   // On GET, render a 1-click confirmation button so email security scanners pre-fetching links never accidentally unsubscribe readers
   if (request.method === "GET") {
-    if (!validToken) {
+    if (!validToken && !isPreview) {
       const invalidHtml = renderVintagePostcardPage({
         lang,
         badge: isSr ? "Odjava sa liste" : "Unsubscribe",
@@ -731,11 +734,22 @@ async function handleUnsubscribe(request) {
       return new Response(invalidHtml, { status: 400, headers });
     }
 
-    const formHtml = `<form method="POST" action="/api/unsubscribe" style="margin:0 0 12px;"><input type="hidden" name="token" value="${escapeHtml(token.toLowerCase())}"><input type="hidden" name="lang" value="${lang}"><button type="submit" style="cursor:pointer;border:0;background:#945D18;color:#FFFFFF;padding:13px 24px;border-radius:999px;font-weight:700;font-size:14px;font-family:inherit;">${isSr ? "Potvrdi odjavu u jednom kliku" : "Confirm one-click unsubscribe"}</button></form>`;
+    const hiddenInputs = isPreview
+      ? `<input type="hidden" name="preview" value="1"><input type="hidden" name="lang" value="${lang}">`
+      : `<input type="hidden" name="token" value="${escapeHtml(token.toLowerCase())}"><input type="hidden" name="lang" value="${lang}">`;
+    const previewNotice = isPreview
+      ? `<div style="margin:0 0 18px;padding:10px 13px;border-radius:10px;background:#F8F0E2;border:1px dashed #C4893B;font-size:12.5px;color:#7A4B10;">${
+          isSr
+            ? "<strong>Preview mod:</strong> Ovo je bezbedna simulacija iz admin nacrta — klik na dugme ispod prikazuje završni ekran odjave bez menjanja baze."
+            : "<strong>Preview mode:</strong> Safe simulation from your admin draft — clicking below previews the final screen without modifying any database row."
+        }</div>`
+      : "";
+
+    const formHtml = `${previewNotice}<form method="POST" action="/api/unsubscribe" style="margin:0 0 12px;">${hiddenInputs}<button type="submit" style="cursor:pointer;border:0;background:#945D18;color:#FFFFFF;padding:13px 24px;border-radius:999px;font-weight:700;font-size:14px;font-family:inherit;">${isSr ? "Potvrdi odjavu u jednom kliku" : "Confirm one-click unsubscribe"}</button></form>`;
     const confirmGetHtml = renderVintagePostcardPage({
       lang,
       badge: isSr ? "Nedeljna razglednica · Odjava" : "Sunday Postcard · Unsubscribe",
-      stamp: "1-CLICK",
+      stamp: isPreview ? "PREVIEW MODE" : "1-CLICK",
       title: isSr ? "Potvrdi odjavu | WanderCheap" : "Confirm Unsubscribe | WanderCheap",
       heading: isSr ? "Želiš da pauziraš nedeljne razglednice?" : "Pause your Sunday Postcards?",
       bodyHtml: isSr
@@ -751,7 +765,7 @@ async function handleUnsubscribe(request) {
   }
 
   let unsubscribedEmail = "";
-  if (validToken) {
+  if (validToken && !isPreview) {
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 4500);
@@ -771,11 +785,19 @@ async function handleUnsubscribe(request) {
     }
   }
 
-  const safeEmail = unsubscribedEmail ? `<strong>${escapeHtml(unsubscribedEmail)}</strong>` : isSr ? "Tvoja adresa" : "Your email";
+  const safeEmail = isPreview
+    ? isSr
+      ? "<strong>preview@wandercheap.com</strong> <em>(demo simulacija — baza nije menjana)</em>"
+      : "<strong>preview@wandercheap.com</strong> <em>(preview simulation — database unchanged)</em>"
+    : unsubscribedEmail
+      ? `<strong>${escapeHtml(unsubscribedEmail)}</strong>`
+      : isSr
+        ? "Tvoja adresa"
+        : "Your email";
   const doneHtml = renderVintagePostcardPage({
     lang,
     badge: isSr ? "Odjavljeno" : "Unsubscribed",
-    stamp: "FAREWELL ✦",
+    stamp: isPreview ? "PREVIEW MODE" : "FAREWELL ✦",
     title: isSr ? "Odjava sa liste | WanderCheap" : "Unsubscribed | WanderCheap",
     heading: isSr ? "Uspešno si odjavljen sa liste." : "You've been unsubscribed.",
     bodyHtml: isSr
