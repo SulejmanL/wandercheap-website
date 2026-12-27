@@ -149,4 +149,4 @@ Za večeru zaobiđi marinu i uđi u lokalnu *tasku* na **espada com banana** (me
   </ul>
 </div>
 
-Planiraš beg na Atlantik? [Izračunaj kompletan trošak Madeire u evrima](/sr/calculator?dest=madeira&days=6) i na vreme rezerviši jutarnje SIMplifica termine za staze.
+Planiraš beg na Atlantik? [Izračunaj troškove putovanja za Madeiru u našem kalkulatoru](/sr/calculator?dest=madeira&days=6), na vreme rezerviši jutarnje SIMplifica termine za staze ili uporedi još jedno sunčano ostrvo bez auta u [vodiču za Maltu i Gozo za 48 €/dan](/sr/guides/malta-valletta-gozo-guide).

@@ -4,6 +4,7 @@ import { SITE } from "../data/site";
 ---
 
 <BaseLayout
+  noindex
   title={`Privacy Policy | ${SITE.name}`}
   description="How WanderCheap handles visitor analytics, email signups, and privacy."
 >
@@ -40,10 +41,11 @@ import { SITE } from "../data/site";
         <h2>3. External &amp; Affiliate Partner Links</h2>
         <p>
           Our guides and trip calculator link to official transit sites, tourism boards, and trusted
-          booking platforms (including Booking.com, Skyscanner, Kiwi.com, eSky, and Travelpayouts
-          partners). We do not load third-party affiliate tracking pixels on wandercheap.com; if you
-          click an outbound booking link, the destination platform may set its own referral cookie on
-          its domain to credit the booking under its privacy policy.
+          booking platforms (including Booking.com via Stay22, Aviasales, Kiwi.com, eSky, and
+          Travelpayouts partners). A lightweight outbound link helper loads only after user
+          interaction to format accommodation partner links without building personal profiles, and
+          when you click through to a booking platform, that provider may set its own referral
+          cookie on its domain under its privacy policy.
         </p>
         <h2>4. Contact</h2>
         <p>

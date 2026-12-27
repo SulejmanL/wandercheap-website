@@ -1,6 +1,6 @@
 ---
 title: "Istanbul za 36 € dnevno u 2027: Bosforski trajekti, Kadikoj i prave cene"
-seoTitle: "Istanbul za 36 €/dan: Cene 2027, trajekti i hrana"
+seoTitle: "Cene u Istanbulu 2027: Vodič i budžet (36 €/dan)"
 subtitle: "Zašto su ulaznice za palate skočile na 50 €: i kako spavanje na azijskoj strani, javni trajekti od 1 € i domaći esnaf restorani čuvaju magiju Istanbula."
 description: "Iskren vodič kroz cene u Istanbulu za 2027: putovanje za 36 €/dan, Kadikoj ili Sultanahmet za smeštaj, Istanbulkart trajekti, prevoz sa IST/SAW i eSIM saveti."
 category: "destination-guides"

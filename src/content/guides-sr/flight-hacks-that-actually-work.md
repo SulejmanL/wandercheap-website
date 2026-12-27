@@ -85,7 +85,7 @@ Prebaci pretragu sa *Round trip* na **Multi-city** (**open-jaw karta**):
 
 ## 4. Pobedi matematiku ručnog prtljaga i kazne na gejtu
 
-U 2027. i low-cost i tradicionalne kompanije ogolile su najniže tarife. Karta od 39 € po Evropi ili prekookeanska „Light“ karta od 360 € ne uključuje kabinski kofer na točkiće, a prevelika torba na gejtu povlači kaznu od 60 do 75 €.
+U 2027. i low-cost i tradicionalne kompanije ogolile su najniže tarife. Karta od 39 € po Evropi ili prekookeanska „Light“ karta od 360 € ne uključuje kabinski kofer na točkiće, a prevelika torba na gejtu povlači kaznu od 60 do 75 €, što smo detaljno uporedili u vodiču za [Ryanair vs Wizz Air prtljag i doplate](/sr/guides/ryanair-vs-wizz-air-baggage-fees).
 
 Pakuj se u meki **ranac od 26 do 32 L** prateći naš [vodič za pakovanje ranca ispod sedišta](/sr/guides/underseat-backpack-packing-guide). Meko platno lako ulazi u kalupe, štedi čekanje kofera i sprečava gubitak prtljaga. Ponesi garderobu za pet dana bez obzira na dužinu puta; pranje u perionici za 3,50 € nedeljno uvek pobeđuje 110 € doplate za kofer.
 
@@ -121,4 +121,4 @@ Zapamti ova pravila za sezonu 2027:
   </ul>
 </div>
 
-Čim uloviš evropski let ispod 60 € ili interkontinentalnu priliku od 320 €, unesi željenu destinaciju u naš [interaktivni kalkulator putnog budžeta](/sr/calculator) i proveri stvarne dnevne troškove smeštaja, hrane i prevoza pre kupovine karte.
+Čim uloviš evropski let ispod 60 € ili interkontinentalnu priliku od 320 €, unesi željenu destinaciju u naš [besplatni kalkulator troškova putovanja](/sr/calculator) i proveri stvarne dnevne troškove smeštaja, hrane i prevoza pre kupovine karte.

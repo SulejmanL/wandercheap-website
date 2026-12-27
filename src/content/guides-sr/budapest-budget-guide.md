@@ -1,6 +1,6 @@
 ---
 title: "Budimpešta za 44 €/dan: Termalne banje za 13 €, Tramvaj 2 i ručak za 7 €"
-seoTitle: "Budimpešta cene i putni budžet 2027 (44 €/dan)"
+seoTitle: "Cene u Budimpešti 2027: Vodič i budžet (44 €/dan)"
 subtitle: "Da li je Budimpešta i dalje povoljna u 2027? Kako da zameniš turističke banje od 34 € i bučne ulice mirnim osmanskim bazenima, lokalnim kvartovima uz Dunav i vožnjom od 1,15 €."
 description: "Detaljan vodič za cene u Budimpešti 2027. i budžet od 44 €/dan: BudapestGO karta od 16 €, banje Lukač i Veli Bej protiv Sečenjija, mirni kvartovi i napi menü ručak."
 category: "destination-guides"
@@ -59,7 +59,7 @@ faq:
 
 Kada dvadeset minuta posle zalaska sunca staneš na Margitin most i pogledaš zlatno osvetljene neogotičke kule Parlamenta na peštanskoj obali i Budimski zamak na brdu prekoputa, Budimpešta deluje podjednako carski kao Beč ili Pariz. Kada, međutim, pogledaš račun posle večere i trosatnog kupanja u toploj mineralnoj vodi, odmah ti je jasno zašto ovaj grad drži počasno mesto u našem pregledu za [najjeftinije destinacije za putovanje u Evropi](/sr/guides/cheapest-places-to-travel-europe).
 
-Ipak, inflacija u Mađarskoj poslednjih godina stvorila je **grad sa dva potpuno različita cenovnika**. Putnici koji plate 34 € za vikend ulaz u banju Sečenji, jedu gulaš od 22 € u pešačkoj Vaci ulici i kupe krstarenje Dunavom od 38 € vraćaju se kući ubeđeni da je Budimpešta postala preskupa. Zameni te turističke zamke lokalnim adresama dve tramvajske stanice dalje i tvoj realan budžet i **cene u Budimpešti** ostaju na prijatnih **44 € dnevno** po osobi (oko **130 do 145 € po osobi za 3 dana u Budimpešti**, bez prevoza do grada). Bez obzira na to da li stižeš brzim vozom, autobusom, kolima ili low-cost letom (jer je aerodrom `BUD` jedna od najvećih baza u Evropi), tačan zbir za svoj broj dana možeš izračunati u našem [kalkulatoru troškova putovanja](/sr/calculator?dest=budapest).
+Ipak, inflacija u Mađarskoj poslednjih godina stvorila je **grad sa dva potpuno različita cenovnika**. Putnici koji plate 34 € za vikend ulaz u banju Sečenji, jedu gulaš od 22 € u pešačkoj Vaci ulici i kupe krstarenje Dunavom od 38 € vraćaju se kući ubeđeni da je Budimpešta postala preskupa. Zameni te turističke zamke lokalnim adresama dve tramvajske stanice dalje i tvoj realan budžet i **cene u Budimpešti** ostaju na prijatnih **44 € dnevno** po osobi (oko **130 do 145 € po osobi za 3 dana u Budimpešti**, bez prevoza do grada). Bez obzira na to da li stižeš brzim vozom, autobusom, kolima ili low-cost letom (jer je aerodrom `BUD` jedna od najvećih [Wizz Air i Ryanair](/sr/guides/ryanair-vs-wizz-air-baggage-fees) baza u Evropi), tačan zbir za svoj broj dana možeš izračunati u našem [kalkulatoru troškova putovanja](/sr/calculator?dest=budapest).
 
 ## Koliko novca poneti u Budimpeštu za 3 dana (Vikend budžet 2027)
 

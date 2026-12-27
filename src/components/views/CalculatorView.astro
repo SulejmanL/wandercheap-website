@@ -135,8 +135,8 @@ const calcFaqs = isSr
         a: "Putovanje u aprilu–maju ili krajem septembra i u oktobru spušta cene privatnog smeštaja i letova na Mediteranu za 30% do 45% u odnosu na jul i avgust, dok cene hrane i gradskog prevoza ostaju iste tokom cele godine.",
       },
       {
-        q: "Da li mogu da izračunam trošak putovanja za 3, 5 ili 7 dana bez aviona?",
-        a: "Da. Ako putuješ kolima, vozom ili autobusom (na primer na vikend u Budimpeštu, Solun ili po Balkanu), izaberi opciju „Sopstveni prevoz“ iznad rute. Kalkulator će tada prikazati čist izračun troška putovanja na destinaciji za tačan broj dana i putnika.",
+        q: "Kako izračunati troškove putovanja autom, vozom ili autobusom (bez aviona)?",
+        a: "Ako putuješ autom, vozom ili autobusom (na primer u Grčku, Crnu Goru, Budimpeštu ili po Balkanu), izaberi opciju „Sopstveni prevoz“ iznad rute da isključiš avionsku kartu. U stavci prevoza na putnom računu možeš jednim klikom uneti sopstveni izračun troškova goriva, putarina i vinjeta po osobi za tačan broj dana.",
       },
     ]
   : [
@@ -1398,6 +1398,42 @@ const durationPresets = [3, 5, 7, 10, 14];
               <p class="mt-3 text-sm leading-relaxed text-muted">{item.a}</p>
             </details>
           ))}
+        </div>
+
+        <div class="mt-6 border-t border-dashed border-sand-300 pt-5">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-deep">
+            {isSr ? "Praktični vodiči za manji putni račun" : "Practical Playbooks to Lower Your Trip Total"}
+          </p>
+          <div class="mt-3 grid gap-2.5 sm:grid-cols-2">
+            <a
+              href={localizePath("/guides/ryanair-vs-wizz-air-baggage-fees", lang)}
+              class="flex items-center justify-between gap-3 rounded-2xl border border-sand-200 bg-white px-4 py-3 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+            >
+              <span>{isSr ? "Ryanair vs Wizz Air prtljag i doplate (2027)" : "Ryanair vs Wizz Air Baggage & Seat Fees (2027)"}</span>
+              <span aria-hidden="true" class="shrink-0 font-mono text-terra">→</span>
+            </a>
+            <a
+              href={localizePath("/guides/europe-budget-airlines-guide", lang)}
+              class="flex items-center justify-between gap-3 rounded-2xl border border-sand-200 bg-white px-4 py-3 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+            >
+              <span>{isSr ? "Najjeftinije low-cost avio-kompanije u Evropi" : "Cheapest European Budget Airlines Ranked"}</span>
+              <span aria-hidden="true" class="shrink-0 font-mono text-terra">→</span>
+            </a>
+            <a
+              href={localizePath("/guides/underseat-backpack-packing-guide", lang)}
+              class="flex items-center justify-between gap-3 rounded-2xl border border-sand-200 bg-white px-4 py-3 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+            >
+              <span>{isSr ? "Pakovanje u 40×30×20 ranac ispod sedišta" : "40×30×20 Underseat Backpack Packing List"}</span>
+              <span aria-hidden="true" class="shrink-0 font-mono text-terra">→</span>
+            </a>
+            <a
+              href={localizePath("/guides/budget-stays-under-25", lang)}
+              class="flex items-center justify-between gap-3 rounded-2xl border border-sand-200 bg-white px-4 py-3 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+            >
+              <span>{isSr ? "Jeftin i miran smeštaj u Evropi ispod 25 €" : "Quiet Accommodation in Europe Under €25"}</span>
+              <span aria-hidden="true" class="shrink-0 font-mono text-terra">→</span>
+            </a>
+          </div>
         </div>
       </section>
 

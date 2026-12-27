@@ -105,7 +105,7 @@ Još bolji trik, pravo iz vodiča [kako jesti u skupim gradovima Evrope za 12 �
 
 Obilazak grčkih ostrva na budžetu počiva na jednom pravilu: **preskoči brze katamarane od 85 € i biraj otvorenu palubu klasičnih trajekata**. Brzi brodovi zatvaraju putnike u kabinu i ljuljaju se na vetru *meltemi*, dok **Blue Star Ferries** i saronski brodovi koštaju **45 do 60% manje**.
 
-Red vožnje proveri na sajtovima Ferryhopper ili OpenSeas, a kartu **Economy / Deck (*Katastroma*)** kupi direktno kod brodara bez provizije. Ponesi pecivo i voće u rancu, sedi na zadnju otvorenu palubu i uživaj u plovidbi. Za razliku od avio-kompanija, klasični grčki trajekti gotovo nikada ne poskupljuju u poslednjem trenutku, palubna karta od Pireja do Naksosa košta istih 41 do 43 € bilo da je kupiš mesec dana unapred ili dva dana pred put, što ti daje potpunu slobodu da pratiš vremensku prognozu. Velike police za prtljag čekaju te odmah pri ulasku na donjoj palubi za vozila, bez ikakve doplate za torbe, pa na gornju palubu izlaziš potpuno rasterećen.
+Red vožnje proveri na sajtovima Ferryhopper ili OpenSeas, a kartu **Economy / Deck (*Katastroma*)** kupi direktno kod brodara bez provizije. Ponesi pecivo i voće u rancu, sedi na zadnju otvorenu palubu i uživaj u plovidbi. Za razliku od avio-kompanija, klasični grčki trajekti gotovo nikada ne poskupljuju u poslednjem trenutku, palubna karta od Pireja do Naksosa košta istih 41 do 43 € bilo da je kupiš mesec dana unapred ili dva dana pred put, što ti daje potpunu slobodu da pratiš vremensku prognozu. Velike police za prtljag čekaju te odmah pri ulasku na donjoj palubi za vozila, pa za razliku od [doplata za Ryanair i Wizz Air kabinski prtljag](/sr/guides/ryanair-vs-wizz-air-baggage-fees), na trajektu nemaš baš nikakav trošak za torbe pre izlaska na sunčanu gornju palubu.
 
 ### Najjeftinije ostrvo iz Atine i cene trajekata između grčkih ostrva
 
@@ -153,4 +153,4 @@ Imaš još tri dana? Pređi za **10 € Blue Star brodom na Siros** (90 minuta).
   </ul>
 </div>
 
-Sklapaš svoju egejsku rutu? Izračunaj troškove u našem [kalkulatoru budžeta za putovanje](/sr/calculator), produži vozom na sever uz [vodič za Solun za 38 € dnevno](/sr/guides/thessaloniki-greece-budget-guide) ili uporedi mediteranski prevoz autobusima u [vodiču za Maltu, Valetu i Gozo](/sr/guides/malta-valletta-gozo-guide).
+Sklapaš svoju egejsku rutu? Napravi brz izračun u našem [kalkulatoru troškova putovanja](/sr/calculator?dest=athens&days=8), produži vozom na sever uz [vodič za Solun za 38 € dnevno](/sr/guides/thessaloniki-greece-budget-guide) ili uporedi mediteranski prevoz autobusima u [vodiču za Maltu, Valetu i Gozo](/sr/guides/malta-valletta-gozo-guide).

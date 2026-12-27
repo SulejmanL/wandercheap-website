@@ -1,6 +1,6 @@
 ---
 title: "Plovdiv, Bugarska za 30 €/dan: 8.000 godina istorije i banica za 1,50 €"
-seoTitle: "Plovdiv vodič (2027): Bugarska za 30 € dnevno"
+seoTitle: "Plovdiv, Bugarska: Vodič i cene za 30 €/dan (2027)"
 subtitle: "Najstariji stalno naseljeni grad Evrope spaja rimski amfiteatar, šarene kuće iz 19. veka i kreativnu četvrt Kapana za cenu jednog ručka u Zapadnoj Evropi."
 description: "Kompletan vodič za Plovdiv u 2027. za 30 €/dan: voz i autobus od Sofije do Plovdiva, plan za 3 dana (Stari grad, Kapana, Rodopi), poređenje kvartova i cene."
 category: "destination-guides"
@@ -61,7 +61,7 @@ Ako se pitaš **da li je Bugarska i dalje jeftina za posetu u 2027. godini**, Pl
 
 ## Od aerodroma u Sofiji (ili iz Srbije) do Plovdiva: Voz protiv autobusa
 
-Bilo da slećeš low-cost letom na aerodrom u Sofiji (SOF) ili stižeš kopnom iz pravca Niša i Beograda preko Sofije, čeka te laganih 145 kilometara ravnicom Trakije. Preskoči privatne transfere od 95 € i prati ovu jednostavnu rutu javnim prevozom za **6 do 12 € ukupno**:
+Bilo da slećeš letom [evropskih low-cost avio-kompanija](/sr/guides/europe-budget-airlines-guide) na aerodrom u Sofiji (SOF) ili stižeš kopnom iz pravca Niša i Beograda preko Sofije, čeka te laganih 145 kilometara ravnicom Trakije. Preskoči privatne transfere od 95 € i prati ovu jednostavnu rutu javnim prevozom za **6 do 12 € ukupno**:
 
 1. **Korak 1: Aerodrom Sofija do Glavne stanice (32 minuta, 0,80 €).** Odmah na izlazu iz Terminala 2 aerodroma u Sofiji nalazi se ulaz u metro (besplatan šatl bus povezuje Terminal 1). Prisloni bilo koju beskontaktnu Visa ili Mastercard karticu na rampu, bez kupovine papirnih žetona, uđi na **liniju M4** do stanice *Serdika*, spusti se pokretnim stepenicama na **liniju M2** za još dve kratke stanice i izlaziš direktno u hol **Glavne železničke stanice Sofija (*Centralna gara*)**.
 2. **Korak 2A: Voz Sofija – Plovdiv (5,00 do 7,00 €).** Na šalteru [Bugarskih železnica (BDZ)](https://www.bdz.bg) uzmi kartu za brzi voz (*bărz vlak*) uz doplatu od 0,50 € za rezervaciju sedišta. Voz klizi kroz polja suncokreta u podnožju planina **2 sata i 25 minuta do 2 sata i 40 minuta** i staje na **Glavnoj stanici u Plovdivu**, odakle te deli 12 minuta ravne šetnje drvoredom do samog centra.
@@ -126,4 +126,4 @@ Primeni pravilo iz našeg vodiča za [miran smeštaj ispod 25 €](/sr/guides/bu
   </ul>
 </div>
 
-Planiraš širu balkansku ili egejsku turu bez velikog troška? [Ubaci Plovdiv u naš interaktivni kalkulator putnog budžeta](/sr/calculator?dest=plovdiv&days=5), poveži ga sa našom 14-dnevnom rutom [Balkan za 35 € dnevno](/sr/guides/balkans-budget-guide) ili produži južno ka moru uz vodič za [Solun i Halkidiki za 38 € dnevno](/sr/guides/thessaloniki-greece-budget-guide).
+Planiraš širu balkansku ili egejsku turu bez velikog troška? [Ubaci Plovdiv u naš kalkulator troškova putovanja](/sr/calculator?dest=plovdiv&days=5), poveži ga sa našom 14-dnevnom rutom [Balkan za 35 € dnevno](/sr/guides/balkans-budget-guide) ili produži južno ka moru uz vodič za [Solun i Halkidiki za 38 € dnevno](/sr/guides/thessaloniki-greece-budget-guide).

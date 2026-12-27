@@ -85,7 +85,7 @@ Switch from *Round trip* to **Multi-city** (an **open-jaw ticket**):
 
 ## 4. Master Underseat Carry-On Math and Beat Gate Fees
 
-In 2027, both low-cost and legacy airlines unbundle their entry economy fares. Tempting €39 European hops or €360 transatlantic "Light" tickets exclude overhead rollers, and rolling an oversized bag to the gate triggers a €60 to €75 penalty.
+In 2027, both low-cost and legacy airlines unbundle their entry economy fares. Tempting €39 European hops or €360 transatlantic "Light" tickets exclude overhead rollers, and rolling an oversized bag to the gate triggers a €60 to €75 penalty, as broken down in our [Ryanair vs Wizz Air baggage and seat fees comparison](/guides/ryanair-vs-wizz-air-baggage-fees).
 
 Pack into a soft-sided **26L to 32L clamshell backpack** using our [underseat backpack packing guide](/guides/underseat-backpack-packing-guide). Soft packs compress into metal sizers, skip carousel waits, and prevent lost bags. Pack five days of layers regardless of trip length; a €3.50 weekly laundromat wash beats €110 in round-trip bag fees every time.
 
@@ -121,4 +121,4 @@ Keep these 2027 checkout rules locked in:
   </ul>
 </div>
 
-Once you spot a sub-€60 European hop or a €320 long-haul steal, plug your destination straight into our [interactive trip budget calculator](/calculator) to map out your real daily accommodation, food, and transit costs before locking in the seat.
+Once you spot a sub-€60 European hop or a €320 long-haul steal, plug your destination straight into our [free travel budget calculator](/calculator) to map out your real daily accommodation, food, and transit costs before locking in the seat.

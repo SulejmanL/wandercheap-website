@@ -149,4 +149,4 @@ For dinner, skip marina tourist menus and step into a local *tasca* for **espada
   </ul>
 </div>
 
-Planning your Atlantic spring or autumn escape? [Calculate your exact Madeira budget in euros](/calculator?dest=madeira&days=6) and lock in your SIMplifica sunrise trail slots early.
+Planning your Atlantic spring or autumn escape? [Calculate your Madeira travel budget in euros](/calculator?dest=madeira&days=6), lock in your SIMplifica sunrise trail slots early, or compare another car-free sunny island in our [Malta & Gozo on €48/day guide](/guides/malta-valletta-gozo-guide).

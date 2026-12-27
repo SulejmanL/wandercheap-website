@@ -168,7 +168,7 @@ export default defineConfig({
         !page.includes("/md/") &&
         !page.includes("/quiz-") &&
         !page.includes("/playbox-client") &&
-        !/\/rss\/?$/.test(page),
+        !/\/(rss|privacy|terms)\/?$/.test(page),
       i18n: {
         defaultLocale: "en",
         locales: { en: "en-US", sr: "sr-RS" },

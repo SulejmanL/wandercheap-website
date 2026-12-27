@@ -61,7 +61,7 @@ If you have been asking yourself **"is Bulgaria cheap to visit in 2027?"**, Plov
 
 ## Sofia Airport to Plovdiv Step-by-Step: Train vs. Bus
 
-Because ultra-low-cost airlines pour cheap flights into Sofia Airport (SOF) rather than Plovdiv's tiny airfield, almost every budget traveler starts with the quick 145-kilometer hop east across the Thracian Plain. Skip €95 private airport transfers and follow this foolproof **€6 to €12 public transit route**:
+Because [European budget airlines](/guides/europe-budget-airlines-guide) pour cheap flights into Sofia Airport (SOF) rather than Plovdiv's tiny airfield, almost every budget traveler starts with the quick 145-kilometer hop east across the Thracian Plain. Skip €95 private airport transfers and follow this foolproof **€6 to €12 public transit route**:
 
 1. **Step 1: Sofia Airport to Central Station (32 minutes, €0.80).** Walk out of Sofia Airport Terminal 2 right into the gleaming metro station (a free shuttle bus links Terminal 1). Tap any contactless bank card at the turnstile, no paper ticket needed, board **Metro Line M4** to *Serdika*, switch down one escalator to **Line M2** for two quick stops, and exit directly inside **Sofia Central Railway Station (*Tsentralna Gara*)**.
 2. **Step 2A: Taking the Sofia to Plovdiv Train (€5.00 to €7.00).** Buy a first- or second-class seat at the [BDZ railway counter](https://www.bdz.bg) (add €0.50 for a guaranteed reserved seat). Fast trains (*barz vlak*) glide across sunflower fields and mountain foothills in **2 hours 25 minutes to 2 hours 40 minutes**, dropping you at **Plovdiv Central Station**, a flat 12-minute stroll from the pedestrian center.

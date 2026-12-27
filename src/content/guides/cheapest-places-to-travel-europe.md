@@ -139,10 +139,10 @@ Chasing winter-edge sun? Sleep in **Victoria on Gozo** or **Gzira** using Malta'
   <p class="field-box-title">4 Booking Mechanics That Cut European Trip Costs by 35%</p>
   <ul>
     <li><strong>Walk 15 minutes out:</strong> Rooms one metro stop outside medieval squares cost 25 to 40% less and sleep far quieter.</li>
-    <li><strong>Fly `40×30×20 cm` underseat-only:</strong> Skipping cabin trolleys via our <a href="/guides/ryanair-vs-wizz-air-baggage-fees">Ryanair vs Wizz Air baggage guide</a> saves €50 to €90 round-trip.</li>
+    <li><strong>Fly 40×30×20 cm underseat-only:</strong> Skipping cabin trolleys via our <a href="/guides/ryanair-vs-wizz-air-baggage-fees">Ryanair vs Wizz Air baggage guide</a> saves €50 to €90 round-trip.</li>
     <li><strong>Book rail and ferries direct:</strong> Buy straight from Trenitalia, Renfe, BDŽ, CP, or Blue Star to skip aggregator markups.</li>
     <li><strong>Preload non-EU eSIMs at home:</strong> Activate data before landing in Turkey, Georgia, or the non-EU Balkans.</li>
   </ul>
 </div>
 
-Ready to build your route? Pair low fares from our [European budget airlines playbook](/guides/europe-budget-airlines-guide) with [cozy stays under €25](/guides/budget-stays-under-25) and map your exact spend in our [trip budget calculator](/calculator).
+Ready to build your route? Pair low fares from our [European budget airlines playbook](/guides/europe-budget-airlines-guide) with [cozy stays under €25](/guides/budget-stays-under-25) and run your exact numbers in our [online trip expense calculator](/calculator).

@@ -64,7 +64,7 @@ Još lepše, od aprila do juna i od oktobra do novembra temperatura drži prijat
 Pošto se na Malti vozi levom stranom kroz uske kamene ulice uz stroge zone parkiranja oko Valete, odustajanje od rent-a-cara čuva ti 35 € dnevno i mnogo živaca. Ceo sistem prevoza rešavaš za pet minuta odmah na **Međunarodnom aerodromu Malta (MLA)**:
 
 ### Autobus sa aerodroma protiv aplikacija Bolt i eCabs
-- **Javni autobusi ispred terminala (2,00–3,00 €, ili 0 € uz Explore karticu):** Čim izađeš iz zgrade, redovne linije **71, 72, 73 i 74** voze pravo do glavnog terminala kod fontane Triton u Valeti za **25 do 30 minuta**, dok ekspres linije **TD2 i TD3** spajaju aerodrom sa Slijemom i Sent Džulijansom.
+- **Javni autobusi ispred terminala (2,00–3,00 €, ili 0 € uz Explore karticu):** Čim izađeš iz zgrade bez čekanja kofera na traci (pogledaj naša [pravila za besplatan Ryanair i Wizz Air prtljag](/sr/guides/ryanair-vs-wizz-air-baggage-fees)), redovne linije **71, 72, 73 i 74** voze pravo do glavnog terminala kod fontane Triton u Valeti za **25 do 30 minuta**, dok ekspres linije **TD2 i TD3** spajaju aerodrom sa Slijemom i Sent Džulijansom.
 - **Noćni dolazak uz Bolt ili eCabs (12 do 18 € za celo vozilo):** Ako tvoj večernji let sa [rancem ispod sedišta](/sr/guides/underseat-backpack-packing-guide) sleti oko ponoći, otvori aplikaciju **Bolt** ili lokalni **eCabs** umesto šaltera za fiksni taksi (22–28 €), podeljeno na dvoje putnika, stižeš pred vrata smeštaja za 7 € po osobi.
 
 ### Poređenje karata za prevoz: Koja opcija najviše štedi?

@@ -141,10 +141,10 @@ Za zimsko sunce biraj **Viktoriju na Gozu** ili **Gziru** uz Tallinja autobusku 
   <p class="field-box-title">4 pravila koja smanjuju trošak u Evropi za 35%</p>
   <ul>
     <li><strong>Pomeri se 15 minuta od centra:</strong> Smeštaj jednu metro stanicu van starog jezgra košta 25 do 40% manje i pruža miran san.</li>
-    <li><strong>Leti sa rancem `40×30×20 cm`:</strong> Preskakanje kofera uz naš <a href="/sr/guides/ryanair-vs-wizz-air-baggage-fees">vodič za Ryanair i Wizz Air prtljag</a> štedi 50 do 90 € povratno.</li>
+    <li><strong>Leti sa rancem 40×30×20 cm:</strong> Preskakanje kofera uz naš <a href="/sr/guides/ryanair-vs-wizz-air-baggage-fees">vodič za Ryanair i Wizz Air prtljag</a> štedi 50 do 90 € povratno.</li>
     <li><strong>Kupuj vozove i trajekte direktno:</strong> Sajtovi Trenitalia, Renfe, BDŽ, CP i Blue Star nemaju skrivene takse posrednika.</li>
     <li><strong>Podesi eSIM van EU kod kuće:</strong> Aktiviraj internet pre leta za Tursku ili Gruziju kako bi izbegao skup roming.</li>
   </ul>
 </div>
 
-Spreman za sklapanje rute? Spoji jeftine karte iz našeg [vodiča za low-cost avio-kompanije](/sr/guides/europe-budget-airlines-guide), pronađi mirne sobe u tekstu o [smeštaju ispod 25 €](/sr/guides/budget-stays-under-25) i napravi tačan izračun troška u našem [kalkulatoru troškova putovanja](/sr/calculator).
+Spreman za sklapanje rute? Spoji jeftine karte iz našeg [vodiča za low-cost avio-kompanije](/sr/guides/europe-budget-airlines-guide), pronađi mirne sobe u tekstu o [smeštaju ispod 25 €](/sr/guides/budget-stays-under-25) i uradi brz [izračun troškova putovanja u našem kalkulatoru](/sr/calculator).

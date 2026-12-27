@@ -81,7 +81,7 @@ Low-cost giants like Ryanair, Wizz Air, easyJet, Vueling, and Pegasus refuse to 
 
 Across Central, Eastern, and Southern Europe, **eSky** fills a practical middle ground for travelers who don't want three separate airline accounts and foreign-currency payment errors:
 
-- **One Cart for Split Low-Cost Round Trips:** Often the cheapest Tuesday departure flies Wizz Air while the cheapest Sunday return flies Ryanair or Air Serbia. eSky bundles both legs into one clean booking flow in your language and local card currency.
+- **One Cart for Split Low-Cost Round Trips:** Often the cheapest Tuesday departure flies Wizz Air while the cheapest Sunday return flies Ryanair. eSky bundles both legs into one clean booking flow in your local currency, just check our [Ryanair vs Wizz Air free bag dimensions](/guides/ryanair-vs-wizz-air-baggage-fees) first so your daypack fits both sizers.
 - **City-Break Flight + Hotel Packages:** For 3-to-4-night hops to Rome, Malta, Barcelona, or Budapest, checking eSky's bundled Flight + Stay deals occasionally unlocks unpublished tour-operator room rates that beat booking flights and hotels separately. Always cross-check the total against our [trip budget calculator](/calculator) to confirm real savings.
 
 ## The 90-Second "3-Tab Workflow" We Use Before Every Trip

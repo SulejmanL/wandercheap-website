@@ -105,7 +105,7 @@ Better yet, borrow a move from [how to eat well in Europe on €12 a day](/guide
 
 **Greek island hopping on a budget** hinges on one rule: **skip €85 high-speed catamarans and book conventional open-deck ferries**. Fast vessels trap you indoors and bounce in *meltemi* winds, whereas **Blue Star Ferries** and conventional Saronic ships cost **45 to 60% less**.
 
-Check schedules on Ferryhopper or OpenSeas, then book **Economy / Deck (*Katastroma*)** tickets directly on the operator's site at zero markup. Bring bakery pastries onboard, grab a shaded aft-deck bench, and enjoy a sunlit Aegean cruise. Unlike airlines, Greek conventional ferries rarely surge in price two days before sailing, an Economy Deck ticket from Piraeus to Naxos costs the same €41 to €43 whether you buy it six weeks ahead or forty-eight hours out, giving slow budget travelers total weather flexibility. Luggage storage racks sit right inside the lower car deck as you walk up the stern ramp, so you never pay extra cabin-bag fees before heading upstairs for fresh sea air.
+Check schedules on Ferryhopper or OpenSeas, then book **Economy / Deck (*Katastroma*)** tickets directly on the operator's site at zero markup. Bring bakery pastries onboard, grab a shaded aft-deck bench, and enjoy a sunlit Aegean cruise. Unlike airlines, Greek conventional ferries rarely surge in price two days before sailing, an Economy Deck ticket from Piraeus to Naxos costs the same €41 to €43 whether you buy it six weeks ahead or forty-eight hours out, giving slow budget travelers total weather flexibility. Luggage storage racks sit right inside the lower car deck as you walk up the stern ramp, so unlike [Ryanair or Wizz Air cabin-bag fees](/guides/ryanair-vs-wizz-air-baggage-fees), you never pay extra luggage surcharges before heading upstairs for fresh sea air.
 
 ### Cheapest Island to Get to From Athens & Inter-Island Ferry Prices
 
@@ -153,4 +153,4 @@ With three extra days, hop 90 minutes on a **€10 Blue Star leg to Syros**. Wor
   </ul>
 </div>
 
-Mapping your Aegean route? Plug your dates into our [trip budget calculator](/calculator), ride north by rail to our [Thessaloniki on €38 a day guide](/guides/thessaloniki-greece-budget-guide), or compare car-free Mediterranean island buses in our [Malta, Valletta & Gozo guide](/guides/malta-valletta-gozo-guide).
+Mapping your Aegean route? Plug your dates into our [Greece trip cost calculator](/calculator?dest=athens&days=8), ride north by rail to our [Thessaloniki on €38 a day guide](/guides/thessaloniki-greece-budget-guide), or compare car-free Mediterranean island buses in our [Malta, Valletta & Gozo guide](/guides/malta-valletta-gozo-guide).

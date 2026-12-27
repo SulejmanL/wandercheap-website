@@ -64,7 +64,7 @@ Even better, April through June and October through November deliver **22 to 26�
 Because Malta drives on the left along narrow limestone lanes with fierce Valletta parking restrictions, skipping a rental car saves €35/day and your blood pressure. Nail your island transit setup right inside **Malta International Airport (MLA)** arrivals:
 
 ### MLA Airport Bus vs. Bolt / eCabs
-- **Public Airport Buses (€2.00–€3.00, or included on Explore):** Step outside arrivals to the bus bays. Regular routes **71, 72, 73, and 74** roll straight to Valletta's Triton Fountain terminal in **25 to 30 minutes**, while **TD2 and TD3 Airport Direct** coaches connect Sliema and St. Julian's.
+- **Public Airport Buses (€2.00–€3.00, or included on Explore):** Step outside arrivals (skipping the carousel altogether when flying under our [Ryanair vs Wizz Air free bag rules](/guides/ryanair-vs-wizz-air-baggage-fees)) straight to the bus bays. Regular routes **71, 72, 73, and 74** roll to Valletta's Triton Fountain terminal in **25 to 30 minutes**, while **TD2 and TD3 Airport Direct** coaches connect Sliema and St. Julian's.
 - **Late-Night Bolt or eCabs Split (€12 to €18 total):** If your budget flight lands at 00:45 with an [underseat cabin backpack](/guides/underseat-backpack-packing-guide), open **Bolt** or Malta's local **eCabs** app rather than paying €22–€28 at the fixed-fare taxi kiosk, split between two travelers, it is €7 each door-to-door.
 
 ### Tallinja Explore Card vs. Contactless Tap Breakdown

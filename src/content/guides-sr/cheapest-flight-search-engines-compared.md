@@ -81,7 +81,7 @@ Niskobudžetni giganti poput Wizz Aira, Ryanaira, easyJeta i Vuelinga nikada ne 
 
 Na domaćem tržištu i širom Srednje Evrope, **eSky** rešava vrlo konkretan praktičan problem putnika koji ne žele da otvaraju četiri različita naloga i brinu da li će strana low-cost aplikacija odbiti karticu:
 
-- **Mešovita povratna karta u jednoj korpi:** Veoma često se desi da utorkom najjeftiniji polazak vozi Wizz Air, a u nedelju uveče idealan povratak vozi Ryanair ili Air Serbia. Na eSky-u obe karte spajaš u jednu rezervaciju na srpskom jeziku.
+- **Mešovita povratna karta u jednoj korpi:** Veoma često se desi da utorkom najjeftiniji polazak vozi Wizz Air, a u nedelju uveče idealan povratak vozi Ryanair ili Air Serbia. Na eSky-u obe karte spajaš u jednu rezervaciju na srpskom jeziku, samo prethodno proveri [razliku u dimenzijama za Ryanair i Wizz Air prtljag](/sr/guides/ryanair-vs-wizz-air-baggage-fees) kako bi tvoj ranac prošao oba kalupa.
 - **City-Break paketi (Let + Smeštaj):** Za produžene vikende od 3 do 4 noći u Rimu, Barseloni, na Malti ili u Istanbulu, eSky paketi *Let + Hotel* povremeno otključavaju agencijske kvote soba koje ispadnu povoljnije od odvojene kupovine, uvek proveri zbirnu cenu u našem [kalkulatoru troškova putovanja](/sr/calculator) pre odluke.
 
 ## Metod „3 taba za 90 sekundi“ pre svake kupovine karte
