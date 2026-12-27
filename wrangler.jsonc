@@ -12,6 +12,7 @@
       "/api/flight-estimates",
       "/api/places",
       "/api/newsletter",
+      "/api/newsletter/confirm",
       "/api/unsubscribe",
       "/",
       "/sr",

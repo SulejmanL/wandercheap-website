@@ -13,20 +13,31 @@ export const GET: APIRoute = async () => {
   const mapEntry = (
     g: CollectionEntry<"guides"> | CollectionEntry<"guidesSr">,
     lang: "en" | "sr",
-  ) => ({
-    id: g.id,
-    lang,
-    title: g.data.title,
-    description: g.data.description,
-    category: g.data.category,
-    region: g.data.region,
-    budgetBadge: g.data.budgetBadge,
-    dailyBudgetEur: g.data.dailyBudgetNum,
-    readTime: g.data.readTime,
-    url: `${SITE.url}${lang === "sr" ? "/sr" : ""}/guides/${g.id}`,
-    markdownUrl: `${SITE.url}/md${lang === "sr" ? "/sr" : ""}/guides/${g.id}.md`,
-    pinImage: `${SITE.url}/pinterest/${g.id}.jpg`,
-  });
+  ) => {
+    const tiers = g.data.budgetTiers || [];
+    const cozyTier = tiers[1] || tiers[0] || null;
+    return {
+      id: g.id,
+      lang,
+      title: g.data.title,
+      subtitle: g.data.subtitle,
+      description: g.data.description,
+      category: g.data.category,
+      region: g.data.region,
+      budgetBadge: g.data.budgetBadge,
+      dailyBudgetEur: g.data.dailyBudgetNum,
+      readTime: g.data.readTime,
+      pubDate: g.data.pubDate.toISOString().slice(0, 10),
+      heroImage: `${SITE.url}${g.data.heroImage}`,
+      heroAlt: g.data.heroAlt,
+      quickFacts: g.data.quickFacts,
+      cozyTier,
+      url: `${SITE.url}${lang === "sr" ? "/sr" : ""}/guides/${g.id}`,
+      calculatorUrl: `${SITE.url}${lang === "sr" ? "/sr" : ""}/calculator?dest=${g.id}`,
+      markdownUrl: `${SITE.url}/md${lang === "sr" ? "/sr" : ""}/guides/${g.id}.md`,
+      pinImage: `${SITE.url}/pinterest/${g.id}.jpg`,
+    };
+  };
 
   const payload = {
     site: SITE.name,

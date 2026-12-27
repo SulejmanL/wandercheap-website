@@ -79,6 +79,16 @@ const webMcpFormAttrs: Record<string, string> = {
 
 <script is:inline>
   document.querySelectorAll("[data-wc-newsletter]").forEach((form) => {
+    const loadedAt = Date.now();
+    let humanInteracted = 0;
+    const markHuman = () => {
+      humanInteracted = 1;
+    };
+    form.addEventListener("focusin", markHuman, { once: true });
+    form.addEventListener("pointerdown", markHuman, { once: true });
+    form.addEventListener("keydown", markHuman, { once: true });
+    form.addEventListener("touchstart", markHuman, { once: true, passive: true });
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const input = form.querySelector('input[type="email"]');
@@ -88,7 +98,7 @@ const webMcpFormAttrs: Record<string, string> = {
       const lang = form.getAttribute("data-lang") || "en";
       const btnLabel = form.getAttribute("data-btn") || "Subscribe";
       const sendingLabel = form.getAttribute("data-sending") || "Saving...";
-      const successMsg = form.getAttribute("data-success") || "You're subscribed!";
+      const successMsg = form.getAttribute("data-success") || "Check your inbox to confirm!";
       const errorMsg = form.getAttribute("data-error") || "Please try again.";
 
       if (!input || !status) return;
@@ -114,6 +124,8 @@ const webMcpFormAttrs: Record<string, string> = {
             email,
             lang,
             page: window.location.pathname,
+            ts: loadedAt,
+            hi: humanInteracted,
           }),
         });
 

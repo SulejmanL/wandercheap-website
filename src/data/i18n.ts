@@ -165,7 +165,8 @@ export const UI = {
     nlBtn: "Send postcards",
     nlSending: "Saving...",
     nlNote: "No spam, no 47-email funnels. Unsubscribe in one click.",
-    nlSuccess: "You're on the list! Pack light, your first postcard lands Sunday.",
+    nlSuccess:
+      "Almost there! Check your inbox and click the confirmation stamp so your first Sunday Postcard can arrive.",
     nlError: "Could not reach the postcard box right now. Please try again in a moment.",
     // Library
     libKicker: "Field Guide Library",
@@ -307,7 +308,8 @@ export const UI = {
     nlBtn: "Pošalji razglednice",
     nlSending: "Čuvam...",
     nlNote: "Bez spama i dosadnih kampanja. Odjava u jednom kliku.",
-    nlSuccess: "Upisan si na listu! Spakuj ranac lagano, prva razglednica stiže u nedelju.",
+    nlSuccess:
+      "Skoro gotovo! Proveri svoj mejl i klikni na dugme za potvrdu kako bi ti stizale nedeljne razglednice.",
     nlError: "Trenutno nema veze sa serverom. Pokušaj ponovo za par sekundi.",
     // Library
     libKicker: "Biblioteka vodiča",
