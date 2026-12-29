@@ -57,7 +57,11 @@
       "/sitemap-index.xml",
       "/sitemap-*.xml",
       "/category/*",
-      "/sr/category/*"
+      "/sr/category/*",
+      "/maps",
+      "/maps/*",
+      "/sr/maps",
+      "/sr/maps/*"
     ]
   },
   "routes": [

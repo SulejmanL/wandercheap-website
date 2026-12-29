@@ -12,6 +12,7 @@
     "pins:extras": "node scripts/generate-extra-pins.mjs",
     "social": "node scripts/generate-social.mjs",
     "reels": "node scripts/generate-reels.mjs",
+    "city-map": "node scripts/build-city-map.mjs",
     "astro": "astro"
   },
   "dependencies": {

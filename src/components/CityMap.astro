@@ -1,0 +1,732 @@
+---
+import { AFFILIATE_REL } from "../data/affiliates";
+import { projectLandmark, type CityMapData } from "../data/cityMaps";
+import { localizePath, type Lang } from "../data/i18n";
+
+interface Props {
+  map: CityMapData;
+  lang?: Lang;
+  embed?: boolean;
+}
+
+const { map, lang = "en", embed = false } = Astro.props;
+const isSr = lang === "sr";
+const vb = map.viewBox;
+const vbc = map.compactViewBox;
+const first = map.landmarks[0];
+const freeCount = map.landmarks.filter((l) => l.isFree).length;
+const paidCount = map.landmarks.length - freeCount;
+const fullMapHref = localizePath(`/maps/${map.slug}`, lang);
+const guideHref = localizePath(`/guides/${map.guideSlug}`, lang);
+const calcHref = `${localizePath("/calculator", lang)}?dest=${map.calcDestId}`;
+const instanceId = `wc-map-${map.slug}-${embed ? "embed" : "full"}`;
+
+// Photo-stamp geometry (SVG units)
+const R = 19; // photo radius
+const RING = R + 5; // white plate + colored ring
+const OUT = RING + 4; // clearance used to place name pills
+
+const pinThumb = (image: string) => image.replace(/([^/]+)\.webp$/, "pin/$1.webp");
+
+const pins = map.landmarks.map((lm, idx) => {
+  const p = projectLandmark(map, lm);
+  const name = lm.mapLabel[lang];
+  const w = Math.round(name.length * 6.4 + 22);
+  const h = 24;
+  let bx = 0;
+  let by = 0;
+  if (lm.labelSide === "r") {
+    bx = OUT + 8;
+    by = -h / 2;
+  } else if (lm.labelSide === "l") {
+    bx = -(OUT + 8) - w;
+    by = -h / 2;
+  } else if (lm.labelSide === "t") {
+    bx = -w / 2;
+    by = -(OUT + 8) - h;
+  } else {
+    bx = -w / 2;
+    by = OUT + 8;
+  }
+  return {
+    lm,
+    idx,
+    x: p.x,
+    y: p.y,
+    leaderX: Math.round((p.ax - p.x) * 10) / 10,
+    leaderY: Math.round((p.ay - p.y) * 10) / 10,
+    nudged: Boolean(lm.dx || lm.dy),
+    pill: { w, h, bx, by, tx: bx + w / 2, ty: by + 16.2 },
+    name,
+  };
+});
+
+const clientLandmarks = map.landmarks.map((l, i) => ({
+  id: l.id,
+  num: l.num,
+  x: pins[i].x,
+  y: pins[i].y,
+  isFree: l.isFree,
+  image: l.image,
+  localName: l.localName,
+  name: l.name[lang],
+  imageAlt: l.imageAlt[lang],
+  priceBadge: l.priceBadge[lang],
+  bestTime: l.bestTime[lang],
+  transit: l.transit[lang],
+  summary: l.summary[lang],
+  budgetTip: l.budgetTip[lang],
+  googleMapsUrl: l.googleMapsUrl,
+  actionUrl: l.actionUrl ?? "",
+  actionLabel: l.actionLabel ? l.actionLabel[lang] : "",
+  isAffiliate: Boolean(l.isAffiliate),
+  affiliatePartner: l.affiliatePartner ?? "",
+}));
+---
+
+<section
+  id={instanceId}
+  data-wc-city-map
+  data-lang={lang}
+  data-vb={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
+  data-vbc={`${vbc.x} ${vbc.y} ${vbc.w} ${vbc.h}`}
+  data-aff-rel={AFFILIATE_REL}
+  data-landmarks={JSON.stringify(clientLandmarks)}
+  class={embed ? "my-10 scroll-mt-24" : ""}
+  aria-label={map.posterTitle[lang]}
+>
+  <div class="rounded-[2rem] border border-sand-200 bg-white p-2.5 shadow-[0_22px_54px_-30px_rgba(27,36,40,0.22)] sm:p-6 lg:p-7">
+    <!-- Header + filters -->
+    <div class="flex flex-col gap-3 border-b border-sand-200/80 px-1.5 pb-4 pt-1.5 sm:flex-row sm:items-end sm:justify-between sm:px-0 sm:pt-0">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-terra">
+            {isSr ? "✦ Ilustrovana džepna mapa · 2027" : "✦ Illustrated Pocket Map · 2027"}
+          </span>
+          <span class="rounded-full bg-teal-soft px-2.5 py-0.5 font-mono text-[10px] font-bold text-teal-deep">
+            {map.dailyBudgetBadge[lang]}
+          </span>
+        </div>
+        {embed ? (
+          <h2 class="mt-1 font-serif text-2xl font-semibold leading-tight text-ink sm:text-3xl">{map.posterTitle[lang]}</h2>
+        ) : (
+          <p class="mt-1 font-serif text-lg font-semibold leading-tight text-ink sm:text-2xl">{map.posterSubtitle[lang]}</p>
+        )}
+        {embed && <p class="mt-1 text-xs text-muted sm:text-sm">{map.posterSubtitle[lang]}</p>}
+      </div>
+
+      <div class="flex shrink-0 flex-wrap items-center gap-1.5" role="group" aria-label={isSr ? "Filter mesta na mapi" : "Filter map places"}>
+        <button type="button" data-map-filter="all" class="cursor-pointer whitespace-nowrap rounded-full border border-teal bg-teal px-3 py-1.5 font-mono text-[11px] font-bold text-white transition">
+          {isSr ? `Sve (${map.landmarks.length})` : `All (${map.landmarks.length})`}
+        </button>
+        <button type="button" data-map-filter="free" class="cursor-pointer whitespace-nowrap rounded-full border border-sand-300 bg-paper px-3 py-1.5 font-mono text-[11px] font-semibold text-ink transition hover:border-teal hover:text-teal">
+          {isSr ? `0 € (${freeCount})` : `Free €0 (${freeCount})`}
+        </button>
+        <button type="button" data-map-filter="paid" class="cursor-pointer whitespace-nowrap rounded-full border border-sand-300 bg-paper px-3 py-1.5 font-mono text-[11px] font-semibold text-ink transition hover:border-teal hover:text-teal">
+          {isSr ? `Ulaznice (${paidCount})` : `Tickets (${paidCount})`}
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-4 grid items-start gap-4 lg:grid-cols-12 lg:gap-6">
+      <!-- LEFT: real-geography illustrated map with photo stamps -->
+      <div class="min-w-0 lg:col-span-7">
+        <div class="relative overflow-hidden rounded-[1.5rem] border border-sand-300/80 bg-[#f0e9dc]">
+          <!-- Zoom controls (bottom-right corner is empty on this map) -->
+          <div class="absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-0.5 rounded-full border border-sand-300/90 bg-white/95 p-0.5 font-mono text-[12px] font-bold text-ink shadow-xs backdrop-blur-xs">
+            <button type="button" data-map-zoom="out" aria-label={isSr ? "Umanji mapu" : "Zoom out"} class="h-8 w-8 cursor-pointer rounded-full text-base text-muted transition hover:bg-cream hover:text-ink">−</button>
+            <button type="button" data-map-zoom="reset" aria-label={isSr ? "Resetuj zum" : "Reset zoom"} class="h-8 min-w-8 cursor-pointer rounded-full px-1.5 text-[11px] text-teal-deep transition hover:bg-cream">1×</button>
+            <button type="button" data-map-zoom="in" aria-label={isSr ? "Uvećaj mapu" : "Zoom in"} class="h-8 w-8 cursor-pointer rounded-full text-base text-muted transition hover:bg-cream hover:text-ink">+</button>
+          </div>
+
+          <div data-map-stage class="cm-stage select-none overflow-hidden">
+            <svg
+              data-map-svg
+              viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
+              class="block h-auto w-full transition-transform duration-300 ease-out"
+              role="group"
+              aria-label={map.posterTitle[lang]}
+            >
+              <defs>
+                <filter id={`${instanceId}-sh`} x="-40%" y="-40%" width="180%" height="190%">
+                  <feDropShadow dx="0" dy="2.5" stdDeviation="2.6" flood-color="#1b2428" flood-opacity="0.3" />
+                </filter>
+                <filter id={`${instanceId}-sh2`} x="-20%" y="-40%" width="140%" height="200%">
+                  <feDropShadow dx="0" dy="1.4" stdDeviation="1.4" flood-color="#1b2428" flood-opacity="0.18" />
+                </filter>
+                <clipPath id={`${instanceId}-clip`}><circle r={R} /></clipPath>
+                <path id={`${instanceId}-river`} d={map.riverLabelPath} />
+              </defs>
+
+              <rect x={vb.x} y={vb.y} width={vb.w} height={vb.h} fill="#f0e9dc" />
+              <image
+                data-map-base
+                data-src={map.baseMap}
+                href={embed ? undefined : map.baseMap}
+                x={vb.x}
+                y={vb.y}
+                width={vb.w}
+                height={vb.h}
+                aria-hidden="true"
+              />
+
+              <text font-family="Fraunces, Georgia, serif" font-size="11.5" font-style="italic" letter-spacing="6" fill="#5f8f9c" aria-hidden="true">
+                <textPath href={`#${instanceId}-river`} startOffset="150">{isSr ? "Dunav" : "Danube"}</textPath>
+              </text>
+              <text x="236" y="262" font-family="Fraunces, Georgia, serif" font-size="17" font-weight="600" letter-spacing="9" fill="#58656b" opacity="0.38" aria-hidden="true">BUDA</text>
+              <text x="552" y="506" font-family="Fraunces, Georgia, serif" font-size="17" font-weight="600" letter-spacing="9" fill="#58656b" opacity="0.38" aria-hidden="true">PEST</text>
+
+              <g data-map-pins>
+                {pins.map((pin) => (
+                  <g
+                    class="cm-pin"
+                    data-map-pin={pin.lm.id}
+                    data-free={pin.lm.isFree ? "true" : "false"}
+                    data-active={pin.idx === 0 ? "true" : "false"}
+                    transform={`translate(${pin.x} ${pin.y})`}
+                    role="button"
+                    tabindex="0"
+                    aria-label={`${pin.lm.num} ${pin.lm.name[lang]}, ${pin.lm.priceBadge[lang]}`}
+                  >
+                    <title>{pin.lm.name[lang]} · {pin.lm.priceBadge[lang]}</title>
+                    {pin.nudged && (
+                      <g aria-hidden="true">
+                        <line x1="0" y1="0" x2={pin.leaderX} y2={pin.leaderY} stroke="#1b2428" stroke-opacity="0.55" stroke-width="1.5" />
+                        <circle cx={pin.leaderX} cy={pin.leaderY} r="3.8" fill="#1b2428" stroke="#fff" stroke-width="1.5" />
+                      </g>
+                    )}
+                    <g class="cm-inner">
+                      <circle class="cm-glow" r={RING + 6} fill="#c4893b" />
+                      <circle r={RING} fill="#fff" filter={`url(#${instanceId}-sh)`} />
+                      <circle class="cm-ring" r={RING} fill="none" stroke-width="2.4" />
+                      <image
+                        href={pinThumb(pin.lm.image)}
+                        x={-R}
+                        y={-R}
+                        width={R * 2}
+                        height={R * 2}
+                        preserveAspectRatio="xMidYMid slice"
+                        clip-path={`url(#${instanceId}-clip)`}
+                        aria-hidden="true"
+                      />
+                      <g transform={`translate(${(R * 0.8).toFixed(1)} ${(-R * 0.8).toFixed(1)})`}>
+                        <circle class="cm-badge" r="8.8" stroke="#fff" stroke-width="2" />
+                        <text y="3.2" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#fff">{pin.lm.num}</text>
+                      </g>
+                    </g>
+                    <g class="cm-label" aria-hidden="true">
+                      <rect class="cm-pill" x={pin.pill.bx} y={pin.pill.by} width={pin.pill.w} height={pin.pill.h} rx={pin.pill.h / 2} filter={`url(#${instanceId}-sh2)`} />
+                      <text class="cm-pill-text" x={pin.pill.tx} y={pin.pill.ty} text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="12" font-weight="600">{pin.name}</text>
+                    </g>
+                    <circle r="29" fill="transparent" />
+                  </g>
+                ))}
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Legend + hint live outside the map so they never cover a stamp -->
+        <div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1.5 font-mono text-[10.5px] font-bold text-ink">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-teal"></span>{isSr ? "Besplatno" : "Free"}</span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-terra"></span>{isSr ? "Ulaznica / banja" : "Ticket / bath"}</span>
+          </div>
+          <span data-map-hint class="font-semibold text-terra-deep transition-opacity duration-500">{isSr ? "Klikni na fotografiju na mapi" : "Tap a photo stamp on the map"}</span>
+        </div>
+
+        <!-- Selected summary (phones only; the postcard sits further down) -->
+        <div data-map-bar class="mt-2 flex items-center gap-2.5 rounded-2xl border border-sand-200 bg-paper/85 px-3 py-2.5 lg:hidden">
+          <span data-bar-num class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-xs font-bold text-white">{first.num}</span>
+          <div class="min-w-0 flex-1">
+            <p data-bar-name class="font-serif text-[15px] font-semibold leading-tight text-ink">{first.name[lang]}</p>
+            <p data-bar-meta class="mt-0.5 font-mono text-[10.5px] leading-snug text-muted">{first.priceBadge[lang]} · {first.bestTime[lang]}</p>
+          </div>
+          <a href={`#${instanceId}-card`} data-bar-detail class="shrink-0 rounded-full bg-teal px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-terra">
+            {isSr ? "Detalji ↓" : "Details ↓"}
+          </a>
+        </div>
+
+        <!-- Numbered jump bar -->
+        <div class="mt-2.5 flex items-center justify-between gap-2 rounded-2xl border border-sand-200 bg-paper/80 px-2 py-2">
+          <button type="button" data-map-step="-1" aria-label={isSr ? "Prethodna znamenitost" : "Previous landmark"} class="h-9 w-9 shrink-0 cursor-pointer rounded-xl border border-sand-300 bg-white font-mono text-sm font-bold text-ink transition hover:border-teal hover:text-teal">←</button>
+          <div class="flex flex-wrap items-center justify-center gap-1">
+            {map.landmarks.map((lm, idx) => (
+              <button
+                type="button"
+                data-map-chip={lm.id}
+                aria-label={`${lm.num} ${lm.name[lang]}`}
+                class={`h-8 min-w-8 cursor-pointer rounded-lg border px-1.5 font-mono text-[11px] font-bold transition ${
+                  idx === 0 ? "border-ink bg-ink text-white" : "border-sand-200 bg-white text-muted hover:border-teal hover:text-teal-deep"
+                }`}
+              >
+                {lm.num}
+              </button>
+            ))}
+          </div>
+          <button type="button" data-map-step="1" aria-label={isSr ? "Sledeća znamenitost" : "Next landmark"} class="h-9 w-9 shrink-0 cursor-pointer rounded-xl border border-sand-300 bg-white font-mono text-sm font-bold text-ink transition hover:border-teal hover:text-teal">→</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: postcard inspector -->
+      <div class="min-w-0 lg:col-span-5">
+        <article
+          id={`${instanceId}-card`}
+          data-map-card
+          aria-live="polite"
+          class="scroll-mt-24 overflow-hidden rounded-[1.75rem] border border-sand-200 bg-cream/75 journal-dots p-3.5 shadow-[0_16px_40px_-26px_rgba(27,36,40,0.22)] sm:p-5"
+        >
+          <div class="relative overflow-hidden rounded-2xl border border-sand-200 bg-white">
+            <img
+              data-card-img
+              src={first.image}
+              alt={first.imageAlt[lang]}
+              width="560"
+              height="380"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[16/10] w-full object-cover"
+            />
+            <div class="absolute left-2.5 top-2.5 flex items-center gap-1.5">
+              <span data-card-num class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-ink font-mono text-xs font-bold text-white shadow-xs">{first.num}</span>
+              <span data-card-price class={`rounded-full px-3 py-1 font-mono text-[11px] font-bold text-white shadow-xs ${first.isFree ? "bg-teal" : "bg-terra"}`}>{first.priceBadge[lang]}</span>
+            </div>
+            <span data-card-time class="absolute bottom-2.5 right-2.5 rounded-full bg-paper/95 px-2.5 py-1 font-mono text-[10px] font-semibold text-ink shadow-2xs backdrop-blur-xs">{first.bestTime[lang]}</span>
+          </div>
+
+          <div class="mt-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-1 font-mono text-[10.5px] text-muted">
+              <span data-card-local class="font-semibold text-terra-deep">{first.localName}</span>
+              <span data-card-transit>{first.transit[lang]}</span>
+            </div>
+            <h3 data-card-title class="mt-1 font-serif text-xl font-semibold leading-snug text-ink sm:text-2xl">{first.name[lang]}</h3>
+            <p data-card-summary class="mt-2 text-[13px] leading-relaxed text-muted sm:text-[13.5px]">{first.summary[lang]}</p>
+          </div>
+
+          <div class="mt-3.5 rounded-2xl border border-teal/25 bg-white p-3.5">
+            <p class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-teal-deep">
+              {isSr ? "✓ WanderCheap budžet trik" : "✓ WanderCheap Budget Tip"}
+            </p>
+            <p data-card-tip class="mt-1 text-[13px] leading-relaxed text-ink">{first.budgetTip[lang]}</p>
+          </div>
+
+          <div class="mt-4 flex flex-col gap-2">
+            <a
+              data-card-action
+              href={first.actionUrl || "#"}
+              target="_blank"
+              rel={first.isAffiliate ? AFFILIATE_REL : "noopener noreferrer"}
+              data-aff-partner={first.isAffiliate ? first.affiliatePartner : undefined}
+              class={`${first.actionUrl ? "flex" : "hidden"} items-center justify-between gap-2 rounded-xl bg-teal px-3.5 py-2.5 text-xs font-bold text-white shadow-2xs transition hover:bg-terra`}
+            >
+              <span data-card-action-label class="truncate">{first.actionLabel ? first.actionLabel[lang] : ""}</span>
+              <span aria-hidden="true" class="shrink-0 font-mono">↗</span>
+            </a>
+            <div class="grid grid-cols-2 gap-2">
+              <a data-card-gmaps href={first.googleMapsUrl} target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 rounded-xl border border-sand-300 bg-white px-3 py-2.5 text-xs font-bold text-ink transition hover:border-teal hover:text-teal">
+                <span>Google Maps</span><span aria-hidden="true" class="font-mono text-[11px]">↗</span>
+              </a>
+              {embed ? (
+                <a href={fullMapHref} class="flex items-center justify-center gap-1 rounded-xl border border-terra/35 bg-terra-soft/75 px-3 py-2.5 text-xs font-bold text-terra-deep transition hover:border-terra hover:bg-terra hover:text-white">
+                  <span>{isSr ? "Cela mapa (10) →" : "Full Map (10) →"}</span>
+                </a>
+              ) : (
+                <a href={guideHref} class="flex items-center justify-center gap-1 rounded-xl border border-terra/35 bg-terra-soft/75 px-3 py-2.5 text-xs font-bold text-terra-deep transition hover:border-terra hover:bg-terra hover:text-white">
+                  <span>{isSr ? "Ceo vodič →" : "Full Guide →"}</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="mt-4 flex flex-col gap-2.5 rounded-2xl border border-sand-200 bg-paper/85 px-4 py-3 text-xs text-ink sm:flex-row sm:items-center sm:justify-between">
+      <p class="leading-relaxed">
+        <strong class="font-mono text-[10.5px] uppercase tracking-wider text-terra">{isSr ? "Ruta bez taksija:" : "Car-free loop:"}</strong>
+        {map.walkingRouteTip[lang]}
+      </p>
+      <a href={calcHref} class="shrink-0 font-mono text-[11px] font-bold text-teal hover:text-terra">{isSr ? "Izračunaj budžet →" : "Price this trip →"}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cm-stage {
+    container-type: inline-size;
+    touch-action: pan-y;
+  }
+  .cm-stage[data-zoomed="true"] {
+    touch-action: none;
+    cursor: grab;
+  }
+  .cm-pin {
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.2s ease;
+  }
+  .cm-pin[data-dimmed="true"] {
+    opacity: 0.28;
+  }
+  .cm-inner {
+    transform-origin: 0 0;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cm-pin[data-active="true"] .cm-inner {
+    transform: scale(1.16);
+  }
+  .cm-glow {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .cm-pin[data-active="true"] .cm-glow {
+    opacity: 0.24;
+  }
+  .cm-ring {
+    stroke: #945d18;
+  }
+  .cm-badge {
+    fill: #945d18;
+  }
+  .cm-pin[data-free="true"] .cm-ring {
+    stroke: #3e6b5c;
+  }
+  .cm-pin[data-free="true"] .cm-badge {
+    fill: #3e6b5c;
+  }
+  .cm-pin[data-active="true"] .cm-ring {
+    stroke: #1b2428;
+  }
+  .cm-pin[data-active="true"] .cm-badge {
+    fill: #1b2428;
+  }
+  .cm-pin:focus-visible .cm-ring {
+    stroke: #c4893b;
+    stroke-width: 4;
+  }
+  .cm-pill {
+    fill: #fffdf9;
+    stroke: #e2d8c6;
+  }
+  .cm-pill-text {
+    fill: #1b2428;
+  }
+  .cm-pin[data-active="true"] .cm-pill {
+    fill: #1b2428;
+    stroke: #1b2428;
+  }
+  .cm-pin[data-active="true"] .cm-pill-text {
+    fill: #ffffff;
+  }
+
+  /* Phones (map narrower than 460px): tighter crop is applied by script, stamps get bigger and name pills hide
+     (the name shows in the bar below). Names return when zoomed in. */
+  @container (max-width: 459px) {
+    .cm-label {
+      display: none;
+    }
+    .cm-stage[data-zoomed="true"] .cm-label {
+      display: inline;
+    }
+    .cm-inner {
+      transform: scale(1.1);
+    }
+    .cm-pin[data-active="true"] .cm-inner {
+      transform: scale(1.36);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cm-inner,
+    .cm-glow,
+    .cm-pin {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const roots = document.querySelectorAll("[data-wc-city-map]");
+    roots.forEach((root) => {
+      if (root.getAttribute("data-wired") === "1") return;
+      root.setAttribute("data-wired", "1");
+
+      const landmarks = JSON.parse(root.getAttribute("data-landmarks") || "[]");
+      const affRel = root.getAttribute("data-aff-rel") || "sponsored nofollow noopener noreferrer";
+      const [vbX0, vbY0, vbW0, vbH0] = (root.getAttribute("data-vb") || "0 0 1 1").split(" ").map(Number);
+      const [cX, cY, cW, cH] = (root.getAttribute("data-vbc") || root.getAttribute("data-vb") || "0 0 1 1").split(" ").map(Number);
+      let vbX = vbX0;
+      let vbY = vbY0;
+      let vbW = vbW0;
+      let vbH = vbH0;
+      if (!landmarks.length) return;
+
+      const stage = root.querySelector("[data-map-stage]");
+      const svg = root.querySelector("[data-map-svg]");
+      const pinsLayer = root.querySelector("[data-map-pins]");
+      const pins = Array.from(root.querySelectorAll("[data-map-pin]"));
+      const chips = Array.from(root.querySelectorAll("[data-map-chip]"));
+      const filterBtns = Array.from(root.querySelectorAll("[data-map-filter]"));
+      const stepBtns = Array.from(root.querySelectorAll("[data-map-step]"));
+      const zoomBtns = Array.from(root.querySelectorAll("[data-map-zoom]"));
+      const hint = root.querySelector("[data-map-hint]");
+      const baseImg = root.querySelector("[data-map-base]");
+
+      const q = (s) => root.querySelector(s);
+      const imgEl = q("[data-card-img]");
+      const numEl = q("[data-card-num]");
+      const priceEl = q("[data-card-price]");
+      const timeEl = q("[data-card-time]");
+      const localEl = q("[data-card-local]");
+      const transitEl = q("[data-card-transit]");
+      const titleEl = q("[data-card-title]");
+      const summaryEl = q("[data-card-summary]");
+      const tipEl = q("[data-card-tip]");
+      const actionEl = q("[data-card-action]");
+      const actionLabelEl = q("[data-card-action-label]");
+      const gmapsEl = q("[data-card-gmaps]");
+      const barNum = q("[data-bar-num]");
+      const barName = q("[data-bar-name]");
+      const barMeta = q("[data-bar-meta]");
+      const barDetail = q("[data-bar-detail]");
+
+      // Lazy-load the cached base map when an embedded map nears the viewport
+      if (baseImg && !baseImg.getAttribute("href")) {
+        const src = baseImg.getAttribute("data-src");
+        const load = () => baseImg.setAttribute("href", src);
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((e) => e.isIntersecting)) {
+                load();
+                io.disconnect();
+              }
+            },
+            { rootMargin: "700px 0px" },
+          );
+          io.observe(root);
+        } else {
+          load();
+        }
+      }
+
+      const chipOn = ["border-ink", "bg-ink", "text-white"];
+      const chipOff = ["border-sand-200", "bg-white", "text-muted", "hover:border-teal", "hover:text-teal-deep"];
+      const filterOn = ["border-teal", "bg-teal", "text-white", "font-bold"];
+      const filterOff = ["border-sand-300", "bg-paper", "text-ink", "font-semibold", "hover:border-teal", "hover:text-teal"];
+      const swap = (el, add, remove) => {
+        el.classList.remove(...remove);
+        el.classList.add(...add);
+      };
+
+      let activeIdx = 0;
+      let scale = 1;
+      let panX = 0;
+      let panY = 0;
+
+      const applyTransform = () => {
+        if (!svg || !stage) return;
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
+        if (scale <= 1) {
+          panX = 0;
+          panY = 0;
+          svg.style.transform = "";
+        } else {
+          const maxX = ((scale - 1) * w) / 2;
+          const maxY = ((scale - 1) * h) / 2;
+          panX = Math.max(-maxX, Math.min(maxX, panX));
+          panY = Math.max(-maxY, Math.min(maxY, panY));
+          svg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+        }
+        stage.setAttribute("data-zoomed", scale > 1 ? "true" : "false");
+        const resetBtn = root.querySelector('[data-map-zoom="reset"]');
+        if (resetBtn) resetBtn.textContent = `${scale}×`;
+      };
+
+      const centerOn = (lm) => {
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
+        const px = ((lm.x - vbX) / vbW) * w;
+        const py = ((lm.y - vbY) / vbH) * h;
+        panX = -scale * (px - w / 2);
+        panY = -scale * (py - h / 2);
+        applyTransform();
+      };
+
+      const selectByIndex = (idx, center) => {
+        activeIdx = (idx + landmarks.length) % landmarks.length;
+        const lm = landmarks[activeIdx];
+
+        pins.forEach((pin) => {
+          const active = pin.getAttribute("data-map-pin") === lm.id;
+          pin.setAttribute("data-active", active ? "true" : "false");
+          if (active && pinsLayer) {
+            const hadFocus = document.activeElement === pin;
+            pinsLayer.appendChild(pin);
+            if (hadFocus) pin.focus({ preventScroll: true });
+          }
+        });
+
+        chips.forEach((chip) => {
+          if (chip.getAttribute("data-map-chip") === lm.id) swap(chip, chipOn, chipOff);
+          else swap(chip, chipOff, chipOn);
+        });
+
+        if (imgEl && imgEl.getAttribute("src") !== lm.image) {
+          imgEl.setAttribute("src", lm.image);
+          imgEl.setAttribute("alt", lm.imageAlt);
+        }
+        if (numEl) numEl.textContent = lm.num;
+        if (priceEl) {
+          priceEl.textContent = lm.priceBadge;
+          priceEl.classList.toggle("bg-teal", lm.isFree);
+          priceEl.classList.toggle("bg-terra", !lm.isFree);
+        }
+        if (timeEl) timeEl.textContent = lm.bestTime;
+        if (localEl) localEl.textContent = lm.localName;
+        if (transitEl) transitEl.textContent = lm.transit;
+        if (titleEl) titleEl.textContent = lm.name;
+        if (summaryEl) summaryEl.textContent = lm.summary;
+        if (tipEl) tipEl.textContent = lm.budgetTip;
+        if (gmapsEl) gmapsEl.setAttribute("href", lm.googleMapsUrl);
+        if (barNum) barNum.textContent = lm.num;
+        if (barName) barName.textContent = lm.name;
+        if (barMeta) barMeta.textContent = `${lm.priceBadge} · ${lm.bestTime}`;
+
+        if (actionEl && actionLabelEl) {
+          if (lm.actionUrl && lm.actionLabel) {
+            actionEl.setAttribute("href", lm.actionUrl);
+            actionEl.setAttribute("rel", lm.isAffiliate ? affRel : "noopener noreferrer");
+            if (lm.isAffiliate && lm.affiliatePartner) actionEl.setAttribute("data-aff-partner", lm.affiliatePartner);
+            else actionEl.removeAttribute("data-aff-partner");
+            actionLabelEl.textContent = lm.actionLabel;
+            actionEl.classList.remove("hidden");
+            actionEl.classList.add("flex");
+          } else {
+            actionEl.classList.add("hidden");
+            actionEl.classList.remove("flex");
+          }
+        }
+
+        if (hint) hint.style.opacity = "0";
+        if (center && scale > 1) centerOn(lm);
+      };
+
+      pins.forEach((pin) => {
+        const idx = landmarks.findIndex((l) => l.id === pin.getAttribute("data-map-pin"));
+        if (idx < 0) return;
+        pin.addEventListener("click", () => selectByIndex(idx, true));
+        pin.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectByIndex(idx, true);
+          }
+        });
+      });
+
+      chips.forEach((chip) => {
+        const idx = landmarks.findIndex((l) => l.id === chip.getAttribute("data-map-chip"));
+        if (idx >= 0) chip.addEventListener("click", () => selectByIndex(idx, true));
+      });
+
+      stepBtns.forEach((btn) => {
+        const dir = Number(btn.getAttribute("data-map-step") || "1");
+        btn.addEventListener("click", () => selectByIndex(activeIdx + dir, true));
+      });
+
+      if (barDetail) {
+        barDetail.addEventListener("click", (e) => {
+          const target = document.getElementById(barDetail.getAttribute("href").slice(1));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-map-filter") || "all";
+          filterBtns.forEach((b) => (b === btn ? swap(b, filterOn, filterOff) : swap(b, filterOff, filterOn)));
+          const matches = (l) => mode === "all" || (mode === "free" && l.isFree) || (mode === "paid" && !l.isFree);
+          pins.forEach((pin) => {
+            const lm = landmarks.find((l) => l.id === pin.getAttribute("data-map-pin"));
+            pin.setAttribute("data-dimmed", lm && matches(lm) ? "false" : "true");
+          });
+          const firstMatch = landmarks.findIndex(matches);
+          if (firstMatch >= 0) selectByIndex(firstMatch, true);
+        });
+      });
+
+      zoomBtns.forEach((btn) => {
+        const action = btn.getAttribute("data-map-zoom");
+        btn.addEventListener("click", () => {
+          if (action === "in") scale = Math.min(2.5, Number((scale + 0.5).toFixed(1)));
+          else if (action === "out") scale = Math.max(1, Number((scale - 0.5).toFixed(1)));
+          else scale = 1;
+          if (scale > 1) centerOn(landmarks[activeIdx]);
+          else applyTransform();
+        });
+      });
+
+      // Drag-to-pan when zoomed (click vs drag separated by a small threshold)
+      if (stage && svg) {
+        let down = false;
+        let dragging = false;
+        let startX = 0;
+        let startY = 0;
+        let originX = 0;
+        let originY = 0;
+
+        stage.addEventListener("pointerdown", (e) => {
+          if (scale <= 1) return;
+          down = true;
+          dragging = false;
+          startX = e.clientX;
+          startY = e.clientY;
+          originX = panX;
+          originY = panY;
+        });
+        stage.addEventListener("pointermove", (e) => {
+          if (!down) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (!dragging && Math.hypot(dx, dy) > 6) {
+            dragging = true;
+            svg.style.transition = "none";
+            stage.setPointerCapture(e.pointerId);
+          }
+          if (dragging) {
+            panX = originX + dx;
+            panY = originY + dy;
+            applyTransform();
+          }
+        });
+        const end = () => {
+          down = false;
+          if (dragging) {
+            dragging = false;
+            svg.style.transition = "";
+          }
+        };
+        stage.addEventListener("pointerup", end);
+        stage.addEventListener("pointercancel", end);
+      }
+
+      window.addEventListener("resize", applyTransform);
+
+      // Phones get a tighter crop (stamps appear larger); desktop keeps the full window with name pills.
+      const applyViewBox = () => {
+        if (!svg || !stage) return;
+        const compact = stage.clientWidth > 0 && stage.clientWidth < 460;
+        [vbX, vbY, vbW, vbH] = compact ? [cX, cY, cW, cH] : [vbX0, vbY0, vbW0, vbH0];
+        svg.setAttribute("viewBox", `${vbX} ${vbY} ${vbW} ${vbH}`);
+        applyTransform();
+      };
+      applyViewBox();
+      window.addEventListener("resize", applyViewBox);
+    });
+  })();
+</script>

@@ -1,0 +1,19 @@
+---
+import MapDetailView from "../../../components/views/MapDetailView.astro";
+import { CITY_MAPS, type CityMapData } from "../../../data/cityMaps";
+
+export function getStaticPaths() {
+  return CITY_MAPS.map((map) => ({
+    params: { slug: map.slug },
+    props: { map },
+  }));
+}
+
+interface Props {
+  map: CityMapData;
+}
+
+const { map } = Astro.props;
+---
+
+<MapDetailView map={map} lang="sr" />

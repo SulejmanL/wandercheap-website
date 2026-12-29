@@ -13,6 +13,9 @@
 /images/*
   Cache-Control: public, max-age=31536000, immutable
 
+/map-base/*
+  Cache-Control: public, max-age=604800
+
 /logo-512.png
   Cache-Control: public, max-age=31536000, immutable
 

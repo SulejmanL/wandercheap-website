@@ -1,6 +1,6 @@
 ---
 name: wandercheap-content-seo
-description: Complete editorial, SEO, real-photo, affiliate, and Pinterest workflow for WanderCheap (EN/SR) guides, calculator updates, and data-driven content planning.
+description: Complete editorial, SEO, real-photo, affiliate, Pinterest, and interactive city-map workflow for WanderCheap (EN/SR) guides, calculator updates, GSC-driven optimization, and data-driven content planning. Includes a lessons-learned list of mistakes to avoid.
 ---
 
 # WanderCheap Content, SEO & Growth Guide
@@ -62,11 +62,11 @@ All partner IDs live in `src/data/affiliates.ts`. Always keep `rel="sponsored no
 Prioritize guides using real GA4/GSC queries (high impressions, low CTR, positions 4–20 first).
 Next high-volume wave ideas (EN + SR pairs):
 1. **Croatia on a Budget (Split / Zadar vs Dubrovnik)** — high Balkan + EU search demand, strong Stay22 + Localrent fit.
-2. **Montenegro Budget Guide (Kotor, Budva, Žabljak)** — high SR/EN demand, pairs with Localrent + Yesim eSIM.
-3. **Prague on €48/Day** — perennial high-volume Europe city break, strong Booking/Tiqets fit.
+2. **Montenegro Budget Guide (Kotor, Budva, Žabljak)** ✅ *published Dec 2026* — high SR/EN demand, pairs with Localrent + Yesim eSIM.
+3. **Prague on €48/Day** ✅ *published Dec 2026 (also next in line for a city map)* — perennial high-volume Europe city break, strong Booking/Tiqets fit.
 4. **Rome on €65/Day (Free Sights & Quiet Bases)** — huge global search volume, high Booking + Tiqets payout.
 5. **Best eSIM for Europe & Balkans (2027 Comparison)** — direct high-margin Yesim (18%) / Saily (15%) / Airalo (12%) affiliate intent.
-6. **Ryanair vs Wizz Air Baggage & Seat Fees (2027)** — high evergreen flight-hack CTR.
+6. **Ryanair vs Wizz Air Baggage & Seat Fees (2027)** ✅ *published Dec 2026* — high evergreen flight-hack CTR.
 
 ## 6. Pinterest Distribution
 - Pin images live in `public/pinterest/<slug>.jpg` (`https://wandercheap.com/pinterest/<slug>.jpg`).
@@ -115,3 +115,52 @@ Before **every** push that touches UI components, articles, tables, or Interacti
   - Reuse the exact same `1080×1350` / `9:16` visuals across Instagram and Facebook, but **always tailor metadata & captions per platform**:
     - **Instagram (Feed & Reels):** Punchy 1-line hook above the `...more` fold, scannable bullet points, Save + ManyChat keyword CTA (`Comment BUDGET` / `Comment EUROPE`), and 5–7 relevant hashtags at the bottom. Never put clickable external URLs in the caption.
     - **Facebook (Feed & Video/Reels):** For videos, **always populate the dedicated `title` field** with a high-CTR, search-friendly headline (e.g., `3 European Cities Still Under €45/Day (2027 Real Math)`), write a conversational `description` ending with a debate/tag-a-friend question, use **0 hashtags**, and place the direct guide URL in the **first comment** (or deliver via ManyChat Messenger).
+
+
+## 11. GSC-Driven Optimization Playbook (Learned Dec 2026)
+Baseline (GSC, 21 to 27 Dec 2026): 877 impressions, 11 clicks, CTR 1.25%, mobile avg position ~14.8 vs desktop ~40. The calculator was the top page (322 impressions, pos ~10.7). Use this order before writing anything new:
+1. **Fix search intent first.** If a page has many impressions and 0 clicks at pos 30+, the page type is probably wrong. Example: `europe-budget-airlines-guide` got 132 impressions for "budget airlines in europe / cheapest european airlines" but was written as a checkout-fee tutorial. Fix = a ranked list/table of the carriers right under the intro (Top 10 table, hubs, free bag sizes), tutorial content below it. For "best/cheapest X" queries always open with a ranked table.
+2. **Pos 8 to 12 pages: CTR work only.** Do not change URL or structure. Put concrete numbers in `seoTitle`/`description` (bag sizes, euro prices, fines), keep `seoTitle <= 52` chars (schema enforced).
+3. **Calculator**: EN title needs year and scope (`Trip Cost & Travel Budget Calculator (2027)`, "Europe & worldwide"). Link to `/calculator?dest=<slug>&days=<n>` early in every destination guide (intro or first budget section), not only at the end.
+4. **Internal links**: exact-match anchors (`trip budget calculator`, `kalkulator troskova putovanja`), link new guides from `cheapest-places-to-travel-europe` (EN+SR), `StartHereView.astro`, and the SR home manifesto block. Pair every new guide with its pillar.
+5. **Bump `updatedDate`** on every edited guide (sitemap lastmod and Article schema read it).
+6. After deploy: GSC URL Inspection > Request indexing for changed pages (europe-budget-airlines-guide EN/SR, calculator EN/SR, new pages).
+7. Publishing cadence: max 1 to 2 bilingual pairs per week; do not flood. New pages need 2 to 3 weeks before judging.
+8. Commit references: `6a0b272` (airline ranking, calculator, CTR, SR cluster links).
+Open backlog after Dec 2026: Cheapest Greek Islands without a car (ranked, 45+ weekly impressions already), Best eSIM Europe/Balkans (Yesim vs Saily vs Airalo), Croatia (Split/Zadar), Rome on a budget (+ city map), city maps for Prague, Istanbul, Athens.
+
+## 12. Interactive City Maps (`/maps`, `/sr/maps`)
+Chosen design: **"Photo stamps"** (illustrated base from REAL OpenStreetMap data, each landmark is a round photo stamp with number badge and name pill). Hand-drawn / cartoon city shapes and cartoon icons were rejected by the owner ("looks like a child's drawing"); never go back to that.
+**Files**
+- `src/data/cityMaps.ts`: `CITY_MAPS` data (bilingual), `UPCOMING_CITY_MAPS`, `projectLandmark()`, `getCityMapByGuideSlug()`. Landmarks use `lat`/`lon`, optional `dx`/`dy` nudge (draws a leader line + dot to the true spot), `labelSide` (`l|r|t|b`).
+- `scripts/build-city-map.mjs` (`npm run city-map -- <slug>`): downloads OSM (Overpass), builds `public/map-base/<slug>.svg` (land, parks, Danube-type water, roads, water-crossing bridges, tram line) and 96x96 pin thumbs `public/images/maps/<slug>/pin/<id>.webp`. Its `CITIES[slug]` config (`geo`, `crop`) must stay in sync with `geo`/`viewBox` in `cityMaps.ts`.
+- `src/components/CityMap.astro` (interactive map + postcard + phone summary bar), `views/MapsListView.astro` (hub), `views/MapDetailView.astro` (city page with FAQ/TouristAttraction JSON-LD and a crawlable list of all stops), pages in `src/pages/maps/` and `src/pages/sr/maps/`.
+- Guides auto-embed their map when `getCityMapByGuideSlug(guide.id)` matches (`GuideView.astro`). Header, mobile menu and footer link to Maps (`t.mapsShort`, `t.cityMaps` in `i18n.ts`).
+- Hosting: `/maps`, `/maps/*`, `/sr/maps`, `/sr/maps/*` are in `wrangler.jsonc` `run_worker_first`; base SVG lives under `/map-base/*` with a 7-day cache rule in `public/_headers` (do NOT use `/maps/*` for assets, it collides with the HTML routes).
+**Adding a new city (checklist)**
+1. Pick 10 landmarks (mix of free `isFree: true` and paid), real lat/lon, per-landmark `priceBadge`, `bestTime`, `transit`, `summary`, `budgetTip` in EN+SR, Google Maps URL, optional action link (official ticket portal or one winner affiliate: Tiqets/WeGoTrip/Klook/Localrent, `isAffiliate: true`).
+2. Photos: real Wikimedia photos only (no AI), `560x380` WebP `<= 35 KiB` in `public/images/maps/<slug>/<id>.webp`. Some titles have no page image (Lukacs Bath needed the title `Lukács_Baths`); view every file before shipping. Fit big files by lowering resolution (480x320, q45) rather than going blurry.
+3. Add the city to `CITIES` in the script (fetchBbox, geo, crop, tramRef), run it, open `public/map-base/<slug>.svg` visually.
+4. Add the `CITY_MAPS` entry; set `geo` equal to the script; set `viewBox` (square, includes name pills) and `compactViewBox` (tighter square, stamps only). Remove the city from `UPCOMING_CITY_MAPS`.
+5. Place pills so none touches another stamp. Rules that worked: pill widths ~ `chars * 6.4 + 22`; EN labels are longer than SR (keep `mapLabel.en` <= ~19 chars near edges, e.g. "Gellert Hill" not "Gellert Hill Viewpoint"); nudge pins closer than ~60 units with `dx/dy`; keep the selected state (scale 1.16 desktop, 1.36 phone) from touching neighbours.
+6. Serbian is Latin script only (never Cyrillic), no em dashes in prose, `rel="sponsored nofollow noopener noreferrer"` on affiliate links, 1 winner per problem.
+**Phone rules (learned the hard way)**
+- A 580-unit viewBox on a 300px phone makes 12px text about 6px. Below 460px stage width: name pills hidden (container query), tighter `compactViewBox` applied by script, stamps scaled 1.1, selected 1.36, name/price shown in the `lg:hidden` summary bar under the map (with "Details" jump to the postcard). Pills reappear when zoomed.
+- Never overlay legend/hint/buttons on the map where stamps live (they covered stamps 06/07/08/10). Legend and hint are plain HTML below the map; zoom buttons sit in the empty bottom-right corner.
+- Summary bar text must wrap (no `truncate`).
+**Performance rules**: no map libraries, no iframes; base map is an external cached SVG (`~115 KB`, lazy-loaded via IntersectionObserver when embedded in a guide); pin thumbs 1 to 3 KB; keep CSP/worker headers untouched. Re-run PageSpeed on a map page and on the embedding guide after deploy.
+**QA before shipping a map**: desktop 1440 + phone 360 and 390 screenshots (browser subagent; temporary iframe page in `public/` is fine but DELETE it afterwards), initial state AND with the most crowded stamps selected, SR and EN, check text encoding, then `npm run build`.
+
+## 13. Mistakes To Never Repeat (Tooling & Workflow)
+1. **Encoding corruption**: never read/write source files with PowerShell `Get-Content`/`Set-Content` (Windows PowerShell 5.1 treats UTF-8 as ANSI and double-encodes `c-caron`, euro sign, etc. into `Ä□`, `â‚¬`). Use `edit_file`/`write_file`, or Node `fs` with `"utf8"`. If it happens: read the file in Node, map each char back to its cp1252 byte, decode the bytes as UTF-8 (script used in Dec 2026), strip BOM, then verify with a regex for `Ä|Å|â‚¬`. After any bulk text change, scan `src/` for mojibake.
+2. **CRLF files**: several source files are CRLF. Multi-line `edit_file` targets written with `\n` fail ("target not found"). Use single-line targets or include `\r\n` explicitly. Note: a failed multi-edit applies nothing; re-send all edits.
+3. **Swapped Target/Replacement** in a long edit batch silently breaks things; re-read the batch before sending.
+4. **Sandbox limits**: `git add/commit` hit `.git/index.lock` permission errors and `git push` returns 403 inside the sandbox: run them with `BypassSandbox: true` (one command each, never bundle builds). Overpass/Wikimedia downloads and the dev server (so the user can open it in their browser) also need bypass. Keep builds/checks sandboxed.
+5. **`sharp` in scratch scripts**: scripts outside the repo cannot `import sharp`; use `createRequire(path.resolve("package.json"))("sharp")` or keep scripts in `scripts/`.
+6. **Overlapping water polygons**: OSM has several overlapping water relations; an even-odd test across all rings breaks "is this bridge over water". Test per element, and sample points along 2-node bridges (endpoints sit on the banks).
+7. **Temporary files**: `public/maps-preview.html`, `public/mobile-test.html` etc. get deployed. Delete them before commit and confirm with `git status`.
+8. **Don't commit** `AGENTS.md` or `.antigravity/` (they show as modified/untracked; stage explicit paths, never `git add .`).
+9. **Astro warnings**: "Duplicate id ... glob-loader" appears for EN/SR slugs sharing ids; it is pre-existing and harmless. Real gate is `astro check` = 0 errors, 0 warnings and `npm run build`.
+10. **Do not claim** untested things: live Cloudflare behaviour, real-device rendering and Lighthouse scores are unverified until measured; say so.
+11. **Browser-QA habit**: always look at the screenshots yourself (subagent reports can miss issues such as mojibake or touching elements); fix, rebuild, re-check the same states.
+12. **Process**: for design changes the owner may reject, show 3 to 4 variants on a temporary page first (this is how the photo-stamp style was picked), then implement the chosen one properly.

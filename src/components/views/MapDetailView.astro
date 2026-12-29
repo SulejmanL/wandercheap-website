@@ -1,0 +1,253 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CityMap from "../CityMap.astro";
+import NewsletterBox from "../NewsletterBox.astro";
+import { AFFILIATE_REL } from "../../data/affiliates";
+import type { CityMapData } from "../../data/cityMaps";
+import { SITE } from "../../data/site";
+import { localizePath, UI, type Lang } from "../../data/i18n";
+
+interface Props {
+  map: CityMapData;
+  lang?: Lang;
+}
+
+const { map, lang = "en" } = Astro.props;
+const isSr = lang === "sr";
+const t = UI[lang];
+
+const homeHref = localizePath("/", lang);
+const mapsHref = localizePath("/maps", lang);
+const mapUrl = new URL(localizePath(`/maps/${map.slug}`, lang), SITE.url).toString();
+const guideHref = localizePath(`/guides/${map.guideSlug}`, lang);
+const calcHref = `${localizePath("/calculator", lang)}?dest=${map.calcDestId}`;
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: t.home, item: new URL(homeHref, SITE.url).toString() },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: isSr ? "Turističke mape" : "City Maps",
+      item: new URL(mapsHref, SITE.url).toString(),
+    },
+    { "@type": "ListItem", position: 3, name: map.posterTitle[lang], item: mapUrl },
+  ],
+};
+
+const attractionsSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: map.posterTitle[lang],
+  description: map.seoDesc[lang],
+  numberOfItems: map.landmarks.length,
+  itemListElement: map.landmarks.map((lm, idx) => ({
+    "@type": "ListItem",
+    position: idx + 1,
+    item: {
+      "@type": "TouristAttraction",
+      name: lm.name[lang],
+      alternateName: lm.localName,
+      description: `${lm.summary[lang]} (${lm.priceBadge[lang]})`,
+      image: new URL(lm.image, SITE.url).toString(),
+      isAccessibleForFree: lm.isFree,
+    },
+  })),
+};
+
+const faqList = map.faq[lang];
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqList.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${map.seoTitle[lang]} | ${SITE.name}`}
+  description={map.seoDesc[lang]}
+  image={map.landmarks[0].image}
+  jsonLd={[breadcrumbSchema, attractionsSchema, faqSchema]}
+>
+  <section class="py-8 sm:py-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-8">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 font-mono text-xs text-muted">
+        <a href={homeHref} class="hover:text-teal">{t.home}</a>
+        <span aria-hidden="true">/</span>
+        <a href={mapsHref} class="hover:text-teal">{isSr ? "Mape gradova" : "City Maps"}</a>
+        <span aria-hidden="true">/</span>
+        <span class="font-semibold text-ink">{map.city[lang]}</span>
+      </nav>
+
+      <!-- Hero Title + Companion Guide & Calculator Pills -->
+      <div class="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl">
+          <h1 class="font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl lg:text-[2.65rem]">
+            {map.posterTitle[lang]}: {isSr ? "Top 10 znamenitosti i cene (2027)" : "Top 10 Places to Visit & 2027 Prices"}
+          </h1>
+          <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+            {map.intro[lang]}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href={guideHref}
+            class="inline-flex items-center gap-1.5 rounded-full bg-teal px-4 py-2 text-xs font-bold text-white shadow-2xs transition hover:bg-terra"
+          >
+            <span>{isSr ? `Vodič za ${map.city[lang]} →` : `${map.city[lang]} Budget Guide →`}</span>
+          </a>
+          <a
+            href={calcHref}
+            class="inline-flex items-center gap-1.5 rounded-full border border-sand-300 bg-white px-4 py-2 text-xs font-bold text-ink transition hover:border-teal hover:text-teal"
+          >
+            <span>{isSr ? "Kalkulator putovanja →" : "Trip Calculator →"}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Souvenir SVG Map + Live Postcard Inspector -->
+      <div class="mt-6" id="interactive-map-top">
+        <CityMap map={map} lang={lang} />
+      </div>
+
+      <!-- Crawlable All-10-Stops Walking Checklist (Static HTML for SEO + Fast Skimming) -->
+      <section class="mt-14">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
+            {isSr ? `Kompletna lista sa mape · ${map.landmarks.length} lokacija` : `Complete Map Directory · ${map.landmarks.length} Stops`}
+          </p>
+          <h2 class="mt-1 font-serif text-2xl font-semibold text-ink sm:text-3xl">
+            {isSr
+              ? `Šta posetiti u gradu (${map.city[lang]}): Cene ulaznica, prevoz i budžet saveti`
+              : `Top Places to Visit in ${map.city[lang]}: Ticket Prices, Transit & Tips`}
+          </h2>
+        </div>
+
+        <div class="mt-6 grid gap-5 sm:grid-cols-2">
+          {map.landmarks.map((lm, idx) => (
+            <article
+              id={`stop-${lm.id}`}
+              class="scroll-mt-24 flex flex-col justify-between rounded-3xl border border-sand-200 bg-white p-4 shadow-[0_14px_36px_-26px_rgba(27,36,40,0.2)] sm:p-5"
+            >
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-ink font-mono text-xs font-bold text-white">
+                      {lm.num}
+                    </span>
+                    <div class="min-w-0">
+                      <h3 class="font-serif text-lg font-semibold leading-snug text-ink">
+                        {lm.name[lang]}
+                      </h3>
+                      <p class="truncate font-mono text-[10.5px] text-muted">
+                        {lm.localName} · {lm.transit[lang]}
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class={`shrink-0 rounded-full px-2.5 py-1 font-mono text-[10.5px] font-bold text-white ${
+                      lm.isFree ? "bg-teal" : "bg-terra"
+                    }`}
+                  >
+                    {lm.priceBadge[lang]}
+                  </span>
+                </div>
+
+                <p class="mt-3 text-xs leading-relaxed text-muted sm:text-[13.5px]">
+                  {lm.summary[lang]}
+                </p>
+
+                <div class="mt-3 rounded-2xl border border-sand-200/90 bg-paper/80 p-3 text-xs leading-relaxed text-ink">
+                  <strong class="font-mono text-[10px] uppercase tracking-wider text-teal-deep">
+                    {isSr ? "Savet:" : "Budget tip:"}
+                  </strong>{" "}
+                  {lm.budgetTip[lang]}
+                </div>
+              </div>
+
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-sand-200/75 pt-3 text-xs font-bold">
+                <button
+                  type="button"
+                  data-jump-map-idx={idx}
+                  class="cursor-pointer font-mono text-[11px] font-bold text-teal hover:text-terra"
+                >
+                  {isSr ? "↑ Prikaži na mapi" : "↑ Highlight on map"}
+                </button>
+
+                <div class="flex flex-wrap items-center gap-3">
+                  {lm.actionUrl && lm.actionLabel && (
+                    <a
+                      href={lm.actionUrl}
+                      target="_blank"
+                      rel={lm.isAffiliate ? AFFILIATE_REL : "noopener noreferrer"}
+                      data-aff-partner={lm.isAffiliate ? lm.affiliatePartner : undefined}
+                      class="text-terra hover:text-teal"
+                    >
+                      {lm.actionLabel[lang]}
+                    </a>
+                  )}
+                  <a
+                    href={lm.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-ink/80 hover:text-teal"
+                  >
+                    Google Maps ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Map FAQ Section -->
+      <section class="mt-14 rounded-3xl border border-sand-200 bg-cream/70 p-6 sm:p-8">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-terra">
+          {isSr ? "Brzi odgovori za obilazak" : "Sightseeing & Walking FAQ"}
+        </p>
+        <h2 class="mt-1 font-serif text-2xl font-semibold text-ink">
+          {isSr ? `Česta pitanja za obilazak (${map.city[lang]})` : `${map.city[lang]} Tourist Map FAQ`}
+        </h2>
+        <div class="mt-5 space-y-3">
+          {faqList.map((item) => (
+            <details class="group rounded-2xl border border-sand-200 bg-white px-5 py-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink">
+                <span>{item.q}</span>
+                <span class="font-mono text-lg text-terra transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-muted">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-16">
+        <NewsletterBox compact lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.querySelectorAll("[data-jump-map-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-jump-map-idx") || "0");
+        const chips = document.querySelectorAll("#interactive-map-top [data-map-chip]");
+        if (chips[idx]) chips[idx].dispatchEvent(new Event("click"));
+        document.getElementById("interactive-map-top")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  </script>
+</BaseLayout>

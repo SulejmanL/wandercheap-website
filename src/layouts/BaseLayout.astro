@@ -108,6 +108,7 @@ const schemas = jsonLd
 const homeHref = localizePath("/", lang);
 const startHref = localizePath("/start-here", lang);
 const calcHref = localizePath("/calculator", lang);
+const mapsHref = localizePath("/maps", lang);
 const guidesHref = localizePath("/guides", lang);
 const aboutHref = localizePath("/about", lang);
 const contactHref = localizePath("/contact", lang);
@@ -236,7 +237,7 @@ const navCats = CATEGORIES.filter((c) =>
         <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
           <a
             href={startHref}
-            class={`whitespace-nowrap rounded-full px-2.5 py-2 text-[0.86rem] font-medium transition-colors ${
+            class={`whitespace-nowrap rounded-full px-2 xl:px-2.5 py-2 text-[0.85rem] font-medium transition-colors ${
               currentPath === startHref
                 ? "bg-teal-soft font-semibold text-teal-deep"
                 : "text-ink/80 hover:bg-cream hover:text-teal"
@@ -251,7 +252,7 @@ const navCats = CATEGORIES.filter((c) =>
             return (
               <a
                 href={href}
-                class={`whitespace-nowrap rounded-full px-2.5 py-2 text-[0.86rem] font-medium transition-colors ${
+                class={`whitespace-nowrap rounded-full px-2 xl:px-2.5 py-2 text-[0.85rem] font-medium transition-colors ${
                   active
                     ? "bg-teal-soft font-semibold text-teal-deep"
                     : "text-ink/80 hover:bg-cream hover:text-teal"
@@ -262,8 +263,18 @@ const navCats = CATEGORIES.filter((c) =>
             );
           })}
           <a
+            href={mapsHref}
+            class={`whitespace-nowrap rounded-full px-2 xl:px-2.5 py-2 text-[0.85rem] font-medium transition-colors ${
+              currentPath === mapsHref || currentPath.startsWith(`${mapsHref}/`)
+                ? "bg-teal-soft font-semibold text-teal-deep"
+                : "text-ink/80 hover:bg-cream hover:text-teal"
+            }`}
+          >
+            {t.mapsShort}
+          </a>
+          <a
             href={calcHref}
-            class={`whitespace-nowrap rounded-full px-2.5 py-2 text-[0.86rem] font-medium transition-colors ${
+            class={`whitespace-nowrap rounded-full px-2 xl:px-2.5 py-2 text-[0.85rem] font-medium transition-colors ${
               currentPath === calcHref
                 ? "bg-teal-soft font-semibold text-teal-deep"
                 : "text-ink/80 hover:bg-cream hover:text-teal"
@@ -273,7 +284,7 @@ const navCats = CATEGORIES.filter((c) =>
           </a>
           <a
             href={aboutHref}
-            class={`whitespace-nowrap rounded-full px-2.5 py-2 text-[0.86rem] font-medium transition-colors ${
+            class={`whitespace-nowrap rounded-full px-2 xl:px-2.5 py-2 text-[0.85rem] font-medium transition-colors ${
               currentPath === aboutHref
                 ? "bg-teal-soft font-semibold text-teal-deep"
                 : "text-ink/80 hover:bg-cream hover:text-teal"
@@ -409,6 +420,24 @@ const navCats = CATEGORIES.filter((c) =>
             <span class="leading-tight">{t.startHere}</span>
           </a>
         </div>
+
+        <a
+          href={mapsHref}
+          data-mobile-nav-link
+          class="mt-2 flex items-center justify-between gap-2 rounded-2xl border border-sand-300 bg-white px-3.5 py-2.5 text-[13px] font-bold text-ink shadow-2xs transition active:scale-[0.99] hover:border-teal hover:text-teal"
+        >
+          <span class="flex items-center gap-2">
+            <svg class="h-4 w-4 shrink-0 text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+              <line x1="9" y1="3" x2="9" y2="18" />
+              <line x1="15" y1="6" x2="15" y2="21" />
+            </svg>
+            <span>{t.cityMaps}</span>
+          </span>
+          <span class="rounded-full bg-teal-soft px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-teal-deep">
+            {lang === "sr" ? "Novo" : "New"}
+          </span>
+        </a>
 
         <p class="mt-3.5 px-1 font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">
           {t.exploreGuides}
@@ -606,6 +635,7 @@ const navCats = CATEGORIES.filter((c) =>
             </h2>
             <ul class="mt-4 space-y-2.5 text-sm">
               <li><a href={startHref} class="text-ink/80 transition hover:text-teal">{t.startHere}</a></li>
+              <li><a href={mapsHref} class="text-ink/80 transition hover:text-teal">{t.cityMaps}</a></li>
               <li><a href={calcHref} class="text-ink/80 transition hover:text-teal">{t.calculator}</a></li>
               <li><a href={guidesHref} class="text-ink/80 transition hover:text-teal">{t.allFieldGuides}</a></li>
               <li><a href={aboutHref} class="text-ink/80 transition hover:text-teal">{t.aboutUs}</a></li>
