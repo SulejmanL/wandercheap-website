@@ -11,10 +11,12 @@ interface Props {
 const { lang = "en" } = Astro.props;
 const isSr = lang === "sr";
 
-const title = isSr ? `Odakle početi | ${SITE.name}` : `Start Here | ${SITE.name}`;
+const title = isSr
+  ? `Kako putovati jeftino u 2027: Odakle početi | ${SITE.name}`
+  : `How to Travel Cheap in 2027: Start Here | ${SITE.name}`;
 const description = isSr
-  ? "Brza mapa u 3 koraka za tvoje prvo putovanje na pametnom budžetu: jeftini letovi, miran smeštaj ispod 25 € i izbor destinacije."
-  : "A simple 3-step roadmap to plan your first cozy budget trip: cheaper flights, quiet stays under €25, and picking your first destination.";
+  ? "Vodič u 3 koraka kako putovati jeftino i organizovati putovanje sa malo para u 2027: jeftine avionske karte, miran smeštaj ispod 25 € i najjeftinije destinacije."
+  : "A practical 3-step roadmap on how to travel cheap in 2027: lower airfare, quiet stays under €25/night, and tested Europe & Asia destination budgets.";
 
 const steps = isSr
   ? [
@@ -51,7 +53,9 @@ const steps = isSr
           { label: "Najjeftinije destinacije u Evropi (2027) →", href: localizePath("/guides/cheapest-places-to-travel-europe", lang) },
           { label: "Kalkulator troškova putovanja →", href: localizePath("/calculator", lang) },
           { label: "Balkan za 35 €/dan →", href: localizePath("/guides/balkans-budget-guide", lang) },
+          { label: "Crna Gora za 38 €/dan →", href: localizePath("/guides/montenegro-budget-guide", lang) },
           { label: "Budimpešta za 44 €/dan →", href: localizePath("/guides/budapest-budget-guide", lang) },
+          { label: "Prag za 48 €/dan →", href: localizePath("/guides/prague-budget-guide", lang) },
           { label: "Atina i ostrva za 45 €/dan →", href: localizePath("/guides/athens-greek-islands-budget-guide", lang) },
           { label: "Madeira za 50 €/dan →", href: localizePath("/guides/madeira-budget-guide", lang) },
           { label: "Istanbul za 36 €/dan →", href: localizePath("/guides/istanbul-budget-guide", lang) },
@@ -92,7 +96,9 @@ const steps = isSr
           { label: "Cheapest Places to Travel in Europe (2027) →", href: localizePath("/guides/cheapest-places-to-travel-europe", lang) },
           { label: "Free Trip Cost Calculator →", href: localizePath("/calculator", lang) },
           { label: "The Balkans on €35/day →", href: localizePath("/guides/balkans-budget-guide", lang) },
+          { label: "Montenegro on €38/day →", href: localizePath("/guides/montenegro-budget-guide", lang) },
           { label: "Budapest on €44/day →", href: localizePath("/guides/budapest-budget-guide", lang) },
+          { label: "Prague on €48/day →", href: localizePath("/guides/prague-budget-guide", lang) },
           { label: "Athens & Greek Islands on €45/day →", href: localizePath("/guides/athens-greek-islands-budget-guide", lang) },
           { label: "Madeira on €50/day →", href: localizePath("/guides/madeira-budget-guide", lang) },
           { label: "Istanbul on €36/day →", href: localizePath("/guides/istanbul-budget-guide", lang) },
@@ -114,8 +120,8 @@ const steps = isSr
       </h1>
       <p class="mt-4 text-base leading-relaxed text-muted sm:text-lg">
         {isSr
-          ? "Umesto da lutaš kroz desetine tekstova, složili smo tačan redosled u 3 koraka koji od svake ideje pravi realno, mirno i finansijski pametno putovanje."
-          : "Instead of digging through dozens of tabs, follow this simple 3-step roadmap to turn any travel idea into a calm, realistic, budget-friendly trip."}
+          ? "Pitaš se kako putovati jeftino i odakle krenuti kada organizuješ putovanje sa malo para? Složili smo jasan redosled u 3 koraka koji od svake ideje pravi miran, realan i pametno isplaniran odmor."
+          : "Wondering how to travel cheap without sacrificing quiet sleep or great food? Follow this 3-step roadmap to turn any travel idea into a calm, realistic, budget-friendly trip."}
       </p>
 
       <div class="mt-10 space-y-6">

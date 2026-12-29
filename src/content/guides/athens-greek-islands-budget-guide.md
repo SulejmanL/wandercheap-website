@@ -10,7 +10,7 @@ budgetBadge: "€45 / DAY"
 dailyBudgetNum: 45
 readTime: "8 min read"
 pubDate: 2026-12-18
-updatedDate: 2026-12-23
+updatedDate: 2026-12-29
 heroImage: "/images/athens.webp"
 heroAlt: "Golden-hour sunlight over the Parthenon and terracotta rooftops of Athens framed by olive trees and distant Aegean water"
 featured: false
@@ -61,7 +61,7 @@ faq:
 
 Every May, travel forums announce that Greece has officially priced out normal humans. Look closer, though, and the culprit is almost always the exact same itinerary: two nights in an overpriced hotel beneath Acropolis souvenir stalls, an €85 high-speed catamaran, and four nights staring at a €250 cliffside plunge pool in Santorini.
 
-Step two streets sideways and swap speedboats for slow ferries, and **Greece on a budget** transforms completely. While slightly pricier than the Balkans in our ranking of the [cheapest places to travel in Europe](/guides/cheapest-places-to-travel-europe), pairing three unhurried days in residential Athens with car-free Aegean islands stays comfortably around **€45 a day**.
+Step two streets sideways and swap speedboats for slow ferries, and **Greece on a budget** transforms completely. While slightly pricier than the Balkans in our ranking of the [cheapest places to travel in Europe](/guides/cheapest-places-to-travel-europe), pairing three unhurried days in residential Athens with car-free Aegean islands stays comfortably around **€45 a day**. Test your own travel dates and departure airport in our [Europe trip cost calculator](/calculator?dest=athens&days=8) before locking in ferries.
 
 ## Athens Budget Travel Guide: 3 Days Without Tourist Markups
 

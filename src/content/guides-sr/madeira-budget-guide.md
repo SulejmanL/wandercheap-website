@@ -10,7 +10,7 @@ budgetBadge: "50 € / DAN"
 dailyBudgetNum: 50
 readTime: "7 min čitanja"
 pubDate: 2026-04-18
-updatedDate: 2026-12-23
+updatedDate: 2026-12-29
 heroImage: "/images/madeira.webp"
 heroAlt: "Dramatični vulkanski grebeni vrha Pico do Arieiro na Madeiri iznad belog mora atlantskih oblaka"
 featured: false
@@ -71,7 +71,7 @@ Tajna prijatnog boravka na Madeiri za **50 €/dan** nije u odricanju od vrhova,
 - **Prijatan dnevni budžet (50 €/dan · 350 € za 7 dana):** Privatna soba sa balkonom na južnoj strani Funšala (29 €), pekara + grilovana sabljarka za večeru (13 €), autobusi + deljeni šatl za vrhove u proseku (5 €) i staze + *ponča* (3 €).
 - **Lagani komfor (76 €/dan · 530 € za 7 dana):** Soba u cvetnoj *quinta* vili (46 €), *espetada* večere i vino (20 €), podeljen rent-a-car za daleke vrhove (6 €) i bašte ili žičara (4 €).
 
-*(Iznosi su po osobi bez povratne avionske karte, koja radnim danima preko Lisabona ili Porta obično košta 70 do 160 €.)*
+*(Iznosi su po osobi bez povratne avionske karte, koja radnim danima preko Lisabona ili Porta obično košta 70 do 160 €; unesi svoje datume u naš [kalkulator troškova putovanja](/sr/calculator?dest=madeira&days=6) za tačan zbir.)*
 
 ## Madeira bez auta: Aerodromski prevoz, SIGA autobusi i kombi za izlazak sunca
 

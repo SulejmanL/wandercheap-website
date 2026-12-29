@@ -1,8 +1,8 @@
 ---
 title: "Ryanair vs Wizz Air in 2027: Baggage Sizes, Hidden Seat Fees & Real Cost Math"
-seoTitle: "Ryanair vs Wizz Air Baggage & Seat Fees (2027)"
+seoTitle: "Ryanair vs Wizz Air (2027): Bag Sizes & Real Fees"
 subtitle: "40×20×25 cm vs 40×30×20 cm, Priority cabin bags vs bundles, family seating traps, and which European low-cost giant actually costs less door to door."
-description: "Ryanair vs Wizz Air 2027 comparison: exact free underseat bag dimensions, Priority 10kg trolley fees, seat selection rules, check-in cutoffs, and €70 gate fines."
+description: "40×20×25 vs 40×30×20 cm free bags, €12–€48 Priority 10kg fees, check-in cutoffs & €75 gate fines: which airline is actually cheaper in 2027, Ryanair or Wizz Air?"
 category: "flight-hacks"
 region: "Europe"
 pillar: "europe-budget-airlines-guide"
@@ -10,7 +10,7 @@ budgetBadge: "€0 BAG FEES"
 dailyBudgetNum: 20
 readTime: "8 min read"
 pubDate: 2026-12-22
-updatedDate: 2026-12-22
+updatedDate: 2026-12-29
 heroImage: "/images/ryanair-wizz.webp"
 heroAlt: "Budget travelers wearing compact underseat backpacks climbing sunlit outdoor boarding stairs onto a Boeing 737 aircraft in Europe"
 featured: false

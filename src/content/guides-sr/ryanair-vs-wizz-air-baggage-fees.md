@@ -1,8 +1,8 @@
 ---
 title: "Ryanair vs Wizz Air u 2027: Dimenzije prtljaga, sedišta i sve skrivene doplate"
-seoTitle: "Ryanair vs Wizz Air prtljag i doplate (2027)"
+seoTitle: "Ryanair ili Wizz Air (2027): Prtljag, cene i kazne"
 subtitle: "40×20×25 cm protiv 40×30×20 cm, Priority kabinski kofer protiv paketa, sedenje sa decom i koja low-cost kompanija je stvarno jeftinija iz našeg regiona."
-description: "Detaljno poređenje Ryanair vs Wizz Air za 2027: tačne dimenzije besplatnog ranca, cene 10 kg Priority kofera, izbor sedišta, rok za online check-in i kazne od 70 €."
+description: "40×20×25 protiv 40×30×20 cm besplatnog ranca, cene 10 kg Priority kofera, rok za check-in i kazne od 75 €: ko je stvarno jeftiniji u 2027, Ryanair ili Wizz Air?"
 category: "flight-hacks"
 region: "Evropa"
 pillar: "europe-budget-airlines-guide"
@@ -10,7 +10,7 @@ budgetBadge: "0 € DOPLATE"
 dailyBudgetNum: 20
 readTime: "8 min čitanja"
 pubDate: 2026-12-22
-updatedDate: 2026-12-22
+updatedDate: 2026-12-29
 heroImage: "/images/ryanair-wizz.webp"
 heroAlt: "Putnici sa kompaktnim rancima za ispod sedišta penju se sunčanim stepenicama na pisti u avion Boeing 737 u Evropi"
 featured: false

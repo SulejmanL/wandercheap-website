@@ -10,7 +10,7 @@ budgetBadge: "45 € / DAN"
 dailyBudgetNum: 45
 readTime: "8 min čitanja"
 pubDate: 2026-12-18
-updatedDate: 2026-12-23
+updatedDate: 2026-12-29
 heroImage: "/images/athens.webp"
 heroAlt: "Zlatni sat iznad Partenona i krovova od terakote u Atini uokviren stablima maslina i Egejskim morem u daljini"
 featured: false
@@ -61,7 +61,7 @@ faq:
 
 Svakog maja forumi objavljuju kako je Grčka postala preskupa za obične putnike. Kada pogledaš račun izbliza, krivac je skoro uvek isti plan puta: dve noći u skupom hotelu ispod suvenirnica kod Akropolja, katamaran od 85 € i četiri noćenja od 250 € na litici Santorinija.
 
-Skreni dve ulice u stranu i zameni glisere sporim brodovima, i **Grčka na budžetu** menja lice. Iako je malo skuplja od Balkana na našoj listi [najjeftinijih destinacija za putovanje u Evropi](/sr/guides/cheapest-places-to-travel-europe), spoj tri opuštena dana u stambenoj Atini sa ostrvima bez automobila lako ostaje na oko **45 € dnevno**.
+Skreni dve ulice u stranu i zameni glisere sporim brodovima, i **Grčka na budžetu** menja lice. Iako je malo skuplja od Balkana na našoj listi [najjeftinijih destinacija za putovanje u Evropi](/sr/guides/cheapest-places-to-travel-europe), spoj tri opuštena dana u stambenoj Atini sa ostrvima bez automobila lako ostaje na oko **45 € dnevno**. Pre kupovine karata proveri tačan zbir za svoj broj dana (avionom ili kolima) u našem [kalkulatoru troškova putovanja](/sr/calculator?dest=athens&days=8).
 
 ## Atina na budžetu: 3 dana bez turističkih marži
 

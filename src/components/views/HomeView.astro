@@ -367,6 +367,20 @@ const homeSchemas = [
             <p class="mt-4 text-sm leading-relaxed text-muted sm:text-base">
               {t.manifestoBody}
             </p>
+            <div class="mt-6 flex flex-wrap gap-2.5">
+              <a
+                href={localizePath("/guides/cheapest-places-to-travel-europe", lang)}
+                class="inline-flex items-center rounded-full bg-teal px-4 py-2.5 text-xs font-bold text-white transition hover:bg-terra"
+              >
+                {lang === "sr" ? "Najjeftinije destinacije u Evropi →" : "Cheapest Places in Europe (2027) →"}
+              </a>
+              <a
+                href={localizePath("/calculator", lang)}
+                class="inline-flex items-center rounded-full border border-sand-300 bg-paper px-4 py-2.5 text-xs font-bold text-ink transition hover:border-teal hover:text-teal"
+              >
+                {lang === "sr" ? "Kalkulator troškova putovanja →" : "Trip Cost Calculator →"}
+              </a>
+            </div>
           </div>
 
           <div class="grid gap-4 sm:grid-cols-3 lg:col-span-7">

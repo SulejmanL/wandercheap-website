@@ -10,7 +10,7 @@ budgetBadge: "€50 / DAY"
 dailyBudgetNum: 50
 readTime: "7 min read"
 pubDate: 2026-04-18
-updatedDate: 2026-12-23
+updatedDate: 2026-12-29
 heroImage: "/images/madeira.webp"
 heroAlt: "Dramatic volcanic mountain ridges of Pico do Arieiro in Madeira rising above a bright white sea of Atlantic clouds"
 featured: false
@@ -71,7 +71,7 @@ The secret to keeping your **cost of travel in Madeira** around **€50 a day**,
 - **Cozy Budget Madeira daily budget (€50/day · €350/week):** Private south-coast balcony room in Funchal (€29), espresso + grilled scabbardfish dinner (€13), buses + shared sunrise shuttle averaged (€5), and trail fees + *poncha* (€3).
 - **Slow Comfort Madeira daily budget (€76/day · €530/week):** Garden *quinta* room (€46), *espetada* dinners & Madeira wine (€20), split car for remote peaks (€6), and gardens or cable car (€4).
 
-*(Totals above are per person excluding return European flights, which usually run €70 to €160 when booked midweek.)*
+*(Totals above are per person excluding return European flights, which usually run €70 to €160 when booked midweek; plug your own departure airport and dates into our [trip budget calculator](/calculator?dest=madeira&days=6) for an exact total.)*
 
 ## Madeira Without a Car: Airport Buses, SIGA Routes & Peak Transfers
 
