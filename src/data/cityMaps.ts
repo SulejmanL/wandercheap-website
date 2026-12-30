@@ -1,19 +1,19 @@
 import { TRAVELPAYOUTS_PARTNER_LINKS } from "./affiliates";
 import type { Lang } from "./i18n";
+import { athensMap } from "./maps/athens";
+import { funchalMap } from "./maps/funchal";
+import { istanbulMap } from "./maps/istanbul";
+import { kotorMap } from "./maps/kotor";
+import { palermoMap } from "./maps/palermo";
+import { plovdivMap } from "./maps/plovdiv";
+import { pragueMap } from "./maps/prague";
+import { tbilisiMap } from "./maps/tbilisi";
+import { thessalonikiMap } from "./maps/thessaloniki";
+import { vallettaMap } from "./maps/valletta";
 
 export type LandmarkCategory = "free" | "landmark" | "bath";
 
-export type LandmarkIconId =
-  | "parliament"
-  | "fishermans-bastion"
-  | "buda-castle"
-  | "chain-bridge"
-  | "basilica"
-  | "lukacs-bath"
-  | "heroes-square"
-  | "szechenyi-bath"
-  | "market-hall"
-  | "gellert-hill";
+export type LandmarkIconId = string;
 
 export interface CityMapLandmark {
   id: LandmarkIconId;
@@ -65,7 +65,16 @@ export interface CityMapData {
   /** Tighter square window used on phones (name pills hidden there, so stamps can be larger). */
   compactViewBox: { x: number; y: number; w: number; h: number };
   baseMap: string;
-  riverLabelPath: string;
+  waterLabel?: {
+    path: string;
+    text: Record<Lang, string>;
+    startOffset?: number;
+  };
+  districtLabels: Array<{
+    x: number;
+    y: number;
+    text: Record<Lang, string>;
+  }>;
   country: Record<Lang, string>;
   city: Record<Lang, string>;
   posterTitle: Record<Lang, string>;
@@ -98,7 +107,15 @@ export const CITY_MAPS: CityMapData[] = [
     viewBox: { x: 215, y: 100, w: 580, h: 580 },
     compactViewBox: { x: 250, y: 118, w: 500, h: 500 },
     baseMap: "/map-base/budapest.svg",
-    riverLabelPath: "M 371 338 C 371 395, 385 440, 402 472 S 450 548, 482 604",
+    waterLabel: {
+      path: "M 371 338 C 371 395, 385 440, 402 472 S 450 548, 482 604",
+      text: { en: "Danube", sr: "Dunav" },
+      startOffset: 150,
+    },
+    districtLabels: [
+      { x: 236, y: 262, text: { en: "BUDA", sr: "BUDA" } },
+      { x: 552, y: 506, text: { en: "PEST", sr: "PEST" } },
+    ],
     country: { en: "Hungary", sr: "Mađarska" },
     city: { en: "Budapest", sr: "Budimpešta" },
     posterTitle: {
@@ -479,40 +496,19 @@ export const CITY_MAPS: CityMapData[] = [
       },
     ],
   },
+  pragueMap,
+  istanbulMap,
+  athensMap,
+  palermoMap,
+  plovdivMap,
+  tbilisiMap,
+  thessalonikiMap,
+  vallettaMap,
+  funchalMap,
+  kotorMap,
 ];
 
-export const UPCOMING_CITY_MAPS: UpcomingCityMap[] = [
-  {
-    city: { en: "Prague", sr: "Prag" },
-    country: { en: "Czechia", sr: "Češka" },
-    guideSlug: "prague-budget-guide",
-    previewImage: "/images/prague-sm.webp",
-    highlights: {
-      en: "Charles Bridge at dawn, Tram 22 castle climb & Vinohrady local stops",
-      sr: "Karlov most u zoru, uspon Tramvajem 22 do zamka i kvart Vinohradi",
-    },
-  },
-  {
-    city: { en: "Istanbul", sr: "Istanbul" },
-    country: { en: "Turkey", sr: "Turska" },
-    guideSlug: "istanbul-budget-guide",
-    previewImage: "/images/istanbul-sm.webp",
-    highlights: {
-      en: "Bosphorus €1.10 public ferries, Sultanahmet domes & Kadıköy food lanes",
-      sr: "Javni trajekti preko Bosfora za 1,10 €, Sultanahmet i ulice Kadikoja",
-    },
-  },
-  {
-    city: { en: "Athens", sr: "Atina" },
-    country: { en: "Greece", sr: "Grčka" },
-    guideSlug: "athens-greek-islands-budget-guide",
-    previewImage: "/images/athens-sm.webp",
-    highlights: {
-      en: "8 AM Acropolis route, €0 sunset hills, Koukaki & Piraeus ferry gates",
-      sr: "Akropolj u 08:00, besplatna brda za zalazak, Kukaki i luka Pirej",
-    },
-  },
-];
+export const UPCOMING_CITY_MAPS: UpcomingCityMap[] = [];
 
 /** Projects a landmark into the map plane. (ax, ay) is the true spot, (x, y) the nudged pin position. */
 export function projectLandmark(map: CityMapData, lm: CityMapLandmark) {

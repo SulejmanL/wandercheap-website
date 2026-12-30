@@ -11,14 +11,15 @@ interface Props {
 
 const { lang = "en" } = Astro.props;
 const isSr = lang === "sr";
+const pinThumb = (image: string) => image.replace(/([^/]+)\.webp$/, "pin/$1.webp");
 
 const pageTitle = isSr
   ? `Turističke mape gradova i znamenitosti (2027) | ${SITE.name}`
   : `Interactive City Tourist Maps & Sightseeing Prices (2027) | ${SITE.name}`;
 
 const pageDesc = isSr
-  ? "Ilustrovane interaktivne turističke mape evropskih gradova: glavne znamenitosti, prave slike, cene ulaznica za 2027, besplatni sati i Google Maps lokacije."
-  : "Illustrated interactive city tourist maps for budget travelers: top places to visit, real photos, 2027 entry prices, free hours, transit lines, and Google Maps pins.";
+  ? "Ilustrovane interaktivne turističke mape 11 evropskih gradova: glavne znamenitosti, prave slike, cene ulaznica za 2027, besplatni sati i Google Maps lokacije."
+  : "Illustrated interactive city tourist maps for 11 budget-friendly cities: top places to visit, real photos, 2027 entry prices, free hours, transit lines, and Google Maps pins.";
 
 const listSchema = {
   "@context": "https://schema.org",
@@ -47,7 +48,7 @@ const listSchema = {
       <div class="max-w-3xl">
         <div class="inline-flex items-center gap-2 rounded-full border border-sand-300 bg-cream px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-deep">
           <span class="text-terra" aria-hidden="true">✦</span>
-          {isSr ? "Ilustrovane džepne mape · 2027" : "Illustrated Pocket Maps · 2027"}
+          {isSr ? `Ilustrovani atlas · ${CITY_MAPS.length} gradova · 2027` : `Illustrated Pocket Atlas · ${CITY_MAPS.length} Cities · 2027`}
         </div>
 
         <h1 class="mt-4 font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl">
@@ -57,149 +58,149 @@ const listSchema = {
         </h1>
         <p class="mt-4 text-base leading-relaxed text-muted sm:text-lg">
           {isSr
-            ? "Kao klasične papirne suvenir mape koje kupiš na kiosku kad stigneš u grad, samo u našem putnom dnevniku: klikni svaku nacrtanu znamenitost za pravu sliku, cenu ulaza u evrima, besplatne termine, liniju tramvaja i Google Maps pin."
-            : "Inspired by classic fold-out souvenir maps from neighborhood bookshops, redrawn for budget travelers: tap any illustrated sight for a real photo, 2027 ticket cost in euros, free entry windows, transit stop, and Google Maps pin."}
+            ? "Kao klasične papirne suvenir mape koje kupiš na kiosku kad stigneš u grad, samo na pravoj geografiji i u našem putnom dnevniku: klikni na bilo koju foto-markicu za sliku, cenu ulaza u evrima, besplatne termine, prevoz i Google Maps pin."
+            : "Built on real street and river geography in our travel-journal style: tap any circular photo stamp for a real photograph, 2027 entry price in euros, free sightseeing hours, local transit stop, and Google Maps pin."}
         </p>
       </div>
 
-      <!-- Live Interactive City Maps -->
-      <div class="mt-10 grid gap-7 lg:grid-cols-12">
-        {CITY_MAPS.map((m) => {
+      <!-- Live Interactive City Maps Grid -->
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {CITY_MAPS.map((m, idx) => {
           const mapHref = localizePath(`/maps/${m.slug}`, lang);
           const guideHref = localizePath(`/guides/${m.guideSlug}`, lang);
           const freeCount = m.landmarks.filter((l) => l.isFree).length;
           return (
-            <article class="lg:col-span-12 overflow-hidden rounded-[2rem] border border-sand-200 bg-white p-4 shadow-[0_24px_56px_-30px_rgba(27,36,40,0.22)] sm:p-7">
-              <div class="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
-                <a href={mapHref} class="group relative block overflow-hidden rounded-[1.5rem] border border-sand-200 bg-cream lg:col-span-5">
+            <article class="flex flex-col justify-between overflow-hidden rounded-[1.85rem] border border-sand-200 bg-white p-4 shadow-[0_20px_48px_-30px_rgba(27,36,40,0.22)] transition duration-300 hover:-translate-y-1 hover:border-teal/40 sm:p-5">
+              <div>
+                <a href={mapHref} class="group relative block overflow-hidden rounded-2xl border border-sand-200 bg-[#f0e9dc]">
                   <img
                     src={m.baseMap}
                     alt={m.posterTitle[lang]}
                     width="580"
-                    height="560"
-                    loading="eager"
-                    class="aspect-[5/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    height="580"
+                    loading={idx < 3 ? "eager" : "lazy"}
+                    decoding="async"
+                    class="aspect-[5/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
-                  <div class="absolute left-3 top-3 flex items-center gap-1.5">
-                    <span class="rounded-full bg-ink/90 px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-white backdrop-blur-xs">
+                  <!-- Mini photo stamp trio overlay on the map preview card -->
+                  <div class="pointer-events-none absolute bottom-2.5 right-2.5 flex -space-x-2">
+                    {m.landmarks.slice(0, 3).map((lm) => (
+                      <img
+                        src={pinThumb(lm.image)}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading={idx < 3 ? "eager" : "lazy"}
+                        decoding="async"
+                        class="h-9 w-9 rounded-full border-2 border-white object-cover shadow-xs"
+                      />
+                    ))}
+                  </div>
+                  <div class="absolute left-2.5 top-2.5 flex flex-wrap items-center gap-1.5">
+                    <span class="rounded-full bg-ink/90 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-xs">
                       {m.country[lang]}
                     </span>
-                    <span class="rounded-full bg-teal px-3 py-1 font-mono text-[10.5px] font-bold text-white shadow-xs">
+                    <span class="rounded-full bg-teal px-2.5 py-0.5 font-mono text-[10px] font-bold text-white shadow-xs">
                       {m.dailyBudgetBadge[lang]}
                     </span>
                   </div>
                 </a>
 
-                <div class="lg:col-span-7">
-                  <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-semibold text-terra">
-                    <span>{isSr ? `${m.landmarks.length} ilustrovanih znamenitosti` : `${m.landmarks.length} illustrated sights`}</span>
-                    <span aria-hidden="true">·</span>
-                    <span class="text-teal-deep">{isSr ? `${freeCount} besplatnih lokacija (0 €)` : `${freeCount} free €0 stops`}</span>
-                  </div>
-
-                  <h2 class="mt-2 font-serif text-2xl font-semibold text-ink sm:text-3xl">
-                    <a href={mapHref} class="transition hover:text-teal">
-                      {m.posterTitle[lang]}
-                    </a>
-                  </h2>
-
-                  <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
-                    {m.intro[lang]}
-                  </p>
-
-                  <!-- Quick landmark preview pills -->
-                  <div class="mt-4 flex flex-wrap gap-1.5">
-                    {m.landmarks.slice(0, 6).map((lm) => (
-                      <a
-                        href={`${mapHref}#stop-${lm.id}`}
-                        class="rounded-full border border-sand-200 bg-paper px-2.5 py-1 font-mono text-[10.5px] font-semibold text-ink transition hover:border-teal hover:text-teal"
-                      >
-                        {lm.num} · {lm.mapLabel[lang]}
-                      </a>
-                    ))}
-                    <span class="rounded-full bg-cream px-2.5 py-1 font-mono text-[10.5px] font-semibold text-muted">
-                      +{m.landmarks.length - 6} {isSr ? "još" : "more"}
-                    </span>
-                  </div>
-
-                  <div class="mt-6 flex flex-wrap items-center gap-2.5">
-                    <a
-                      href={mapHref}
-                      class="inline-flex items-center gap-2 rounded-full bg-teal px-5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-terra"
-                    >
-                      <span>{isSr ? "Otvori interaktivnu mapu →" : "Open Interactive Map →"}</span>
-                    </a>
-                    <a
-                      href={guideHref}
-                      class="inline-flex items-center gap-1.5 rounded-full border border-sand-300 bg-paper px-4 py-2.5 text-xs font-bold text-ink transition hover:border-teal hover:text-teal"
-                    >
-                      <span>{isSr ? "Pročitaj ceo vodič i budžet →" : "Read Full Budget Guide →"}</span>
-                    </a>
-                  </div>
+                <div class="mt-3.5 flex items-center gap-2 font-mono text-[10.5px] font-semibold text-terra">
+                  <span>{isSr ? `${m.landmarks.length} lokacija` : `${m.landmarks.length} stops`}</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="text-teal-deep">{isSr ? `${freeCount} besplatno (0 €)` : `${freeCount} free (€0)`}</span>
                 </div>
+
+                <h2 class="mt-1 font-serif text-xl font-semibold leading-snug text-ink sm:text-2xl">
+                  <a href={mapHref} class="transition hover:text-teal">
+                    {m.posterTitle[lang]}
+                  </a>
+                </h2>
+
+                <p class="mt-1.5 line-clamp-3 text-xs leading-relaxed text-muted sm:text-[13.5px]">
+                  {m.intro[lang]}
+                </p>
+
+                <!-- Top 4 stop chips -->
+                <div class="mt-3 flex flex-wrap gap-1">
+                  {m.landmarks.slice(0, 4).map((lm) => (
+                    <a
+                      href={`${mapHref}#stop-${lm.id}`}
+                      class="rounded-full border border-sand-200 bg-paper px-2 py-0.5 font-mono text-[10px] font-semibold text-ink transition hover:border-teal hover:text-teal"
+                    >
+                      {lm.num} {lm.mapLabel[lang]}
+                    </a>
+                  ))}
+                  <span class="rounded-full bg-cream px-2 py-0.5 font-mono text-[10px] font-semibold text-muted">
+                    +{m.landmarks.length - 4}
+                  </span>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center gap-2 border-t border-sand-200/75 pt-3.5">
+                <a
+                  href={mapHref}
+                  class="flex-1 rounded-full bg-teal px-3.5 py-2 text-center text-xs font-bold text-white shadow-2xs transition hover:bg-terra"
+                >
+                  {isSr ? "Otvori mapu →" : "Open Map →"}
+                </a>
+                <a
+                  href={guideHref}
+                  class="rounded-full border border-sand-300 bg-paper px-3.5 py-2 text-xs font-bold text-ink transition hover:border-teal hover:text-teal"
+                >
+                  {isSr ? "Vodič" : "Guide"}
+                </a>
               </div>
             </article>
           );
         })}
       </div>
 
-      <!-- Next Maps in the Sketchbook (Links to active guides so zero dead ends!) -->
-      <div class="mt-14">
-        <div class="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
-              {isSr ? "Sledeće u crtaćoj svesci" : "Next in the Sketchbook"}
-            </p>
-            <h2 class="mt-1 font-serif text-2xl font-semibold text-ink sm:text-3xl">
-              {isSr ? "Gradovi koji uskoro dobijaju ilustrovanu mapu" : "Cities getting pocket maps next"}
-            </h2>
-          </div>
-          <a
-            href={localizePath("/calculator", lang)}
-            class="font-mono text-xs font-bold text-teal hover:text-terra"
-          >
-            {isSr ? "Kalkulator troškova putovanja →" : "Trip Cost Calculator →"}
-          </a>
-        </div>
-
-        <div class="mt-6 grid gap-5 sm:grid-cols-3">
-          {UPCOMING_CITY_MAPS.map((u) => (
+      {UPCOMING_CITY_MAPS.length > 0 && (
+        <div class="mt-14">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-terra">
+                {isSr ? "Sledeće u crtaćoj svesci" : "Next in the Sketchbook"}
+              </p>
+              <h2 class="mt-1 font-serif text-2xl font-semibold text-ink sm:text-3xl">
+                {isSr ? "Nove destinacije u pripremi" : "Cities getting pocket maps next"}
+              </h2>
+            </div>
             <a
-              href={localizePath(`/guides/${u.guideSlug}`, lang)}
-              class="group flex flex-col justify-between rounded-3xl border border-sand-200 bg-white p-4 shadow-[0_14px_34px_-26px_rgba(27,36,40,0.2)] transition hover:-translate-y-1 hover:border-teal/40"
+              href={localizePath("/calculator", lang)}
+              class="font-mono text-xs font-bold text-teal hover:text-terra"
             >
-              <div>
-                <div class="relative overflow-hidden rounded-2xl bg-cream">
-                  <img
-                    src={u.previewImage}
-                    alt={u.city[lang]}
-                    width="480"
-                    height="360"
-                    loading="lazy"
-                    decoding="async"
-                    class="aspect-[16/10] w-full object-cover opacity-90 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
-                  />
-                  <span class="absolute right-2.5 top-2.5 rounded-full bg-paper/95 px-2.5 py-0.5 font-mono text-[10px] font-bold text-terra-deep shadow-2xs">
-                    {isSr ? "Mapa u pripremi" : "Map coming next"}
-                  </span>
-                </div>
-                <p class="mt-3 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-muted">
-                  {u.country[lang]}
-                </p>
-                <h3 class="mt-0.5 font-serif text-xl font-semibold text-ink group-hover:text-teal">
-                  {u.city[lang]}
-                </h3>
-                <p class="mt-1.5 text-xs leading-relaxed text-muted">
-                  {u.highlights[lang]}
-                </p>
-              </div>
-              <span class="mt-4 inline-flex items-center gap-1 font-mono text-[11px] font-bold text-teal group-hover:text-terra">
-                {isSr ? "Čitaj budžet vodič dok crtamo →" : "Read budget guide meanwhile →"}
-              </span>
+              {isSr ? "Kalkulator troškova putovanja →" : "Trip Cost Calculator →"}
             </a>
-          ))}
+          </div>
+
+          <div class="mt-6 grid gap-5 sm:grid-cols-3">
+            {UPCOMING_CITY_MAPS.map((u) => (
+              <a
+                href={localizePath(`/guides/${u.guideSlug}`, lang)}
+                class="group flex flex-col justify-between rounded-3xl border border-sand-200 bg-white p-4 shadow-[0_14px_34px_-26px_rgba(27,36,40,0.2)] transition hover:-translate-y-1 hover:border-teal/40"
+              >
+                <div>
+                  <p class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-muted">
+                    {u.country[lang]}
+                  </p>
+                  <h3 class="mt-0.5 font-serif text-xl font-semibold text-ink group-hover:text-teal">
+                    {u.city[lang]}
+                  </h3>
+                  <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                    {u.highlights[lang]}
+                  </p>
+                </div>
+                <span class="mt-4 inline-flex items-center gap-1 font-mono text-[11px] font-bold text-teal group-hover:text-terra">
+                  {isSr ? "Čitaj vodič →" : "Read guide →"}
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       <div class="mt-16">
         <NewsletterBox compact lang={lang} />

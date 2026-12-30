@@ -132,8 +132,8 @@ const clientLandmarks = map.landmarks.map((l, i) => ({
       <!-- LEFT: real-geography illustrated map with photo stamps -->
       <div class="min-w-0 lg:col-span-7">
         <div class="relative overflow-hidden rounded-[1.5rem] border border-sand-300/80 bg-[#f0e9dc]">
-          <!-- Zoom controls (bottom-right corner is empty on this map) -->
-          <div class="absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-0.5 rounded-full border border-sand-300/90 bg-white/95 p-0.5 font-mono text-[12px] font-bold text-ink shadow-xs backdrop-blur-xs">
+          <!-- Zoom controls (desktop/tablet bottom-right corner; on <640px phones they sit in the bar below the map so they never cover a stamp) -->
+          <div class="absolute bottom-2.5 right-2.5 z-20 hidden items-center gap-0.5 rounded-full border border-sand-300/90 bg-white/95 p-0.5 font-mono text-[12px] font-bold text-ink shadow-xs backdrop-blur-xs sm:inline-flex">
             <button type="button" data-map-zoom="out" aria-label={isSr ? "Umanji mapu" : "Zoom out"} class="h-8 w-8 cursor-pointer rounded-full text-base text-muted transition hover:bg-cream hover:text-ink">−</button>
             <button type="button" data-map-zoom="reset" aria-label={isSr ? "Resetuj zum" : "Reset zoom"} class="h-8 min-w-8 cursor-pointer rounded-full px-1.5 text-[11px] text-teal-deep transition hover:bg-cream">1×</button>
             <button type="button" data-map-zoom="in" aria-label={isSr ? "Uvećaj mapu" : "Zoom in"} class="h-8 w-8 cursor-pointer rounded-full text-base text-muted transition hover:bg-cream hover:text-ink">+</button>
@@ -155,7 +155,7 @@ const clientLandmarks = map.landmarks.map((l, i) => ({
                   <feDropShadow dx="0" dy="1.4" stdDeviation="1.4" flood-color="#1b2428" flood-opacity="0.18" />
                 </filter>
                 <clipPath id={`${instanceId}-clip`}><circle r={R} /></clipPath>
-                <path id={`${instanceId}-river`} d={map.riverLabelPath} />
+                {map.waterLabel && <path id={`${instanceId}-river`} d={map.waterLabel.path} />}
               </defs>
 
               <rect x={vb.x} y={vb.y} width={vb.w} height={vb.h} fill="#f0e9dc" />
@@ -170,11 +170,16 @@ const clientLandmarks = map.landmarks.map((l, i) => ({
                 aria-hidden="true"
               />
 
-              <text font-family="Fraunces, Georgia, serif" font-size="11.5" font-style="italic" letter-spacing="6" fill="#5f8f9c" aria-hidden="true">
-                <textPath href={`#${instanceId}-river`} startOffset="150">{isSr ? "Dunav" : "Danube"}</textPath>
-              </text>
-              <text x="236" y="262" font-family="Fraunces, Georgia, serif" font-size="17" font-weight="600" letter-spacing="9" fill="#58656b" opacity="0.38" aria-hidden="true">BUDA</text>
-              <text x="552" y="506" font-family="Fraunces, Georgia, serif" font-size="17" font-weight="600" letter-spacing="9" fill="#58656b" opacity="0.38" aria-hidden="true">PEST</text>
+              {map.waterLabel && (
+                <text font-family="Fraunces, Georgia, serif" font-size="11.5" font-style="italic" letter-spacing="6" fill="#5f8f9c" aria-hidden="true">
+                  <textPath href={`#${instanceId}-river`} startOffset={map.waterLabel.startOffset ?? 40}>{map.waterLabel.text[lang]}</textPath>
+                </text>
+              )}
+              {map.districtLabels.map((dl) => (
+                <text x={dl.x} y={dl.y} font-family="Fraunces, Georgia, serif" font-size="15" font-weight="600" letter-spacing="8" fill="#58656b" opacity="0.38" aria-hidden="true">
+                  {dl.text[lang]}
+                </text>
+              ))}
 
               <g data-map-pins>
                 {pins.map((pin) => (
@@ -226,13 +231,18 @@ const clientLandmarks = map.landmarks.map((l, i) => ({
           </div>
         </div>
 
-        <!-- Legend + hint live outside the map so they never cover a stamp -->
-        <div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1.5 font-mono text-[10.5px] font-bold text-ink">
-          <div class="flex items-center gap-3">
+        <!-- Legend + mobile zoom + hint live outside the map so they never cover a stamp -->
+        <div class="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-1 font-mono text-[10.5px] font-bold text-ink">
+          <div class="flex items-center gap-2.5 sm:gap-3">
             <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-teal"></span>{isSr ? "Besplatno" : "Free"}</span>
-            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-terra"></span>{isSr ? "Ulaznica / banja" : "Ticket / bath"}</span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-terra"></span>{isSr ? "Ulaznica" : "Ticket"}</span>
           </div>
-          <span data-map-hint class="font-semibold text-terra-deep transition-opacity duration-500">{isSr ? "Klikni na fotografiju na mapi" : "Tap a photo stamp on the map"}</span>
+          <div class="inline-flex items-center gap-0.5 rounded-full border border-sand-300 bg-white px-0.5 py-0.5 font-mono text-[11px] font-bold text-ink shadow-2xs sm:hidden">
+            <button type="button" data-map-zoom="out" aria-label={isSr ? "Umanji mapu" : "Zoom out"} class="h-6 w-6 cursor-pointer rounded-full text-sm leading-none text-muted transition hover:bg-cream hover:text-ink">−</button>
+            <button type="button" data-map-zoom="reset" aria-label={isSr ? "Resetuj zum" : "Reset zoom"} class="h-6 min-w-7 cursor-pointer rounded-full px-1 text-[10.5px] text-teal-deep transition hover:bg-cream">1×</button>
+            <button type="button" data-map-zoom="in" aria-label={isSr ? "Uvećaj mapu" : "Zoom in"} class="h-6 w-6 cursor-pointer rounded-full text-sm leading-none text-muted transition hover:bg-cream hover:text-ink">+</button>
+          </div>
+          <span data-map-hint class="hidden font-semibold text-terra-deep transition-opacity duration-500 sm:inline">{isSr ? "Klikni na fotografiju na mapi" : "Tap a photo stamp on the map"}</span>
         </div>
 
         <!-- Selected summary (phones only; the postcard sits further down) -->
@@ -362,6 +372,7 @@ const clientLandmarks = map.landmarks.map((l, i) => ({
   }
   .cm-pin {
     cursor: pointer;
+    pointer-events: bounding-box;
     outline: none;
     transition: opacity 0.2s ease;
   }
@@ -541,8 +552,9 @@ const clientLandmarks = map.landmarks.map((l, i) => ({
           svg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
         }
         stage.setAttribute("data-zoomed", scale > 1 ? "true" : "false");
-        const resetBtn = root.querySelector('[data-map-zoom="reset"]');
-        if (resetBtn) resetBtn.textContent = `${scale}×`;
+        root.querySelectorAll('[data-map-zoom="reset"]').forEach((resetBtn) => {
+          resetBtn.textContent = `${scale}×`;
+        });
       };
 
       const centerOn = (lm) => {
