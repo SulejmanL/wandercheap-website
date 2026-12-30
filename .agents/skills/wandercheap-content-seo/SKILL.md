@@ -127,7 +127,7 @@ Baseline (GSC, 21 to 27 Dec 2026): 877 impressions, 11 clicks, CTR 1.25%, mobile
 6. After deploy: GSC URL Inspection > Request indexing for changed pages (europe-budget-airlines-guide EN/SR, calculator EN/SR, new pages).
 7. Publishing cadence: max 1 to 2 bilingual pairs per week; do not flood. New pages need 2 to 3 weeks before judging.
 8. Commit references: `6a0b272` (airline ranking, calculator, CTR, SR cluster links).
-Open backlog after Dec 2026: Cheapest Greek Islands without a car (ranked, 45+ weekly impressions already), Best eSIM Europe/Balkans (Yesim vs Saily vs Airalo), Croatia (Split/Zadar), Rome on a budget (+ city map). All 11 existing city/island guides (`budapest`, `prague`, `istanbul`, `athens`, `palermo`, `plovdiv`, `tbilisi`, `thessaloniki`, `valletta`, `funchal`, `kotor`) now have live interactive city maps.
+Open backlog after Dec 2026: ✅ Cheapest Greek Islands without a car (published 30 Dec 2026, EN+SR; ranked table + hero Syros; was 130 weekly impressions at pos ~59), Best eSIM Europe/Balkans (Yesim vs Saily vs Airalo), Croatia (Split/Zadar), Rome on a budget (+ city map). All 11 existing city/island guides (`budapest`, `prague`, `istanbul`, `athens`, `palermo`, `plovdiv`, `tbilisi`, `thessaloniki`, `valletta`, `funchal`, `kotor`) now have live interactive city maps.
 
 ## 12. Interactive City Maps (`/maps`, `/sr/maps`)
 Chosen design: **"Photo stamps"** (illustrated base from REAL OpenStreetMap data, each landmark is a round photo stamp with number badge and name pill). Hand-drawn / cartoon city shapes and cartoon icons were rejected by the owner ("looks like a child's drawing"); never go back to that.
@@ -164,3 +164,18 @@ Chosen design: **"Photo stamps"** (illustrated base from REAL OpenStreetMap data
 10. **Do not claim** untested things: live Cloudflare behaviour, real-device rendering and Lighthouse scores are unverified until measured; say so.
 11. **Browser-QA habit**: always look at the screenshots yourself (subagent reports can miss issues such as mojibake or touching elements); fix, rebuild, re-check the same states.
 12. **Process**: for design changes the owner may reject, show 3 to 4 variants on a temporary page first (this is how the photo-stamp style was picked), then implement the chosen one properly.
+
+
+## 14. Distribution Checklist After Every Content Update (Pinterest + Instagram + Facebook)
+Owner rule (Dec 2026): whenever a new guide, new city map, or a major rewrite ships, ALWAYS produce Pinterest + Instagram + Facebook material in the same session without waiting to be asked. Then show previews and wait for explicit approval before any Zapier write action (Section 10).
+1. **Pinterest (1000x1500 pins, EN):**
+   - Guide pin: `npm run pins` writes `public/pinterest/<slug>.jpg` for EVERY guide. It re-encodes older pins and creates noise, so afterwards run `git checkout -- <unrelated pins>` and stage only the new/updated pin.
+   - Map pins (real base map + photo stamps, one per city): `npm run map-social` writes `public/pinterest/maps/<slug>.jpg`.
+   - Bulk CSV for ONLY the new wave: `npm run pins:wave -- --start=YYYY-MM-DD --guides=<slug1,slug2> [--maps] [--per-day=3]` writes `pinterest-wave-<start>.csv` (max 3 pins/day, board `Destination Guides` must already exist in Pinterest). Pin media URLs only work after the images are pushed to `main`.
+2. **Instagram + Facebook:**
+   - Guide carousel (4 slides + guess card): `node scripts/generate-social.mjs <slug>`; Reel: `npm run reels -- <slug>` (runs on plain `ffmpeg` in PATH; verify 1080x1920, H.264 Main, yuv420p, 48 kHz AAC).
+   - Maps: `npm run map-social` also writes `social-out/maps/00-cover.jpg`, one card per city and `99-cta.jpg`. Carousel = cover + up to 8 city cards + CTA (Instagram max 10 slides). Rotate the cities in later posts so the same cities are not repeated.
+   - Captions follow Section 10 (Instagram: hook + bullets + Save + keyword CTA + 5 to 7 hashtags, no URLs; Facebook: conversational, 0 hashtags, URL in first comment, dedicated `title` for videos). The ManyChat keyword used on the map CTA is `MAPS`; it must exist in ManyChat before posting.
+3. **Stage, verify, then ask:** copy slides to `public/social/<slug>/` (maps: `public/social/maps/`, reels: `public/social/reels/`), `npm run build`, commit, push (explicit paths only), confirm HTTP 200 for every URL, show the owner the previews and captions, wait for approval.
+4. **Always look at the generated images yourself** (contact sheet or direct view) before staging. The map cards are only valid when `viewBox` equals the script `crop` (Section 12), because the generator draws pins at `projectLandmark()` positions on the rasterised base SVG.
+5. **Then remind the owner** to request indexing in GSC for the new URLs and to wait 2 to 3 weeks before judging results.

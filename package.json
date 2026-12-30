@@ -13,6 +13,8 @@
     "social": "node scripts/generate-social.mjs",
     "reels": "node scripts/generate-reels.mjs",
     "city-map": "node scripts/build-city-map.mjs",
+    "map-social": "node scripts/generate-map-social.mjs",
+    "pins:wave": "node scripts/generate-pinterest-wave.mjs",
     "astro": "astro"
   },
   "dependencies": {
