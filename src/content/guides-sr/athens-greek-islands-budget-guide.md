@@ -10,7 +10,7 @@ budgetBadge: "45 € / DAN"
 dailyBudgetNum: 45
 readTime: "8 min čitanja"
 pubDate: 2026-12-18
-updatedDate: 2026-12-29
+updatedDate: 2026-12-30
 heroImage: "/images/athens.webp"
 heroAlt: "Zlatni sat iznad Partenona i krovova od terakote u Atini uokviren stablima maslina i Egejskim morem u daljini"
 featured: false
@@ -119,6 +119,8 @@ Ako tražiš **najjeftinije ostrvo za odlazak iz Atine**, ubedljivo pobeđuje **
 | **Naksos → Paros / Siros** | **7 do 15 €** (45–90 min) | 25 do 42 € (25–50 min) | Najjeftiniji skok između ostrva |
 
 ## Najjeftinija grčka ostrva bez automobila: 2 proverene rute
+
+*Želiš kompletnu rang listu osam najjeftinijih ostrva sa cenama trajekata, studija i dnevnim budžetom? Pogledaj vodič [najjeftinija grčka ostrva bez auta](/sr/guides/cheapest-greek-islands-without-a-car).*
 
 Spusti se u luku Pirej metroom linije 1 ili 3 (1,20 €) i izaberi jednu od dve rute bez rent-a-kara.
 

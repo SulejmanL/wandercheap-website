@@ -1,8 +1,8 @@
 ---
 title: "Prag za 48 €/dan: Karlov most u zoru, Tramvaj 22 i češki ručak za 7 €"
-seoTitle: "Prag vodič i cene (2027): Budžet od 48 € dnevno"
+seoTitle: "Prag cene 2027: 3 dana od 105 €, pivo 2,40 €"
 subtitle: "Koliko novca poneti u Prag u 2027? Kako zameniti turističke zamke Starog trga i lažne menjačnice mirnim četvrtima Vinohradi i Karlin, prevozom sa aerodroma za 1,60 € i točenim pivom."
-description: "Kompletan vodič i cene za Prag u 2027 (48 €/dan): koliko para za 3 dana u Pragu, trolejbus 59 sa aerodroma za 1,60 €, najbolji kvartovi, hrana i pravila za krune."
+description: "Cene u Pragu 2027 (48 €/dan): 3 dana od 105 €, karta sa aerodroma 1,60 €, ručak 7,50 €, pivo 2,40 €, mirni kvartovi i pravila za krune. Sa interaktivnom mapom."
 category: "destination-guides"
 pillar: "cheapest-places-to-travel-europe"
 region: "Prag · Srednja Evropa"
@@ -10,7 +10,7 @@ budgetBadge: "48 € / DAN"
 dailyBudgetNum: 48
 readTime: "8 min čitanja"
 pubDate: 2026-12-25
-updatedDate: 2026-12-25
+updatedDate: 2026-12-30
 heroImage: "/images/prague.webp"
 heroAlt: "Zlatno sunce iznad Karlovog mosta, reke Vltave, crvenih krovova Male Strane i tornjeva Praškog zamka"
 featured: false

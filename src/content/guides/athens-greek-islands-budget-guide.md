@@ -10,7 +10,7 @@ budgetBadge: "€45 / DAY"
 dailyBudgetNum: 45
 readTime: "8 min read"
 pubDate: 2026-12-18
-updatedDate: 2026-12-29
+updatedDate: 2026-12-30
 heroImage: "/images/athens.webp"
 heroAlt: "Golden-hour sunlight over the Parthenon and terracotta rooftops of Athens framed by olive trees and distant Aegean water"
 featured: false
@@ -119,6 +119,8 @@ If you want the **cheapest island to get to from Athens**, **Aegina** wins every
 | **Naxos → Paros / Syros** | **€7 to €15** (45–90m) | €25 to €42 (25–50m) | Cheapest inter-island hop |
 
 ## Cheapest Greek Islands Without a Car: 2 High-Value Routes
+
+*Want the full ranking of all eight cheapest islands, with ferry fares, studio prices and daily budgets? See our [cheapest Greek islands without a car (ranked)](/guides/cheapest-greek-islands-without-a-car) guide.*
 
 Reach Piraeus Port on Metro Line 1 or 3 (€1.20) and pick one of two effortless car-free routes.
 

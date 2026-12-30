@@ -119,7 +119,7 @@ Drugi grad Grčke nudi najbolju svakodnevnu hranu na Egeju bez ostrvskih marži.
 
 ### 6. Atina i egejska ostrva sporim trajektom (42 € dnevno)
 
-Spoji mirni **Kukaki** ili **Pangrati** u Atini sa palubnom kartom iz Pireja kupljenom direktno kod Blue Star ili Saronic Ferries prevoznika (bez provizije posrednika od 6 €). **Agistri, Egina i Naksos u maju ili oktobru** nude bele luke bez šoka sa Mikonosa, detalji u našem [vodiču za Atinu i grčka ostrva](/sr/guides/athens-greek-islands-budget-guide).
+Spoji mirni **Kukaki** ili **Pangrati** u Atini sa palubnom kartom iz Pireja kupljenom direktno kod Blue Star ili Saronic Ferries prevoznika (bez provizije posrednika od 6 €). **Agistri, Egina i Naksos u maju ili oktobru** nude bele luke bez šoka sa Mikonosa, detalji u našem [vodiču za Atinu i grčka ostrva](/sr/guides/athens-greek-islands-budget-guide). Rang listu osam najjeftinijih ostrva naićeš u vodiču [najjeftinija grčka ostrva bez auta](/sr/guides/cheapest-greek-islands-without-a-car).
 
 ### 7. Palermo i zapadna Sicilija, Italija (42 € dnevno)
 

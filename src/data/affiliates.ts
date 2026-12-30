@@ -456,6 +456,14 @@ export const GUIDE_BOOKING_META: Record<
     defaultOriginEn: "LON",
     defaultOriginSr: "BEG",
   },
+  "cheapest-greek-islands-without-a-car": {
+    cityEn: "Greek Islands",
+    citySr: "Grčka ostrva",
+    bookingQuery: "Naxos, Greece",
+    iata: "ATH",
+    defaultOriginEn: "LON",
+    defaultOriginSr: "BEG",
+  },
   "northern-thailand-budget-guide": {
     cityEn: "Chiang Mai",
     citySr: "Čijang Maj",

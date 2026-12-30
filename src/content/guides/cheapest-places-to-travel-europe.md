@@ -117,7 +117,7 @@ Greece's second city offers the Aegean's best everyday food without island marku
 
 ### 6. Athens & Slow-Ferry Aegean Islands (€42 a Day)
 
-Pair residential **Koukaki** or **Pangrati** in Athens with deck-class ferries from Piraeus booked directly on Blue Star or Saronic Ferries websites (skipping €6 reseller fees). **Agistri, Aegina, and May/October Naxos** deliver whitewashed harbors without Mykonos shock, mapped in our [Athens & Greek islands budget guide](/guides/athens-greek-islands-budget-guide).
+Pair residential **Koukaki** or **Pangrati** in Athens with deck-class ferries from Piraeus booked directly on Blue Star or Saronic Ferries websites (skipping €6 reseller fees). **Agistri, Aegina, and May/October Naxos** deliver whitewashed harbors without Mykonos shock, mapped in our [Athens & Greek islands budget guide](/guides/athens-greek-islands-budget-guide). For a ranked list of the eight cheapest islands, see [cheapest Greek islands without a car](/guides/cheapest-greek-islands-without-a-car).
 
 ### 7. Palermo & Western Sicily, Italy (€42 a Day)
 
