@@ -10,7 +10,7 @@ budgetBadge: "12 € / DAN HRANA"
 dailyBudgetNum: 12
 readTime: "7 min čitanja"
 pubDate: 2026-12-18
-updatedDate: 2026-12-18
+updatedDate: 2026-12-31
 heroImage: "/images/europe-food.webp"
 heroAlt: "Topao hrskav domaći hleb, komad zrelog sira sa evropske pijace, sveže smokve, masline i espreso na osunčanom drvenom stolu"
 featured: false
@@ -78,7 +78,7 @@ U **Parizu** pekare u **11.** i **12. arondismanu** nude ***Formule Sandwich*** 
 
 Preskoči skupe turističke gastro-hale (poput madridskog Mercado de San Miguel) i biraj **prave opštinske pijace** u stambenim kvartovima:
 
-- **Rim:** **Mercato Testaccio** ili **Mercato Trionfale** za svež *panino* od 3,50 €, Pecorino sir i paradajz.
+- **Rim:** **Mercato Testaccio** ili **Mercato Trionfale** za svež *panino* od 3,50 €, Pecorino sir i paradajz (detaljnije u našem [vodiču za Rim za 75 €/dan](/sr/guides/rome-budget-guide)).
 - **Pariz:** **Marché d'Aligre** (12. arondisman) za zreo Bri, pola-baget od 0,70 € i jagode za piknik uz Senu.
 - **Beč:** **Brunnenmarkt** (Otakring), upola jeftiniji od Našmarkta, za tople lepinje, ovčiji sir i humus.
 - **Amsterdam:** **Ten Katemarkt** (Oud-West) za kiflu sa haringom (*broodje haring*, 3,80 €) ili toplu ribu *kibbeling*.

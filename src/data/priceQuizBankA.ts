@@ -555,14 +555,14 @@ export const QUIZ_BANK_A: RawQuizEntry[] = [
     en: {
       place: "Rome · Italy",
       question: "How much is the adult entry ticket to Rome's 2,000-year-old Pantheon?",
-      options: ["€22.00", "€5.00", "€35.00"],
-      note: "€5.00 (introduced in 2023 after centuries of free entry), still a bargain beside the Colosseum.",
+      options: ["€22.00", "€7.00", "€35.00"],
+      note: "€7.00 (raised from €5 in July 2026; €2 for EU ages 18–25), still a bargain beside the Colosseum.",
     },
     sr: {
       place: "Rim · Italija",
       question: "Koliko košta ulaznica za dve hiljade godina star rimski Panteon?",
-      options: ["22,00 €", "5,00 €", "35,00 €"],
-      note: "5,00 € (uvedeno 2023. nakon vekova besplatnog ulaza), i dalje veoma povoljno za Rim.",
+      options: ["22,00 €", "7,00 €", "35,00 €"],
+      note: "7,00 € (povećano sa 5 € u julu 2026; 2 € za mlade iz EU 18–25), i dalje veoma povoljno za Rim.",
     },
   },
   {

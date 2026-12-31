@@ -408,6 +408,14 @@ export const GUIDE_BOOKING_META: Record<
     defaultOriginEn: "LON",
     defaultOriginSr: "BUD",
   },
+  "rome-budget-guide": {
+    cityEn: "Rome",
+    citySr: "Rim",
+    bookingQuery: "Rome, Italy",
+    iata: "FCO",
+    defaultOriginEn: "LON",
+    defaultOriginSr: "BEG",
+  },
   "andalusia-spring-budget-guide": {
     cityEn: "Granada & Andalusia",
     citySr: "Granada i Andaluzija",

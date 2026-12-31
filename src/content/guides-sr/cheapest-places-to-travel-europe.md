@@ -9,7 +9,7 @@ budgetBadge: "30–48 € / DAN"
 dailyBudgetNum: 35
 readTime: "8 min čitanja"
 pubDate: 2026-12-18
-updatedDate: 2026-12-29
+updatedDate: 2026-12-31
 heroImage: "/images/europe-cheap.webp"
 heroAlt: "Sunčana evropska kaldrmisana ulica sa pogledom na krovove od terakote, planinske vrhove i mirno plavo more u zlatni sat"
 featured: true
@@ -123,7 +123,7 @@ Spoji mirni **Kukaki** ili **Pangrati** u Atini sa palubnom kartom iz Pireja kup
 
 ### 7. Palermo i zapadna Sicilija, Italija (42 € dnevno)
 
-Spavaj u mirnoj **Kalsi** ili oko **Politeame** (daleko od noćne buke Vučirije), uzmi Trenitalia voz sa aerodroma za 6,80 € i pretvori *aranćine* od 3 € sa pijace Balaro u gozbu na suncu. Svi saveti su u našem [vodiču za Palermo i Siciliju](/sr/guides/palermo-sicily-budget-guide).
+Spavaj u mirnoj **Kalsi** ili oko **Politeame** (daleko od noćne buke Vučirije), uzmi Trenitalia voz sa aerodroma za 6,80 € i pretvori *aranćine* od 3 € sa pijace Balaro u gozbu na suncu. Svi saveti su u našem [vodiču za Palermo i Siciliju](/sr/guides/palermo-sicily-budget-guide) (skoro 30 € dnevno jeftinije od kopnene Italije iz našeg [vodiča za Rim za 75 €/dan](/sr/guides/rome-budget-guide)).
 
 ### 8. Budimpešta, Mađarska (43 € dnevno)
 

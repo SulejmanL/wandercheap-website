@@ -10,7 +10,7 @@ budgetBadge: "€45 / DAY"
 dailyBudgetNum: 45
 readTime: "8 min read"
 pubDate: 2026-04-16
-updatedDate: 2026-12-19
+updatedDate: 2026-12-31
 heroImage: "/images/palermo.webp"
 heroAlt: "Golden-hour sunlit lane in Palermo, Sicily looking toward red Arab-Norman domes with blood oranges and weathered honey-stone balconies"
 featured: true
@@ -55,7 +55,7 @@ faq:
     a: "Coperto is a legal per-person sit-down cover charge (usually €1.50 to €3.00) covering bread, linens, and table setting, printed clearly on the menu footer. Because staff earn salaried wages and coperto covers table service, extra tipping is not required, and takeout bakeries or standing bar counters charge €0 coperto."
 ---
 
-If mainland Italy's hotel rates have you wondering whether Rome and Florence now bill visitors by the breath, point your compass south across the Tyrrhenian Sea to **Palermo**.
+If mainland Italy's hotel rates have you wondering whether [Rome](/guides/rome-budget-guide) and Florence now bill visitors by the breath, point your compass south across the Tyrrhenian Sea to **Palermo**.
 
 Sicily's sun-drenched capital earns its spot near the top of our [cheapest places to travel in Europe](/guides/cheapest-places-to-travel-europe) because real everyday life still runs the historic center. Red Arab domes rise above glittering Norman mosaics, laundry flutters below baroque wrought-iron balconies, and you can easily step past a greengrocer selling blood oranges from a three-wheeled Piaggio Ape while an conservatory student practices Puccini three floors overhead. Better yet, exploring **Sicily on a budget**, and tackling **Sicily without a car**, is actually calmer and vastly cheaper than wrestling a manual Fiat through scooter traffic and €100 restricted-zone (*ZTL*) camera fines.
 

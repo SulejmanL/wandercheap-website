@@ -10,7 +10,7 @@ budgetBadge: "€12 / DAY FOOD"
 dailyBudgetNum: 12
 readTime: "7 min read"
 pubDate: 2026-12-18
-updatedDate: 2026-12-18
+updatedDate: 2026-12-31
 heroImage: "/images/europe-food.webp"
 heroAlt: "Warm crusty sourdough bread, aged wedge of European market cheese, ripe figs, olives, and espresso arranged on a sunlit wooden table"
 featured: false
@@ -78,7 +78,7 @@ In **Paris**, neighborhood *boulangeries* in the **11th** and **12th Arrondissem
 
 Avoid gourmet tourist food halls charging €7 per bite (like Madrid's Mercado de San Miguel) and shop **working municipal markets** where locals wheel grocery trolleys:
 
-- **Rome:** **Mercato Testaccio** or **Mercato Trionfale** for €3.50 deli *panini*, Pecorino wedges, and vine tomatoes.
+- **Rome:** **Mercato Testaccio** or **Mercato Trionfale** for €3.50 deli *panini*, Pecorino wedges, and vine tomatoes (see our full [Rome on €75/day budget guide](/guides/rome-budget-guide)).
 - **Paris:** **Marché d'Aligre** (12th Arr.) for ripe Brie, €0.70 demi-baguettes, and strawberries by the Seine.
 - **Vienna:** **Brunnenmarkt** (Ottakring), half the price of Naschmarkt, for warm flatbreads, sheep cheese, and apricots.
 - **Amsterdam:** **Ten Katemarkt** (Oud-West) for €3.80 fresh herring rolls (*broodje haring*) or spiced *kibbeling*.

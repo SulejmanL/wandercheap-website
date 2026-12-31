@@ -202,9 +202,10 @@ const RAW_DESTINATIONS: RawDest[] = [
     sr: "Rim",
     countryEn: "Italy",
     countrySr: "Italija",
-    aliases: "rome rim roma italy italija vatikan",
-    flight: 130,
-    t: [[30, 16, 5, 6], [48, 24, 6, 9], [78, 36, 8, 14]],
+    aliases: "rome rim roma italy italija vatikan trastevere testaccio colosseum koloseum",
+    slug: "rome-budget-guide",
+    flight: 120,
+    t: [[30, 15, 3, 6], [44, 19, 4, 8], [66, 28, 6, 10]],
   },
   {
     id: "milan",

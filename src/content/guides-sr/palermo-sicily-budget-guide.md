@@ -10,7 +10,7 @@ budgetBadge: "45 € / DAN"
 dailyBudgetNum: 45
 readTime: "8 min čitanja"
 pubDate: 2026-04-16
-updatedDate: 2026-12-19
+updatedDate: 2026-12-31
 heroImage: "/images/palermo.webp"
 heroAlt: "Sunčana ulica u Palermu na Siciliji u zlatni sat sa crvenim arapsko-normanskim kupolama u daljini, gajbama crvenih narandži i kamenim balkonima"
 featured: true
@@ -55,7 +55,7 @@ faq:
     a: "Coperto je potpuno legalna naknada za postavljanje stola i korpicu hleba (obično 1,50 do 3,00 € po osobi), jasno istaknuta na dnu svakog jelovnika. Pošto konobari primaju punu platu a coperto pokriva servis, dodatni bakšiš od 15% se ne očekuje, dok u pekarama, rostičerijama i za šankom bara coperto iznosi 0 €."
 ---
 
-Ako su te hotelske cene u Rimu i Firenci naterale da pomisliš kako severna Italija danas naplaćuje i udisanje vazduha na trgu, okreni kompas južno preko Tirenskog mora ka **Palermu**.
+Ako su te hotelske cene u [Rimu](/sr/guides/rome-budget-guide) i Firenci naterale da pomisliš kako severna Italija danas naplaćuje i udisanje vazduha na trgu, okreni kompas južno preko Tirenskog mora ka **Palermu**.
 
 Sunčana prestonica Sicilije zasluženo drži visoko mesto na našoj listi za [najpovoljnija mesta za putovanje u Evropi](/sr/guides/cheapest-places-to-travel-europe) zato što u njenom istorijskom jezgru i dalje žive pravi lokalci, a ne samo suvenirnice. Crvene arapske kupole uzdižu se iznad zlatnih normanskih mozaika, veš se suši ispod baroknih balkona od kovanog gvožđa, a na ulici ćeš lako obići prodavca crvenih narandži sa trotočkaša dok student konzervatorijuma tri sprata iznad tebe vežba Pučinija. Još važnije: obilazak **Sicilije na budžetu**, i putovanje kroz **zapadnu Siciliju bez automobila**, daleko je opuštenije i jeftinije nego probijanje kroz roj Vespi i kazne od 100 € za ulazak u zabranjene *ZTL* zone sa kamerama.
 

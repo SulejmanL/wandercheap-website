@@ -9,7 +9,7 @@ budgetBadge: "€30–€48 / DAY"
 dailyBudgetNum: 35
 readTime: "8 min read"
 pubDate: 2026-12-18
-updatedDate: 2026-12-29
+updatedDate: 2026-12-31
 heroImage: "/images/europe-cheap.webp"
 heroAlt: "Sunlit European cobblestone lane overlooking terracotta rooftops, mountain peaks, and calm blue water at golden hour"
 featured: true
@@ -121,7 +121,7 @@ Pair residential **Koukaki** or **Pangrati** in Athens with deck-class ferries f
 
 ### 7. Palermo & Western Sicily, Italy (€42 a Day)
 
-Sleep in quiet **Kalsa** or **Politeama** lanes (far from 2 AM Vucciria speakers), ride the €6.80 Trenitalia airport train, and feast on €3 *arancine* and *pane e panelle* in Ballarò Market. Details in our [Palermo & Sicily budget guide](/guides/palermo-sicily-budget-guide).
+Sleep in quiet **Kalsa** or **Politeama** lanes (far from 2 AM Vucciria speakers), ride the €6.80 Trenitalia airport train, and feast on €3 *arancine* and *pane e panelle* in Ballarò Market. Details in our [Palermo & Sicily budget guide](/guides/palermo-sicily-budget-guide) (nearly €30/day cheaper than mainland Italy in our [Rome on €75/day guide](/guides/rome-budget-guide)).
 
 ### 8. Budapest, Hungary (€43 a Day)
 
