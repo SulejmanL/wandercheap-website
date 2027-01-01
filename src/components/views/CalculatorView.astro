@@ -746,15 +746,33 @@ const durationPresets = [3, 5, 7, 10, 14];
               <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-terra sm:text-[11px] sm:tracking-[0.16em]">
                 {isSr ? "✦ Detaljan račun" : "✦ Detailed receipt"}
               </p>
-              <button
-                type="button"
-                id="wc-rec-copy"
-                data-label={isSr ? "Kopiraj link" : "Copy link"}
-                data-copied={isSr ? "Kopirano!" : "Copied!"}
-                class="cursor-pointer rounded-full border border-sand-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-ink transition hover:border-teal hover:text-teal-deep"
-              >
-                {isSr ? "Kopiraj link" : "Copy link"}
-              </button>
+              <div class="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  id="wc-rec-share"
+                  class="hidden cursor-pointer items-center gap-1 rounded-full border border-teal/35 bg-teal-soft px-3 py-1.5 text-[11px] font-semibold text-teal-deep transition hover:border-teal hover:bg-teal hover:text-white"
+                >
+                  <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" />
+                    <polyline points="16 6 12 2 8 6" />
+                    <line x1="12" y1="2" x2="12" y2="15" />
+                  </svg>
+                  <span>{isSr ? "Podeli" : "Share"}</span>
+                </button>
+                <button
+                  type="button"
+                  id="wc-rec-copy"
+                  data-label={isSr ? "Kopiraj link" : "Copy link"}
+                  data-copied={isSr ? "✓ Link kopiran" : "✓ Link copied"}
+                  class="inline-flex cursor-pointer items-center gap-1 rounded-full border border-sand-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-ink transition hover:border-teal hover:text-teal-deep"
+                >
+                  <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                  </svg>
+                  <span data-copy-text>{isSr ? "Kopiraj link" : "Copy link"}</span>
+                </button>
+              </div>
             </div>
             <p id="wc-rec-subtitle" class="mt-1 text-xs text-muted"></p>
 
@@ -1596,6 +1614,8 @@ const durationPresets = [3, 5, 7, 10, 14];
 
       const recGuideLink = document.getElementById("wc-rec-guide-link");
       const copyBtn = document.getElementById("wc-rec-copy");
+      const copyTextEl = copyBtn?.querySelector("[data-copy-text]") || copyBtn;
+      const shareBtn = document.getElementById("wc-rec-share");
 
       const affBookingEl = document.getElementById("wc-aff-booking");
       const affBookingLabel = document.getElementById("wc-aff-booking-label");
@@ -2350,7 +2370,7 @@ const durationPresets = [3, 5, 7, 10, 14];
         }, 170);
       };
 
-      let lastSummary = "";
+      let shareTitle = "";
 
       // --- Shareable state: URL params + remembered origin ---
       const ORIGIN_KEY = "wc_calc_origin";
@@ -2364,16 +2384,28 @@ const durationPresets = [3, 5, 7, 10, 14];
 
       const buildStatePath = () => {
         const qs = new URLSearchParams(window.location.search);
-        ["dest", "to", "from", "days", "people", "tier", "date", "nof", "currency"].forEach((k) => qs.delete(k));
+        ["dest", "to", "from", "days", "people", "tier", "date", "nof", "currency", "share", "fp", "mp"].forEach((k) =>
+          qs.delete(k),
+        );
         if (allDests.some((d) => d.id === dest.id)) qs.set("dest", dest.id);
         else if (/^[A-Z]{3}$/.test(arrAirport?.iata || "")) qs.set("to", arrAirport.iata);
         if (noFlightMode) qs.set("nof", "1");
         else if (/^[A-Z]{3}$/.test(depAirport?.iata || "")) qs.set("from", depAirport.iata);
         qs.set("days", String(days));
         qs.set("people", String(people));
+        if (people > 1 && !shareRoom) qs.set("share", "0");
         if (tierIdx !== 1) qs.set("tier", String(tierIdx));
         if (checkinDate) qs.set("date", checkinDate);
         if (currency !== "EUR") qs.set("currency", currency);
+        if (manualFlightOverride && !noFlightMode) qs.set("fp", String(Math.round(flightPerPerson)));
+        if (manualPrices) {
+          qs.set(
+            "mp",
+            [manualPrices.stay, manualPrices.food, manualPrices.transport, manualPrices.fun]
+              .map((v) => Math.round(v))
+              .join(","),
+          );
+        }
         const s = qs.toString();
         return `${window.location.pathname}${s ? `?${s}` : ""}`;
       };
@@ -2943,7 +2975,7 @@ const durationPresets = [3, 5, 7, 10, 14];
               : "";
         }
 
-        lastSummary = `${noFlightMode ? destCityShort : `${origCityShort} -> ${destCityShort}`} (${humanRange}, ${fmtDays(days)}, ${fmtTravelers(people)}): ${fmt(grandTotal)} (${fmt(perPerson)}/pp) via wandercheap.com`;
+        shareTitle = `${noFlightMode ? destCityShort : `${origCityShort} → ${destCityShort}`} · ${fmt(grandTotal)} (${fmtDays(days)}, ${fmtTravelers(people)})`;
         if (userTouched) scheduleStateSync();
       };
 
@@ -3276,20 +3308,38 @@ const durationPresets = [3, 5, 7, 10, 14];
 
       if (copyBtn) {
         copyBtn.addEventListener("click", async () => {
-          const label = copyBtn.getAttribute("data-label") || "Copy";
-          const copied = copyBtn.getAttribute("data-copied") || "Copied!";
+          const label = copyBtn.getAttribute("data-label") || "Copy link";
+          const copied = copyBtn.getAttribute("data-copied") || "✓ Link copied";
+          const shareUrl = `${window.location.origin}${buildStatePath()}`;
+          syncStateNow();
           try {
-            const shareUrl = `${window.location.origin}${buildStatePath()}`;
-            await navigator.clipboard.writeText(`${lastSummary}\n${shareUrl}`);
-            syncStateNow();
-            copyBtn.textContent = copied;
+            // Copy ONLY the pure clickable https:// URL (no extra prose around it)
+            await navigator.clipboard.writeText(shareUrl);
+            if (copyTextEl) copyTextEl.textContent = copied;
             setTimeout(() => {
-              copyBtn.textContent = label;
-            }, 2000);
+              if (copyTextEl) copyTextEl.textContent = label;
+            }, 2200);
           } catch {
-            window.prompt("Link:", `${window.location.origin}${buildStatePath()}`);
+            window.prompt("Link:", shareUrl);
           }
         });
+      }
+
+      if (shareBtn && typeof navigator !== "undefined" && typeof navigator.share === "function") {
+        const coarsePointer = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+        if (coarsePointer) {
+          shareBtn.classList.remove("hidden");
+          shareBtn.classList.add("inline-flex");
+          shareBtn.addEventListener("click", async () => {
+            const shareUrl = `${window.location.origin}${buildStatePath()}`;
+            syncStateNow();
+            try {
+              await navigator.share({ title: shareTitle, url: shareUrl });
+            } catch {
+              // User dismissed share sheet; ignore
+            }
+          });
+        }
       }
 
       // Smart Mobile Sticky Bar Visibility (Zero overlap with Receipt or Cookie Consent)
@@ -3394,16 +3444,27 @@ const durationPresets = [3, 5, 7, 10, 14];
         if (origin && origin.iata !== arrAirport?.iata) depAirport = origin;
 
         if (pPeople >= 1 && pPeople <= 4) people = pPeople;
+        if (params.get("share") === "0") shareRoom = false;
         if (pTier >= 0 && pTier <= 2) tierIdx = pTier;
         if (/^\d{4}-\d{2}-\d{2}$/.test(pDate) && pDate >= new Date().toISOString().slice(0, 10)) {
           checkinDate = pDate;
           if (dateInput) dateInput.value = pDate;
         }
         if (params.get("nof") === "1") noFlightMode = true;
+        const pFp = Number(params.get("fp") ?? "-1");
+        if (!noFlightMode && Number.isFinite(pFp) && pFp >= 0 && pFp <= 4000) {
+          manualFlightOverride = true;
+          flightPerPerson = pFp;
+        }
+        const pMp = String(params.get("mp") || "");
+        if (/^\d+,\d+,\d+,\d+$/.test(pMp)) {
+          const [sV, fV, tV, uV] = pMp.split(",").map((v) => Math.max(0, Math.min(2500, Number(v) || 0)));
+          manualPrices = { stay: sV, food: fV, transport: tV, fun: uV };
+        }
         if (shareCheck) shareCheck.checked = shareRoom;
       })();
 
-      flightPerPerson = computeSuggestedFlight(dest);
+      if (!manualFlightOverride) flightPerPerson = computeSuggestedFlight(dest);
       syncPriceInputs();
       render();
       fetchBroadOriginFares(depAirport.iata);

@@ -169,18 +169,22 @@ const box = document.getElementById("wc-playbox");
         const side = surface.getAttribute("data-curio-surface");
         if (side === "front") {
           flipCard?.classList.add("is-flipped");
+          playPostcardFlip(true);
         } else {
           flipCard?.classList.remove("is-flipped");
+          playPostcardFlip(false);
         }
       });
     });
 
     document.getElementById("wc-curio-next-btn")?.addEventListener("click", (e) => {
       e.stopPropagation();
+      playPostcardSlide();
       nextCurio();
     });
     document.getElementById("wc-curio-next-back-btn")?.addEventListener("click", (e) => {
       e.stopPropagation();
+      playPostcardSlide();
       flipCard?.classList.remove("is-flipped");
       setTimeout(nextCurio, 270);
     });
@@ -569,6 +573,235 @@ const box = document.getElementById("wc-playbox");
       });
     };
 
+    // Vintage heavy-cardstock 3D flip whoosh + wooden desk settle + subtle postmark bell on reveal
+    const playPostcardFlip = (toBack: boolean) => {
+      withAudio((ctx, out, t0) => {
+        try {
+          const dur = 0.135;
+          const len = Math.max(64, Math.floor(ctx.sampleRate * dur));
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            const p = i / len;
+            const env = Math.sin(Math.PI * p) * Math.pow(1 - p, 0.35);
+            data[i] = (Math.random() * 2 - 1) * env;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.Q.setValueAtTime(1.65, t0);
+          if (toBack) {
+            bp.frequency.setValueAtTime(620, t0);
+            bp.frequency.exponentialRampToValueAtTime(1650, t0 + dur * 0.52);
+            bp.frequency.exponentialRampToValueAtTime(680, t0 + dur);
+          } else {
+            bp.frequency.setValueAtTime(1480, t0);
+            bp.frequency.exponentialRampToValueAtTime(560, t0 + dur);
+          }
+
+          const gNoise = ctx.createGain();
+          gNoise.gain.setValueAtTime(0.115, t0);
+          src.connect(bp);
+          bp.connect(gNoise);
+          gNoise.connect(out);
+          src.start(t0);
+
+          // Gentle cardstock landing thud on wooden table
+          const thudT = t0 + 0.082;
+          const thud = ctx.createOscillator();
+          const gThud = ctx.createGain();
+          thud.type = "sine";
+          thud.frequency.setValueAtTime(158, thudT);
+          thud.frequency.exponentialRampToValueAtTime(72, thudT + 0.048);
+          gThud.gain.setValueAtTime(0.068, thudT);
+          gThud.gain.exponentialRampToValueAtTime(0.0001, thudT + 0.05);
+          thud.connect(gThud);
+          gThud.connect(out);
+          thud.start(thudT);
+          thud.stop(thudT + 0.055);
+
+          // Soft archival postmark bell harmonic when flipping to uncover the story
+          if (toBack) {
+            const chimeT = t0 + 0.092;
+            [
+              { f: 783.99, a: 0.052, d: 0.17 },
+              { f: 1567.98, a: 0.022, d: 0.12 },
+            ].forEach((p) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(p.f, chimeT);
+              g.gain.setValueAtTime(0.0001, chimeT);
+              g.gain.linearRampToValueAtTime(p.a, chimeT + 0.004);
+              g.gain.exponentialRampToValueAtTime(0.0001, chimeT + p.d);
+              osc.connect(g);
+              g.connect(out);
+              osc.start(chimeT);
+              osc.stop(chimeT + p.d + 0.015);
+            });
+          }
+        } catch {}
+      });
+    };
+
+    // Crisp card-shuffle paper slide across a desk (Next postcard / Skip photo)
+    const playPostcardSlide = () => {
+      withAudio((ctx, out, t0) => {
+        try {
+          const dur = 0.082;
+          const len = Math.max(64, Math.floor(ctx.sampleRate * dur));
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            const p = i / len;
+            data[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * p);
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.Q.setValueAtTime(2.05, t0);
+          bp.frequency.setValueAtTime(940, t0);
+          bp.frequency.exponentialRampToValueAtTime(2150, t0 + dur);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.095, t0);
+          src.connect(bp);
+          bp.connect(g);
+          g.connect(out);
+          src.start(t0);
+
+          const snap = ctx.createOscillator();
+          const gs = ctx.createGain();
+          snap.type = "triangle";
+          snap.frequency.setValueAtTime(460, t0);
+          snap.frequency.exponentialRampToValueAtTime(210, t0 + 0.024);
+          gs.gain.setValueAtTime(0.045, t0);
+          gs.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.026);
+          snap.connect(gs);
+          gs.connect(out);
+          snap.start(t0);
+          snap.stop(t0 + 0.03);
+        } catch {}
+      });
+    };
+
+    // Guess the Picture: joyful 4-note acoustic vibraphone/marimba discovery arpeggio on exact win
+    const playPicWin = () => {
+      withAudio((ctx, out, t0) => {
+        try {
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(2800, t0);
+          lp.Q.setValueAtTime(0.7, t0);
+          lp.connect(out);
+
+          const notes = [
+            { f: 523.25, delay: 0, dur: 0.24, vol: 0.088 },
+            { f: 659.25, delay: 0.052, dur: 0.26, vol: 0.094 },
+            { f: 783.99, delay: 0.104, dur: 0.28, vol: 0.1 },
+            { f: 1046.5, delay: 0.158, dur: 0.42, vol: 0.112 },
+          ];
+          notes.forEach((n) => {
+            const start = t0 + n.delay;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(n.f, start);
+            g.gain.setValueAtTime(0.0001, start);
+            g.gain.linearRampToValueAtTime(n.vol, start + 0.005);
+            g.gain.exponentialRampToValueAtTime(0.0001, start + n.dur);
+            osc.connect(g);
+            g.connect(lp);
+            osc.start(start);
+            osc.stop(start + n.dur + 0.015);
+
+            const overtone = ctx.createOscillator();
+            const go = ctx.createGain();
+            overtone.type = "sine";
+            overtone.frequency.setValueAtTime(n.f * 2.756, start);
+            go.gain.setValueAtTime(0.0001, start);
+            go.gain.linearRampToValueAtTime(n.vol * 0.22, start + 0.003);
+            go.gain.exponentialRampToValueAtTime(0.0001, start + n.dur * 0.45);
+            overtone.connect(go);
+            go.connect(lp);
+            overtone.start(start);
+            overtone.stop(start + n.dur * 0.48);
+          });
+        } catch {}
+      });
+    };
+
+    // Guess the Picture: rising rosewood marimba ping for warm guesses, right country/continent, or clue unlock
+    const playPicWarm = (veryClose = false) => {
+      withAudio((ctx, out, t0) => {
+        try {
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(1950, t0);
+          lp.Q.setValueAtTime(0.75, t0);
+          lp.connect(out);
+
+          const pair = veryClose
+            ? [
+                { f: 659.25, delay: 0, dur: 0.17, vol: 0.088 },
+                { f: 880.0, delay: 0.058, dur: 0.24, vol: 0.098 },
+              ]
+            : [
+                { f: 587.33, delay: 0, dur: 0.16, vol: 0.082 },
+                { f: 739.99, delay: 0.058, dur: 0.22, vol: 0.092 },
+              ];
+
+          pair.forEach((n) => {
+            const start = t0 + n.delay;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(n.f, start);
+            g.gain.setValueAtTime(0.0001, start);
+            g.gain.linearRampToValueAtTime(n.vol, start + 0.005);
+            g.gain.exponentialRampToValueAtTime(0.0001, start + n.dur);
+            osc.connect(g);
+            g.connect(lp);
+            osc.start(start);
+            osc.stop(start + n.dur + 0.015);
+          });
+        } catch {}
+      });
+    };
+
+    // Guess the Picture: short muted wooden double-tap for cold attempts 1..4
+    const playPicMiss = () => {
+      withAudio((ctx, out, t0) => {
+        try {
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(980, t0);
+          lp.Q.setValueAtTime(0.8, t0);
+          lp.connect(out);
+
+          [
+            { f: 329.63, delay: 0, dur: 0.13, vol: 0.088 },
+            { f: 261.63, delay: 0.068, dur: 0.16, vol: 0.092 },
+          ].forEach((n) => {
+            const start = t0 + n.delay;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(n.f, start);
+            g.gain.setValueAtTime(0.0001, start);
+            g.gain.linearRampToValueAtTime(n.vol, start + 0.005);
+            g.gain.exponentialRampToValueAtTime(0.0001, start + n.dur);
+            osc.connect(g);
+            g.connect(lp);
+            osc.start(start);
+            osc.stop(start + n.dur + 0.015);
+          });
+        } catch {}
+      });
+    };
+
     const compBudgetBtns = box.querySelectorAll("[data-comp-budget]");
     const compVibeBtns = box.querySelectorAll("[data-comp-vibe]");
     const soundBtns = Array.from(box.querySelectorAll("[data-pb-sound]"));
@@ -612,6 +845,8 @@ const box = document.getElementById("wc-playbox");
         syncSoundIcon();
         if (!soundMuted) {
           if (btn.id === "wc-quiz-sound") playCoinChime();
+          else if (btn.hasAttribute("data-curio-sound")) playPostcardFlip(true);
+          else if (btn.id === "wc-pic-sound") playPicWarm(true);
           else playBrassTick(0.8);
         }
       });
@@ -1731,6 +1966,7 @@ const box = document.getElementById("wc-playbox");
         }
       }
       picReveal?.classList.remove("hidden");
+      revealOnPhone(picNextRevealBtn);
     };
 
     const loadPictureRound = (idx: number, isInitial = false) => {
@@ -1804,7 +2040,12 @@ const box = document.getElementById("wc-playbox");
           nextClue,
           clueTag
         );
-        if (picAttempts >= MAX_PIC_ATTEMPTS) finishPictureRound(false);
+        if (picAttempts >= MAX_PIC_ATTEMPTS) {
+          playSoftMiss();
+          finishPictureRound(false);
+        } else {
+          playPicWarm(false);
+        }
         return;
       }
 
@@ -1829,6 +2070,7 @@ const box = document.getElementById("wc-playbox");
           "win",
           `${item.title} · ${item.city}, ${item.country}`
         );
+        playPicWin();
         finishPictureRound(true);
         return;
       }
@@ -1843,7 +2085,12 @@ const box = document.getElementById("wc-playbox");
           nextClue,
           clueTag
         );
-        if (picAttempts >= MAX_PIC_ATTEMPTS) finishPictureRound(false);
+        if (picAttempts >= MAX_PIC_ATTEMPTS) {
+          playSoftMiss();
+          finishPictureRound(false);
+        } else {
+          playPicWarm(true);
+        }
         return;
       }
 
@@ -1857,7 +2104,12 @@ const box = document.getElementById("wc-playbox");
           nextClue,
           clueTag
         );
-        if (picAttempts >= MAX_PIC_ATTEMPTS) finishPictureRound(false);
+        if (picAttempts >= MAX_PIC_ATTEMPTS) {
+          playSoftMiss();
+          finishPictureRound(false);
+        } else {
+          playPicWarm(false);
+        }
         return;
       }
 
@@ -1878,7 +2130,14 @@ const box = document.getElementById("wc-playbox");
           nextClue,
           clueTag
         );
-        if (picAttempts >= MAX_PIC_ATTEMPTS) finishPictureRound(false);
+        if (picAttempts >= MAX_PIC_ATTEMPTS) {
+          playSoftMiss();
+          finishPictureRound(false);
+        } else if (isWarm) {
+          playPicWarm(km < 350);
+        } else {
+          playPicMiss();
+        }
         return;
       }
 
@@ -1893,7 +2152,12 @@ const box = document.getElementById("wc-playbox");
           nextClue,
           clueTag
         );
-        if (picAttempts >= MAX_PIC_ATTEMPTS) finishPictureRound(false);
+        if (picAttempts >= MAX_PIC_ATTEMPTS) {
+          playSoftMiss();
+          finishPictureRound(false);
+        } else {
+          playPicWarm(false);
+        }
         return;
       }
 
@@ -1906,7 +2170,12 @@ const box = document.getElementById("wc-playbox");
         nextClue,
         clueTag
       );
-      if (picAttempts >= MAX_PIC_ATTEMPTS) finishPictureRound(false);
+      if (picAttempts >= MAX_PIC_ATTEMPTS) {
+        playSoftMiss();
+        finishPictureRound(false);
+      } else {
+        playPicMiss();
+      }
     };
 
     picForm?.addEventListener("submit", (e) => {
@@ -1927,6 +2196,7 @@ const box = document.getElementById("wc-playbox");
 
     picHintBtn?.addEventListener("click", () => handlePictureGuess("", true));
     const goNextPicture = () => {
+      playPostcardSlide();
       if (!picFinished && picAttempts > 0) {
         picStreak = 0;
         savePicSession();

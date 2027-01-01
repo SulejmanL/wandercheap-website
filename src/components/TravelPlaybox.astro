@@ -226,14 +226,36 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                   >
                     <span>{isSr ? "Okreni ↻" : "Flip ↻"}</span>
                   </button>
-                  <button
-                    type="button"
-                    id="wc-curio-next-btn"
-                    data-no-flip
-                    class="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#D2C3AA] bg-white/80 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
-                  >
-                    <span>{isSr ? "Sledeća →" : "Next →"}</span>
-                  </button>
+                  <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button
+                      type="button"
+                      data-curio-sound
+                      data-pb-sound
+                      data-no-flip
+                      aria-label={isSr ? "Zvuk igara" : "Game sound"}
+                      title={isSr ? "Uključi / isključi zvučne efekte" : "Toggle sound effects"}
+                      class="cursor-pointer inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D2C3AA] bg-white/80 text-teal-deep transition hover:border-teal"
+                    >
+                      <svg data-sound-icon="on" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                      </svg>
+                      <svg data-sound-icon="off" class="hidden h-3.5 w-3.5 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <line x1="23" y1="9" x2="17" y2="15" />
+                        <line x1="17" y1="9" x2="23" y2="15" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      id="wc-curio-next-btn"
+                      data-no-flip
+                      class="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#D2C3AA] bg-white/80 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+                    >
+                      <span>{isSr ? "Sledeća →" : "Next →"}</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -374,6 +396,26 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                     {isSr ? "Vodič →" : "Guide →"}
                   </a>
                   <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button
+                      type="button"
+                      data-curio-sound
+                      data-pb-sound
+                      data-no-flip
+                      aria-label={isSr ? "Zvuk igara" : "Game sound"}
+                      title={isSr ? "Uključi / isključi zvučne efekte" : "Toggle sound effects"}
+                      class="cursor-pointer inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D2C3AA] bg-white/85 text-teal-deep transition hover:border-teal"
+                    >
+                      <svg data-sound-icon="on" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                      </svg>
+                      <svg data-sound-icon="off" class="hidden h-3.5 w-3.5 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <line x1="23" y1="9" x2="17" y2="15" />
+                        <line x1="17" y1="9" x2="23" y2="15" />
+                      </svg>
+                    </button>
                     <button
                       type="button"
                       id="wc-curio-flip-back-btn"
@@ -989,7 +1031,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                     id="wc-pic-input"
                     type="text"
                     autocomplete="off"
-                    placeholder={isSr ? "Grad, država, more..." : "City, country, sea..."}
+                    placeholder={isSr ? "Grad ili država..." : "City, country, sea..."}
                     class="min-w-0 flex-1 rounded-xl sm:rounded-2xl border border-sand-300 bg-paper px-3 py-2 sm:px-4 sm:py-3 text-[16px] sm:text-sm font-medium text-ink placeholder:text-muted/70 focus:border-teal focus:bg-white focus:outline-none"
                   />
                   <button
@@ -1023,32 +1065,53 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
             </div>
 
             <div id="wc-pic-footer" class="mt-3 sm:mt-5 flex items-center justify-between gap-1.5 sm:gap-2 border-t border-sand-200 pt-2.5 sm:pt-4">
-              <div class="flex items-center gap-1.5 sm:gap-2">
+              <div class="flex items-center gap-1 sm:gap-2">
                 <button
                   type="button"
                   id="wc-pic-hint-btn"
-                  class="cursor-pointer whitespace-nowrap rounded-full border border-sand-300 bg-paper px-3 py-2 sm:px-4 text-[11px] sm:text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+                  class="cursor-pointer whitespace-nowrap rounded-full border border-sand-300 bg-paper px-2.5 py-2 sm:px-4 text-[11px] sm:text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
                 >
-                  <span class="sm:hidden">💡 {isSr ? "Asocijacija" : "Clue"}</span>
+                  <span class="sm:hidden">💡 {isSr ? "Trag" : "Clue"}</span>
                   <span class="hidden sm:inline">💡 {isSr ? "Iskoristi pokušaj za asocijaciju" : "Use 1 attempt for a clue"}</span>
                 </button>
                 <button
                   type="button"
                   id="wc-pic-end-btn"
-                  class="hidden cursor-pointer whitespace-nowrap rounded-full border border-terra/35 bg-terra-soft/70 px-2.5 py-2 sm:px-3.5 text-[11px] sm:text-xs font-semibold text-terra-deep transition hover:bg-terra hover:text-white"
+                  class="hidden cursor-pointer whitespace-nowrap rounded-full border border-terra/35 bg-terra-soft/70 px-2 py-2 sm:px-3.5 text-[11px] sm:text-xs font-semibold text-terra-deep transition hover:bg-terra hover:text-white"
                 >
                   <span class="sm:hidden">{isSr ? "Završi" : "End"}</span>
                   <span class="hidden sm:inline">{isSr ? "Završi igru" : "End game"}</span>
                 </button>
               </div>
-              <button
-                type="button"
-                id="wc-pic-next-btn"
-                class="cursor-pointer whitespace-nowrap rounded-full border border-sand-300 bg-white px-3 py-2 sm:px-4 text-[11px] sm:text-xs font-semibold text-teal-deep transition hover:border-teal"
-              >
-                <span class="sm:hidden">{isSr ? "Sledeća →" : "Skip →"}</span>
-                <span class="hidden sm:inline">{isSr ? "Preskoči / Sledeća slika →" : "Skip / Next picture →"}</span>
-              </button>
+              <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button
+                  type="button"
+                  id="wc-pic-sound"
+                  data-pb-sound
+                  aria-label={isSr ? "Zvuk igara" : "Game sound"}
+                  title={isSr ? "Uključi / isključi zvučne efekte" : "Toggle sound effects"}
+                  class="cursor-pointer inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-sand-300 bg-paper text-teal-deep transition hover:border-teal"
+                >
+                  <svg data-sound-icon="on" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                  <svg data-sound-icon="off" class="hidden h-3.5 w-3.5 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <line x1="23" y1="9" x2="17" y2="15" />
+                    <line x1="17" y1="9" x2="23" y2="15" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  id="wc-pic-next-btn"
+                  class="cursor-pointer whitespace-nowrap rounded-full border border-sand-300 bg-white px-2.5 py-2 sm:px-4 text-[11px] sm:text-xs font-semibold text-teal-deep transition hover:border-teal"
+                >
+                  <span class="sm:hidden">{isSr ? "Sledeća →" : "Skip →"}</span>
+                  <span class="hidden sm:inline">{isSr ? "Preskoči / Sledeća slika →" : "Skip / Next picture →"}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1397,7 +1460,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
       if (loading) return;
       loading = true;
       var s = document.createElement("script");
-      s.src = "/playbox-client.js?v=11";
+      s.src = "/playbox-client.js?v=12";
       s.defer = true;
       s.onload = function () {
         ready = true;
