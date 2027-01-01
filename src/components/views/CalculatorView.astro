@@ -244,8 +244,8 @@ const durationPresets = [3, 5, 7, 10, 14];
           </h1>
           <p class="mt-1.5 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
             {isSr
-              ? "Napravi tačan izračun troškova putovanja (avionom ili autom) u tri brza koraka: prevoz, smeštaj, hrana i realan dnevni budžet."
-              : "Estimate your Europe or worldwide trip budget in three quick steps: round-trip flights (or road-trip fuel), stays, food, and daily cost per person."}
+              ? "Let, smeštaj, hrana i realan dnevni budžet za bilo koju destinaciju, za 30 sekundi."
+              : "Flights, stays, food and a realistic daily budget for any destination, in 30 seconds."}
           </p>
         </div>
 
@@ -306,175 +306,130 @@ const durationPresets = [3, 5, 7, 10, 14];
         data-aff={JSON.stringify(AFFILIATE_CONFIG)}
         class="mt-5 grid items-start gap-6 sm:mt-6 lg:grid-cols-12 lg:gap-8"
       >
-        <!-- LEFT PANEL: 3-STEP GUIDED PLANNER -->
-        <div class="min-w-0 rounded-[2rem] border border-sand-200 bg-white p-4 shadow-[0_18px_46px_-30px_rgba(31,42,40,0.20)] sm:p-7 lg:col-span-7">
-          <!-- STEP 01: ROUTE & TRANSPORT MODE -->
-          <div id="wc-route-step" class="relative">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-teal-soft font-mono text-[11px] font-bold text-teal-deep">
-                  01
-                </span>
-                <h2 class="text-[15px] font-semibold text-ink sm:text-base">
-                  {isSr ? "Kuda putuješ?" : "Where are you going?"}
-                </h2>
-              </div>
-
-              <!-- Clear 2-option Transport Mode Segmented Switch (Colorful Icons) -->
-              <div
-                role="group"
-                aria-label={isSr ? "Način prevoza" : "Transport mode"}
-                class="inline-flex rounded-full border border-sand-200 bg-paper p-0.5 text-[11.5px] font-semibold tracking-[0.01em] sm:text-xs"
+        <!-- ANSWER CARD (variant B): the total is always the first thing you see -->
+        <div id="wc-answer" class="min-w-0 scroll-mt-24 lg:col-span-5 lg:col-start-8 lg:row-start-1">
+          <div class="rounded-[2rem] bg-teal-deep p-5 text-white shadow-[0_24px_56px_-28px_rgba(31,42,40,0.55)] sm:p-6">
+            <div class="flex items-start justify-between gap-2">
+              <p id="wc-ans-meta" class="min-w-0 font-mono text-[10.5px] font-semibold uppercase leading-snug tracking-wider text-white/75">
+                {initialDepAirport.city.split("(")[0].trim()} → {initialDest.name.split("(")[0].trim()}
+              </p>
+              <span
+                id="wc-edited-badge"
+                class="hidden shrink-0 rounded-full bg-white/15 px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase text-white"
               >
-                <button
-                  type="button"
-                  id="wc-mode-flight"
-                  aria-pressed="true"
-                  class="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-3 py-2 text-ink shadow-2xs transition sm:px-3.5 sm:py-1.5"
-                >
-                  <svg class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"
-                      fill="#38BDF8"
-                      fill-opacity="0.35"
-                      stroke="#0284C7"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  <span>{isSr ? "Sa letom" : "With flight"}</span>
-                </button>
-                <button
-                  type="button"
-                  id="wc-mode-overland"
-                  aria-pressed="false"
-                  class="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-muted transition hover:text-ink sm:px-3.5 sm:py-1.5"
-                >
-                  <svg class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"
-                      fill="#F59E0B"
-                      fill-opacity="0.32"
-                      stroke="#D97706"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <circle cx="7" cy="17" r="2" fill="#FEF3C7" stroke="#B45309" stroke-width="2" />
-                    <path d="M9 17h6" stroke="#D97706" stroke-width="2" stroke-linecap="round" />
-                    <circle cx="17" cy="17" r="2" fill="#FEF3C7" stroke="#B45309" stroke-width="2" />
-                  </svg>
-                  <span>{isSr ? "Bez leta" : "No flight"}</span>
-                </button>
-              </div>
+                {isSr ? "Prilagođeno" : "Custom"}
+              </span>
             </div>
+            <p id="wc-ans-label" class="mt-3 text-[13px] font-semibold text-white/80">
+              {isSr ? "Ukupno za 2 osobe" : "Total for 2 people"}
+            </p>
+            <p id="wc-ans-total" class="mt-0.5 font-serif text-5xl font-bold leading-none tracking-tight sm:text-6xl">€0</p>
+            <p id="wc-ans-sub" class="mt-2.5 text-sm leading-snug text-white/90"></p>
+            <p id="wc-ans-flight" class="mt-1 text-xs leading-snug text-white/70"></p>
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <a
+                id="wc-ans-flights"
+                href={initialPrimaryFlightHref}
+                target="_blank"
+                rel={AFFILIATE_REL}
+                data-aff-partner={initialPrimaryPartner}
+                data-aff-dest={`${initialDepAirport.iata}-${initialArrAirport.iata}`}
+                class="flex min-h-12 items-center justify-center gap-1.5 rounded-xl bg-terra px-3 py-2.5 text-center text-sm font-bold text-white shadow-xs transition hover:bg-honey"
+              >
+                <span aria-hidden="true">✈</span>
+                <span>{isSr ? "Letovi" : "Flights"}</span>
+                <span aria-hidden="true" class="font-mono text-xs">↗</span>
+              </a>
+              <a
+                id="wc-ans-stay"
+                href={initialBookingHref}
+                target="_blank"
+                rel={AFFILIATE_REL}
+                data-aff-partner="booking"
+                data-aff-dest={initialDest.id}
+                class="flex min-h-12 items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-center text-sm font-bold text-teal-deep shadow-xs transition hover:bg-teal-soft"
+              >
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 4v16" />
+                  <path d="M2 8h18a2 2 0 0 1 2 2v10" />
+                  <path d="M2 17h20" />
+                  <path d="M6 8v9" />
+                </svg>
+                <span>{isSr ? "Smeštaj" : "Stays"}</span>
+                <span aria-hidden="true" class="font-mono text-xs">↗</span>
+              </a>
+            </div>
+            <p class="mt-2.5 text-center text-[10.5px] text-white/60">
+              {isSr ? "Partnerski linkovi · bez doplate za tebe" : "Partner links · no extra cost to you"}
+            </p>
+          </div>
+        </div>
 
-            <!-- Route Selector Grid + Floating Popover Anchor -->
-            <div class="relative mt-3.5">
-              <div id="wc-route-grid" class="relative grid gap-2.5 sm:grid-cols-2 sm:gap-3">
-                <!-- FROM (Origin City / Airport) -->
-                <button
-                  type="button"
-                  id="wc-open-origin"
-                  aria-expanded="false"
-                  class="group w-full cursor-pointer rounded-2xl border border-sand-200 bg-paper/65 px-4 py-3.5 text-left transition hover:border-teal/60 hover:bg-white sm:pr-7"
-                >
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
-                      {isSr ? "Odakle letiš" : "Flying from"}
-                    </span>
-                    <span class="inline-flex items-center gap-1">
-                      <span
-                        id="wc-dep-iata"
-                        class="rounded-md bg-teal-soft px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-teal-deep"
-                      >
-                        {initialDepAirport.iata}
-                      </span>
-                      <svg class="h-3.5 w-3.5 text-muted transition group-hover:text-teal-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="m6 9 6 6 6-6" />
-                      </svg>
-                    </span>
-                  </div>
-                  <div class="mt-1.5 flex items-center gap-2">
-                    <span id="wc-dep-flag-wrap" class="inline-flex shrink-0 items-center">
-                      <img
-                        src={`https://flagcdn.com/w40/${initialDepAirport.countryCode.toLowerCase()}.png`}
-                        width="20"
-                        height="20"
-                        alt=""
-                        class="h-5 w-5 shrink-0 rounded-full object-cover ring-1 ring-black/15"
-                      />
-                    </span>
-                    <p id="wc-dep-city" class="truncate font-serif text-xl font-semibold text-ink transition group-hover:text-teal-deep">
-                      {initialDepAirport.city.split("(")[0].trim()}
-                    </p>
-                  </div>
-                  <p id="wc-dep-sub" class="mt-0.5 truncate text-xs text-muted">
-                    {initialDepAirport.airportName}
-                  </p>
-                </button>
-
-                <!-- CENTER SWAP BUTTON (⇄) -->
-                <button
-                  type="button"
-                  id="wc-swap-airports"
-                  title={isSr ? "Zameni polazište i odredište" : "Swap origin and destination"}
-                  aria-label={isSr ? "Zameni polazište i odredište" : "Swap origin and destination"}
-                  class="mx-auto -my-1.5 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-sand-300 bg-white font-mono text-sm font-bold text-ink shadow-xs transition hover:border-teal hover:bg-teal-soft hover:text-teal-deep sm:absolute sm:left-1/2 sm:top-1/2 sm:my-0 sm:-translate-x-1/2 sm:-translate-y-1/2"
-                >
-                  ⇄
-                </button>
-
-                <!-- TO (Destination City / Country / Airport — Single Unified Clickable Card!) -->
-                <button
-                  type="button"
-                  id="wc-open-dest"
-                  aria-expanded="false"
-                  class="group w-full cursor-pointer rounded-2xl border border-sand-200 bg-paper/65 px-4 py-3.5 text-left transition hover:border-teal/60 hover:bg-white sm:pl-7"
-                >
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-terra">
-                      {isSr ? "Kuda putuješ" : "Destination"}
-                    </span>
-                    <span class="inline-flex items-center gap-1">
-                      <span
-                        id="wc-arr-iata"
-                        class="rounded-md border border-sand-200 bg-white px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-terra"
-                      >
-                        {initialArrAirport.iata}
-                      </span>
-                      <svg class="h-3.5 w-3.5 text-muted transition group-hover:text-teal-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="m6 9 6 6 6-6" />
-                      </svg>
-                    </span>
-                  </div>
-                  <div class="mt-1.5 flex items-center gap-2">
-                    <span id="wc-dest-flag-wrap" class="inline-flex shrink-0 items-center">
-                      <img
-                        src={`https://flagcdn.com/w40/${(initialDest.countryCode ?? initialArrAirport.countryCode).toLowerCase()}.png`}
-                        width="20"
-                        height="20"
-                        alt=""
-                        class="h-5 w-5 shrink-0 rounded-full object-cover ring-1 ring-black/15"
-                      />
-                    </span>
-                    <p id="wc-dest-city" class="truncate font-serif text-xl font-semibold text-ink transition group-hover:text-teal-deep">
-                      {initialDest.name.split("(")[0].trim()}
-                    </p>
-                  </div>
-                  <p id="wc-dest-sub" class="mt-0.5 truncate text-xs text-muted">
-                    {initialDest.country} · {initialArrAirport.airportName}
-                  </p>
-                </button>
-              </div>
+        <!-- TRIP SETTINGS ROWS (variant B): one row per question, each opens a small sheet -->
+        <div class="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:row-span-2">
+          <div id="wc-route-step" class="relative">
+            <h2 class="px-1 text-[15px] font-semibold text-ink">
+              {isSr ? "Tvoje putovanje" : "Your trip"}
+              <span class="text-[13px] font-normal text-muted">· {isSr ? "tapni red da promeniš" : "tap a row to change it"}</span>
+            </h2>
+            <div class="mt-2.5 divide-y divide-sand-200 overflow-hidden rounded-[1.6rem] border border-sand-200 bg-white shadow-[0_18px_46px_-30px_rgba(31,42,40,0.20)]">
+              <button type="button" id="wc-open-origin" aria-haspopup="dialog" aria-expanded="false" class="flex w-full min-h-[3.75rem] cursor-pointer items-center gap-3 px-4 py-3 text-left transition hover:bg-paper focus-visible:bg-paper focus-visible:outline-none">
+                <span class="w-[4.6rem] shrink-0 text-[13px] text-muted sm:w-24">{isSr ? "Odakle" : "From"}</span>
+                <span class="flex min-w-0 flex-1 items-center justify-end gap-2 text-right text-[15px] font-semibold text-ink">
+                  <span id="wc-dep-flag-wrap" class="inline-flex shrink-0 items-center">
+                    <img
+                      src={`https://flagcdn.com/w40/${initialDepAirport.countryCode.toLowerCase()}.png`}
+                      width="20"
+                      height="20"
+                      alt=""
+                      class="h-5 w-5 shrink-0 rounded-full object-cover ring-1 ring-black/15"
+                    />
+                  </span>
+                  <span id="wc-dep-city" class="truncate">{initialDepAirport.city.split("(")[0].trim()}</span>
+                  <span id="wc-dep-iata" class="shrink-0 font-mono text-[11px] font-bold text-muted">{initialDepAirport.iata}</span>
+                </span>
+                <span aria-hidden="true" class="shrink-0 text-xl leading-none text-sand-300">›</span>
+              </button>
+              <button type="button" id="wc-open-dest" aria-haspopup="dialog" aria-expanded="false" class="flex w-full min-h-[3.75rem] cursor-pointer items-center gap-3 px-4 py-3 text-left transition hover:bg-paper focus-visible:bg-paper focus-visible:outline-none">
+                <span class="w-[4.6rem] shrink-0 text-[13px] text-muted sm:w-24">{isSr ? "Kuda" : "To"}</span>
+                <span class="flex min-w-0 flex-1 items-center justify-end gap-2 text-right text-[15px] font-semibold text-ink">
+                  <span id="wc-dest-flag-wrap" class="inline-flex shrink-0 items-center">
+                    <img
+                      src={`https://flagcdn.com/w40/${(initialDest.countryCode ?? initialArrAirport.countryCode).toLowerCase()}.png`}
+                      width="20"
+                      height="20"
+                      alt=""
+                      class="h-5 w-5 shrink-0 rounded-full object-cover ring-1 ring-black/15"
+                    />
+                  </span>
+                  <span id="wc-dest-city" class="truncate">{initialDest.name.split("(")[0].trim()}</span>
+                  <span id="wc-arr-iata" class="shrink-0 font-mono text-[11px] font-bold text-muted">{initialArrAirport.iata}</span>
+                </span>
+                <span aria-hidden="true" class="shrink-0 text-xl leading-none text-sand-300">›</span>
+              </button>
+              <button type="button" data-open-sheet="when" aria-haspopup="dialog" class="flex w-full min-h-[3.75rem] cursor-pointer items-center gap-3 px-4 py-3 text-left transition hover:bg-paper focus-visible:bg-paper focus-visible:outline-none">
+                <span class="w-[4.6rem] shrink-0 text-[13px] text-muted sm:w-24">{isSr ? "Kada" : "When"}</span>
+                <span class="flex min-w-0 flex-1 items-center justify-end gap-2 text-right text-[15px] font-semibold text-ink"><span id="wc-row-when" class="truncate">{isSr ? "7 dana" : "7 days"}</span></span>
+                <span aria-hidden="true" class="shrink-0 text-xl leading-none text-sand-300">›</span>
+              </button>
+              <button type="button" data-open-sheet="who" aria-haspopup="dialog" class="flex w-full min-h-[3.75rem] cursor-pointer items-center gap-3 px-4 py-3 text-left transition hover:bg-paper focus-visible:bg-paper focus-visible:outline-none">
+                <span class="w-[4.6rem] shrink-0 text-[13px] text-muted sm:w-24">{isSr ? "Ko putuje" : "Who"}</span>
+                <span class="flex min-w-0 flex-1 items-center justify-end gap-2 text-right text-[15px] font-semibold text-ink"><span id="wc-row-who" class="truncate">{isSr ? "Nas dvoje" : "Two of us"}</span></span>
+                <span aria-hidden="true" class="shrink-0 text-xl leading-none text-sand-300">›</span>
+              </button>
+              <button type="button" data-open-sheet="style" aria-haspopup="dialog" class="flex w-full min-h-[3.75rem] cursor-pointer items-center gap-3 px-4 py-3 text-left transition hover:bg-paper focus-visible:bg-paper focus-visible:outline-none">
+                <span class="w-[4.6rem] shrink-0 text-[13px] text-muted sm:w-24">{isSr ? "Stil" : "Style"}</span>
+                <span class="flex min-w-0 flex-1 items-center justify-end gap-2 text-right text-[15px] font-semibold text-ink"><span id="wc-row-style" class="truncate">{initialDest.tiers[1].label}</span></span>
+                <span aria-hidden="true" class="shrink-0 text-xl leading-none text-sand-300">›</span>
+              </button>
+            </div>
 
               <!-- FLOATING SEARCH POPOVER (Zero layout push-down!) -->
               <div
                 id="wc-route-drawer"
                 role="dialog"
-                aria-modal="false"
-                class="wc-mobile-popover absolute left-0 right-0 top-full z-30 mt-2 hidden rounded-2xl border border-teal/40 bg-white p-4 shadow-[0_26px_60px_-18px_rgba(27,36,40,0.34)]"
+                aria-modal="true"
+                class="hidden rounded-2xl border border-teal/40 bg-white p-4 shadow-[0_26px_60px_-18px_rgba(27,36,40,0.34)]"
               >
                 <div class="flex items-center justify-between gap-2">
                   <p id="wc-drawer-title" class="font-mono text-xs font-bold uppercase tracking-wider text-teal-deep">
@@ -509,6 +464,16 @@ const durationPresets = [3, 5, 7, 10, 14];
                     {isSr ? "Tražim..." : "Searching..."}
                   </span>
                 </div>
+
+                <!-- Origin mode only: no-flight option (car / bus / train) -->
+                <button
+                  type="button"
+                  id="wc-mode-overland"
+                  class="mt-3 hidden w-full cursor-pointer items-center gap-2 rounded-xl border border-dashed border-sand-300 bg-paper/70 px-3.5 py-3 text-left text-[13px] font-semibold text-ink transition hover:border-teal hover:bg-teal-soft"
+                >
+                  <span aria-hidden="true">🚗</span>
+                  <span>{isSr ? "Ne letim · idem kolima, busom ili vozom" : "Not flying · going by car, bus or train"}</span>
+                </button>
 
                 <!-- Quick-Pick Curated Guide Chips (Destination mode only, single-row swipe on mobile) -->
                 <div id="wc-drawer-guides" class="mt-3 hidden">
@@ -575,70 +540,24 @@ const durationPresets = [3, 5, 7, 10, 14];
                   </div>
                 </details>
               </div>
-            </div>
 
-            <!-- COMPACT FLIGHT ESTIMATE LINE + MINI AVIASALES LINK -->
-            <div
-              id="wc-top-flight-info"
-              class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sand-200/90 bg-paper/80 px-3 py-2 text-xs sm:px-3.5"
-            >
-              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span class="font-medium text-muted">
-                  <span class="sm:hidden">{isSr ? "✈ Let:" : "✈ Flight:"}</span>
-                  <span class="hidden sm:inline">{isSr ? "Povratni let:" : "Return flight:"}</span>
-                </span>
-                <strong id="wc-top-price-text" class="font-mono font-bold text-ink">
-                  {isSr ? "~130 € / os." : "~€130 / person"}
-                </strong>
-                <span
-                  id="wc-live-fare-badge"
-                  class="hidden rounded-full bg-teal-soft px-2 py-0.5 font-mono text-[10px] font-bold text-teal-deep"
-                >
-                  {isSr ? "✓ Aktuelna" : "✓ Live"}
-                </span>
-              </div>
-              <a
-                id="wc-top-flight-link"
-                href={initialPrimaryFlightHref}
-                target="_blank"
-                rel={AFFILIATE_REL}
-                data-aff-partner={initialPrimaryPartner}
-                data-aff-dest={`${initialDepAirport.iata}-${initialArrAirport.iata}`}
-                class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-terra/30 bg-terra-soft/80 px-2.5 py-1 text-[11px] font-bold text-terra-deep transition hover:border-teal hover:bg-teal hover:text-white sm:text-[11.5px]"
-              >
-                <span class="hidden sm:inline">{isSr ? "Pogledaj let · " : "View flight · "}</span>
-                <span id="wc-top-flight-link-label">
-                  {eskyActive ? "eSky" : "Aviasales"}
-                </span>
-                <span aria-hidden="true" class="font-mono text-[11px]">↗</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- STEP 02: WHEN & WHO -->
-          <div class="mt-6 border-t border-sand-200/80 pt-6">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-teal-soft font-mono text-[11px] font-bold text-teal-deep">
-                  02
-                </span>
-                <h2 class="text-[15px] font-semibold text-ink sm:text-base">
-                  {isSr ? "Kada i ko putuje?" : "When, and who's going?"}
-                </h2>
+            <!-- SHEET: when + how long -->
+            <div data-sheet="when" role="dialog" aria-modal="true" aria-label={isSr ? "Datum i trajanje" : "Dates and length"} class="wc-sheet hidden">
+              <div class="mx-auto mb-3 h-1 w-10 rounded-full bg-sand-300 sm:hidden" aria-hidden="true"></div>
+              <div class="flex items-start justify-between gap-3">
+                <p class="font-serif text-xl font-semibold leading-snug text-ink">{isSr ? "Kada putuješ i koliko ostaješ?" : "When do you go, and for how long?"}</p>
+                <button type="button" data-sheet-close aria-label={isSr ? "Zatvori" : "Close"} class="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-sand-200 text-sm font-bold text-muted transition hover:border-ink hover:text-ink">✕</button>
               </div>
               <span
                 id="wc-season-badge"
-                class="rounded-full bg-teal-soft px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-teal-deep"
+                class="mt-2 inline-block rounded-full bg-teal-soft px-2.5 py-1 text-[11px] font-semibold text-teal-deep"
               >
-                {isSr ? "Predsezona" : "Shoulder"}
+                {isSr ? "Uobičajene cene" : "Normal prices"}
               </span>
-            </div>
-
-            <div class="mt-3.5 grid gap-3.5 sm:grid-cols-2">
               <!-- Dates & Duration Card -->
-              <div class="min-w-0 rounded-2xl border border-sand-200/80 bg-paper/65 p-3.5 sm:p-4">
+              <div class="mt-3 min-w-0">
                 <div class="flex items-center justify-between gap-2">
-                  <label for="wc-calc-date" class="text-xs font-semibold text-ink">
+                  <label for="wc-calc-date" class="text-[13px] font-semibold text-ink">
                     {isSr ? "Datum polaska" : "Departure date"}
                   </label>
                   <span id="wc-return-label" class="font-mono text-[11px] text-muted"></span>
@@ -648,13 +567,13 @@ const durationPresets = [3, 5, 7, 10, 14];
                   id="wc-calc-date"
                   type="date"
                   value={defaultDates.checkin}
-                  class="mt-2 block w-full min-w-0 max-w-full appearance-none rounded-xl border border-sand-200 bg-white px-3 py-2 font-mono text-xs font-bold text-ink focus:border-teal focus:outline-none"
+                  class="mt-2 block w-full min-w-0 max-w-full appearance-none rounded-xl border border-sand-300 bg-white px-3 py-3 text-base font-semibold text-ink focus:border-teal focus:outline-none"
                 />
 
                 <!-- Duration Stepper + Quick Presets -->
                 <div class="mt-3.5 flex items-center justify-between gap-2">
-                  <span class="text-xs font-semibold text-ink">
-                    {isSr ? "Trajanje" : "Duration"}
+                  <span class="text-[13px] font-semibold text-ink">
+                    {isSr ? "Koliko dana" : "How many days"}
                   </span>
                   <div class="inline-flex items-center rounded-xl border border-sand-200 bg-white p-0.5">
                     <button
@@ -700,11 +619,21 @@ const durationPresets = [3, 5, 7, 10, 14];
 
               </div>
 
+              <button type="button" data-sheet-close class="mt-5 w-full cursor-pointer rounded-2xl bg-teal px-4 py-3.5 text-[15px] font-bold text-white transition hover:bg-teal-deep">{isSr ? "Gotovo" : "Done"}</button>
+            </div>
+
+            <!-- SHEET: who is going -->
+            <div data-sheet="who" role="dialog" aria-modal="true" aria-label={isSr ? "Ko putuje" : "Who is going"} class="wc-sheet hidden">
+              <div class="mx-auto mb-3 h-1 w-10 rounded-full bg-sand-300 sm:hidden" aria-hidden="true"></div>
+              <div class="flex items-start justify-between gap-3">
+                <p class="font-serif text-xl font-semibold leading-snug text-ink">{isSr ? "Ko putuje?" : "Who is going?"}</p>
+                <button type="button" data-sheet-close aria-label={isSr ? "Zatvori" : "Close"} class="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-sand-200 text-sm font-bold text-muted transition hover:border-ink hover:text-ink">✕</button>
+              </div>
               <!-- Travelers & Room-Sharing Card -->
-              <div class="flex flex-col justify-between rounded-2xl border border-sand-200/80 bg-paper/65 p-4">
+              <div class="mt-3 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-semibold text-ink">
+                    <span class="text-[13px] font-semibold text-ink">
                       {isSr ? "Broj putnika" : "Travelers"}
                     </span>
                     <span id="wc-people-summary" class="font-mono text-[11px] text-muted">
@@ -751,31 +680,23 @@ const durationPresets = [3, 5, 7, 10, 14];
                   {isSr ? "Solo putnik · obračun za 1 osobu" : "Solo traveler · single-person rates"}
                 </div>
               </div>
+              <button type="button" data-sheet-close class="mt-5 w-full cursor-pointer rounded-2xl bg-teal px-4 py-3.5 text-[15px] font-bold text-white transition hover:bg-teal-deep">{isSr ? "Gotovo" : "Done"}</button>
             </div>
-          </div>
 
-          <!-- STEP 03: TRAVEL STYLE (With Clear Human Descriptions!) -->
-          <div class="mt-6 border-t border-sand-200/80 pt-6">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-teal-soft font-mono text-[11px] font-bold text-teal-deep">
-                  03
-                </span>
-                <h2 class="text-[15px] font-semibold text-ink sm:text-base">
-                  {isSr ? "Kako voliš da putuješ?" : "How do you like to travel?"}
-                </h2>
+            <!-- SHEET: travel style -->
+            <div data-sheet="style" role="dialog" aria-modal="true" aria-label={isSr ? "Stil putovanja" : "Travel style"} class="wc-sheet hidden">
+              <div class="mx-auto mb-3 h-1 w-10 rounded-full bg-sand-300 sm:hidden" aria-hidden="true"></div>
+              <div class="flex items-start justify-between gap-3">
+                <p class="font-serif text-xl font-semibold leading-snug text-ink">{isSr ? "Kako voliš da putuješ?" : "How do you like to travel?"}</p>
+                <button type="button" data-sheet-close aria-label={isSr ? "Zatvori" : "Close"} class="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-sand-200 text-sm font-bold text-muted transition hover:border-ink hover:text-ink">✕</button>
               </div>
-              <span class="hidden text-[11px] text-muted sm:inline">
-                {isSr ? "Dnevni prosek po osobi (bez leta)" : "Daily ground cost / person"}
-              </span>
-            </div>
-
-            <div class="mt-3.5 grid gap-2.5 sm:grid-cols-3" id="wc-calc-tiers">
+              <p class="mt-1 text-[13px] text-muted">{isSr ? "Cena je dnevni prosek po osobi, bez leta." : "Price is the daily average per person, without flights."}</p>
+            <div class="mt-3 grid gap-2.5" id="wc-calc-tiers">
               {[0, 1, 2].map((idx) => (
                 <button
                   type="button"
                   data-tier-idx={idx}
-                  class={`group flex cursor-pointer items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition sm:flex-col sm:items-start sm:justify-between ${
+                  class={`group flex cursor-pointer items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition ${
                     idx === 1
                       ? "border-teal bg-teal text-white shadow-xs"
                       : "border-sand-200 bg-paper/65 text-ink hover:border-teal/55 hover:bg-white"
@@ -806,78 +727,50 @@ const durationPresets = [3, 5, 7, 10, 14];
                   </div>
                   <span
                     data-tier-price
-                    class={`shrink-0 font-mono text-sm font-bold sm:mt-2 ${
+                    class={`shrink-0 font-mono text-sm font-bold ${
                       idx === 1 ? "text-white" : "text-teal-deep"
                     }`}
                   ></span>
                 </button>
               ))}
             </div>
+            </div>
           </div>
+          <div id="wc-sheet-backdrop" class="fixed inset-0 z-[65] hidden bg-ink/45" aria-hidden="true"></div>
         </div>
 
-        <!-- RIGHT PANEL: COHESIVE TRIP RECEIPT LEDGER -->
-        <div id="wc-receipt-panel" class="min-w-0 scroll-mt-24 lg:col-span-5">
-          <div class="sticky top-24 rounded-[2rem] border border-sand-200 bg-cream journal-dots p-4 shadow-[0_24px_56px_-32px_rgba(31,42,40,0.28)] sm:p-7">
-            <!-- Receipt Top Bar: Label + Total/Per-Person Toggle + Copy -->
+        <!-- DETAILED RECEIPT: itemized, editable, below the rows on phones -->
+        <div id="wc-receipt-panel" class="min-w-0 scroll-mt-24 lg:col-span-5 lg:col-start-8 lg:row-start-2">
+          <div class="rounded-[2rem] border border-sand-200 bg-cream journal-dots p-4 shadow-[0_24px_56px_-32px_rgba(31,42,40,0.28)] sm:p-6">
             <div class="flex items-center justify-between gap-1.5">
               <p class="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-terra sm:text-[11px] sm:tracking-[0.16em]">
-                {isSr ? "✦ Putni račun" : "✦ Trip Receipt"}
+                {isSr ? "✦ Detaljan račun" : "✦ Detailed receipt"}
               </p>
+              <button
+                type="button"
+                id="wc-rec-copy"
+                data-label={isSr ? "Kopiraj link" : "Copy link"}
+                data-copied={isSr ? "Kopirano!" : "Copied!"}
+                class="cursor-pointer rounded-full border border-sand-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-ink transition hover:border-teal hover:text-teal-deep"
+              >
+                {isSr ? "Kopiraj link" : "Copy link"}
+              </button>
+            </div>
+            <p id="wc-rec-subtitle" class="mt-1 text-xs text-muted"></p>
 
-              <div class="flex shrink-0 items-center gap-1 sm:gap-1.5">
-                <button
-                  type="button"
-                  id="wc-rec-copy"
-                  data-label={isSr ? "Kopiraj link" : "Copy link"}
-                  data-copied={isSr ? "Kopirano!" : "Copied!"}
-                  class="cursor-pointer rounded-full border border-sand-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-ink transition hover:border-teal hover:text-teal-deep"
-                >
-                  {isSr ? "Kopiraj link" : "Copy link"}
-                </button>
+            <!-- Where the money goes -->
+            <div class="mt-3 rounded-2xl border border-sand-200 bg-white p-4">
+              <p class="text-[13px] font-semibold text-ink">{isSr ? "Na šta odlazi novac" : "Where the money goes"}</p>
+              <div class="mt-2 flex h-3 overflow-hidden rounded-full bg-sand-200" aria-hidden="true">
+                <span id="wc-bar-flight" class="h-full bg-terra transition-all duration-300"></span>
+                <span id="wc-bar-stay" class="h-full bg-teal transition-all duration-300"></span>
+                <span id="wc-bar-food" class="h-full bg-honey transition-all duration-300"></span>
+                <span id="wc-bar-other" class="h-full bg-sand-300 transition-all duration-300"></span>
               </div>
+              <p id="wc-bar-legend" class="mt-2 text-xs leading-relaxed text-muted"></p>
             </div>
 
-            <!-- Route Header -->
-            <h2 id="wc-rec-title" class="mt-3 flex flex-wrap items-center gap-2 font-serif text-2xl font-semibold text-ink">
-              <span>{initialDepAirport.city.split("(")[0].trim()} → {initialDest.name.split("(")[0].trim()}</span>
-            </h2>
-            <p id="wc-rec-subtitle" class="mt-0.5 text-xs text-muted"></p>
-
-            <!-- Unified White Receipt Paper Sheet (Hero Total + Dashed Itemized Ledger) -->
-            <div class="mt-4 overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-2xs">
-              <!-- Hero Figure Block -->
-              <div class="bg-[linear-gradient(180deg,#ffffff_0%,#faf7f2_100%)] p-5">
-                <div class="flex items-start justify-between gap-2">
-                  <p id="wc-rec-hero-label" class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-muted">
-                    {isSr ? "Ukupno za 2 putnika" : "Estimated total · 2 travelers"}
-                  </p>
-                  <div class="flex shrink-0 items-center gap-1.5">
-                    <span
-                      id="wc-edited-badge"
-                      class="hidden rounded-full bg-terra-soft px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase text-terra-deep"
-                    >
-                      {isSr ? "Prilagođeno" : "Custom"}
-                    </span>
-                  </div>
-                </div>
-
-                <p id="wc-rec-grand" class="mt-1 font-serif text-4xl font-bold tracking-tight text-teal-deep sm:text-5xl">
-                  €0
-                </p>
-
-                <div class="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-dashed border-sand-300 pt-2.5 text-xs text-muted">
-                  <span id="wc-rec-secondary-wrap">
-                    <span id="wc-rec-secondary-label">{isSr ? "Po osobi:" : "Per person:"}</span>{" "}
-                    <strong id="wc-rec-per-person" class="font-mono text-ink">€0</strong>
-                  </span>
-                  <span>
-                    {isSr ? "Dnevno na licu mesta:" : "Daily spend there:"}{" "}
-                    <strong id="wc-rec-daily" class="font-mono text-terra">€0</strong>
-                  </span>
-                </div>
-              </div>
-
+            <div class="mt-3 overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-2xs">
               <!-- Inline Edit Bar Header -->
               <div class="flex items-center justify-between gap-2 border-y border-sand-200/80 bg-paper/75 px-3.5 py-2 sm:px-4">
                 <span id="wc-ledger-hint" class="min-w-0 text-[11px] font-medium leading-snug text-muted">
@@ -1295,28 +1188,87 @@ const durationPresets = [3, 5, 7, 10, 14];
           </table>
         </div>
         <style>
+          /* City search: centred dialog on desktop, full-screen sheet on phones */
+          #wc-route-drawer {
+            position: fixed;
+            z-index: 70;
+            left: 0;
+            right: 0;
+            top: 8vh;
+            margin: 0 auto;
+            width: min(38rem, calc(100vw - 2rem));
+            max-height: 84vh;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            background: #ffffff;
+            animation: wcSheetIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          }
+          /* Option sheets (when / who / style): centred dialog on desktop, bottom sheet on phones */
+          .wc-sheet {
+            position: fixed;
+            z-index: 70;
+            left: 0;
+            right: 0;
+            top: 12vh;
+            margin: 0 auto;
+            width: min(32rem, calc(100vw - 2rem));
+            max-height: 80vh;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            background: #ffffff;
+            border-radius: 1.6rem;
+            padding: 1.25rem;
+            box-shadow: 0 30px 70px -20px rgba(27, 36, 40, 0.45);
+            animation: wcSheetIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          }
+          @keyframes wcSheetIn {
+            0% {
+              opacity: 0;
+              transform: translateY(14px);
+            }
+            100% {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+          :global(html.wc-calc-sheet-open),
+          :global(html.wc-calc-sheet-open body) {
+            overflow: hidden;
+          }
+          :global(html.wc-calc-sheet-open) #wc-mobile-bar {
+            display: none;
+          }
           @media (max-width: 639px) {
-            /* Phone: city search opens as a full-screen sheet instead of a popover below the fold */
             #wc-route-drawer {
-              position: fixed;
               inset: 0;
-              z-index: 70;
+              top: 0;
+              width: auto;
+              max-height: none;
               margin: 0;
               border: 0;
               border-radius: 0;
-              overflow-y: auto;
-              overscroll-behavior: contain;
               padding: max(1rem, env(safe-area-inset-top)) 1rem max(1.25rem, env(safe-area-inset-bottom));
             }
             #wc-route-drawer #wc-route-results {
               max-height: none;
             }
-            :global(html.wc-calc-sheet-open),
-            :global(html.wc-calc-sheet-open body) {
-              overflow: hidden;
+            .wc-sheet {
+              top: auto;
+              bottom: 0;
+              width: 100%;
+              max-height: 88vh;
+              border-radius: 1.6rem 1.6rem 0 0;
+              padding: 0.75rem 1rem max(1.25rem, env(safe-area-inset-bottom));
             }
-            :global(html.wc-calc-sheet-open) #wc-mobile-bar {
-              display: none;
+            @keyframes wcSheetIn {
+              0% {
+                opacity: 1;
+                transform: translateY(18px);
+              }
+              100% {
+                opacity: 1;
+                transform: translateY(0);
+              }
             }
           }
           .wc-route-search::-webkit-search-cancel-button {
@@ -1436,11 +1388,11 @@ const durationPresets = [3, 5, 7, 10, 14];
         </div>
       </div>
       <a
-        href="#wc-receipt-panel"
+        href="#wc-answer"
         id="wc-mob-jump"
         class="shrink-0 rounded-xl bg-teal px-3.5 py-2 text-xs font-bold text-white shadow-2xs transition active:scale-95 hover:bg-terra"
       >
-        {isSr ? "Putni račun" : "See receipt"} <span id="wc-mob-arrow" aria-hidden="true">↓</span>
+        {isSr ? "Promeni" : "Change"} <span aria-hidden="true">↑</span>
       </a>
     </div>
   </div>
@@ -1663,6 +1615,49 @@ const durationPresets = [3, 5, 7, 10, 14];
       const unitDayEls = root.querySelectorAll("[data-unit-day]");
       const benchKickerEl = document.getElementById("wc-bench-kicker");
       const benchCells = document.querySelectorAll("[data-bench-eur]");
+
+      // Variant B: answer card, settings rows, money bar, option sheets
+      const answerCard = document.getElementById("wc-answer");
+      const ansMeta = document.getElementById("wc-ans-meta");
+      const ansLabel = document.getElementById("wc-ans-label");
+      const ansTotal = document.getElementById("wc-ans-total");
+      const ansSub = document.getElementById("wc-ans-sub");
+      const ansFlight = document.getElementById("wc-ans-flight");
+      const ansFlightsEl = document.getElementById("wc-ans-flights");
+      const ansStayEl = document.getElementById("wc-ans-stay");
+      const rowWhenEl = document.getElementById("wc-row-when");
+      const rowWhoEl = document.getElementById("wc-row-who");
+      const rowStyleEl = document.getElementById("wc-row-style");
+      const barFlight = document.getElementById("wc-bar-flight");
+      const barStay = document.getElementById("wc-bar-stay");
+      const barFood = document.getElementById("wc-bar-food");
+      const barOther = document.getElementById("wc-bar-other");
+      const barLegend = document.getElementById("wc-bar-legend");
+      const sheetBackdrop = document.getElementById("wc-sheet-backdrop");
+      const sheetEls = root.querySelectorAll("[data-sheet]");
+      let openSheet = null;
+      let sheetOpener = null;
+
+      const syncOverlay = () => {
+        const anyOpen = Boolean(openSheet || drawerMode);
+        if (sheetBackdrop) sheetBackdrop.classList.toggle("hidden", !anyOpen);
+        document.documentElement.classList.toggle("wc-calc-sheet-open", anyOpen);
+      };
+
+      const setSheet = (name, opener) => {
+        const wasOpen = openSheet;
+        openSheet = name || null;
+        sheetEls.forEach((el) => el.classList.toggle("hidden", el.getAttribute("data-sheet") !== openSheet));
+        syncOverlay();
+        if (openSheet) {
+          sheetOpener = opener || null;
+          const target = root.querySelector(`[data-sheet="${openSheet}"] [data-sheet-close]`);
+          if (target) setTimeout(() => target.focus({ preventScroll: true }), 30);
+        } else if (wasOpen && sheetOpener) {
+          sheetOpener.focus({ preventScroll: true });
+          sheetOpener = null;
+        }
+      };
 
       const SR_MONTHS = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "avg", "sep", "okt", "nov", "dec"];
       const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -2045,28 +2040,20 @@ const durationPresets = [3, 5, 7, 10, 14];
       };
 
       const setDrawerMode = (mode) => {
+        if (mode && openSheet) {
+          openSheet = null;
+          sheetEls.forEach((el) => el.classList.add("hidden"));
+        }
         drawerMode = mode;
         const isOpen = Boolean(mode);
         if (routeDrawer) routeDrawer.classList.toggle("hidden", !isOpen);
-        document.documentElement.classList.toggle("wc-calc-sheet-open", isOpen && window.innerWidth < 640);
-        if (openOriginBtn) {
-          const activeOrig = mode === "origin";
-          openOriginBtn.setAttribute("aria-expanded", String(activeOrig));
-          openOriginBtn.classList.toggle("border-teal", activeOrig);
-          openOriginBtn.classList.toggle("border-sand-200", !activeOrig);
-          openOriginBtn.classList.toggle("bg-white", activeOrig);
-          openOriginBtn.classList.toggle("ring-2", activeOrig);
-          openOriginBtn.classList.toggle("ring-teal/15", activeOrig);
+        if (modeOverlandBtn) {
+          modeOverlandBtn.classList.toggle("hidden", mode !== "origin");
+          modeOverlandBtn.classList.toggle("flex", mode === "origin");
         }
-        if (openDestBtn) {
-          const activeDest = mode === "dest";
-          openDestBtn.setAttribute("aria-expanded", String(activeDest));
-          openDestBtn.classList.toggle("border-teal", activeDest);
-          openDestBtn.classList.toggle("border-sand-200", !activeDest);
-          openDestBtn.classList.toggle("bg-white", activeDest);
-          openDestBtn.classList.toggle("ring-2", activeDest);
-          openDestBtn.classList.toggle("ring-teal/15", activeDest);
-        }
+        syncOverlay();
+        if (openOriginBtn) openOriginBtn.setAttribute("aria-expanded", String(mode === "origin"));
+        if (openDestBtn) openDestBtn.setAttribute("aria-expanded", String(mode === "dest"));
         if (customBox) {
           customBox.classList.toggle("hidden", mode !== "dest");
         }
@@ -2131,7 +2118,7 @@ const durationPresets = [3, 5, 7, 10, 14];
         }
         routeResultsBox.innerHTML = items
           .map((a, idx) => {
-            const selected = a.iata === activeCode;
+            const selected = !noFlightMode && a.iata === activeCode;
             return `<button type="button" data-pick-air="${idx}" class="flex min-w-0 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition ${
               selected
                 ? "border-teal bg-teal-soft text-teal-deep"
@@ -2431,27 +2418,20 @@ const durationPresets = [3, 5, 7, 10, 14];
         const destCityShort = shortName(dest.name);
         const humanRange = `${fmtHumanDate(dates.checkin)} – ${fmtHumanDate(dates.checkout)}`;
 
-        // 1. Transport Mode Segmented Switch + Adaptive Route Grid
-        if (modeFlightBtn && modeOverlandBtn) {
-          modeFlightBtn.setAttribute("aria-pressed", String(!noFlightMode));
+        if (modeOverlandBtn) {
           modeOverlandBtn.setAttribute("aria-pressed", String(noFlightMode));
-          modeFlightBtn.className = !noFlightMode
-            ? "inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-3 py-2 text-ink shadow-2xs transition sm:px-3.5 sm:py-1.5"
-            : "inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-muted transition hover:text-ink sm:px-3.5 sm:py-1.5";
-          modeOverlandBtn.className = noFlightMode
-            ? "inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-3 py-2 text-ink shadow-2xs transition sm:px-3.5 sm:py-1.5"
-            : "inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-muted transition hover:text-ink sm:px-3.5 sm:py-1.5";
+          modeOverlandBtn.classList.toggle("border-teal", noFlightMode);
+          modeOverlandBtn.classList.toggle("bg-teal-soft", noFlightMode);
+          modeOverlandBtn.classList.toggle("text-teal-deep", noFlightMode);
+          modeOverlandBtn.classList.toggle("border-sand-300", !noFlightMode);
+          modeOverlandBtn.classList.toggle("bg-paper/70", !noFlightMode);
+          modeOverlandBtn.classList.toggle("text-ink", !noFlightMode);
         }
 
-        // Collapse FROM + Swap cleanly when No Flight mode is selected!
-        if (openOriginBtn) openOriginBtn.classList.toggle("hidden", noFlightMode);
-        if (swapAirportsBtn) swapAirportsBtn.classList.toggle("hidden", noFlightMode);
+        // Origin row stays visible in no-flight mode (it shows "No flight" and reopens the picker)
         if (routeGridEl) {
           routeGridEl.classList.toggle("sm:grid-cols-2", !noFlightMode);
           routeGridEl.classList.toggle("sm:grid-cols-1", noFlightMode);
-        }
-        if (openDestBtn) {
-          openDestBtn.classList.toggle("sm:pl-7", !noFlightMode);
         }
 
         const depCc = depAirport?.countryCode || "";
@@ -2460,6 +2440,11 @@ const durationPresets = [3, 5, 7, 10, 14];
         if (destFlagWrap) destFlagWrap.innerHTML = flagHtml(destCc, "h-5 w-5");
         if (depIataEl) depIataEl.textContent = origCode;
         if (depCityEl) depCityEl.textContent = origCityShort;
+        if (noFlightMode) {
+          if (depCityEl) depCityEl.textContent = lang === "sr" ? "Bez leta · kolima/busom" : "No flight · car/bus/train";
+          if (depIataEl) depIataEl.textContent = "";
+          if (depFlagWrap) depFlagWrap.innerHTML = '<span aria-hidden="true">🚗</span>';
+        }
         if (depSubEl) {
           depSubEl.textContent = depAirport.country
             ? `${depAirport.airportName} · ${depAirport.country}`
@@ -2557,7 +2542,7 @@ const durationPresets = [3, 5, 7, 10, 14];
           if (nameEl) nameEl.textContent = tData.label;
           if (priceEl) {
             priceEl.textContent = lang === "sr" ? `${fmt(daily)}/dan` : `${fmt(daily)}/day`;
-            priceEl.className = `shrink-0 font-mono text-sm font-bold sm:mt-2 ${active ? "text-white" : "text-teal-deep"}`;
+            priceEl.className = `shrink-0 font-mono text-sm font-bold ${active ? "text-white" : "text-teal-deep"}`;
           }
           if (descEl) {
             descEl.className = `mt-1 text-[11px] leading-snug ${active ? "text-white/85" : "text-muted"}`;
@@ -2568,8 +2553,8 @@ const durationPresets = [3, 5, 7, 10, 14];
             }`;
           }
           btn.className = active
-            ? "group flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-teal bg-teal p-3.5 text-left text-white shadow-xs transition sm:flex-col sm:items-start sm:justify-between"
-            : "group flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-sand-200 bg-paper/65 p-3.5 text-left text-ink transition hover:border-teal/55 hover:bg-white sm:flex-col sm:items-start sm:justify-between";
+            ? "group flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-teal bg-teal p-3.5 text-left text-white shadow-xs transition"
+            : "group flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-sand-200 bg-paper/65 p-3.5 text-left text-ink transition hover:border-teal/55 hover:bg-white";
         });
 
         destBtns.forEach((btn) => {
@@ -2872,6 +2857,78 @@ const durationPresets = [3, 5, 7, 10, 14];
           affAltNameEl.textContent = altFlightName;
         }
 
+        // 4b. Variant B: answer card + settings rows + money bar
+        const isSrL = lang === "sr";
+        const bookingHref = `https://www.booking.com/searchresults.html?${bookParams.toString()}`;
+        const flightsHidden = Boolean(noFlightMode || sameAirport);
+        if (ansMeta) {
+          ansMeta.textContent = `${noFlightMode ? destCityShort : `${origCityShort} → ${destCityShort}`} · ${fmtDays(days)} · ${fmtTravelers(people)}`;
+        }
+        if (ansLabel) {
+          ansLabel.textContent =
+            people === 1
+              ? isSrL
+                ? "Ukupno za tebe"
+                : "Your total"
+              : isSrL
+                ? `Ukupno za ${people} osobe`
+                : `Total for ${people} people`;
+        }
+        if (ansTotal) ansTotal.textContent = fmt(grandTotal);
+        if (ansSub) {
+          ansSub.textContent =
+            people > 1
+              ? isSrL
+                ? `${fmt(perPerson)} po osobi · ${fmt(dailyPerPerson)} dnevno na licu mesta`
+                : `${fmt(perPerson)} per person · ${fmt(dailyPerPerson)} a day there`
+              : isSrL
+                ? `${fmt(dailyPerPerson)} dnevno na licu mesta`
+                : `${fmt(dailyPerPerson)} a day there`;
+        }
+        if (ansFlight) {
+          ansFlight.classList.toggle("hidden", flightsHidden);
+          ansFlight.textContent = isSrL
+            ? `✈ Povratni let ~${fmt(effectiveFlightPp)} po osobi · ${usingLiveFare ? "aktuelna cena" : "procena"}`
+            : `✈ Return flight ~${fmt(effectiveFlightPp)} per person · ${usingLiveFare ? "live fare" : "estimate"}`;
+        }
+        if (ansFlightsEl) {
+          ansFlightsEl.classList.toggle("hidden", flightsHidden);
+          ansFlightsEl.classList.toggle("flex", !flightsHidden);
+          ansFlightsEl.setAttribute("href", primaryFlightHref);
+          ansFlightsEl.setAttribute("data-aff-partner", primaryPartner);
+          ansFlightsEl.setAttribute("data-aff-dest", `${origCode}-${destCode}`);
+        }
+        if (ansStayEl) {
+          ansStayEl.setAttribute("href", bookingHref);
+          ansStayEl.setAttribute("data-aff-dest", dest.id);
+          ansStayEl.classList.toggle("col-span-2", flightsHidden);
+        }
+        if (rowWhenEl) rowWhenEl.textContent = `${fmtHumanDate(dates.checkin)} · ${fmtDays(days)}`;
+        if (rowWhoEl) {
+          const whoBase = isSrL
+            ? ["Sam/a", "Nas dvoje", "Nas troje", "Nas četvoro"][people - 1] || fmtTravelers(people)
+            : ["Just me", "Two of us", "Three of us", "Four of us"][people - 1] || fmtTravelers(people);
+          rowWhoEl.textContent =
+            people > 1 && shareRoom ? `${whoBase} · ${isSrL ? "delimo sobu" : "sharing a room"}` : whoBase;
+        }
+        if (rowStyleEl) {
+          rowStyleEl.textContent = `${manualPrices ? (isSrL ? "Prilagođeno" : "Custom") : tier.label} · ${fmt(dailyPerPerson)}${isSrL ? "/dan" : "/day"}`;
+        }
+        const otherTotal = transportTotal + funTotal;
+        const pct = (v) => (grandTotal > 0 ? `${Math.max(0, (v / grandTotal) * 100).toFixed(1)}%` : "0%");
+        if (barFlight) barFlight.style.width = pct(flightsTotal);
+        if (barStay) barStay.style.width = pct(stayTotal);
+        if (barFood) barFood.style.width = pct(foodTotal);
+        if (barOther) barOther.style.width = pct(otherTotal);
+        if (barLegend) {
+          const parts = [];
+          if (flightsTotal > 0) parts.push(`${isSrL ? "Let" : "Flights"} ${fmt(flightsTotal)}`);
+          parts.push(`${isSrL ? "Smeštaj" : "Stay"} ${fmt(stayTotal)}`);
+          parts.push(`${isSrL ? "Hrana" : "Food"} ${fmt(foodTotal)}`);
+          parts.push(`${isSrL ? "Prevoz i izleti" : "Transport & sights"} ${fmt(otherTotal)}`);
+          barLegend.textContent = parts.join(" · ");
+        }
+
         // 5. Sticky Mobile Bottom Bar
         if (mobMeta) {
           mobMeta.textContent = `${destCityShort} · ${fmtDays(days)} · ${fmtTravelers(people)}`;
@@ -2906,7 +2963,10 @@ const durationPresets = [3, 5, 7, 10, 14];
 
       if (modeOverlandBtn) {
         modeOverlandBtn.addEventListener("click", () => {
-          if (noFlightMode) return;
+          if (noFlightMode) {
+            if (drawerMode === "origin") setDrawerMode(null);
+            return;
+          }
           noFlightMode = true;
           if (drawerMode === "origin") setDrawerMode(null);
           syncPriceInputs();
@@ -2940,10 +3000,27 @@ const durationPresets = [3, 5, 7, 10, 14];
 
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
-          if (drawerMode) setDrawerMode(null);
+          if (openSheet) setSheet(null);
+          else if (drawerMode) setDrawerMode(null);
           else if (ledgerEditOpen) setLedgerEditOpen(false);
         }
       });
+
+      root.querySelectorAll("[data-open-sheet]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setDrawerMode(null);
+          setSheet(btn.getAttribute("data-open-sheet"), btn);
+        });
+      });
+      root.querySelectorAll("[data-sheet-close]").forEach((btn) => {
+        btn.addEventListener("click", () => setSheet(null));
+      });
+      if (sheetBackdrop) {
+        sheetBackdrop.addEventListener("click", () => {
+          setSheet(null);
+          setDrawerMode(null);
+        });
+      }
 
       if (routeSearchInput) {
         routeSearchInput.addEventListener("input", () => renderDrawerResults(routeSearchInput.value));
@@ -3108,6 +3185,7 @@ const durationPresets = [3, 5, 7, 10, 14];
           manualPrices = null;
           syncPriceInputs();
           render();
+          if (openSheet === "style") setTimeout(() => setSheet(null), 180);
         });
       });
 
@@ -3219,7 +3297,7 @@ const durationPresets = [3, 5, 7, 10, 14];
         let receiptVisible = false;
         let pageReady = false;
         const consentEl = document.getElementById("wc-consent");
-        const mobArrow = document.getElementById("wc-mob-arrow");
+        const barVisibility = new Map();
 
         const syncMobileBar = () => {
           const consentOpen = Boolean(consentEl && !consentEl.hidden);
@@ -3233,16 +3311,15 @@ const durationPresets = [3, 5, 7, 10, 14];
 
         const io = new IntersectionObserver(
           (entries) => {
-            const last = entries[entries.length - 1];
-            receiptVisible = entries.some((entry) => entry.isIntersecting);
-            if (mobArrow && last && !last.isIntersecting) {
-              mobArrow.textContent = last.boundingClientRect.top < 0 ? "↑" : "↓";
-            }
+            // Bar shows only when neither the answer card nor the detailed receipt is on screen
+            entries.forEach((entry) => barVisibility.set(entry.target, entry.isIntersecting));
+            receiptVisible = [...barVisibility.values()].some(Boolean);
             syncMobileBar();
           },
           { threshold: 0.12 },
         );
         io.observe(receiptPanel);
+        if (answerCard) io.observe(answerCard);
 
         if (consentEl && "MutationObserver" in window) {
           const mo = new MutationObserver(syncMobileBar);
