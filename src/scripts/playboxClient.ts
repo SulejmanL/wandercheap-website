@@ -14,6 +14,21 @@ const box = document.getElementById("wc-playbox");
 
     const fmtEur = (n: number) => (isSr ? `${Math.round(n)} €` : `€${Math.round(n)}`);
 
+    // Phones: after a result expands a panel, gently bring its primary button into view
+    // (only if it landed below the fold; never scrolls on desktop or with reduced motion).
+    const revealOnPhone = (el: Element | null) => {
+      if (!el || window.innerWidth >= 640) return;
+      requestAnimationFrame(() => {
+        try {
+          const r = el.getBoundingClientRect();
+          const overflow = r.bottom - (window.innerHeight - 16);
+          if (overflow <= 0 || r.height === 0) return;
+          const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+          window.scrollBy({ top: Math.min(overflow, Math.max(0, r.top - 72)), behavior: reduced ? "auto" : "smooth" });
+        } catch {}
+      });
+    };
+
     // --- Tab switching ---
     const tabs = box.querySelectorAll("[data-pb-tab]");
     const panels = box.querySelectorAll("[data-pb-panel]");
@@ -187,9 +202,28 @@ const box = document.getElementById("wc-playbox");
       soundMuted = localStorage.getItem(MUTE_KEY) === "1";
     } catch {}
 
+    // --- Sound engine (Web Audio) ---
+    // Mobile rules learned the hard way:
+    // 1. iOS/WebKit only unlocks output if a buffer is STARTED synchronously inside the user gesture
+    //    (touchend / click / keydown). Doing it after `await resume()` is too late.
+    // 2. resume() can hang forever on iOS after an "interrupted" state (calls, lock screen, tab switch).
+    //    If it has not finished within RESUME_STUCK_MS, rebuild the context inside the next gesture.
+    // 3. The output device needs a few ms to wake up; sounds scheduled exactly at currentTime right after
+    //    resume lose their attack (or vanish entirely for 30 ms ticks). Schedule with a small lead.
+    const AudioCtor: typeof AudioContext | undefined =
+      typeof window !== "undefined" ? window.AudioContext || (window as any).webkitAudioContext : undefined;
+    const RESUME_STUCK_MS = 700;
+    const MAX_SOUND_WAIT_MS = 1200;
+    const LEAD_RUNNING = 0.012;
+    const LEAD_WAKE = 0.06;
+
     let audioCtx: AudioContext | null = null;
     let masterGain: GainNode | null = null;
-    let unlockedOnce = false;
+    let resumePending: Promise<void> | null = null;
+    // 0 = idle, >0 = resume() started at this performance.now(), -1 = last resume() rejected
+    let resumeStartedAt = 0;
+
+    const ctxState = (ctx: AudioContext | null) => (ctx ? (ctx.state as string) : "closed");
 
     const getAudioOut = (ctx: AudioContext): GainNode => {
       if (!masterGain || masterGain.context !== ctx) {
@@ -200,6 +234,7 @@ const box = document.getElementById("wc-playbox");
       return masterGain;
     };
 
+    // Must run synchronously inside a user gesture to unlock iOS/WebKit output
     const playSilentUnlock = (ctx: AudioContext) => {
       try {
         const buf = ctx.createBuffer(1, 1, 22050);
@@ -211,81 +246,128 @@ const box = document.getElementById("wc-playbox");
     };
 
     const createFreshContext = (): AudioContext | null => {
+      if (!AudioCtor) return null;
+      const old = audioCtx;
+      audioCtx = null;
+      masterGain = null;
+      resumePending = null;
+      resumeStartedAt = 0;
+      if (old && ctxState(old) !== "closed") {
+        try {
+          old.close().catch(() => {});
+        } catch {}
+      }
       try {
-        const Ctx = window.AudioContext || (window as any).webkitAudioContext;
-        if (!Ctx) return null;
-        audioCtx = new Ctx();
-        masterGain = null;
-        getAudioOut(audioCtx);
-        return audioCtx;
+        audioCtx = new AudioCtor({ latencyHint: "interactive" });
+      } catch {
+        try {
+          audioCtx = new AudioCtor();
+        } catch {
+          audioCtx = null;
+          return null;
+        }
+      }
+      getAudioOut(audioCtx);
+      return audioCtx;
+    };
+
+    // Call synchronously from every user gesture. Creates, unlocks and resumes the context.
+    const primeAudio = (): AudioContext | null => {
+      if (soundMuted || !AudioCtor) return null;
+      try {
+        let ctx = audioCtx;
+        const state = ctxState(ctx);
+        const stuck =
+          state !== "running" &&
+          (resumeStartedAt === -1 ||
+            (resumeStartedAt > 0 && performance.now() - resumeStartedAt > RESUME_STUCK_MS));
+        if (!ctx || state === "closed" || stuck) ctx = createFreshContext();
+        if (!ctx) return null;
+        if (ctxState(ctx) !== "running") {
+          playSilentUnlock(ctx);
+          if (!resumePending) {
+            const c = ctx;
+            resumeStartedAt = performance.now();
+            resumePending = c.resume().then(
+              () => {
+                if (audioCtx !== c) return;
+                resumePending = null;
+                resumeStartedAt = ctxState(c) === "running" ? 0 : -1;
+              },
+              () => {
+                if (audioCtx !== c) return;
+                resumePending = null;
+                resumeStartedAt = -1;
+              }
+            );
+          }
+        }
+        return ctx;
       } catch {
         return null;
       }
     };
 
-    const withAudio = (fn: (ctx: AudioContext, out: GainNode) => void) => {
+    // fn receives t0 (when to start, already including wake-up lead) and lateSec
+    // (how long the user waited for the context to wake, so timed sequences can skip ahead).
+    const withAudio = (fn: (ctx: AudioContext, out: GainNode, t0: number, lateSec: number) => void) => {
       if (soundMuted) return;
+      const ctx = primeAudio();
+      if (!ctx) return;
       try {
-        if (!audioCtx || audioCtx.state === "closed") {
-          if (!createFreshContext()) return;
+        if (ctxState(ctx) === "running") {
+          fn(ctx, getAudioOut(ctx), ctx.currentTime + LEAD_RUNNING, 0);
+          return;
         }
-        const ctx = audioCtx!;
-        // Handle both standard "suspended" AND iOS Safari WebKit "interrupted" states
-        if ((ctx.state as string) !== "running") {
-          ctx
-            .resume()
-            .then(() => {
-              if (!audioCtx || soundMuted) return;
-              if (!unlockedOnce) {
-                unlockedOnce = true;
-                playSilentUnlock(audioCtx);
-              }
-              fn(audioCtx, getAudioOut(audioCtx));
-            })
-            .catch(() => {
-              // Recover from iOS Safari stuck-interrupted AudioContext by recreating it inside user gesture
-              const fresh = createFreshContext();
-              if (!fresh) return;
-              fresh
-                .resume()
-                .then(() => {
-                  if (!soundMuted) {
-                    playSilentUnlock(fresh);
-                    fn(fresh, getAudioOut(fresh));
-                  }
-                })
-                .catch(() => {});
-            });
-        } else {
-          fn(ctx, getAudioOut(ctx));
-        }
+        const askedAt = performance.now();
+        let done = false;
+        const run = () => {
+          if (done) return;
+          if (soundMuted || audioCtx !== ctx || ctxState(ctx) !== "running") return;
+          done = true;
+          ctx.removeEventListener("statechange", run);
+          const late = performance.now() - askedAt;
+          if (late > MAX_SOUND_WAIT_MS) return;
+          try {
+            fn(ctx, getAudioOut(ctx), ctx.currentTime + LEAD_WAKE, late / 1000);
+          } catch {}
+        };
+        // Some WebKit builds flip state before/after the promise settles: listen to both
+        ctx.addEventListener("statechange", run);
+        (resumePending || Promise.resolve()).then(run, () => {});
+        setTimeout(() => ctx.removeEventListener("statechange", run), MAX_SOUND_WAIT_MS + 50);
       } catch {}
     };
 
-    // Keep iOS Safari WebKit AudioContext alive across tab switches, notifications, and screen locks
-    const keepAudioUnlocked = () => {
-      if (soundMuted) return;
-      try {
-        if (!audioCtx || audioCtx.state === "closed") {
-          createFreshContext();
-        }
-        if (audioCtx && (audioCtx.state as string) !== "running") {
-          audioCtx
-            .resume()
-            .then(() => {
-              if (audioCtx && !unlockedOnce) {
-                unlockedOnce = true;
-                playSilentUnlock(audioCtx);
-              }
-            })
-            .catch(() => {
-              createFreshContext();
-            });
-        }
-      } catch {}
+    const onGestureUnlock = () => {
+      primeAudio();
     };
-    box.addEventListener("touchend", keepAudioUnlocked, { passive: true });
-    box.addEventListener("click", keepAudioUnlocked, { passive: true });
+    box.addEventListener("touchend", onGestureUnlock, { passive: true });
+    box.addEventListener("click", onGestureUnlock, { passive: true });
+    box.addEventListener("keydown", onGestureUnlock, { passive: true });
+
+    // Suspend while hidden (battery + avoids the iOS "interrupted" trap); next tap resumes it
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState !== "hidden" || !audioCtx) return;
+      if (ctxState(audioCtx) === "running") {
+        try {
+          audioCtx.suspend().catch(() => {});
+        } catch {}
+      }
+      resumePending = null;
+      resumeStartedAt = 0;
+    });
+    // Back/forward cache restores a frozen context that often never produces sound again
+    window.addEventListener("pageshow", (e: PageTransitionEvent) => {
+      if (!e.persisted || !audioCtx) return;
+      try {
+        audioCtx.close().catch(() => {});
+      } catch {}
+      audioCtx = null;
+      masterGain = null;
+      resumePending = null;
+      resumeStartedAt = 0;
+    });
 
     const scheduleBrassTickAt = (ctx: AudioContext, out: AudioNode, when: number, speedRatio: number) => {
       try {
@@ -326,8 +408,8 @@ const box = document.getElementById("wc-playbox");
 
     // Immediate single brass tick (used when testing sound toggle button)
     const playBrassTick = (speedRatio: number) => {
-      withAudio((ctx, out) => {
-        scheduleBrassTickAt(ctx, out, ctx.currentTime, speedRatio);
+      withAudio((ctx, out, t0) => {
+        scheduleBrassTickAt(ctx, out, t0, speedRatio);
       });
     };
 
@@ -339,9 +421,10 @@ const box = document.getElementById("wc-playbox");
       endDeg: number,
       durationMs: number
     ) => {
-      withAudio((ctx, out) => {
-        const baseNow = ctx.currentTime + 0.005;
-        scheduleBrassTickAt(ctx, out, baseNow, 0.92);
+      withAudio((ctx, out, t0, lateSec) => {
+        // If the context needed time to wake up, skip the ticks the needle has already passed
+        const baseNow = t0 - lateSec;
+        if (lateSec < 0.05) scheduleBrassTickAt(ctx, out, t0, 0.92);
 
         let prevSlot = Math.floor((((startDeg % 360) + 360 + 15) % 360) / 30) % 12;
         let lastScheduledSec = 0;
@@ -363,19 +446,19 @@ const box = document.getElementById("wc-playbox");
             const sec = (t * durationMs) / 1000;
             if (sec - lastScheduledSec >= 0.026) {
               lastScheduledSec = sec;
-              scheduleBrassTickAt(ctx, out, baseNow + sec, 1 - t);
+              if (baseNow + sec >= t0) scheduleBrassTickAt(ctx, out, baseNow + sec, 1 - t);
             }
           }
         }
-        scheduleLockChimeAt(ctx, out, baseNow + durationMs / 1000);
+        scheduleLockChimeAt(ctx, out, Math.max(t0, baseNow + durationMs / 1000));
       });
     };
 
     // Realistic physical metal coin double-clink (Bessel disc modes + micro contact transient + natural shimmer)
     const playCoinChime = () => {
-      withAudio((ctx, out) => {
+      withAudio((ctx, out, t0) => {
         try {
-          const t = ctx.currentTime;
+          const t = t0;
 
           const triggerMetalClick = (when: number, centerHz: number, amp: number) => {
             const len = Math.max(32, Math.floor(ctx.sampleRate * 0.009));
@@ -442,9 +525,9 @@ const box = document.getElementById("wc-playbox");
 
     // Warm, natural acoustic rosewood marimba two-note interval (G4 -> E4, zero synthetic pitch glide)
     const playSoftMiss = () => {
-      withAudio((ctx, out) => {
+      withAudio((ctx, out, t0) => {
         try {
-          const t = ctx.currentTime;
+          const t = t0;
           const lp = ctx.createBiquadFilter();
           lp.type = "lowpass";
           lp.frequency.setValueAtTime(1150, t);
@@ -729,6 +812,7 @@ const box = document.getElementById("wc-playbox");
             navigator.vibrate?.(14);
           } catch {}
           spinning = false;
+          revealOnPhone(compCalcLink);
         }
       };
 
@@ -752,8 +836,8 @@ const box = document.getElementById("wc-playbox");
         compBudgetBtns.forEach((b) => {
           b.className =
             b === btn
-              ? "cursor-pointer rounded-full bg-terra px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[10.5px] sm:text-[11px] font-bold text-white shadow-2xs transition"
-              : "cursor-pointer rounded-full px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[10.5px] sm:text-[11px] font-bold text-muted hover:text-ink transition";
+              ? "cursor-pointer rounded-full bg-terra px-2 py-1.5 sm:px-2.5 sm:py-1 font-mono text-[10.5px] sm:text-[11px] font-bold text-white shadow-2xs transition"
+              : "cursor-pointer rounded-full px-2 py-1.5 sm:px-2.5 sm:py-1 font-mono text-[10.5px] sm:text-[11px] font-bold text-muted hover:text-ink transition";
         });
         markFilterReady();
       });
@@ -766,8 +850,8 @@ const box = document.getElementById("wc-playbox");
         compVibeBtns.forEach((b) => {
           b.className =
             b === btn
-              ? "cursor-pointer inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border border-teal bg-teal px-1.5 py-1 sm:px-3 sm:py-1.5 text-[10.5px] sm:text-xs font-semibold text-white shadow-2xs transition"
-              : "cursor-pointer inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border border-sand-200 bg-paper px-1.5 py-1 sm:px-3 sm:py-1.5 text-[10.5px] sm:text-xs font-semibold text-ink hover:border-teal/50 transition";
+              ? "cursor-pointer inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border border-teal bg-teal px-1.5 py-1.5 sm:px-3 sm:py-1.5 text-[10.5px] sm:text-xs font-semibold text-white shadow-2xs transition"
+              : "cursor-pointer inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border border-sand-200 bg-paper px-1.5 py-1.5 sm:px-3 sm:py-1.5 text-[10.5px] sm:text-xs font-semibold text-ink hover:border-teal/50 transition";
         });
         markFilterReady();
       });
@@ -1227,6 +1311,7 @@ const box = document.getElementById("wc-playbox");
 
           if (quizNote) quizNote.textContent = q.note;
           quizFeedback?.classList.remove("hidden");
+          revealOnPhone(quizNextBtn);
         });
 
         quizOptions.appendChild(btn);

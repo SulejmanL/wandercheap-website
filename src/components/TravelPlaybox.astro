@@ -416,7 +416,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                 <button
                   type="button"
                   data-comp-vibe={v.id}
-                  class={`cursor-pointer inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border px-1.5 py-1 sm:px-3 sm:py-1.5 text-[10.5px] sm:text-xs font-semibold transition ${
+                  class={`cursor-pointer inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border px-1.5 py-1.5 sm:px-3 sm:py-1.5 text-[10.5px] sm:text-xs font-semibold transition ${
                     i === 0
                       ? "border-teal bg-teal text-white shadow-2xs"
                       : "border-sand-200 bg-paper text-ink hover:border-teal/50"
@@ -434,7 +434,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                   <button
                     type="button"
                     data-comp-budget={val}
-                    class={`cursor-pointer rounded-full px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[10.5px] sm:text-[11px] font-bold transition ${
+                    class={`cursor-pointer rounded-full px-2 py-1.5 sm:px-2.5 sm:py-1 font-mono text-[10.5px] sm:text-[11px] font-bold transition ${
                       i === 1
                         ? "bg-terra text-white shadow-2xs"
                         : "text-muted hover:text-ink"
@@ -451,7 +451,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                 data-pb-sound
                 aria-label={isSr ? "Zvuk igara" : "Game sound"}
                 title={isSr ? "Uključi / isključi zvučne efekte" : "Toggle sound effects"}
-                class="cursor-pointer inline-flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-sand-200 bg-paper text-teal-deep transition hover:border-teal"
+                class="cursor-pointer inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-sand-200 bg-paper text-teal-deep transition hover:border-teal"
               >
                 <svg data-sound-icon="on" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
@@ -606,7 +606,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                   <a
                     id="wc-comp-guide-link"
                     href={guidePrefix}
-                    class="hidden items-center whitespace-nowrap rounded-full bg-teal px-3.5 py-1.5 sm:px-4 sm:py-2 text-[11.5px] sm:text-xs font-bold text-white shadow-2xs transition hover:bg-terra"
+                    class="hidden items-center whitespace-nowrap rounded-full bg-teal px-3.5 py-2 sm:px-4 text-[11.5px] sm:text-xs font-bold text-white shadow-2xs transition hover:bg-terra"
                   >
                     <span class="sm:hidden">{isSr ? "Vodič →" : "Guide →"}</span>
                     <span class="hidden sm:inline">{isSr ? "Vodič za grad →" : "City guide →"}</span>
@@ -614,7 +614,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                   <a
                     id="wc-comp-calc-link"
                     href={calcHref}
-                    class="inline-flex items-center whitespace-nowrap rounded-full border border-sand-300 bg-white px-3.5 py-1.5 sm:px-4 sm:py-2 text-[11.5px] sm:text-xs font-bold text-ink transition hover:border-teal hover:text-teal"
+                    class="inline-flex items-center whitespace-nowrap rounded-full border border-sand-300 bg-white px-3.5 py-2 sm:px-4 text-[11.5px] sm:text-xs font-bold text-ink transition hover:border-teal hover:text-teal"
                   >
                     <span class="sm:hidden">{isSr ? "Kalkulator →" : "Calculator →"}</span>
                     <span class="hidden sm:inline">{isSr ? "Kalkulator budžeta →" : "Trip calculator →"}</span>
@@ -676,7 +676,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                     data-pb-sound
                     aria-label={isSr ? "Zvuk igara" : "Game sound"}
                     title={isSr ? "Uključi / isključi zvučne efekte" : "Toggle sound effects"}
-                    class="cursor-pointer inline-flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-[#D4C4AC] bg-white/85 text-teal-deep transition hover:border-teal"
+                    class="cursor-pointer inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D4C4AC] bg-white/85 text-teal-deep transition hover:border-teal"
                   >
                     <svg data-sound-icon="on" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
@@ -989,7 +989,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                     id="wc-pic-input"
                     type="text"
                     autocomplete="off"
-                    placeholder={isSr ? "Unesi grad, državu, more..." : "Type city, country, sea..."}
+                    placeholder={isSr ? "Grad, država, more..." : "City, country, sea..."}
                     class="min-w-0 flex-1 rounded-xl sm:rounded-2xl border border-sand-300 bg-paper px-3 py-2 sm:px-4 sm:py-3 text-[16px] sm:text-sm font-medium text-ink placeholder:text-muted/70 focus:border-teal focus:bg-white focus:outline-none"
                   />
                   <button
@@ -1010,7 +1010,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                     <button
                       type="button"
                       data-pic-chip={chip}
-                      class="cursor-pointer truncate rounded-full border border-sand-300 bg-paper px-2 py-1 sm:px-2.5 font-mono text-[10.5px] sm:text-[11px] font-semibold text-ink/80 text-center transition hover:border-teal hover:text-teal"
+                      class="cursor-pointer truncate rounded-full border border-sand-300 bg-paper min-h-8 px-1 py-1.5 sm:min-h-0 sm:px-2.5 sm:py-1 font-mono text-[10.5px] sm:text-[11px] font-semibold text-ink/80 text-center transition hover:border-teal hover:text-teal"
                     >
                       {chip}
                     </button>
@@ -1027,7 +1027,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                 <button
                   type="button"
                   id="wc-pic-hint-btn"
-                  class="cursor-pointer whitespace-nowrap rounded-full border border-sand-300 bg-paper px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
+                  class="cursor-pointer whitespace-nowrap rounded-full border border-sand-300 bg-paper px-3 py-2 sm:px-4 text-[11px] sm:text-xs font-semibold text-ink transition hover:border-teal hover:text-teal"
                 >
                   <span class="sm:hidden">💡 {isSr ? "Asocijacija" : "Clue"}</span>
                   <span class="hidden sm:inline">💡 {isSr ? "Iskoristi pokušaj za asocijaciju" : "Use 1 attempt for a clue"}</span>
@@ -1035,7 +1035,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
                 <button
                   type="button"
                   id="wc-pic-end-btn"
-                  class="hidden cursor-pointer whitespace-nowrap rounded-full border border-terra/35 bg-terra-soft/70 px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-terra-deep transition hover:bg-terra hover:text-white"
+                  class="hidden cursor-pointer whitespace-nowrap rounded-full border border-terra/35 bg-terra-soft/70 px-2.5 py-2 sm:px-3.5 text-[11px] sm:text-xs font-semibold text-terra-deep transition hover:bg-terra hover:text-white"
                 >
                   <span class="sm:hidden">{isSr ? "Završi" : "End"}</span>
                   <span class="hidden sm:inline">{isSr ? "Završi igru" : "End game"}</span>
@@ -1044,7 +1044,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
               <button
                 type="button"
                 id="wc-pic-next-btn"
-                class="cursor-pointer whitespace-nowrap rounded-full border border-sand-300 bg-white px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold text-teal-deep transition hover:border-teal"
+                class="cursor-pointer whitespace-nowrap rounded-full border border-sand-300 bg-white px-3 py-2 sm:px-4 text-[11px] sm:text-xs font-semibold text-teal-deep transition hover:border-teal"
               >
                 <span class="sm:hidden">{isSr ? "Sledeća →" : "Skip →"}</span>
                 <span class="hidden sm:inline">{isSr ? "Preskoči / Sledeća slika →" : "Skip / Next picture →"}</span>
@@ -1193,6 +1193,17 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
     transform: translate(-50%, -50%) scale(1.18);
     box-shadow: 0 0 0 3px rgba(196, 137, 59, 0.28), 0 8px 18px -4px rgba(47, 85, 72, 0.5);
     opacity: 1;
+  }
+  @media (max-width: 639px) {
+    /* 180px phone wheel: keep the highlighted code from covering its neighbours */
+    .wc-rim-node[data-rim-active="true"],
+    .wc-rim-node[data-rim-winner="true"] {
+      transform: translate(-50%, -50%) scale(1.05);
+      z-index: 2;
+    }
+    .wc-rim-node[data-rim-winner="true"] {
+      box-shadow: 0 0 0 2px rgba(196, 137, 59, 0.3), 0 4px 10px -4px rgba(47, 85, 72, 0.5);
+    }
   }
   @keyframes wcRadarPing {
     0% {
@@ -1386,7 +1397,7 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
       if (loading) return;
       loading = true;
       var s = document.createElement("script");
-      s.src = "/playbox-client.js?v=10";
+      s.src = "/playbox-client.js?v=11";
       s.defer = true;
       s.onload = function () {
         ready = true;
