@@ -6,7 +6,7 @@ export const SITE = {
   description:
     "Practical 2027 budget travel guides for Europe and Asia, real EUR daily travel costs, underseat flight hacks, cozy stays under €25, and a free trip budget calculator.",
   author: "Sulejman Lekovic",
-  newsletterWebhook: "https://n8n.srv1528732.hstgr.cloud/webhook/wandercheap-newsletter",
+  newsletterWebhook: "/api/newsletter",
   // Public GA4 measurement ID (not a secret). Loaded only after the visitor accepts analytics.
   ga4Id: "G-4MQHDLB7Y9",
   // Public Pinterest domain-claim token (a meta tag value, not a secret).

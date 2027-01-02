@@ -371,6 +371,7 @@ const initialEskyUrl = bookingMeta
             currency: "eur",
           });
           if (affConfig.kiwiAffilId) kp.set("affilid", affConfig.kiwiAffilId);
+          if (affConfig.travelpayoutsMarker) kp.set("shmarker", affConfig.travelpayoutsMarker);
           guideKiwi.setAttribute("href", `https://www.kiwi.com/deep?${kp.toString()}`);
         }
         if (guideEsky && destIata.length === 3 && originIata !== destIata) {

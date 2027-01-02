@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev --port 4321 --host localhost",
     "build": "astro check && astro build",
+    "test": "node --test tests/*.test.mjs",
     "preview": "astro preview --port 4321 --host localhost",
     "pins": "node scripts/generate-pins.mjs",
     "pins:csv": "node scripts/generate-pinterest-csv.mjs",

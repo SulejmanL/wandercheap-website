@@ -149,8 +149,8 @@ const catSchemas = [
       </p>
 
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {guides.map((guide) => (
-          <GuideCard guide={guide} lang={lang} />
+        {guides.map((guide, idx) => (
+          <GuideCard guide={guide} lang={lang} priority={idx < 3} />
         ))}
       </div>
 
@@ -168,7 +168,7 @@ const catSchemas = [
         <div class="flex flex-wrap gap-2.5">
           <a
             href={europePillarHref}
-            class="inline-flex items-center rounded-full bg-teal px-4 py-2.5 text-xs font-bold text-white transition hover:bg-terra"
+            class="inline-flex items-center rounded-full bg-teal px-4 py-2.5 text-xs font-bold text-white transition hover:bg-teal-deep"
           >
             {isSr ? "Najjeftinije destinacije 2027 →" : "Cheapest Europe Places 2027 →"}
           </a>

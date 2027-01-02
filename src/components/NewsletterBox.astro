@@ -61,11 +61,11 @@ const webMcpFormAttrs: Record<string, string> = {
           type="email"
           required
           placeholder={t.nlPlaceholder}
-          class="w-full rounded-full border border-sand-300 bg-white px-5 py-3.5 text-sm text-ink placeholder:text-muted/70 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20"
+          class="w-full rounded-full border border-sand-300 bg-white px-5 py-3.5 text-sm text-ink placeholder:text-muted focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20"
         />
         <button
           type="submit"
-          class="shrink-0 cursor-pointer rounded-full bg-teal px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-terra disabled:opacity-60"
+          class="shrink-0 cursor-pointer rounded-full bg-teal px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-teal-deep disabled:opacity-60"
         >
           {t.nlBtn}
         </button>
@@ -87,6 +87,8 @@ const webMcpFormAttrs: Record<string, string> = {
     form.addEventListener("focusin", markHuman, { once: true });
     form.addEventListener("pointerdown", markHuman, { once: true });
     form.addEventListener("keydown", markHuman, { once: true });
+    form.addEventListener("input", markHuman, { once: true });
+    form.addEventListener("change", markHuman, { once: true });
     form.addEventListener("touchstart", markHuman, { once: true, passive: true });
 
     form.addEventListener("submit", async (e) => {

@@ -15,7 +15,6 @@ const privacyHref = localizePath("/privacy", lang);
 <div
   id="wc-consent"
   role="dialog"
-  aria-live="polite"
   aria-label={t.cookieSettings}
   hidden
   class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-2xl border border-sand-200 bg-white p-4 shadow-[0_18px_48px_-20px_rgba(31,42,40,0.35)] sm:p-5"
@@ -28,7 +27,7 @@ const privacyHref = localizePath("/privacy", lang);
     <button
       type="button"
       data-wc-consent="granted"
-      class="cursor-pointer rounded-full bg-teal px-5 py-2.5 text-sm font-bold text-white transition hover:bg-terra focus:outline-none focus-visible:ring-2 focus-visible:ring-teal/40"
+      class="cursor-pointer rounded-full bg-teal px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-teal/40"
     >
       {t.consentAccept}
     </button>
@@ -107,7 +106,12 @@ const privacyHref = localizePath("/privacy", lang);
         else disableGA();
         return;
       }
-      if (target.closest("[data-wc-consent-open]")) { show(); return; }
+      if (target.closest("[data-wc-consent-open]")) {
+        show();
+        var acceptBtn = banner ? banner.querySelector("[data-wc-consent]") : null;
+        if (acceptBtn && typeof acceptBtn.focus === "function") acceptBtn.focus();
+        return;
+      }
 
       var share = target.closest("[data-wc-share]");
       if (share) {
@@ -129,6 +133,12 @@ const privacyHref = localizePath("/privacy", lang);
         destination: link.getAttribute("data-aff-dest") || undefined
       };
       window.wcTrack(rel.indexOf("sponsored") !== -1 ? "affiliate_click" : "outbound_click", payload);
+    });
+
+    window.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && banner && !banner.hidden) {
+        hide();
+      }
     });
   })();
 </script>

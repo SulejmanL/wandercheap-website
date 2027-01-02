@@ -238,7 +238,7 @@ const quickPickDestinations = quickPickIds
 const durationPresets = [3, 5, 7, 10, 14];
 ---
 
-<BaseLayout lang={lang} title={pageTitle} description={pageDesc} jsonLd={appSchema}>
+<BaseLayout lang={lang} title={pageTitle} description={pageDesc} jsonLd={appSchema} enableStay22>
   <section class="py-7 sm:py-10">
     <div class="mx-auto max-w-6xl px-4 sm:px-8">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -520,7 +520,12 @@ const durationPresets = [3, 5, 7, 10, 14];
                   <button
                     type="button"
                     data-dest={d.id}
-                    class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-sand-200 bg-paper px-2.5 py-1 text-[11px] font-semibold text-ink transition hover:border-teal hover:bg-teal-soft hover:text-teal-deep"
+                    aria-pressed={d.id === initialDest.id ? "true" : "false"}
+                    class={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+                      d.id === initialDest.id
+                        ? "border-teal bg-teal !text-white"
+                        : "border-sand-200 bg-paper text-ink hover:border-teal hover:bg-teal-soft hover:text-teal-deep"
+                    }`}
                   >
                     {d.countryCode && (
                       <img
@@ -532,7 +537,7 @@ const durationPresets = [3, 5, 7, 10, 14];
                         class="h-3.5 w-3.5 shrink-0 rounded-full object-cover ring-1 ring-black/15"
                       />
                     )}
-                    <span>{d.name.split("(")[0].split("&")[0].trim()}</span>
+                    <span>{d.name.split("(")[0].split(/\s+(?:&|i)\s+/)[0].trim()}</span>
                   </button>
                 ))}
               </div>
@@ -599,7 +604,12 @@ const durationPresets = [3, 5, 7, 10, 14];
                       <button
                         type="button"
                         data-dest={d.id}
-                        class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-sand-200 bg-paper px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-teal hover:bg-teal-soft hover:text-teal-deep sm:px-2.5 sm:py-1 sm:text-[11px]"
+                        aria-pressed={d.id === initialDest.id ? "true" : "false"}
+                        class={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition sm:px-2.5 sm:py-1 sm:text-[11px] ${
+                          d.id === initialDest.id
+                            ? "border-teal bg-teal !text-white"
+                            : "border-sand-200 bg-paper text-ink hover:border-teal hover:bg-teal-soft hover:text-teal-deep"
+                        }`}
                       >
                         {d.countryCode && (
                           <img
@@ -1749,8 +1759,15 @@ const durationPresets = [3, 5, 7, 10, 14];
           ? savedCur
           : "EUR";
 
+      const SLUG_FALLBACK_MAP = {
+        "cheapest-greek-islands-without-a-car": "athens",
+        "cheapest-places-to-travel-europe": "budapest",
+        "cheap-digital-nomad-cities-europe": "plovdiv",
+        "digital-nomad-monthly-budget": "nomad",
+      };
+      const resolvedParamDest = (paramDest && SLUG_FALLBACK_MAP[paramDest]) || paramDest;
       const initialDest =
-        (paramDest && allDests.find((d) => d.id === paramDest || d.slug === paramDest)) ||
+        (resolvedParamDest && allDests.find((d) => d.id === resolvedParamDest || d.slug === resolvedParamDest)) ||
         allDests.find((d) => d.id === defaultDestId) ||
         allDests[0];
 
@@ -2914,8 +2931,9 @@ const durationPresets = [3, 5, 7, 10, 14];
 
         destBtns.forEach((btn) => {
           const active = btn.getAttribute("data-dest") === dest.id;
+          btn.setAttribute("aria-pressed", String(active));
           btn.className = active
-            ? "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-teal bg-teal px-2.5 py-1 text-[11px] font-semibold text-white transition"
+            ? "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-teal bg-teal px-2.5 py-1 text-[11px] font-semibold !text-white transition"
             : "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-sand-200 bg-paper px-2.5 py-1 text-[11px] font-semibold text-ink hover:border-teal hover:bg-teal-soft hover:text-teal-deep transition";
         });
 
@@ -3166,6 +3184,7 @@ const durationPresets = [3, 5, 7, 10, 14];
           currency: curObj.lc,
         });
         if (affConfig.kiwiAffilId) kiwiParams.set("affilid", affConfig.kiwiAffilId);
+        if (affConfig.travelpayoutsMarker) kiwiParams.set("shmarker", affConfig.travelpayoutsMarker);
         const kiwiHref = `https://www.kiwi.com/deep?${kiwiParams.toString()}`;
 
         const primaryFlightHref = eskyActive ? eskyHref : aviasalesHref;

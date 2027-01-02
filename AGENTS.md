@@ -28,3 +28,9 @@
 - Exclude `node_modules/`, `dist/`, and `.astro/` from searches.
 - Avoid redundant tool calls and verbose context repetition.
 - Prioritize correctness over speed; skip unrelated optimizations.
+
+## Security & Workflow Standards
+- **Secrets:** Never commit API keys, `.env*`, `.dev.vars*`, or service-account JSON keys; preserve `.gitignore` rules.
+- **Headers & Worker:** Keep security headers (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`) intact in both `public/_headers` and `worker.js`. Keep `/mcp` body size capped (`64 KB`) and `resolveMarkdownPath` restricted to safe slug regexes.
+- **XSS & Forms:** Escape `<` in JSON-LD (`\u003c`), escape HTML entities in any dynamic DOM rendering, keep `noopener,noreferrer` on external links, and maintain honeypot/anti-bot validation on forms.
+- **Pre-Push:** Run `npm run build` (`astro check && astro build`) and check `npm audit --omit=dev` after dependency changes.

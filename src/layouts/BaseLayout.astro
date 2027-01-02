@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Logo from "../components/Logo.astro";
 import Analytics from "../components/Analytics.astro";
 import { CATEGORIES, SITE } from "../data/site";
+import { AFFILIATE_CONFIG } from "../data/affiliates";
 import { getCategoryLabel, localizePath, UI, type Lang } from "../data/i18n";
 
 interface Props {
@@ -16,6 +17,7 @@ interface Props {
   type?: "website" | "article";
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   noindex?: boolean;
+  enableStay22?: boolean;
 }
 
 const {
@@ -29,6 +31,7 @@ const {
   type = "website",
   jsonLd,
   noindex = false,
+  enableStay22 = false,
 } = Astro.props;
 
 const t = UI[lang];
@@ -192,14 +195,14 @@ const navCats = CATEGORIES.filter((c) =>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.setAttribute('media','all')"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet"
       />
     </noscript>
@@ -229,12 +232,12 @@ const navCats = CATEGORIES.filter((c) =>
 
     <!-- Cozy sticky travel-journal header -->
     <header class="sticky top-0 z-50 border-b border-sand-200/90 bg-paper/90 backdrop-blur-md">
-      <div class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-1.5 px-3 sm:gap-3 sm:px-8">
-        <a href={homeHref} class="group inline-flex items-center shrink-0" aria-label={lang === "sr" ? "WanderCheap — Putuj jeftino oko sveta (početna)" : "WanderCheap — Travel cheap around the world (home)"}>
+      <div class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-1 px-3.5 sm:gap-3 sm:px-8">
+        <a href={homeHref} class="group inline-flex min-w-0 items-center shrink" aria-label={lang === "sr" ? "WanderCheap — Putuj jeftino oko sveta (početna)" : "WanderCheap — Travel cheap around the world (home)"}>
           <Logo lang={lang} inHeader />
         </a>
 
-        <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+        <nav class="hidden items-center gap-0.5 lg:flex" aria-label={lang === "sr" ? "Glavna navigacija" : "Primary"}>
           <a
             href={startHref}
             class={`whitespace-nowrap rounded-full px-2 xl:px-2.5 py-2 text-[0.85rem] font-medium transition-colors ${
@@ -297,8 +300,9 @@ const navCats = CATEGORIES.filter((c) =>
         <div class="flex items-center gap-1 sm:gap-2 shrink-0">
           <!-- Language Switcher EN | SR (Flag Colors) -->
           <div
+            role="group"
             class="inline-flex items-center gap-0.5 rounded-full border border-sand-200 bg-white p-0.5 font-mono text-[10.5px] sm:text-[11px] font-bold shadow-[0_2px_8px_-4px_rgba(31,42,40,0.12)]"
-            aria-label="Language switcher"
+            aria-label={lang === "sr" ? "Izbor jezika" : "Language switcher"}
           >
             <a
               href={enPath}
@@ -352,17 +356,17 @@ const navCats = CATEGORIES.filter((c) =>
           </a>
           <a
             href={`${homeHref}#newsletter`}
-            class="hidden xl:inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-teal px-3.5 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_10px_24px_-10px_rgba(62,107,92,0.5)] transition hover:-translate-y-0.5 hover:bg-terra"
+            class="hidden xl:inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-teal px-3.5 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_10px_24px_-10px_rgba(62,107,92,0.5)] transition hover:-translate-y-0.5 hover:bg-teal-deep"
           >
             {t.weeklyPostcards}
           </a>
           <button
             type="button"
             id="wc-menu-btn"
-            aria-label="Toggle navigation menu"
+            aria-label={lang === "sr" ? "Otvori navigacioni meni" : "Toggle navigation menu"}
             aria-expanded="false"
             aria-controls="wc-mobile-nav"
-            class="cursor-pointer inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-sand-200 bg-white text-ink transition hover:border-teal/40 lg:hidden"
+            class="cursor-pointer inline-flex h-9 w-9 shrink-0 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-sand-300 bg-white text-ink transition hover:border-teal/40 lg:hidden"
           >
             <svg data-menu-icon="open" aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <path d="M4 7h16M4 12h16M4 17h16" />
@@ -669,7 +673,7 @@ const navCats = CATEGORIES.filter((c) =>
             <span aria-hidden="true" class="text-sand-300">·</span>
             <a href="/llms.txt" class="text-ink/70 transition hover:text-teal">llms.txt</a>
             <span aria-hidden="true" class="text-sand-300">·</span>
-            <span class="text-teal/85">wandercheap.com</span>
+            <span class="text-teal-deep">wandercheap.com</span>
           </div>
         </div>
       </div>
@@ -682,17 +686,25 @@ const navCats = CATEGORIES.filter((c) =>
         const iconOpen = btn.querySelector('[data-menu-icon="open"]');
         const iconClose = btn.querySelector('[data-menu-icon="close"]');
         const backdrop = menu.querySelector("[data-mobile-backdrop]");
+        const mainEl = document.getElementById("main-content");
+        const footerEl = document.querySelector("footer");
 
         const setMenuOpen = (open) => {
           menu.classList.toggle("hidden", !open);
           menu.setAttribute("aria-hidden", String(!open));
           btn.setAttribute("aria-expanded", String(open));
+          if (mainEl) mainEl.toggleAttribute("inert", open);
+          if (footerEl) footerEl.toggleAttribute("inert", open);
           if (iconOpen) iconOpen.classList.toggle("hidden", open);
           if (iconClose) iconClose.classList.toggle("hidden", !open);
           btn.classList.toggle("bg-cream", open);
           btn.classList.toggle("border-teal/40", open);
           document.documentElement.style.overflow = open ? "hidden" : "";
           document.body.style.overflow = open ? "hidden" : "";
+          if (open) {
+            const firstLink = menu.querySelector("a, button");
+            if (firstLink && typeof firstLink.focus === "function") firstLink.focus();
+          }
         };
 
         btn.addEventListener("click", () => {
@@ -811,7 +823,9 @@ const navCats = CATEGORIES.filter((c) =>
                     breakdownEur: { stayTotal, foodTotal, transportTotal, funTotal, flightsTotal },
                     grandTotalEur: grandTotal,
                     perPersonEur: Math.round(grandTotal / people),
-                    calculatorUrl: "https://wandercheap.com/calculator"
+                    calculatorUrl: document.documentElement.lang === "sr"
+                      ? "https://wandercheap.com/sr/calculator"
+                      : "https://wandercheap.com/calculator"
                   }, null, 2)
                 }]
               };
@@ -821,29 +835,34 @@ const navCats = CATEGORIES.filter((c) =>
       } catch {}
     </script>
     <Analytics lang={lang} />
-    <script is:inline>
-      (function () {
-        var loaded = false;
-        var events = ["pointermove", "pointerdown", "touchstart", "wheel", "keydown"];
-        function bootPartners() {
-          if (loaded) return;
-          loaded = true;
-          for (var i = 0; i < events.length; i++) {
-            window.removeEventListener(events[i], bootPartners);
-          }
+    {enableStay22 && AFFILIATE_CONFIG.stay22Aid && (
+      <script is:inline define:vars={{ stay22Aid: AFFILIATE_CONFIG.stay22Aid }}>
+        (function () {
           try {
-            window.Stay22 = window.Stay22 || {};
-            window.Stay22.params = { lmaID: "6b26f7133af9d25955851b25" };
-            var s22 = document.createElement("script");
-            s22.async = true;
-            s22.src = "https://lma.stay22.com/letmeallez.js";
-            document.head.appendChild(s22);
+            if (localStorage.getItem("wc_consent") === "denied") return;
           } catch (e) {}
-        }
-        for (var j = 0; j < events.length; j++) {
-          window.addEventListener(events[j], bootPartners, { once: true, passive: true });
-        }
-      })();
-    </script>
+          var loaded = false;
+          var events = ["pointermove", "pointerdown", "touchstart", "wheel", "keydown"];
+          function bootPartners() {
+            if (loaded) return;
+            loaded = true;
+            for (var i = 0; i < events.length; i++) {
+              window.removeEventListener(events[i], bootPartners);
+            }
+            try {
+              window.Stay22 = window.Stay22 || {};
+              window.Stay22.params = { lmaID: stay22Aid };
+              var s22 = document.createElement("script");
+              s22.async = true;
+              s22.src = "https://lma.stay22.com/letmeallez.js";
+              document.head.appendChild(s22);
+            } catch (e) {}
+          }
+          for (var j = 0; j < events.length; j++) {
+            window.addEventListener(events[j], bootPartners, { once: true, passive: true });
+          }
+        })();
+      </script>
+    )}
   </body>
 </html>

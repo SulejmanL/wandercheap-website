@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { SITE } from "../../data/site";
+---
+
+<BaseLayout
+  lang="sr"
+  noindex
+  title={`Stranica nije pronađena | ${SITE.name}`}
+  description="Ova ruta ne postoji — vrati se na naše praktične budžet vodiče i kalkulator putovanja."
+>
+  <section class="py-20 sm:py-28">
+    <div class="mx-auto max-w-xl px-5 text-center sm:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-terra">404 · Pogrešno skretanje</p>
+      <h1 class="mt-3 font-serif text-4xl font-semibold text-ink sm:text-5xl">
+        Izgleda da ovaj autobus ovde ne staje.
+      </h1>
+      <p class="mt-4 text-base text-muted">
+        Stranica koju tražiš je premeštena ili adresa ima grešku u kucanju. Dobra vest: svi naši
+        budžet vodiči i mape su na jedan klik odavde.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/sr" class="rounded-full bg-teal px-6 py-3 text-sm font-bold text-white transition hover:bg-teal-deep">
+          Nazad na početnu
+        </a>
+        <a href="/sr/guides" class="rounded-full border border-sand-300 bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-teal hover:text-teal">
+          Svi vodiči za putovanja
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

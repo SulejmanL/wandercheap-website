@@ -146,6 +146,7 @@ const genericBookingHref = buildBookingUrl({ query: "Europe", adults: 2, rooms: 
   preloadImageSizes={heroSizes}
   type="article"
   jsonLd={schemas}
+  enableStay22
 >
   <!-- Reading progress bar -->
   <div class="fixed inset-x-0 top-[4.5rem] z-30 h-1 bg-transparent" aria-hidden="true">
@@ -155,12 +156,12 @@ const genericBookingHref = buildBookingUrl({ query: "Europe", adults: 2, rooms: 
   <article class="pb-10 pt-8 sm:pt-12">
     <div class="mx-auto max-w-4xl px-5 sm:px-8">
       <!-- Breadcrumb -->
-      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
+      <nav aria-label={lang === "sr" ? "Putanja stranice" : "Breadcrumb"} class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
         <a href={homeHref} class="hover:text-teal">{t.home}</a>
         <span>/</span>
         <a href={catHref} class="hover:text-teal">{cLabel.label}</a>
         <span>/</span>
-        <span class="text-ink">{data.region}</span>
+        <span aria-current="page" class="text-ink">{data.region}</span>
       </nav>
 
       <!-- Header -->
@@ -225,7 +226,7 @@ const genericBookingHref = buildBookingUrl({ query: "Europe", adults: 2, rooms: 
         />
         <section
           class="mt-2.5 grid grid-cols-2 gap-px overflow-hidden rounded-[1.2rem] border border-sand-200/80 bg-sand-200/75 sm:grid-cols-4"
-          aria-label="Quick facts"
+          aria-label={lang === "sr" ? "Brze činjenice" : "Quick facts"}
         >
           <div class="bg-paper px-3.5 py-2.5">
             <p class="font-mono text-[10px] uppercase tracking-wider text-muted">{t.bestTime}</p>

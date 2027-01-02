@@ -1027,17 +1027,20 @@ const rimSlots = Array.from({ length: 12 }, (_, idx) => {
               <!-- Active Guess Controls (Single-row input + single-row 4-col chips on mobile) -->
               <div id="wc-pic-controls-active">
                 <form id="wc-pic-form" class="sm:mt-4 flex flex-row items-center gap-1.5 sm:gap-2.5">
+                  <label for="wc-pic-input" class="sr-only">
+                    {isSr ? "Unesi grad, državu ili znamenitost" : "Guess the city, country, or landmark"}
+                  </label>
                   <input
                     id="wc-pic-input"
                     type="text"
                     autocomplete="off"
                     placeholder={isSr ? "Grad ili država..." : "City, country, sea..."}
-                    class="min-w-0 flex-1 rounded-xl sm:rounded-2xl border border-sand-300 bg-paper px-3 py-2 sm:px-4 sm:py-3 text-[16px] sm:text-sm font-medium text-ink placeholder:text-muted/70 focus:border-teal focus:bg-white focus:outline-none"
+                    class="min-w-0 flex-1 rounded-xl sm:rounded-2xl border border-sand-300 bg-paper px-3 py-2 sm:px-4 sm:py-3 text-[16px] sm:text-sm font-medium text-ink placeholder:text-muted focus:border-teal focus:bg-white focus:outline-none"
                   />
                   <button
                     type="submit"
                     id="wc-pic-submit"
-                    class="shrink-0 cursor-pointer rounded-xl sm:rounded-2xl bg-teal px-3.5 py-2.5 sm:px-6 sm:py-3 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-xs transition hover:bg-terra disabled:cursor-not-allowed disabled:opacity-50"
+                    class="shrink-0 cursor-pointer rounded-xl sm:rounded-2xl bg-teal px-3.5 py-2.5 sm:px-6 sm:py-3 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-xs transition hover:bg-teal-deep disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isSr ? "Proveri" : "Guess"}
                   </button>

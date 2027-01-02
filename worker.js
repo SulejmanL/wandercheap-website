@@ -75,7 +75,7 @@ const SECURITY_HEADERS = {
   "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
   "Content-Security-Policy":
-    "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://emrldtp.com https://*.emrldtp.com https://*.travelpayouts.com https://*.stay22.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://n8n.srv1528732.hstgr.cloud https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://emrldtp.com https://*.emrldtp.com https://*.travelpayouts.com https://tp.media https://*.tp.media https://*.tpo.mx https://*.stay22.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://emrldtp.com https://*.emrldtp.com https://*.travelpayouts.com https://*.stay22.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://emrldtp.com https://*.emrldtp.com https://*.travelpayouts.com https://tp.media https://*.tp.media https://*.tpo.mx https://*.stay22.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
 };
 
 function applySecurityHeaders(headers) {
@@ -291,10 +291,29 @@ async function handleFlightEstimates(request, env, ctx) {
   const rawMonth = (url.searchParams.get("month") || "").trim();
   const month = /^\d{4}-\d{2}(-\d{2})?$/.test(rawMonth) ? rawMonth : "";
 
+  const reqOrigin = (request.headers.get("origin") || "").toLowerCase();
+  const allowedCorsOrigin =
+    reqOrigin === "https://wandercheap.com" ||
+    reqOrigin === "https://www.wandercheap.com" ||
+    reqOrigin.startsWith("http://localhost:") ||
+    reqOrigin.startsWith("http://127.0.0.1:")
+      ? reqOrigin
+      : "https://wandercheap.com";
   const baseCorsHeaders = {
     "Content-Type": "application/json; charset=utf-8",
-    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Origin": allowedCorsOrigin,
+    Vary: "Origin",
   };
+
+  const clientIp = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || "unknown";
+  if (isRateLimited(`fl:${clientIp}`, 90, 60000)) {
+    const headers = new Headers({ ...baseCorsHeaders, "Cache-Control": "no-store" });
+    applySecurityHeaders(headers);
+    return new Response(JSON.stringify({ live: false, error: "Rate limit exceeded" }), {
+      status: 429,
+      headers,
+    });
+  }
 
   if (!/^[A-Z]{3}$/.test(origin) || origin === "NON") {
     const headers = new Headers({ ...baseCorsHeaders, "Cache-Control": "public, max-age=3600" });
@@ -394,7 +413,7 @@ async function handleFlightEstimates(request, env, ctx) {
       }),
       { status: 200, headers: resHeaders },
     );
-    if (cache && bestOffer && ctx && typeof ctx.waitUntil === "function") {
+    if (cache && ctx && typeof ctx.waitUntil === "function") {
       ctx.waitUntil(cache.put(routeCacheKey, response.clone()));
     }
     return response;
@@ -453,7 +472,7 @@ async function handleFlightEstimates(request, env, ctx) {
     { status: 200, headers: resHeaders },
   );
 
-  if (cache && hasFares && ctx && typeof ctx.waitUntil === "function") {
+  if (cache && ctx && typeof ctx.waitUntil === "function") {
     ctx.waitUntil(cache.put(cacheKey, response.clone()));
   }
 
@@ -536,15 +555,36 @@ async function handlePlacesSearch(request, _env, ctx) {
   applySecurityHeaders(resHeaders);
 
   const response = new Response(JSON.stringify({ places }), { status: 200, headers: resHeaders });
-  if (cache && places.length > 0 && ctx && typeof ctx.waitUntil === "function") {
+  if (cache && ctx && typeof ctx.waitUntil === "function") {
     ctx.waitUntil(cache.put(cacheKey, response.clone()));
   }
   return response;
 }
 
-const NEWSLETTER_WEBHOOK_URL = "https://n8n.srv1528732.hstgr.cloud/webhook/wandercheap-newsletter";
-const CONFIRM_WEBHOOK_URL = "https://n8n.srv1528732.hstgr.cloud/webhook/wandercheap-confirm";
-const UNSUBSCRIBE_WEBHOOK_URL = "https://n8n.srv1528732.hstgr.cloud/webhook/wandercheap-unsubscribe";
+const DEFAULT_NEWSLETTER_WEBHOOK_URL = "https://n8n.srv1528732.hstgr.cloud/webhook/wandercheap-newsletter";
+const DEFAULT_CONFIRM_WEBHOOK_URL = "https://n8n.srv1528732.hstgr.cloud/webhook/wandercheap-confirm";
+const DEFAULT_UNSUBSCRIBE_WEBHOOK_URL = "https://n8n.srv1528732.hstgr.cloud/webhook/wandercheap-unsubscribe";
+
+function buildWebhookHeaders(env) {
+  const h = { "Content-Type": "application/json" };
+  if (env?.N8N_WEBHOOK_SECRET) {
+    h["X-Webhook-Secret"] = String(env.N8N_WEBHOOK_SECRET);
+  }
+  return h;
+}
+
+function maskEmail(raw) {
+  const s = String(raw || "").trim();
+  const at = s.indexOf("@");
+  if (at <= 0) return "";
+  const local = s.slice(0, at);
+  const domain = s.slice(at + 1);
+  const maskedLocal =
+    local.length <= 2
+      ? `${local[0] || "*"}***`
+      : `${local[0]}***${local[local.length - 1]}`;
+  return `${maskedLocal}@${domain}`;
+}
 
 const DISPOSABLE_EMAIL_DOMAINS = new Set([
   "mailchuwee.com",
@@ -576,7 +616,11 @@ function isRateLimited(key, maxHits, windowMs) {
     for (const [k, entry] of signupRateMap) {
       if (now > entry.resetAt) signupRateMap.delete(k);
     }
-    if (signupRateMap.size > 500) signupRateMap.clear();
+    while (signupRateMap.size > 500) {
+      const oldestKey = signupRateMap.keys().next().value;
+      if (oldestKey === undefined) break;
+      signupRateMap.delete(oldestKey);
+    }
   }
   const existing = signupRateMap.get(key);
   if (!existing || now > existing.resetAt) {
@@ -601,7 +645,7 @@ function renderVintagePostcardPage({ lang, badge, stamp, title, heading, bodyHtm
   return `<!doctype html><html lang="${isSr ? "sr" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHtml(title)}</title></head><body style="margin:0;background:#F3ECE1;color:#1B2428;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px;"><main style="width:100%;max-width:500px;background:#FAF7F2;border:1px solid #DFD5C3;border-radius:24px;overflow:hidden;box-shadow:0 22px 48px -28px rgba(27,36,40,0.25);"><div style="display:flex;width:100%;">${stripes}</div><div style="padding:30px 28px 28px;"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px dashed #D6CAB6;"><span style="font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#945D18;font-weight:700;">✦ ${escapeHtml(badge)}</span><span style="font-family:ui-monospace,SFMono-Regular,monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#3E6B5C;border:1px dashed #C4893B;background:#F8F0E2;padding:4px 9px;border-radius:8px;font-weight:700;">${escapeHtml(stamp)}</span></div><h1 style="font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.25;margin:0 0 12px;color:#1B2428;">${escapeHtml(heading)}</h1><p style="font-size:15px;line-height:1.65;color:#475451;margin:0 0 24px;">${bodyHtml}</p>${formHtml}${primaryLabel && primaryHref ? `<a href="${escapeHtml(primaryHref)}" style="display:inline-block;background:#3E6B5C;color:#FFFFFF;text-decoration:none;padding:13px 24px;border-radius:999px;font-weight:700;font-size:14px;">${escapeHtml(primaryLabel)}</a>` : ""}${secondaryLabel && secondaryHref ? `<div style="margin-top:16px;"><a href="${escapeHtml(secondaryHref)}" style="font-size:13px;color:#58656B;text-decoration:underline;">${escapeHtml(secondaryLabel)}</a></div>` : ""}</div><div style="display:flex;width:100%;">${stripes}</div></main></body></html>`;
 }
 
-async function handleNewsletterConfirm(request) {
+async function handleNewsletterConfirm(request, env) {
   const url = new URL(request.url);
   const token = (url.searchParams.get("token") || "").trim();
   const isSr = url.searchParams.get("lang") === "sr";
@@ -618,16 +662,18 @@ async function handleNewsletterConfirm(request) {
     return new Response(null, { status: 200, headers });
   }
 
+  const clientIp = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || "unknown";
   let confirmed = false;
   let confirmedEmail = "";
 
-  if (/^[a-f0-9]{32}$/i.test(token)) {
+  if (/^[a-f0-9]{32}$/i.test(token) && !isRateLimited(`cf:${clientIp}`, 15, 600000)) {
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 5000);
-      const res = await fetch(CONFIRM_WEBHOOK_URL, {
+      const confirmUrl = env?.CONFIRM_WEBHOOK_URL || DEFAULT_CONFIRM_WEBHOOK_URL;
+      const res = await fetch(confirmUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: buildWebhookHeaders(env),
         body: JSON.stringify({ token: token.toLowerCase(), lang }),
         signal: controller.signal,
       });
@@ -635,7 +681,7 @@ async function handleNewsletterConfirm(request) {
       if (res.ok) {
         const data = await res.json().catch(() => ({}));
         confirmed = Boolean(data?.ok);
-        confirmedEmail = typeof data?.email === "string" ? data.email : "";
+        confirmedEmail = typeof data?.email === "string" ? maskEmail(data.email) : "";
       }
     } catch {
       // Graceful fallback
@@ -674,7 +720,7 @@ async function handleNewsletterConfirm(request) {
   return new Response(html, { status: confirmed ? 200 : 400, headers });
 }
 
-async function handleUnsubscribe(request) {
+async function handleUnsubscribe(request, env) {
   const url = new URL(request.url);
   let token = (url.searchParams.get("token") || "").trim();
   let rawLang = url.searchParams.get("lang") || "";
@@ -764,25 +810,65 @@ async function handleUnsubscribe(request) {
     return new Response(confirmGetHtml, { status: 200, headers });
   }
 
+  if (!validToken && !isPreview) {
+    const invalidPostHtml = renderVintagePostcardPage({
+      lang,
+      badge: isSr ? "Odjava sa liste" : "Unsubscribe",
+      stamp: "POSTCARD BOX",
+      title: isSr ? "Odjava sa liste | WanderCheap" : "Unsubscribe | WanderCheap",
+      heading: isSr ? "Link za odjavu nije potpun." : "This unsubscribe link is incomplete.",
+      bodyHtml: isSr
+        ? "Otvori link za odjavu direktno sa dna poslednje nedeljne razglednice ili odgovori na mejl sa „Odjava“."
+        : "Please use the unsubscribe link directly at the bottom of your latest Sunday Postcard, or reply to any postcard with “Unsubscribe”.",
+      primaryLabel: isSr ? "← Nazad na WanderCheap" : "← Back to WanderCheap",
+      primaryHref: isSr ? "/sr" : "/",
+    });
+    return new Response(invalidPostHtml, { status: 400, headers });
+  }
+
+  const clientIp = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || "unknown";
+  let unsubscribedOk = isPreview;
   let unsubscribedEmail = "";
-  if (validToken && !isPreview) {
+  if (validToken && !isPreview && !isRateLimited(`unsub:${clientIp}`, 15, 600000)) {
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 4500);
-      const res = await fetch(UNSUBSCRIBE_WEBHOOK_URL, {
+      const unsubUrl = env?.UNSUBSCRIBE_WEBHOOK_URL || DEFAULT_UNSUBSCRIBE_WEBHOOK_URL;
+      const res = await fetch(unsubUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: buildWebhookHeaders(env),
         body: JSON.stringify({ token: token.toLowerCase(), lang }),
         signal: controller.signal,
       });
       clearTimeout(timer);
       if (res.ok) {
         const data = await res.json().catch(() => ({}));
-        if (typeof data?.email === "string") unsubscribedEmail = data.email;
+        if (data?.ok !== false) {
+          unsubscribedOk = true;
+          if (typeof data?.email === "string") unsubscribedEmail = maskEmail(data.email);
+        }
       }
     } catch {
-      // Graceful fallback
+      unsubscribedOk = false;
     }
+  }
+
+  if (!unsubscribedOk) {
+    const retryHtml = renderVintagePostcardPage({
+      lang,
+      badge: isSr ? "Odjava sa liste" : "Unsubscribe",
+      stamp: "RETRY",
+      title: isSr ? "Odjava trenutno nije uspela | WanderCheap" : "Unsubscribe Temporarily Unavailable | WanderCheap",
+      heading: isSr ? "Trenutno nismo uspeli da potvrdimo odjavu." : "We couldn't complete your unsubscribe right now.",
+      bodyHtml: isSr
+        ? "Naš poštanski server je trenutno zauzet. Pokušaj ponovo za par sekundi ili samo odgovori na bilo koju nedeljnu razglednicu sa „Odjava“."
+        : "Our mail server had a brief hiccup. Please try the link again in a moment, or reply to any Sunday Postcard with “Unsubscribe” and we'll remove you right away.",
+      primaryLabel: isSr ? "Pokušaj ponovo" : "Try again",
+      primaryHref: `${url.pathname}?token=${encodeURIComponent(token.toLowerCase())}&lang=${lang}`,
+      secondaryLabel: isSr ? "← Nazad na WanderCheap" : "← Back to WanderCheap",
+      secondaryHref: isSr ? "/sr" : "/",
+    });
+    return new Response(retryHtml, { status: 502, headers });
   }
 
   const safeEmail = isPreview
@@ -810,7 +896,7 @@ async function handleUnsubscribe(request) {
   return new Response(doneHtml, { status: 200, headers });
 }
 
-async function handleNewsletterSignup(request) {
+async function handleNewsletterSignup(request, env) {
   const jsonHeaders = new Headers({
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "no-store",
@@ -866,7 +952,7 @@ async function handleNewsletterSignup(request) {
   }
   const renderedAt = Number(body?.ts || 0);
   const elapsed = Date.now() - renderedAt;
-  if (body?.hi !== 1 || !Number.isFinite(renderedAt) || elapsed < 1200 || elapsed > 86400000) {
+  if (body?.hi !== 1 || !Number.isFinite(renderedAt) || elapsed < 900) {
     return new Response(JSON.stringify({ ok: true }), { status: 200, headers: jsonHeaders });
   }
 
@@ -878,19 +964,19 @@ async function handleNewsletterSignup(request) {
     });
   }
 
-  // Layer 3: Disposable domain & synthetic bot address filter
+  // Layer 3: Disposable domain filter
   const domain = email.split("@")[1] || "";
-  if (
-    DISPOSABLE_EMAIL_DOMAINS.has(domain) ||
-    /^[a-z]+\d{2,4}[._][a-z]+[_.]?(19|20)\d{2}@/i.test(email)
-  ) {
+  if (DISPOSABLE_EMAIL_DOMAINS.has(domain)) {
     return new Response(JSON.stringify({ ok: true }), { status: 200, headers: jsonHeaders });
   }
 
   // Layer 4: Per-IP and per-email cooldown
   const clientIp = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || "unknown";
-  if (isRateLimited(`ip:${clientIp}`, 3, 600000) || isRateLimited(`em:${email}`, 1, 300000)) {
-    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: jsonHeaders });
+  if (isRateLimited(`ip:${clientIp}`, 5, 600000) || isRateLimited(`em:${email}`, 2, 300000)) {
+    return new Response(JSON.stringify({ ok: false, error: "Too many attempts. Please try again in a few minutes." }), {
+      status: 429,
+      headers: jsonHeaders,
+    });
   }
 
   const lang = body?.lang === "sr" ? "sr" : "en";
@@ -899,9 +985,10 @@ async function handleNewsletterSignup(request) {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
-    const upstream = await fetch(NEWSLETTER_WEBHOOK_URL, {
+    const newsletterUrl = env?.NEWSLETTER_WEBHOOK_URL || DEFAULT_NEWSLETTER_WEBHOOK_URL;
+    const upstream = await fetch(newsletterUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: buildWebhookHeaders(env),
       body: JSON.stringify({ email, lang, page }),
       signal: controller.signal,
     });
@@ -937,9 +1024,9 @@ export default {
       const target = new URL(request.url);
       target.protocol = "https:";
       target.hostname = "wandercheap.com";
-      if (target.pathname === "/contacts" || target.pathname === "/contacts/") {
+      if (target.pathname === "/contacts" || target.pathname.startsWith("/contacts/")) {
         target.pathname = "/contact";
-      } else if (target.pathname === "/sr/contacts" || target.pathname === "/sr/contacts/") {
+      } else if (target.pathname === "/sr/contacts" || target.pathname.startsWith("/sr/contacts/")) {
         target.pathname = "/sr/contact";
       } else if (target.pathname.length > 1 && target.pathname.endsWith("/")) {
         target.pathname = target.pathname.replace(/\/+$/, "");
@@ -949,13 +1036,13 @@ export default {
       return new Response(null, { status: 301, headers });
     }
 
-    if (url.pathname === "/contacts" || url.pathname === "/contacts/") {
+    if (url.pathname === "/contacts" || url.pathname.startsWith("/contacts/")) {
       const headers = new Headers({ Location: `${url.origin}/contact` });
       applySecurityHeaders(headers);
       return new Response(null, { status: 301, headers });
     }
 
-    if (url.pathname === "/sr/contacts" || url.pathname === "/sr/contacts/") {
+    if (url.pathname === "/sr/contacts" || url.pathname.startsWith("/sr/contacts/")) {
       const headers = new Headers({ Location: `${url.origin}/sr/contact` });
       applySecurityHeaders(headers);
       return new Response(null, { status: 301, headers });
@@ -974,15 +1061,15 @@ export default {
     }
 
     if (url.pathname === "/api/newsletter") {
-      return handleNewsletterSignup(request);
+      return handleNewsletterSignup(request, env);
     }
 
     if (url.pathname === "/api/newsletter/confirm") {
-      return handleNewsletterConfirm(request);
+      return handleNewsletterConfirm(request, env);
     }
 
     if (url.pathname === "/api/unsubscribe") {
-      return handleUnsubscribe(request);
+      return handleUnsubscribe(request, env);
     }
 
     if (wantsMarkdown(request)) {
@@ -1007,14 +1094,22 @@ export default {
       }
     }
 
-    const assetRes = await env.ASSETS.fetch(request);
-    const headers = new Headers(assetRes.headers);
-    const existingVary = headers.get("Vary");
-    if (!existingVary) {
-      headers.set("Vary", "Accept");
-    } else if (!existingVary.toLowerCase().includes("accept")) {
-      headers.set("Vary", `${existingVary}, Accept`);
+    let assetRes = await env.ASSETS.fetch(request);
+    if (
+      assetRes.status === 404 &&
+      (url.pathname === "/sr" || url.pathname.startsWith("/sr/")) &&
+      url.pathname !== "/sr/404"
+    ) {
+      const sr404Res = await env.ASSETS.fetch(new Request(new URL("/sr/404", url.origin).toString()));
+      if (sr404Res.ok || sr404Res.status === 404) {
+        assetRes = new Response(sr404Res.body, {
+          status: 404,
+          statusText: "Not Found",
+          headers: sr404Res.headers,
+        });
+      }
     }
+    const headers = new Headers(assetRes.headers);
     if (!headers.has("Link")) {
       headers.set("Link", '</llms.txt>; rel="llms-txt"');
     }

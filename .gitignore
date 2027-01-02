@@ -1,8 +1,11 @@
 # Build & Astro
 dist/
 .astro/
+.antigravity/
 social-out/
 social-assets/music/
+pinterest-new-*.csv
+pinterest-wave-*.csv
 
 # Dependencies
 node_modules/

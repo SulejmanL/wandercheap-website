@@ -293,33 +293,25 @@ const homeSchemas = [
       </div>
 
       <div id="wc-guides-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {allGuides.map((guide) => (
-          <GuideCard guide={guide} lang={lang} />
+        {allGuides.map((guide, idx) => (
+          <GuideCard guide={guide} lang={lang} priority={idx < 3} />
         ))}
       </div>
     </div>
   </section>
 
   <!-- Cozy Browse by Pillar Strip (Emerald Atlas Band) -->
-  <section class="relative overflow-hidden border-y border-teal-deep/25 bg-gradient-to-br from-[#3e6b5c] via-[#4c7c6b] to-[#3e6b5c] py-16 sm:py-20">
-    <!-- Subtle thematic explorer-atlas grid & warm ambient glow -->
+  <section class="relative overflow-hidden border-y border-teal-deep/25 bg-gradient-to-br from-[#3e6b5c] via-[#365f52] to-[#2f5548] py-16 sm:py-20">
+    <!-- Subtle thematic explorer-atlas grid -->
     <div
       class="pointer-events-none absolute inset-0 opacity-25"
       style="background-image: linear-gradient(to right, rgba(243,236,225,0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(243,236,225,0.11) 1px, transparent 1px); background-size: 48px 48px;"
       aria-hidden="true"
     ></div>
-    <div
-      class="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-honey/20 blur-3xl"
-      aria-hidden="true"
-    ></div>
-    <div
-      class="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-teal/35 blur-3xl"
-      aria-hidden="true"
-    ></div>
 
     <div class="relative mx-auto max-w-6xl px-5 sm:px-8">
       <div class="max-w-xl">
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#e7be82]">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#fff3dc]">
           {t.pillarsKicker}
         </p>
         <h2 class="mt-1.5 font-serif text-3xl font-semibold text-paper sm:text-4xl">
