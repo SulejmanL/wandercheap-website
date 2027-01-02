@@ -232,15 +232,15 @@ const navCats = CATEGORIES.filter((c) =>
 
     <!-- Cozy sticky travel-journal header -->
     <header class="sticky top-0 z-50 border-b border-sand-200/90 bg-paper/90 backdrop-blur-md">
-      <div class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-1 px-3.5 sm:gap-3 sm:px-8">
-        <a href={homeHref} class="group inline-flex min-w-0 items-center shrink" aria-label={lang === "sr" ? "WanderCheap — Putuj jeftino oko sveta (početna)" : "WanderCheap — Travel cheap around the world (home)"}>
+      <div class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-1 px-3.5 sm:gap-2.5 sm:px-6 lg:px-6 xl:gap-3 xl:px-8">
+        <a href={homeHref} class="group inline-flex shrink-0 items-center" aria-label={lang === "sr" ? "WanderCheap — Putuj jeftino oko sveta (početna)" : "WanderCheap — Travel cheap around the world (home)"}>
           <Logo lang={lang} inHeader />
         </a>
 
-        <nav class="hidden items-center gap-0.5 lg:flex" aria-label={lang === "sr" ? "Glavna navigacija" : "Primary"}>
+        <nav class="hidden shrink-0 items-center gap-0 xl:gap-0.5 lg:flex" aria-label={lang === "sr" ? "Glavna navigacija" : "Primary"}>
           <a
             href={startHref}
-            class={`whitespace-nowrap rounded-full px-2 xl:px-2.5 py-2 text-[0.85rem] font-medium transition-colors ${
+            class={`whitespace-nowrap rounded-full px-1.5 xl:px-2 py-1.5 text-[0.8125rem] xl:text-[0.835rem] font-medium transition-colors ${
               currentPath === startHref
                 ? "bg-teal-soft font-semibold text-teal-deep"
                 : "text-ink/80 hover:bg-cream hover:text-teal"
@@ -255,7 +255,7 @@ const navCats = CATEGORIES.filter((c) =>
             return (
               <a
                 href={href}
-                class={`whitespace-nowrap rounded-full px-2 xl:px-2.5 py-2 text-[0.85rem] font-medium transition-colors ${
+                class={`whitespace-nowrap rounded-full px-1.5 xl:px-2 py-1.5 text-[0.8125rem] xl:text-[0.835rem] font-medium transition-colors ${
                   active
                     ? "bg-teal-soft font-semibold text-teal-deep"
                     : "text-ink/80 hover:bg-cream hover:text-teal"
@@ -267,7 +267,7 @@ const navCats = CATEGORIES.filter((c) =>
           })}
           <a
             href={mapsHref}
-            class={`whitespace-nowrap rounded-full px-2 xl:px-2.5 py-2 text-[0.85rem] font-medium transition-colors ${
+            class={`whitespace-nowrap rounded-full px-1.5 xl:px-2 py-1.5 text-[0.8125rem] xl:text-[0.835rem] font-medium transition-colors ${
               currentPath === mapsHref || currentPath.startsWith(`${mapsHref}/`)
                 ? "bg-teal-soft font-semibold text-teal-deep"
                 : "text-ink/80 hover:bg-cream hover:text-teal"
@@ -277,7 +277,7 @@ const navCats = CATEGORIES.filter((c) =>
           </a>
           <a
             href={calcHref}
-            class={`whitespace-nowrap rounded-full px-2 xl:px-2.5 py-2 text-[0.85rem] font-medium transition-colors ${
+            class={`whitespace-nowrap rounded-full px-1.5 xl:px-2 py-1.5 text-[0.8125rem] xl:text-[0.835rem] font-medium transition-colors ${
               currentPath === calcHref
                 ? "bg-teal-soft font-semibold text-teal-deep"
                 : "text-ink/80 hover:bg-cream hover:text-teal"
@@ -287,7 +287,7 @@ const navCats = CATEGORIES.filter((c) =>
           </a>
           <a
             href={aboutHref}
-            class={`whitespace-nowrap rounded-full px-2 xl:px-2.5 py-2 text-[0.85rem] font-medium transition-colors ${
+            class={`whitespace-nowrap rounded-full px-1.5 xl:px-2 py-1.5 text-[0.8125rem] xl:text-[0.835rem] font-medium transition-colors ${
               currentPath === aboutHref
                 ? "bg-teal-soft font-semibold text-teal-deep"
                 : "text-ink/80 hover:bg-cream hover:text-teal"
@@ -297,7 +297,7 @@ const navCats = CATEGORIES.filter((c) =>
           </a>
         </nav>
 
-        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <!-- Language Switcher EN | SR (Flag Colors) -->
           <div
             role="group"
@@ -309,7 +309,7 @@ const navCats = CATEGORIES.filter((c) =>
               hreflang="en"
               data-lang-switch="en"
               aria-current={lang === "en" ? "page" : undefined}
-              class={`group inline-flex items-center gap-1 rounded-full px-1.5 py-1.5 sm:px-2.5 transition-all duration-300 ${
+              class={`group inline-flex items-center gap-1 rounded-full px-1.5 py-1.5 sm:px-2 transition-all duration-300 ${
                 lang === "en"
                   ? "bg-[linear-gradient(135deg,#012169_0%,#0A2E7A_70%,#C8102E_100%)] text-white shadow-sm"
                   : "text-ink/70 hover:bg-[#012169]/8 hover:text-[#012169]"
@@ -329,7 +329,7 @@ const navCats = CATEGORIES.filter((c) =>
               hreflang="sr"
               data-lang-switch="sr"
               aria-current={lang === "sr" ? "page" : undefined}
-              class={`group inline-flex items-center gap-1 rounded-full px-1.5 py-1.5 sm:px-2.5 transition-all duration-300 ${
+              class={`group inline-flex items-center gap-1 rounded-full px-1.5 py-1.5 sm:px-2 transition-all duration-300 ${
                 lang === "sr"
                   ? "bg-[linear-gradient(135deg,#C6363C_0%,#8F2948_45%,#0C4076_100%)] text-white shadow-sm"
                   : "text-ink/70 hover:bg-[#C6363C]/8 hover:text-[#C6363C]"
@@ -347,7 +347,7 @@ const navCats = CATEGORIES.filter((c) =>
           <a
             href={guidesHref}
             aria-label={t.allGuidesSearch}
-            class="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-sand-200 bg-white text-ink/75 transition hover:border-teal/40 hover:text-teal"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-sand-200 bg-white text-ink/75 transition hover:border-teal/40 hover:text-teal"
           >
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="7" />
@@ -356,7 +356,7 @@ const navCats = CATEGORIES.filter((c) =>
           </a>
           <a
             href={`${homeHref}#newsletter`}
-            class="hidden xl:inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-teal px-3.5 py-2.5 text-xs font-bold tracking-wide text-white shadow-[0_10px_24px_-10px_rgba(62,107,92,0.5)] transition hover:-translate-y-0.5 hover:bg-teal-deep"
+            class="hidden xl:inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-teal px-3 py-2 text-[11.5px] font-bold tracking-wide text-white shadow-[0_10px_24px_-10px_rgba(62,107,92,0.5)] transition hover:-translate-y-0.5 hover:bg-teal-deep"
           >
             {t.weeklyPostcards}
           </a>
